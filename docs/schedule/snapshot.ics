@@ -2083,8 +2083,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Add the dated data-flow diagram to the diagrams\
- , after the author's approval
+SUMMARY:✅ DONE [Claude] Snapshot: Add the dated data-flow diagram to the 
+ diagrams\, after the author's approval
 DESCRIPTION:Responsible: Claude\n\nDrafted 29 Nov 2026 (https://github.com/
  pagagne/internet-security-snapshot/blob/main/docs/LOCK_READINESS.md sectio
  n 9): sources to report with each step's date (pull\, evaluation\, hand ch

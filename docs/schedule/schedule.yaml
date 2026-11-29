@@ -574,6 +574,7 @@ items:
   primary: true
   title: Add the dated data-flow diagram to the diagrams, after the author's approval
   date: 2026-12-06
+  done: "29 Nov 2026: approved by the author the same day; docs/diagrams/dated_flow.svg, redrawn by snapshot.schedule build"
   details: >
     Drafted 29 Nov 2026 (docs/LOCK_READINESS.md section 9): sources to report with each step's
     date (pull, evaluation, hand check, publish, copies, document refresh). Shown at the 6 Dec

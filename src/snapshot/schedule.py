@@ -460,6 +460,16 @@ def readme(text: str, table: str) -> str:
     return f"{head}{BEGIN}\n<!-- Generated from docs/schedule/schedule.yaml (milestones); edit there, then run python -m snapshot.schedule build. -->\n{table}\n{END}{tail}"
 
 
+def _flow_out():
+    from .datedflow import OUT
+    return OUT
+
+
+def _flow_svg() -> bytes:
+    from .datedflow import build as build_flow
+    return build_flow().encode()
+
+
 def build() -> tuple[str, str]:
     items = load()
     occ = expand(items)
@@ -542,6 +552,8 @@ def main(argv=None) -> int:
         REVIEWER_JSON.parent.mkdir(parents=True, exist_ok=True)
         REVIEWER_JSON.write_text(build_reviewer_json())
         README.write_text(build_readme())
+        from .datedflow import OUT as FLOW, build as build_flow   # dated data-flow diagram (29 Nov 2026)
+        FLOW.write_text(build_flow())
         from .refs import run as stamp_refs   # every marked date in the documents follows (snapshot.refs)
         moved = stamp_refs(REPO_ROOT, write=True)
         print(f"wrote {PLAN.relative_to(REPO_ROOT)}, {ICS.relative_to(REPO_ROOT)} and the reviewer feed and the README schedule table"
@@ -550,7 +562,7 @@ def main(argv=None) -> int:
     if not STAMP.exists() or STAMP.read_text().split(" ")[0] != schedule_hash():
         print("out of date: docs/schedule/schedule.stamp (run: python -m snapshot.schedule build)")
         return 1
-    stale = [p for p, want in ((PLAN, (md + "\n").encode()), (ICS, cal.encode()), (REVIEWER_ICS, build_reviewer_ics().encode()), (REVIEWER_JSON, build_reviewer_json().encode()), (README, build_readme().encode()))
+    stale = [p for p, want in ((PLAN, (md + "\n").encode()), (ICS, cal.encode()), (REVIEWER_ICS, build_reviewer_ics().encode()), (REVIEWER_JSON, build_reviewer_json().encode()), (README, build_readme().encode()), (_flow_out(), _flow_svg()))
              if not p.exists() or p.read_bytes() != want]
     if stale:
         print("out of date: " + ", ".join(str(p.relative_to(REPO_ROOT)) for p in stale) + " (run: python -m snapshot.schedule build)")

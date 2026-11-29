@@ -185,6 +185,10 @@ companion check beside each.
 
 ## 9. The data flow with dates
 
-`docs/diagrams/` holds the flow diagrams (rendered by the Diagrams workflow). A dated version of
-the flow, from the sources to the report with each step's date, was drafted on 29 Nov for the
-author; once approved it is added there and kept current like the others.
+![Dated data flow: collect, hand check, publish and the two locks, December 2026 to May 2027](diagrams/dated_flow.svg)
+
+Four lanes run across the months: collect, hand check, publish and the two locks; the shaded band
+is the author's travel (7-18 Dec). Approved by the author on 29 Nov 2026. Every mark is read from
+`docs/schedule/schedule.yaml` (`src/snapshot/datedflow.py`), and `python -m snapshot.schedule
+build` redraws it with the annual plan and the calendar feed, so when a date moves the drawing
+moves with it; Checks fails if the drawing is out of date.

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="410" viewBox="0 0 680 410" role="img">
+<title>Dated data flow, December 2026 to May 2027</title>
+<desc>Collect, hand check, publish and the two locks, with every date from the study schedule.</desc>
+<rect width="680" height="410" fill="#FFFFFF"/>
+<rect x="179.1" y="50" width="34.9" height="300" fill="#F1EFE8"/>
+<line x1="160.0" y1="50" x2="160.0" y2="350" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="160.0" y="38" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">Dec</text>
+<line x1="258.5" y1="50" x2="258.5" y2="350" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="258.5" y="38" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">Jan</text>
+<line x1="357.1" y1="50" x2="357.1" y2="350" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="357.1" y="38" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">Feb</text>
+<line x1="446.1" y1="50" x2="446.1" y2="350" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="446.1" y="38" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">Mar</text>
+<line x1="544.6" y1="50" x2="544.6" y2="350" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="544.6" y="38" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">Apr</text>
+<line x1="640.0" y1="50" x2="640.0" y2="350" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="640.0" y="38" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">May</text>
+<text x="40" y="99" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">Collect</text>
+<line x1="150" y1="94" x2="650" y2="94" stroke="#1D9E75" stroke-width="1" opacity="0.5"/>
+<text x="40" y="179" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">Hand check</text>
+<line x1="150" y1="174" x2="650" y2="174" stroke="#1D9E75" stroke-width="1" opacity="0.5"/>
+<text x="40" y="259" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">Publish</text>
+<line x1="150" y1="254" x2="650" y2="254" stroke="#1D9E75" stroke-width="1" opacity="0.5"/>
+<text x="40" y="339" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">Locks</text>
+<line x1="150" y1="334" x2="650" y2="334" stroke="#D85A30" stroke-width="1" opacity="0.5"/>
+<circle cx="160.0" cy="94" r="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="160.0" y="76" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">1 Dec dry run</text>
+<circle cx="204.5" cy="94" r="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="204.5" y="116" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">15 Dec full run</text>
+<circle cx="258.5" cy="94" r="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="270.5" y="76" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">1 Jan pilot</text>
+<circle cx="357.1" cy="94" r="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="357.1" y="76" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">1 Feb final</text>
+<circle cx="544.6" cy="94" r="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="544.6" y="76" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">1 Apr Q1</text>
+<circle cx="640.0" cy="94" r="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="602.0" y="116" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">1 May final</text>
+<circle cx="163.2" cy="174" r="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="163.2" y="156" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">2 Dec</text>
+<circle cx="207.7" cy="174" r="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="207.7" y="196" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">16 Dec</text>
+<rect x="268.1" y="168" width="76.3" height="12" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="306.2" y="156" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">January</text>
+<rect x="554.2" y="168" width="76.3" height="12" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="592.4" y="156" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">April</text>
+<circle cx="169.5" cy="254" r="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="175.5" y="236" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">4 Dec site live</text>
+<circle cx="261.7" cy="254" r="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="261.7" y="276" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">2 Jan pilot report</text>
+<circle cx="360.3" cy="254" r="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="360.3" y="236" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">2 Feb final report</text>
+<circle cx="547.8" cy="254" r="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="599.8" y="236" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">2 Apr Q1 report</text>
+<circle cx="223.6" cy="334" r="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="212.6" y="316" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">21 Dec decisions</text>
+<rect x="243.0" y="328" width="12" height="12" rx="2" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="270.0" y="356" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">29 Dec core freeze</text>
+<rect x="401.9" y="328" width="12" height="12" rx="2" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="407.9" y="316" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">17 Feb document lock</text>
+<circle cx="490.6" cy="334" r="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="490.6" y="356" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">15 Mar plan review</text>
+<line x1="258.5" y1="101" x2="258.5" y2="246" stroke="#1D9E75" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="544.6" y1="101" x2="544.6" y2="246" stroke="#1D9E75" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="196.6" y="384" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">Shaded: the author away, 7-18 Dec</text>
+<text x="500" y="384" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">Squares: the two locks</text>
+<text x="340" y="402" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A">Every date drawn from docs/schedule/schedule.yaml</text>
+</svg>
