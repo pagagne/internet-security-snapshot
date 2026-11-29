@@ -1,4 +1,4 @@
-# Pilot witness: role summary (updated 28 Nov 2026)
+# Pilot witness: role summary (updated 29 Nov 2026)
 
 **Internet Security Snapshot** - an independent, self-funded, non-commercial study that asks
 every quarter through 2027 whether defenders are fixing exploitable software flaws faster than
@@ -19,8 +19,8 @@ eye matters more than any background, and having no stake in the outcome is the 
 
 ## What you would do
 
-1. **9-14 December 2026, getting started (2 to 3 hours).** Read a short overview and the plan,
-   and one video call to walk through how the study works.
+1. **5-14 December 2026, getting started (2 to 3 hours).** Read a short overview and the plan,
+   and one video call on 5 or 6 December to walk through how the study works.
 2. **15-16 December, watch the full test run (about 2 hours).** Follow the dry run of the whole
    data collection through its public logs.
 3. **1 January - 1 February 2027, watch the pilot quarter (4 to 5 hours).** The automated
