@@ -2434,6 +2434,25 @@ DESCRIPTION:Responsible: GitHub\n\nStarted by the Schedule workflow. Second
 CATEGORIES:GitHub (automatic)
 END:VEVENT
 BEGIN:VEVENT
+UID:flip-rehearsal@2026-12-16@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Rehearse "Publish results" on the full dry run\;
+  send the result for the 20 Dec clearing
+DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (author\, card). After
+  the 15 Dec full dry run\, run the Publish results workflow in its rehears
+ al mode on the simulated results (nothing published) and check each refusa
+ l works: no recorded approval\, a privacy finding\, SIMULATION still shown
+ \, an uncleared section\, an open release hold. Send the author a short pl
+ ain summary to read first at the 20 Dec clearing session\, with the practi
+ ce flip's remaining reasons. While the author travels (7-18 Dec) the summa
+ ry waits for him.\n\nSource: https://github.com/pagagne/internet-security-
+ snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:revisions-dec1-dec15@2026-12-16@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261216
@@ -2517,13 +2536,14 @@ DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 TRANSP:TRANSPARENT
 SUMMARY:[Paul] Snapshot: Clear the draft landing-page sections for the flip
-DESCRIPTION:Responsible: Paul (author)\n\nIn the private mirror (go-live/RE
- ADME.md)\, decide section by section which draft sections go live on 1 Jan
-  2027 (results\, AI tools\, AI attack cases\, news feeds)\; Claude sets cl
- eared: true in https://github.com/pagagne/internet-security-snapshot/blob/
- main/config/landing_layout.yaml for those you approve.\n\nSource: https://
- github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sche
- dule.yaml
+DESCRIPTION:Responsible: Paul (author)\n\nFirst read Claude's 16 Dec rehear
+ sal summary (schedule item flip-rehearsal). Then\, in the private mirror (
+ go-live/README.md)\, decide section by section which draft sections go liv
+ e on 1 Jan 2027 (results\, AI tools\, AI attack cases\, news feeds)\; Clau
+ de sets cleared: true in https://github.com/pagagne/internet-security-snap
+ shot/blob/main/config/landing_layout.yaml for those you approve.\n\nSource
+ : https://github.com/pagagne/internet-security-snapshot/blob/main/docs/sch
+ edule/schedule.yaml
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
@@ -2554,6 +2574,25 @@ DESCRIPTION:Responsible: Paul (author)\n\nLate window (author\, 13 Nov 2026
  chosen on 3 Dec.\n\nSource: https://github.com/pagagne/internet-security-s
  napshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
+UID:flip-readiness-watch@2026-12-21@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Morning report adds a flip-readiness line until 
+ the 2 Jan flip
+DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (author\, card). From 
+ 21 Dec until the landing page is flipped\, every morning report adds one p
+ lain line\, for example "Flip readiness: 3 reasons left"\, read from the "
+ Practice flip today" line of go-live/FLIP_PREVIEW.md after `python -m snap
+ shot.golive --out <dir> build` in the public clone\, naming the reasons wh
+ en there are three or fewer. Stop once the flip is done. Carry this instru
+ ction into each next morning report's message.\n\nSource: https://github.c
+ om/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yam
+ l
+CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:sync-review@2026-12-21@internet-security-snapshot

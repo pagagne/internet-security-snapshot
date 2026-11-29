@@ -2261,13 +2261,41 @@ items:
     change. One-page checklist in docs/SOP_MANUAL_RUNS.md. Rehearsed on the 15 Dec dry run with
     the simulated results (nothing published). Refuses to publish while a release-hold issue is open (R9, W1; author, 19 Nov 2026). Its completion also republishes the website (the Website workflow runs after it), so one approval refreshes the README page and the site together (author, 19 Nov 2026).
 
+- id: flip-rehearsal
+  owner: claude
+  primary: true   # primary chat only: needs the private go-live page
+  title: Rehearse "Publish results" on the full dry run; send the result for the 20 Dec clearing
+  date: 2026-12-16
+  minutes: 45
+  details: >
+    Added 29 Nov 2026 (author, card). After the 15 Dec full dry run, run the Publish results
+    workflow in its rehearsal mode on the simulated results (nothing published) and check each
+    refusal works: no recorded approval, a privacy finding, SIMULATION still shown, an uncleared
+    section, an open release hold. Send the author a short plain summary to read first at the
+    20 Dec clearing session, with the practice flip's remaining reasons. While the author
+    travels (7-18 Dec) the summary waits for him.
+
+- id: flip-readiness-watch
+  owner: claude
+  primary: true   # primary chat only: the morning report
+  title: Morning report adds a flip-readiness line until the 2 Jan flip
+  date: 2026-12-21
+  minutes: 5
+  details: >
+    Added 29 Nov 2026 (author, card). From 21 Dec until the landing page is flipped, every
+    morning report adds one plain line, for example "Flip readiness: 3 reasons left", read from
+    the "Practice flip today" line of go-live/FLIP_PREVIEW.md after `python -m snapshot.golive
+    --out <dir> build` in the public clone, naming the reasons when there are three or fewer. Stop
+    once the flip is done. Carry this instruction into each next morning report's message.
+
 - id: landing-clear-sections
   owner: author
   title: Clear the draft landing-page sections for the flip
   date: 2026-12-20  # moved from 18 Dec: RV trip 7-19 Dec (author, 12 Nov 2026)
   minutes: 30
   details: >
-    In the private mirror (go-live/README.md), decide section by section which draft sections go
+    First read Claude's 16 Dec rehearsal summary (schedule item flip-rehearsal). Then, in the
+    private mirror (go-live/README.md), decide section by section which draft sections go
     live on 1 Jan 2027 (results, AI tools, AI attack cases, news feeds); Claude sets cleared: true in
     config/landing_layout.yaml for those you approve.
 
