@@ -2277,7 +2277,7 @@ items:
 - id: shadowserver-collector
   owner: claude
   primary: true   # primary chat only: permission record and private outputs
-  title: Build the Shadowserver dashboard collector and test it before the full dry run
+  title: Test the Shadowserver collector with the API key and switch it on before the full dry run
   date: 2026-12-07
   minutes: 240
   details: >
@@ -2290,6 +2290,13 @@ items:
     before the 15 Dec full dry run, and colour the two Shadowserver slices of the core ring once
     the dry run brings its data. Results stay private until the author's review; the exposure
     measures (T1b, T2) are reported from the pilot if the data allows.
+    Built early, 29 Nov 2026 (author): src/snapshot/collect/shadowserver.py against Shadowserver's
+    documented API (signed POSTs; the dashboard pages are never read by a script, author's
+    decision), the pull step, config/shadowserver.yaml (queries empty until discovery), research
+    task shadowserver_probe and tests. Left for this item: once the author has stored the key and
+    secret Shadowserver issues as SHADOWSERVER_API_KEY and SHADOWSERVER_API_SECRET, run the probe,
+    set the queries from what it shows, and switch collect on. If no key has come by 11 Dec, the
+    15 Dec dry run goes without Shadowserver and it joins at the next run that has the key.
 - id: deep-dive-1
   owner: claude
   primary: true   # primary chat only: needs the private repository and the project docs

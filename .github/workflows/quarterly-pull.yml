@@ -46,6 +46,9 @@ jobs:
           RANSOMWARE_LIVE_KEY: ${{ secrets.RANSOMWARE_LIVE_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           VULNCHECK_TOKEN: ${{ secrets.VULNCHECK_TOKEN }}   # permission 11 Nov 2026; per-CVE data kept private (snapshot.private)
+          # permission 29 Nov 2026 (ticket z25efzfv): documented API only; results kept private (snapshot.private)
+          SHADOWSERVER_API_KEY: ${{ secrets.SHADOWSERVER_API_KEY }}
+          SHADOWSERVER_API_SECRET: ${{ secrets.SHADOWSERVER_API_SECRET }}
           # Inputs arrive as environment variables, never pasted into the script (no injection).
           IN_QUARTER: ${{ github.event.client_payload.quarter }}
           IN_RUN: ${{ github.event_name == 'repository_dispatch' && (github.event.client_payload.run || 'dry-run') || '' }}
@@ -198,6 +201,8 @@ jobs:
           S4: ${{ secrets.SEC_USER_AGENT }}
           S5: ${{ secrets.VULNCHECK_TOKEN }}
           S6: ${{ secrets.RCLONE_CONF }}
+          S7: ${{ secrets.SHADOWSERVER_API_KEY }}
+          S8: ${{ secrets.SHADOWSERVER_API_SECRET }}
         run: |
           dest="reports/$(date -u +%Y-%m-%dT%H%MZ)-run${{ github.run_id }}"
           git fetch origin run-reports:run-reports 2>/dev/null || true
@@ -213,7 +218,7 @@ jobs:
           done
           python - "/tmp/rr/$dest" <<'PY'
           import os, pathlib, sys
-          secrets = [os.environ.get(k) for k in ("S1", "S2", "S3", "S4", "S5", "S6")]
+          secrets = [os.environ.get(k) for k in ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8")]
           for p in pathlib.Path(sys.argv[1]).iterdir():
               t = p.read_text(errors="replace")
               for s in secrets:

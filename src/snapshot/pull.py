@@ -24,11 +24,13 @@ from pathlib import Path
 import json
 import os
 
+import pandas as pd
+
 from . import sources as switches
-from .collect import apnic, cve, epss, http, kev, nvd, radar, ransomware, sec, vulncheck
+from .collect import apnic, cve, epss, http, kev, nvd, radar, ransomware, sec, shadowserver, vulncheck
 from .util import Manifest, Quarter, utcnow
 
-SOURCES = ("kev", "cve", "nvd", "epss", "sec", "radar", "ransomware", "vulncheck", "apnic")
+SOURCES = ("kev", "cve", "nvd", "epss", "sec", "radar", "ransomware", "vulncheck", "apnic", "shadowserver")
 # Set by main(): the quarter being pulled, the last day with complete data, EPSS step.
 CTX: dict = {}
 
@@ -201,9 +203,42 @@ def pull_apnic(out: Path, manifest: Manifest, work: Path) -> None:
                                + f"; {apnic.CREDIT}")
 
 
+def pull_shadowserver(out: Path, manifest: Manifest, work: Path) -> None:
+    """Shadowserver (permission 29 Nov 2026, ticket z25efzfv: by script, non-commercial, cite
+    Shadowserver), through its documented API only. The quarter's named CVEs are those CISA first
+    listed in the quarter (the race list), read from this run's KEV table. Until
+    config/shadowserver.yaml lists a query, only discovery runs. Kept private (raw_public false);
+    no figures in the note."""
+    key, secret = shadowserver.credentials()
+    dest = out / "shadowserver"
+    dest.mkdir(parents=True, exist_ok=True)
+    queries = shadowserver.load_queries()
+    if not queries:
+        info = shadowserver.discover(key, secret)
+        p = dest / "shadowserver_discovery.json"
+        p.write_text(json.dumps(info, indent=1, default=str))
+        manifest.add_file("shadowserver", p, f"Shadowserver API discovery, retrieved {utcnow()}",
+                          note="discovery only: no query configured yet (config/shadowserver.yaml); " + shadowserver.CREDIT)
+        return
+    q: Quarter = CTX["quarter"]
+    kev_pq = out / "kev" / "kev_entries.parquet"
+    if not kev_pq.is_file():
+        raise RuntimeError("the KEV table is missing from this run, so the quarter's CVE list is unknown")
+    k = pd.read_parquet(kev_pq, columns=["cve_id", "date_added"])
+    d = pd.to_datetime(k["date_added"], utc=True, errors="coerce").dt.date
+    cves = sorted(k.loc[(d >= q.start) & (d <= q.end), "cve_id"].dropna().unique())
+    end = min(q.end, CTX["yesterday"])
+    table, summary = shadowserver.fetch(cves, q.start.isoformat(), end.isoformat(), key=key, secret=secret)
+    pq = dest / "shadowserver_stats.parquet"
+    table.to_parquet(pq, index=False)
+    manifest.add_file("shadowserver", pq, f"Shadowserver API, {summary['calls']} calls, retrieved {utcnow()}",
+                      note=f"kept privately; {summary['errors']} call errors; "
+                           f"{summary['host_fields_dropped']} host-level fields dropped; {shadowserver.CREDIT}")
+
+
 PULLERS = {"kev": pull_kev, "cve": pull_cve, "nvd": pull_nvd, "epss": pull_epss,
            "sec": pull_sec, "radar": pull_radar, "ransomware": pull_ransomware, "vulncheck": pull_vulncheck,
-           "apnic": pull_apnic}
+           "apnic": pull_apnic, "shadowserver": pull_shadowserver}
 
 
 def _annotate(level: str, source: str, text: str) -> None:

@@ -36,6 +36,7 @@ permissioned:
   shadowserver:
     name: Shadowserver
     permission: granted   # 29 Nov 2026, ticket z25efzfv: download by script, non-commercial, cite Shadowserver (docs/PERMISSIONS.md)
-    collect: false        # switched on when the collector is built (schedule item shadowserver-collector, 7 Dec)
+    collect: false        # built 29 Nov 2026; switched on once Shadowserver issues the API key and the probe passes
     publish: false        # derived aggregates published credited "Shadowserver" once collected and reviewed
-    pull: null            # no collector yet; public dashboard series, aggregates only
+    raw_public: false     # results kept in the private part; derived aggregates published credited, after review
+    pull: shadowserver    # documented API only (author, 29 Nov 2026); needs SHADOWSERVER_API_KEY and _SECRET

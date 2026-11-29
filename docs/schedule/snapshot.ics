@@ -2158,8 +2158,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Build the Shadowserver dashboard collector and t
- est it before the full dry run
+SUMMARY:[Claude] Snapshot: Test the Shadowserver collector with the API key
+  and switch it on before the full dry run
 DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026: Shadowserver said yes
   that day (ticket z25efzfv): the study may download by script the dashboar
  d results it needs\, non-commercial use only\, citing Shadowserver as the 
@@ -2172,8 +2172,19 @@ DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026: Shadowserver said yes
  he 15 Dec full dry run\, and colour the two Shadowserver slices of the cor
  e ring once the dry run brings its data. Results stay private until the au
  thor's review\; the exposure measures (T1b\, T2) are reported from the pil
- ot if the data allows.\n\nSource: https://github.com/pagagne/internet-secu
- rity-snapshot/blob/main/docs/schedule/schedule.yaml
+ ot if the data allows. Built early\, 29 Nov 2026 (author): https://github.
+ com/pagagne/internet-security-snapshot/blob/main/src/snapshot/collect/shad
+ owserver.py against Shadowserver's documented API (signed POSTs\; the dash
+ board pages are never read by a script\, author's decision)\, the pull ste
+ p\, https://github.com/pagagne/internet-security-snapshot/blob/main/config
+ /shadowserver.yaml (queries empty until discovery)\, research task shadows
+ erver_probe and tests. Left for this item: once the author has stored the 
+ key and secret Shadowserver issues as SHADOWSERVER_API_KEY and SHADOWSERVE
+ R_API_SECRET\, run the probe\, set the queries from what it shows\, and sw
+ itch collect on. If no key has come by 11 Dec\, the 15 Dec dry run goes wi
+ thout Shadowserver and it joins at the next run that has the key.\n\nSourc
+ e: https://github.com/pagagne/internet-security-snapshot/blob/main/docs/sc
+ hedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT

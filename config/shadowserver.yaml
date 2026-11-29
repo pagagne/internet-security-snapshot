@@ -1,0 +1,11 @@
+# Shadowserver queries for the quarterly pull (snapshot.collect.shadowserver).
+#
+# Permission 29 Nov 2026 (ticket z25efzfv): download by script the results the study needs,
+# non-commercial, citing Shadowserver. Documented API only (author's decision, 29 Nov 2026).
+#
+# Each query: measure (the study's name for it), method (the API method), fields (sent with the
+# API key; {cve} = CVE-2026-1234, {tag} = cve-2026-1234, {start} and {end} = the quarter's dates).
+# Left empty until the first discovery run (research task shadowserver_probe) shows which method
+# and fields return the exposure counts (T1b, T2) and honeypot attack counts (T1, T3, T4) for a
+# named CVE. Until then the pull runs discovery only and says so in its manifest note.
+queries: []

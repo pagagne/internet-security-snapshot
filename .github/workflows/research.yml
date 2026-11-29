@@ -38,7 +38,7 @@ jobs:
           MANUAL_REPO_TOKEN: ${{ secrets.MANUAL_REPO_TOKEN }}
           TASK: ${{ (github.event.client_payload.task || 'fixdate_probe') }}
         run: |
-          if [[ "$TASK" =~ ^(ai_lists|ai_tools|cve_check|honeypot_capture|x3_sources|github_tools|repo_scout|hf_tools|x3_read|feed_verify|gitee_probe|practice_eval|fixdate_sources|cve_surge|cve_deep|x12_evidence|openrouter_probe|fixdate_wide|fixdate_wayback|registry_probe|greynoise_probe|ai_trackers|x26_probe|baseline_list|x30_x31|ai_fix_probe|apnic_probe|revisions|quality_rerun)$ ]]; then
+          if [[ "$TASK" =~ ^(ai_lists|ai_tools|cve_check|honeypot_capture|x3_sources|github_tools|repo_scout|hf_tools|x3_read|feed_verify|gitee_probe|practice_eval|fixdate_sources|cve_surge|cve_deep|x12_evidence|openrouter_probe|fixdate_wide|fixdate_wayback|registry_probe|greynoise_probe|ai_trackers|x26_probe|baseline_list|x30_x31|ai_fix_probe|apnic_probe|revisions|quality_rerun|shadowserver_probe)$ ]]; then
             [ -n "$MANUAL_REPO_TOKEN" ] || { echo "::error::MANUAL_REPO_TOKEN missing: exploratory results must go to the private repository"; exit 1; }
             tools/private.sh checkout /tmp/private
             echo "private=yes" >> "$GITHUB_OUTPUT"
@@ -101,11 +101,14 @@ jobs:
           OPENROUTER_API_KEY: ${{ github.event.client_payload.task == 'openrouter_probe' && secrets.OPENROUTER_API_KEY || '' }}
           # greynoise_probe only (author, 17 Nov 2026): research access key, never printed
           GREYNOISE_API_KEY: ${{ github.event.client_payload.task == 'greynoise_probe' && secrets.GREYNOISE_API_KEY || '' }}
+          # shadowserver_probe only (author, 29 Nov 2026): key and secret, never printed
+          SHADOWSERVER_API_KEY: ${{ github.event.client_payload.task == 'shadowserver_probe' && secrets.SHADOWSERVER_API_KEY || '' }}
+          SHADOWSERVER_API_SECRET: ${{ github.event.client_payload.task == 'shadowserver_probe' && secrets.SHADOWSERVER_API_SECRET || '' }}
           TASK: ${{ (github.event.client_payload.task || 'fixdate_probe') }}
           START: ${{ github.event.client_payload.start || '2026-04-01' }}
           END: ${{ github.event.client_payload.end || '2026-09-30' }}
         run: |
-          [[ "$TASK" =~ ^(fixdate_probe|source_scout|global_probe|terms_scout|honeypot_capture|kev_lag|kernel_fixdates|depsdev_adoption|hhs_breaches|ai_lists|resource_profile|cve_check|ai_tools|prefill_coverage|x3_sources|github_tools|repo_scout|hf_tools|x3_read|feed_verify|gitee_probe|practice_eval|fixdate_sources|cve_surge|cve_deep|x12_evidence|openrouter_probe|fixdate_wide|fixdate_wayback|registry_probe|greynoise_probe|ai_trackers|x26_probe|baseline_list|x30_x31|ai_fix_probe|apnic_probe|revisions|quality_rerun)$ ]] || { echo "unknown task"; exit 2; }
+          [[ "$TASK" =~ ^(fixdate_probe|source_scout|global_probe|terms_scout|honeypot_capture|kev_lag|kernel_fixdates|depsdev_adoption|hhs_breaches|ai_lists|resource_profile|cve_check|ai_tools|prefill_coverage|x3_sources|github_tools|repo_scout|hf_tools|x3_read|feed_verify|gitee_probe|practice_eval|fixdate_sources|cve_surge|cve_deep|x12_evidence|openrouter_probe|fixdate_wide|fixdate_wayback|registry_probe|greynoise_probe|ai_trackers|x26_probe|baseline_list|x30_x31|ai_fix_probe|apnic_probe|revisions|quality_rerun|shadowserver_probe)$ ]] || { echo "unknown task"; exit 2; }
           [[ "$START" =~ ^[0-9-]{10}$ && "$END" =~ ^[0-9-]{10}$ ]] || { echo "bad dates"; exit 2; }
           if [ "${{ steps.priv.outputs.private }}" = "yes" ]; then
             # exploratory: nothing but the exit code and file counts in this public log
@@ -131,7 +134,7 @@ jobs:
           MANUAL_REPO_TOKEN: ${{ secrets.MANUAL_REPO_TOKEN }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          [[ "$TASK" =~ ^(fixdate_probe|source_scout|global_probe|terms_scout|honeypot_capture|kev_lag|kernel_fixdates|depsdev_adoption|hhs_breaches|ai_lists|resource_profile|cve_check|ai_tools|prefill_coverage|x3_sources|github_tools|repo_scout|hf_tools|x3_read|feed_verify|gitee_probe|practice_eval|fixdate_sources|cve_surge|cve_deep|x12_evidence|openrouter_probe|fixdate_wide|fixdate_wayback|registry_probe|greynoise_probe|ai_trackers|x26_probe|baseline_list|x30_x31|ai_fix_probe|apnic_probe|revisions|quality_rerun)$ ]] || { echo "unknown task"; exit 2; }
+          [[ "$TASK" =~ ^(fixdate_probe|source_scout|global_probe|terms_scout|honeypot_capture|kev_lag|kernel_fixdates|depsdev_adoption|hhs_breaches|ai_lists|resource_profile|cve_check|ai_tools|prefill_coverage|x3_sources|github_tools|repo_scout|hf_tools|x3_read|feed_verify|gitee_probe|practice_eval|fixdate_sources|cve_surge|cve_deep|x12_evidence|openrouter_probe|fixdate_wide|fixdate_wayback|registry_probe|greynoise_probe|ai_trackers|x26_probe|baseline_list|x30_x31|ai_fix_probe|apnic_probe|revisions|quality_rerun|shadowserver_probe)$ ]] || { echo "unknown task"; exit 2; }
           dest="research/$(date -u +%Y-%m-%dT%H%MZ)-$TASK"
           if [ "${{ steps.priv.outputs.private }}" = "yes" ]; then
             mkdir -p "/tmp/private/runs/$dest"

@@ -24,7 +24,7 @@ be run by hand after the pilot: `docs/SOP_MANUAL_RUNS.md`.
 
 | Workflow | File | Starts | Can change | Secrets | Tested |
 |---|---|---|---|---|---|
-| Quarterly pull | `quarterly-pull.yml` | 06:00 on 1 Jan/Apr/Jul/Oct (provisional) and 1 Feb/May/Aug/Nov (final); Schedule (dry runs); no button | repository (tags, run-reports) | NVD, Cloudflare, SEC user agent, ransomware.live, VulnCheck, Drive | 27 Oct, run 40583009106 |
+| Quarterly pull | `quarterly-pull.yml` | 06:00 on 1 Jan/Apr/Jul/Oct (provisional) and 1 Feb/May/Aug/Nov (final); Schedule (dry runs); no button | repository (tags, run-reports) | NVD, Cloudflare, SEC user agent, ransomware.live, VulnCheck, Shadowserver key and secret (from its issue), Drive | 27 Oct, run 40583009106 |
 | Rebuild check | `rebuild-check.yml` | 07:17 on the 10th of each month; Run button | run-reports | none | 27 Oct, run 40584529355 |
 | Schedule | `schedule.yml` | 15:37, 20:07, 21:23, 22:37 and 23:43 daily (evening trial from 5 Nov); Run button | issues, run-reports, starts other workflows | none | 27 Oct, run 40583012321 |
 | Checks | `checks.yml` | every push and pull request; Run button | nothing (read only) | none | 27 Oct, test push |
@@ -33,7 +33,7 @@ be run by hand after the pilot: `docs/SOP_MANUAL_RUNS.md`.
 | Source watch | `source-watch.yml` | Wednesdays 13:17 UTC (not on pull days); no button | issues, run-reports | none | 30 Oct |
 | Manual publish | `manual-publish.yml` | Every change to main that touches a document; after each private sweep; Run button | the private repository pagagne/snapshot-manual (manual only) | `MANUAL_REPO_TOKEN` | 30 Oct |
 | Backup | `backup.yml` | 10:17 UTC on the 3rd of each month and every Sunday (weekly from 18 Nov 2026; skipped on the 1st-2nd); Run button | nothing in the repository (writes to Drive) | Drive, `MANUAL_REPO_TOKEN` (reads the private repository) | 27 Oct, run 40583019078 |
-| Research probe | `research.yml` | started by Claude through the API; no button | run-reports; the private repository for exploratory tasks | GitHub token, `MANUAL_REPO_TOKEN`, Drive (X25); single tasks only: `CLOUDFLARE_TOKEN`, `RANSOMWARE_LIVE_KEY`, `SEC_USER_AGENT`, `OPENROUTER_API_KEY`, `GREYNOISE_API_KEY` | 27 Oct, run 40583022560 |
+| Research probe | `research.yml` | started by Claude through the API; no button | run-reports; the private repository for exploratory tasks | GitHub token, `MANUAL_REPO_TOKEN`, Drive (X25); single tasks only: `CLOUDFLARE_TOKEN`, `RANSOMWARE_LIVE_KEY`, `SEC_USER_AGENT`, `OPENROUTER_API_KEY`, `GREYNOISE_API_KEY`, `SHADOWSERVER_API_KEY` and `SHADOWSERVER_API_SECRET` (task shadowserver_probe) | 27 Oct, run 40583022560 |
 | Honeypot capture | `honeypot.yml` | 09:43 on the 2nd of each month; no button | the private repository; run-reports (status line only) | `MANUAL_REPO_TOKEN` | 27 Oct, run 40586462028 |
 | GreyNoise collection | `greynoise.yml` | 14:23 on the 2nd of Jan/Apr/Jul/Oct (quarterly); Sundays 14:23 only when the variable `GREYNOISE_WEEKLY` is `on` (GreyNoise agreed 18 Nov 2026; the author switches it on); no button | the private repository; run-reports (status line only) | `GREYNOISE_API_KEY`, `MANUAL_REPO_TOKEN` | built 18 Nov 2026; first quarterly run 2 Jan 2027 |
 | Landing snapshot | `landing-snapshot.yml` | Schedule: <!-- date:landing-snapshot-cutover -->23 Nov 2026<!-- /date -->, 1 Jan, 1 Apr, 1 Jul, 1 Oct 2027, 1 Jan 2028; Run button | run-reports (`landing/snapshots/`) | none | 31 Oct |
@@ -53,7 +53,8 @@ GitHub's API. No Run button: it contacts every data source.
 1. Downloads every switched-on free source for the quarter (`config/sources.yaml`): CVE
    records, CISA's exploited list (KEV), Vulnrichment, NVD, EPSS, SEC breach filings,
    Cloudflare Radar, ransomware.live (permission granted 27 Oct; counts only), VulnCheck KEV
-   (permission granted 11 Nov; from the 1 Dec dry run) and, for exploratory X20, APNIC Labs
+   (permission granted 11 Nov; from the 1 Dec dry run), Shadowserver (permission granted 29 Nov
+   2026; documented API only, switched on once Shadowserver issues the key) and, for exploratory X20, APNIC Labs
    DNSSEC and RPKI by country (leave granted 1 Nov; raw kept private; the whole quarter once it
    is over, the latest figures before that).
 2. Freezes an exact copy with checksums.
