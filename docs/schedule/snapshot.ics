@@ -1684,6 +1684,22 @@ DESCRIPTION:Responsible: Paul (author)\n\nGitHub\, both Gmail accounts\, Go
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
+UID:author-proofread@2026-11-30@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261227
+TRANSP:TRANSPARENT
+SUMMARY:[Paul] Snapshot: Proofread every document before the pilot (alongsi
+ de Claude's three deep-dive passes)
+DESCRIPTION:Responsible: Paul (author)\n\nAdded 29 Nov 2026 (author): becau
+ se of drift in the documentation\, read each document and note any error\,
+  unclear wording or inconsistency\; tell Claude as you go\, or list them f
+ or the next deep-dive pass (8\, 17 and 27 Dec). Ends 26 Dec\, before the 2
+ 8 Dec sync review and the 29 Dec freeze.\n\nSource: https://github.com/pag
+ agne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
 UID:censys-reapply@2026-11-30@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261130
@@ -2159,6 +2175,31 @@ DESCRIPTION:Responsible: Claude\n\nhttps://github.com/pagagne/internet-secu
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:deep-dive-1@2026-12-08@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Documentation deep dive\, pass 1 of 3 (every lin
+ k\, date and wording)
+DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (author)\, one of thre
+ e passes before the 1 Jan pilot run. Every study document\, public and pri
+ vate\, and every copy of one: each link opened and checked (links check\, 
+ plus the outside links by hand where a script cannot)\, each date checked 
+ against the schedule and the records\, and the wording read for consistenc
+ y across documents (the same term\, figure\, rule and name everywhere\; on
+ e list of terms kept in the private repository). Errors are fixed at once 
+ where they are plain\; anything that changes meaning goes to the author as
+  one list. Findings and fixes go in the private https://github.com/pagagne
+ /snapshot-manual/blob/main/exploratory/docs/deep-dive-2026-12.md and the s
+ ession log\; every fixed copy is marked with snapshot.copies. The author p
+ roofreads each document alongside (author-proofread). Pass 1 covers everyt
+ hing\; findings wait for the author while he travels (7-18 Dec).\n\nSource
+ : https://github.com/pagagne/internet-security-snapshot/blob/main/docs/sch
+ edule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:baseline-hand-check-3@2026-12-09@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261209T150000Z
@@ -2480,6 +2521,31 @@ DESCRIPTION:Responsible: Paul (author)\n\nA shorter pass than 2 Dec (only i
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
+UID:deep-dive-2@2026-12-17@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Documentation deep dive\, pass 2 of 3 (after the
+  full dry run)
+DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (author). Every study 
+ document\, public and private\, and every copy of one: each link opened an
+ d checked (links check\, plus the outside links by hand where a script can
+ not)\, each date checked against the schedule and the records\, and the wo
+ rding read for consistency across documents (the same term\, figure\, rule
+  and name everywhere\; one list of terms kept in the private repository). 
+ Errors are fixed at once where they are plain\; anything that changes mean
+ ing goes to the author as one list. Findings and fixes go in the private h
+ ttps://github.com/pagagne/snapshot-manual/blob/main/exploratory/docs/deep-
+ dive-2026-12.md and the session log\; every fixed copy is marked with snap
+ shot.copies. The author proofreads each document alongside (author-proofre
+ ad). Pass 2 re-checks everything after the 15-16 Dec full dry run and the 
+ author's proofreading notes so far\, and confirms every pass-1 fix held. F
+ indings for the 21 Dec session.\n\nSource: https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:ai-log-leads-2026-11@2026-12-18@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261218
@@ -2689,6 +2755,33 @@ DESCRIPTION:Responsible: Claude\n\nChecklist used before every public relea
  ow a published error is fixed\, dated and announced\, the original kept vi
  sible.\n\nSource: https://github.com/pagagne/internet-security-snapshot/bl
  ob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:deep-dive-3@2026-12-27@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Documentation deep dive\, pass 3 of 3 (final\, b
+ efore the freeze and the pilot)
+DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (author). Every study 
+ document\, public and private\, and every copy of one: each link opened an
+ d checked (links check\, plus the outside links by hand where a script can
+ not)\, each date checked against the schedule and the records\, and the wo
+ rding read for consistency across documents (the same term\, figure\, rule
+  and name everywhere\; one list of terms kept in the private repository). 
+ Errors are fixed at once where they are plain\; anything that changes mean
+ ing goes to the author as one list. Findings and fixes go in the private h
+ ttps://github.com/pagagne/snapshot-manual/blob/main/exploratory/docs/deep-
+ dive-2026-12.md and the session log\; every fixed copy is marked with snap
+ shot.copies. The author proofreads each document alongside (author-proofre
+ ad). Pass 3 is the final check after the 21 Dec decisions and the author's
+  proofreading: every link\, date and wording clean before the 28 Dec sync 
+ review\, the 29 Dec freeze and the 1 Jan pilot run. Report to the author: 
+ what was fixed in all three passes\, and anything left.\n\nSource: https:/
+ /github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sch
+ edule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
