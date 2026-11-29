@@ -1,6 +1,5 @@
 """Copy-drift tracker (snapshot.copies, 29 Nov 2026)."""
 import datetime as dt
-import subprocess
 
 import yaml
 
@@ -10,8 +9,14 @@ from snapshot import copies
 def _repo(tmp_path, name):
     d = tmp_path / name
     d.mkdir()
-    subprocess.run(["git", "init", "-q", str(d)], check=True)
     return d
+
+
+def test_fingerprint_matches_git(tmp_path):
+    f = tmp_path / "x.md"
+    f.write_text("hello\n")
+    # `git hash-object` of "hello\n"
+    assert copies.blob_hash(f) == "ce013625030ba8dba906f756967f9e9ca394464a"
 
 
 def test_check_and_mark(tmp_path, capsys):

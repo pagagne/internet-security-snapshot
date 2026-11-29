@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
-import subprocess
+import hashlib
 import sys
 from pathlib import Path
 
@@ -33,11 +33,12 @@ MANIFEST = "exploratory/docs/artifacts/copies.yaml"
 
 
 def blob_hash(path: Path) -> str | None:
-    """Git's fingerprint of the file's current contents (works on uncommitted changes too)."""
+    """Git's blob fingerprint of the file's current contents, computed directly (no git needed,
+    so it also works in the study's container; same value as `git hash-object`)."""
     if not path.is_file():
         return None
-    out = subprocess.run(["git", "hash-object", str(path)], capture_output=True, text=True, check=True)
-    return out.stdout.strip()
+    data = path.read_bytes()
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
 def source_path(src: str, public: Path, private: Path) -> Path:
