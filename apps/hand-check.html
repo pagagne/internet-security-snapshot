@@ -43,11 +43,11 @@ header { display: grid; gap: 10px; }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; justify-content: space-between; }
 h1 { font-size: 1.15rem; margin: 0; letter-spacing: .01em; }
 h2 { font-size: 1rem; margin: 0; text-wrap: balance; }
-select, input[type=date], textarea, button { font: inherit; color: inherit; }
-select, input[type=date], textarea {
+select, input[type=date], input[type=url], textarea, button { font: inherit; color: inherit; }
+select, input[type=date], input[type=url], textarea {
   background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
 }
-textarea { width: 100%; min-height: 44px; resize: vertical; }
+textarea, input[type=url] { width: 100%; min-height: 44px; resize: vertical; box-sizing: border-box; }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
 .tab {
   border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; cursor: pointer;
@@ -268,7 +268,11 @@ th { color: var(--muted); font-weight: 700; }
         <div class="question">When did the vendor release the fix?</div>
         <div class="meta"><span>Pre-filled: <b class="mono">${esc(it.prefill_date || "none")}</b></span><span>${esc(it.prefill_source || "")}</span></div>
         ${String(it.prefill_source || "").startsWith("ASSUMED") ? `<div class="hint">This date is an assumption. Check the advisory link before confirming.</div>` : ""}
+        ${it.attacked ? `<div class="meta"><span>First listed as attacked: <b class="mono">${esc(it.attacked)}</b></span>${it.why ? `<span>${esc(it.why)}</span>` : ""}</div>` : ""}
         ${linksHTML(it.links)}
+        ${(it.search || it.archive) ? `<div class="row">${it.search ? `<a class="btn" href="${esc(it.search)}" target="_blank" rel="noopener">Search for the vendor's advisory</a>` : ""}${it.archive ? `<a class="btn" href="${esc(it.archive)}" target="_blank" rel="noopener">Archived copies</a>` : ""}</div>` : ""}
+        <div class="notebox"><label class="meta" for="fixsrc">Where I found the date (web address of the vendor's page; optional)</label><input type="url" id="fixsrc" placeholder="https://..." value="${esc(a.fix_source_url || "")}"></div>
+        <div class="hint">Take the date from the vendor's own advisory or release notes, not a news or research write-up.</div>
         <div class="actions">
           ${it.prefill_date ? `<button class="btn primary" id="fix-ok">Confirm date<small>key C</small></button>` : ""}
           <button class="btn" id="fix-edit">Correct it<small>key E</small></button>
@@ -477,15 +481,15 @@ th { color: var(--muted); font-weight: 700; }
     document.querySelectorAll("[data-d]").forEach((b) => (b.onclick = () => decide(it, b.dataset.d)));
     const fixOk = $("#fix-ok");
     if ($("#fix-edit")) {
-      if (fixOk) fixOk.onclick = async () => { await save(it, { fix_date: it.prefill_date || "", fix_status: "confirmed" }); advance(); };
+      if (fixOk) fixOk.onclick = async () => { await save(it, { fix_date: it.prefill_date || "", fix_status: "confirmed", fix_source_url: ($("#fixsrc")?.value || "").trim() }); advance(); };
       $("#fix-edit").onclick = () => { $("#fix-editor").hidden = false; $("#fixdate").focus(); };
       $("#fix-save").onclick = async () => {
         const v = $("#fixdate").value;
         if (!v) return setStatus("Pick a date first, or choose Can't find.");
-        await save(it, { fix_date: v, fix_status: v === it.prefill_date ? "confirmed" : "corrected" }); advance();
+        await save(it, { fix_date: v, fix_status: v === it.prefill_date ? "confirmed" : "corrected", fix_source_url: ($("#fixsrc")?.value || "").trim() }); advance();
       };
-      $("#fix-unknown").onclick = async () => { await save(it, { fix_date: "", fix_status: "unknown" }); advance(); };
-      $("#fix-none").onclick = async () => { await save(it, { fix_date: "", fix_status: "no_fix_yet", checked_on: new Date().toISOString().slice(0, 10) }); advance(); };
+      $("#fix-unknown").onclick = async () => { await save(it, { fix_date: "", fix_status: "unknown", fix_source_url: ($("#fixsrc")?.value || "").trim() }); advance(); };
+      $("#fix-none").onclick = async () => { await save(it, { fix_date: "", fix_status: "no_fix_yet", checked_on: new Date().toISOString().slice(0, 10), fix_source_url: ($("#fixsrc")?.value || "").trim() }); advance(); };
     }
     const clr = $("#clear");
     if (clr) clr.onclick = async () => { await clearAnswer(it); state.current = it.id; state.shownAt = Date.now(); render(); };
@@ -563,7 +567,7 @@ th { color: var(--muted); font-weight: 700; }
       const btn = $("#csv"); if (!dl || !btn) return;
       btn.hidden = false;
       btn.onclick = async () => {
-        const cols = ["item", "kind", "cve_id", "decision", "unsure", "fix_date", "fix_status", "seconds", "note", "at"];
+        const cols = ["item", "kind", "cve_id", "decision", "unsure", "fix_date", "fix_status", "fix_source_url", "seconds", "note", "at"];
         const rows = Object.values(state.answers).map((a) => cols.map((c) => `"${String(a[c] ?? "").replace(/"/g, '""')}"`).join(","));
         try { await dl.save({ filename: `hand-check-${state.batchId}.csv`, data: [cols.join(","), ...rows].join("\n") }); setStatus("Saved a copy."); }
         catch (e) { if (e?.code !== "declined") setStatus("That copy couldn't be saved here."); }
@@ -574,13 +578,20 @@ th { color: var(--muted); font-weight: 700; }
   function switchView(v) { state.view = v; state.current = null; render(); try { localStorage.setItem("hc-view", v); } catch {} }
 
   // ---------- data ----------
+  // Extra links (vendor first), search and archive buttons for the 29 Nov re-sort, served beside this page.
+  state.extra = {};
+  fetch("item29-links.json").then((r) => (r.ok ? r.json() : {})).then((m) => {
+    state.extra = m || {};
+    state.items = state.items.map((i) => ({ ...i, ...(state.extra[i.id] || {}) })); render();
+  }).catch(() => {});
+
   function subscribeBatch(id) {
     state.unsub.forEach((u) => u()); state.unsub = [];
     state.batchId = id; state.items = []; state.answers = {}; state.current = null; state.back = [];
     try { localStorage.setItem("hc-batch", id); } catch {}
     const err = () => setStatus("Lost the connection to your saved answers. Reload the page to reconnect.");
     state.unsub.push(state.db.collection(`batches/${id}/items`).orderBy("order").onSnapshot((s) => {
-      state.items = s.docs.map((d) => ({ id: d.id, ...d.data() })); state.loaded = true; render();
+      state.items = s.docs.map((d) => ({ id: d.id, ...d.data(), ...(state.extra[d.id] || {}) })).filter((i) => !i.skip); state.loaded = true; render();
     }, err));
     state.unsub.push(state.db.collection(`batches/${id}/answers`).onSnapshot((s) => {
       const next = {}; s.docs.forEach((d) => (next[d.id] = d.data())); state.answers = next; renderProgress();
