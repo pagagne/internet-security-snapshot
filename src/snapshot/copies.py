@@ -11,6 +11,11 @@ repository; any other path is in this public repository.
 
     python -m snapshot.copies check  [--manifest PATH] [--public DIR] [--private DIR]
     python -m snapshot.copies mark SOURCE [COPY]   # after updating a copy: record today's fingerprint
+    python -m snapshot.copies table                # rewrite the live-copies list in the artifacts README
+
+`table` writes the list of live copies into exploratory/docs/artifacts/README.md between the
+lines <!-- copies:start --> and <!-- copies:end --> (manual section 8.1), so the README always
+matches the manifest; `check` also reports when that list is out of date.
 
 `check` prints one line per copy (OK, STALE, NEVER MARKED, SOURCE MISSING) and exits 1 when any
 copy is stale, never marked or has lost its source, so the morning report and the sync review can
@@ -60,9 +65,52 @@ def status(entry: dict, public: Path, private: Path) -> str:
     return "OK" if entry["synced_sha"] == h else "STALE"
 
 
+START, END = "<!-- copies:start -->", "<!-- copies:end -->"
+
+
+def _where(e: dict) -> str:
+    src = e["source"]
+    return f"`{src[8:]}` (private)" if src.startswith("private:") else f"`{src}`"
+
+
+def _copy(e: dict) -> str:
+    c = e["copy"]
+    return f"[{c}]({e['url']})" if e.get("url") else c
+
+
+def render(data: dict) -> str:
+    rows = [f"- {_where(e)} → {_copy(e)}. Kept by {e.get('keeper', '?')}; last in step {e.get('synced_on') or 'never'}."
+            for e in data["copies"]]
+    return "\n".join([START, *rows, END])
+
+
+def _readme_block(readme: Path) -> str | None:
+    if not readme.is_file():
+        return None
+    t = readme.read_text()
+    if START not in t or END not in t:
+        return None
+    return t[t.index(START): t.index(END) + len(END)]
+
+
+def table(manifest: Path) -> int:
+    readme = manifest.parent / "README.md"
+    block = _readme_block(readme)
+    if block is None:
+        print(f"{readme} has no {START} ... {END} block", file=sys.stderr)
+        return 2
+    readme.write_text(readme.read_text().replace(block, render(load(manifest))))
+    print(f"wrote {len(load(manifest)['copies'])} copies into {readme}")
+    return 0
+
+
 def check(manifest: Path, public: Path, private: Path) -> int:
     data = load(manifest)
     bad = 0
+    block = _readme_block(manifest.parent / "README.md")
+    if block is not None and block != render(data):
+        bad += 1
+        print("STALE           artifacts README list (run: python -m snapshot.copies table)")
     for e in data["copies"]:
         s = status(e, public, private)
         bad += s != "OK"
@@ -87,13 +135,17 @@ def mark(manifest: Path, public: Path, private: Path, source: str, copy: str | N
         e["synced_sha"] = h
         e["synced_on"] = (today or dt.date.today()).isoformat()
     manifest.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=100))
+    readme = manifest.parent / "README.md"
+    block = _readme_block(readme)
+    if block is not None:  # keep the README list (manual 8.1) in step with the manifest
+        readme.write_text(readme.read_text().replace(block, render(data)))
     print(f"marked {len(hits)} cop{'y' if len(hits) == 1 else 'ies'} of {source} as in step")
     return 0
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="snapshot.copies", description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=["check", "mark"])
+    ap.add_argument("cmd", choices=["check", "mark", "table"])
     ap.add_argument("source", nargs="?")
     ap.add_argument("copy", nargs="?")
     ap.add_argument("--public", type=Path, default=DEFAULT_PUBLIC)
@@ -106,6 +158,8 @@ def main(argv=None) -> int:
         return 2
     if a.cmd == "check":
         return check(manifest, a.public, a.private)
+    if a.cmd == "table":
+        return table(manifest)
     if not a.source:
         ap.error("mark needs SOURCE")
     return mark(manifest, a.public, a.private, a.source, a.copy)
