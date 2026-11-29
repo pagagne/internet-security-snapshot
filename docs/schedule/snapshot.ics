@@ -3106,11 +3106,12 @@ SUMMARY:[Claude] Snapshot: Draft short notes sending the first published re
 DESCRIPTION:Responsible: Claude\n\nPromised to VulnCheck on 11 Nov 2026 (th
  e author's thank-you to their Head of Customer Success Engineering: "I'll 
  send you a link when the first quarterly results are published"). Draft on
- e short note each for VulnCheck\, and as a courtesy for ransomware.live\, 
- APNIC Labs\, JPCERT/CC and the SANS Internet Storm Center\, with the link 
- to the results page and where their credit appears\; the author sends them
- . Log each in the correspondence index.\n\nSource: https://github.com/paga
- gne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+ e short note each for VulnCheck and Shadowserver (link promised 29 Nov 202
+ 6)\, and as a courtesy for ransomware.live\, APNIC Labs\, JPCERT/CC and th
+ e SANS Internet Storm Center\, with the link to the results page and where
+  their credit appears\; the author sends them. Log each in the corresponde
+ nce index.\n\nSource: https://github.com/pagagne/internet-security-snapsho
+ t/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
