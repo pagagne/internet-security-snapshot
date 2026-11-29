@@ -1,4 +1,4 @@
-# Build-out record (updated 28 Nov 2026)
+# Build-out record (updated 29 Nov 2026)
 
 The author's request of 19 Nov 2026: a record, in the manual, of every question or prompt put to
 the author while the study is being built, with Claude's answer or recommendation and the
@@ -284,3 +284,12 @@ the inquiry log (`docs/INQUIRIES.md`).
     told by email. Other items in the 7-18 Dec window (hand check part 3 on 9 Dec, the 15-16 Dec
     test run) are reviewed at the 30 Nov sync review. The late window (about 20 Dec) stays as the
     fallback if nobody suitable applied.
+
+58. **Getting ready to lock.** Asked (author, 29 Nov 2026): list what to finish before the locks,
+    what keeps changing, what to fix before go-live, how documents and copies stay current, and the
+    first report section by section; show it on the calendar; a new dated view of the data flow.
+    Done the same day: `docs/LOCK_READINESS.md`; the copy check `python -m snapshot.copies`
+    (private manifest of every copy outside its file, with fingerprints; run by the morning
+    report); five schedule items (copies-baseline 30 Nov, roles-closed 3 Dec, dated-flow-diagram
+    6 Dec, lock-readiness-after-freeze 22 Dec, quarterly-doc-refresh after each final run). The
+    dated timeline view was shown in chat; it joins the diagrams once the author approves it.

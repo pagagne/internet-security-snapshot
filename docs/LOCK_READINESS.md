@@ -1,4 +1,4 @@
-# Getting ready to lock: what to finish, what keeps changing, and the first report
+# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 29 Nov 2026)
 
 Written 29 Nov 2026 at the author's request, as the pilot approaches: one place that lists what
 must be finished before the study locks, what keeps changing after it, what to fix before the
