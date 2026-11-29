@@ -17,7 +17,7 @@ BOXES = [
     ("epss", "src", 130, 44, "box", [("epss-1", "EPSS daily archive,", 0), ("epss-2", "NVD, vendor advisories", 0)]),
     ("sec", "src", 184, 44, "box", [("sec-1", "Harm: SEC 8-K", 0), ("sec-2", "breach filings", 0)]),
     ("radar", "src", 238, 44, "box", [("radar-1", "Cloudflare Radar; APNIC", 0), ("radar-2", "Labs (granted 1 Nov)", 0)]),
-    ("shadow", "src", 310, 58, "pending", [("shadow-1", "Shadowserver: exposure", 0), ("shadow-2", "series, honeypot stats", 0), ("shadow-3", "hoped for by 21 Dec 2026", 0)]),
+    ("shadow", "src", 310, 58, "box", [("shadow-1", "Shadowserver: exposure", 0), ("shadow-2", "series, honeypot stats", 0), ("shadow-3", "granted 29 Nov 2026", 0)]),
     ("vulncheck", "src", 376, 58, "box", [("vc-1", "VulnCheck KEV", 0), ("vc-2", "(community tier)", 0), ("vc-3", "granted 11 Nov 2026", 0)]),
     ("ransom", "src", 442, 58, "box", [("rl-1", "Harm: ransomware.live", 0), ("rl-2", "leak-site post counts", 0), ("rl-3", "granted 27 Oct 2026", 0)]),
     ("greynoise", "src", 508, 44, "box", [("gn-1", "GreyNoise (granted 17 Nov),", 0), ("gn-2", "SANS ISC: own runs", 0)]),
@@ -33,8 +33,8 @@ BOXES = [
     ("zenodo", "pub", 400, 94, "box", [("zb-1", "Zenodo bundle", 1), ("zb-2", "data + code, DOI", 0)]),
     ("site", "pub", 508, 44, "box", [("site-1", "Website + run health", 1), ("site-2", "from 4 Dec 2026", 0)]),
 ]
-NOTES = [("await", 16, 302, "Awaiting permission"),
-         ("key", 16, 578, "Dashed: sources awaiting permission (asked 20 Oct 2026, followed up 10 Nov). Highlighted: the author's hand checks.")]
+NOTES = [("await", 16, 302, "Permission granted"),
+         ("key", 16, 578, "Every source has given permission (the last, Shadowserver, on 29 Nov 2026). Highlighted: the author's hand checks.")]
 
 
 def geom(col, y, h):

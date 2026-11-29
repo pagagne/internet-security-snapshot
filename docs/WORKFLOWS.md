@@ -271,8 +271,8 @@ decision. Tests that read the private data skip in a public checkout (`tests/con
 
 **When:** daily at 21:47 UTC (added 31 Oct 2026, author's decision; moved from 11:23 UTC on 5 Nov 2026). No Run button: it reads
 outside websites. **What it does:** makes one light request to each core data source in
-`config/coverage.yaml`, reading only the first bytes (Shadowserver, awaiting permission, is never
-contacted; VulnCheck needs its token, so its square is checked at each pull, not daily), and draws the README's status banner: green answered, red
+`config/coverage.yaml`, reading only the first bytes (Shadowserver is not contacted until its collector
+is built, permission granted 29 Nov 2026; VulnCheck needs its token, so its square is checked at each pull, not daily), and draws the README's status banner: green answered, red
 error, gray not checked, outlined awaiting permission, with the check time. It saves the banner
 and `status.json` on the run-reports branch (`landing/`), so main gets no daily commits. The
 README's second picture, the coverage ring, is drawn from the same file by

@@ -1,4 +1,4 @@
-# The Internet Security Snapshot: How It Works and What It Will Show (updated 28 Nov 2026)
+# The Internet Security Snapshot: How It Works and What It Will Show (updated 29 Nov 2026)
 
 23 October 2026, updated 7 November 2026 · Paul Gagne
 
@@ -23,7 +23,7 @@ Every number in the report travels the same path, left to right: free sources, a
 5. **Analysis.** The author's hand checks are added. Claude drafts the analysis and the author approves it before anything is published.
 6. **Publish.** Three web pages (a landing page, a results page and an appendix), a quarter-by-quarter archive of reports and PDFs, timelines for the sampled flaws, and a citable Zenodo bundle of data and code. The pages are refreshed by a "Publish results" workflow that runs only after the author approves each step and stops if a privacy check finds anything; its first run, on 2 January 2027, switches the pages from practice data to the pilot results.
 
-**ransomware.live said yes on 27 October 2026,** so its leak-site post counts are used and published as aggregates, credited to ransomware.live. **VulnCheck said yes on 11 November 2026:** its only requirement is credit, so VulnCheck KEV (earlier attack dates) is collected from the 1 December dry run, and figures derived from it are published credited "VulnCheck KEV" while its entries stay private. **Shadowserver** (internet exposure counts and honeypot attack data) was asked on 20 October and followed up on 10 November; a reply is hoped for before the 21 December decision session. Nothing derived from a source is published until it says yes; a source that says no is dropped and the change is logged publicly. Each has its own on/off switch in the study's settings, so including or leaving one out is a settings change, not a code change.
+**ransomware.live said yes on 27 October 2026,** so its leak-site post counts are used and published as aggregates, credited to ransomware.live. **VulnCheck said yes on 11 November 2026:** its only requirement is credit, so VulnCheck KEV (earlier attack dates) is collected from the 1 December dry run, and figures derived from it are published credited "VulnCheck KEV" while its entries stay private. **Shadowserver said yes on 29 November 2026** (internet exposure counts and honeypot attack data): the study may download the dashboard results it needs by script, for non-commercial use, citing Shadowserver as the source; its collector is built and tested before the 15 December full dry run. Nothing derived from a source is published until it says yes; a source that says no is dropped and the change is logged publicly. Each has its own on/off switch in the study's settings, so including or leaving one out is a settings change, not a code change.
 
 ## What the study looks at: flaws and four tracks
 
@@ -44,7 +44,7 @@ Track A is picked by a fixed random draw that anyone can repeat, so nobody choos
 
 ## Why some checks are done by hand
 
-A few questions need a person reading a vendor's page or a credit line, not a program matching words. The author answers them in a private Hand Check app, about 1½ hours a quarter if every flagged race fix date is checked, or about 50 minutes if a sample is (to be decided on 12 November 2026), under written rules ([HAND_CHECK.md](HAND_CHECK.md)).
+A few questions need a person reading a vendor's page or a credit line, not a program matching words. The author answers them in a private Hand Check app, about 1½ hours a quarter, with every flagged race fix date checked (decided 12 November 2026; how the closest calls are aimed is decision item 29 on 21 December), under written rules ([HAND_CHECK.md](HAND_CHECK.md)).
 
 | Hand check | Why a program cannot do it alone |
 | --- | --- |
@@ -109,7 +109,7 @@ The year runs on a fixed rhythm: each quarter gets a provisional draft on the 1s
 | Date | Event | What it is | Why it is needed |
 | --- | --- | --- | --- |
 | Fri <!-- date:pull-provisional@1 -->1 Jan<!-- /date --> | Q4 2026 provisional report | The automatic pull for October to December 2026, labelled **pilot** | Tests the whole system on real data before any result is scored |
-| 4–28 Jan | Q4 2026 hand-check window | About 1½ hours in the Hand Check app (about 50 minutes if race fix dates are sampled), at any time in the window | Supplies fix dates and AI-credit decisions no program can make |
+| 4–28 Jan | Q4 2026 hand-check window | About 1½ hours in the Hand Check app, at any time in the window | Supplies fix dates and AI-credit decisions no program can make |
 | Mon <!-- date:pull-final@1 -->1 Feb<!-- /date --> | Q4 2026 final report | Data pulled again, hand checks included; the pilot witness's note follows by 5 Feb | Sources keep updating; a month's wait catches late listings and corrections |
 | 2–12 Feb | Evaluation of the AI-credit rule | The pilot's two AI numbers compared, with a sample of lab-affiliated credits checked | Decides at the 15 March review whether any mention of an AI lab should keep counting |
 | Mon 15 Mar | Annual review and change window | The only time the scored rules may change, logged on OSF; external reviewer confirmed by 1 March | Lets the study fix errors in the open without moving the goalposts mid-year |

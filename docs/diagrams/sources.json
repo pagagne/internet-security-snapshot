@@ -132,12 +132,12 @@
     "tools/architecture_svg.py"
    ],
    "fingerprints": {
-    "docs/PERMISSIONS.md": "a680c10b37540fac",
+    "docs/PERMISSIONS.md": "c87a26fd66f764eb",
     ".github/workflows/quarterly-pull.yml": "2643be700c4f453c",
-    "tools/architecture_svg.py": "820d62196b118b4e",
-    "docs/diagrams/architecture.svg": "b132b3c927294093"
+    "tools/architecture_svg.py": "7cc1de4d1a15f470",
+    "docs/diagrams/architecture.svg": "eb56acac6d53fc36"
    },
-   "reviewed_on": "2026-11-19"
+   "reviewed_on": "2026-11-29"
   },
   "workflow_runs": {
    "doc": "docs/SOP_MANUAL_RUNS.md",

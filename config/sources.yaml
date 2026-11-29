@@ -35,7 +35,7 @@ permissioned:
     pull: apnic
   shadowserver:
     name: Shadowserver
-    permission: awaiting
-    collect: false
-    publish: false
-    pull: null        # no collector yet; public dashboard series, aggregates only
+    permission: granted   # 29 Nov 2026, ticket z25efzfv: download by script, non-commercial, cite Shadowserver (docs/PERMISSIONS.md)
+    collect: false        # switched on when the collector is built (schedule item shadowserver-collector, 7 Dec)
+    publish: false        # derived aggregates published credited "Shadowserver" once collected and reviewed
+    pull: null            # no collector yet; public dashboard series, aggregates only

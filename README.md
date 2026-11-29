@@ -115,8 +115,8 @@ in the middle is the share of the ring that is collected.
 
 **Reading the core ring.** The core is the data behind the eight pre-registered indicators that
 the study is scored on: flaw records, the exploited-flaw lists, exploit likelihood, fix dates, ransomware postings,
-company breach filings and AI credits. Gray slices are mostly sources still waiting for permission
-(Shadowserver) or not yet collected (VulnCheck, from the 1 December 2026 dry run).
+company breach filings and AI credits. Gray slices are sources not yet collected: Shadowserver (permission granted 29 November 2026;
+its collector is built before the 15 December full dry run) and VulnCheck (from the 1 December 2026 dry run).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/landing/coverage-exploratory-dark.svg">
@@ -192,7 +192,7 @@ the pre-registered measures; "exploratory" ones are reported separately and neve
 
 | Source | What it would give the study | Request | Status |
 |---|---|---|---|
-| Shadowserver | Exposure series (T1b, T2) and honeypot attack statistics (T1, T3, T4) | Asked 20 Oct 2026 | <!-- status:shadowserver -->Awaiting<!-- /status --> reply (form sent 10 Nov); follow-up <!-- date:shadowserver-follow-up-2 -->25 Nov<!-- /date --> |
+| Shadowserver | Exposure series (T1b, T2) and honeypot attack statistics (T1, T3, T4) | Asked 20 Oct 2026 | <!-- status:shadowserver -->Granted<!-- /status --> 29 Nov 2026 (download by script for the study, non-commercial; cite Shadowserver); collector built before the 15 Dec full dry run |
 | VulnCheck KEV (community) | Earlier exploitation dates (T1, T3); agreement checks | Asked 20 Oct 2026 | <!-- status:vulncheck -->Granted<!-- /status --> 11 Nov 2026 (attribution only); derived figures credited "VulnCheck KEV", entries not republished |
 | Censys | Internet exposure counts (T1b, T2) and the annual check | Applied 28 Oct 2026 | Declined 10 Nov 2026; the author decides at the 15 March 2027 review whether to reapply |
 | GreyNoise | Attack activity by CVE (exploratory) | Requested 29 Oct 2026 | Granted 17 Nov 2026 (research access, non-commercial, credited "Data provided by GreyNoise"); weekly and quarterly uses agreed 18 and 19 Nov |
@@ -269,6 +269,7 @@ The study uses public and permissioned data. Every source whose data it uses is 
 | 18 Nov 2026 | Backup sign-in narrowed to its own Drive folder (risk safeguard R27); weekly backup with rebuild test (R26) |
 | 19 Nov 2026 | Attacks on AI infrastructure folded into X5, X11 and X3; new exploratory measures X30 (AI software supply chain) and X31 (AI-generated reports) (author's decisions) |
 | 23 Nov 2026 | Cutover - the repository's schedule runs the study (docs/OPERATIONS.md) |
+| 29 Nov 2026 | Shadowserver permission to download its public dashboard series by script for the study, non-commercial, citing Shadowserver (docs/PERMISSIONS.md) |
 | 1 Dec 2026 | Dry run on Oct-Nov 2026 data (unscored; started by the Schedule workflow) |
 | 4 Dec 2026 | Public landing page (GitHub Pages) and Discussions opened; project links shared from here on |
 | 15 Dec 2026 | Full dry run with all available sources (1 Oct-14 Dec data; unscored) |

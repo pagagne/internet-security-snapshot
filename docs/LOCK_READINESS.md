@@ -109,7 +109,7 @@ Found on 29 Nov:
    hand check on 16 Dec). Decided at the 30 Nov review.
 5. **Before the flip (2 Jan):** the Publish results workflow (10 Dec), clearing the draft landing
    sections (20 Dec), the release checklist (28 Dec), and the "not measured" wording for T2 and T4
-   if Shadowserver has not answered.
+   if the Shadowserver collector (permission granted 29 Nov 2026) brings no usable data by then.
 
 ## 6. Keeping copies in step
 
