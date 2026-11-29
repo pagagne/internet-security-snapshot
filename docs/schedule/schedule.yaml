@@ -551,6 +551,7 @@ items:
   primary: true
   title: Bring every document copy into step and record its fingerprint (copy check)
   date: 2026-11-30
+  done: "29 Nov 2026 (early): every copy compared and marked; the manual's project copy replaced by a pointer and Appendix C retired (author); copy check 17 of 17 in step"
   details: >
     New copy check (29 Nov 2026, docs/LOCK_READINESS.md section 6): for each copy in the private
     exploratory/docs/artifacts/copies.yaml (Claude project docs, artifacts, the Google Doc

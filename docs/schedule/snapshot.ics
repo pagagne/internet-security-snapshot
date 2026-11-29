@@ -1728,8 +1728,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Bring every document copy into step and record i
- ts fingerprint (copy check)
+SUMMARY:✅ DONE [Claude] Snapshot: Bring every document copy into step and
+  record its fingerprint (copy check)
 DESCRIPTION:Responsible: Claude\n\nNew copy check (29 Nov 2026\, https://gi
  thub.com/pagagne/internet-security-snapshot/blob/main/docs/LOCK_READINESS.
  md section 6): for each copy in the private https://github.com/pagagne/sna
