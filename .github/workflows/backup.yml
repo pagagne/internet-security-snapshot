@@ -81,7 +81,7 @@ jobs:
       - name: Manual copy (The Snapshot, Markdown)
         # Author's decision 31 Oct 2026: the manual is kept as Markdown only, no PDFs. A copy of
         # the built manual (single file, parts and contents page) goes to manual/ in Drive,
-        # replacing the previous copy. Its private appendix stays in Drive (manual/private/).
+        # replacing the previous copy. (The private Appendix C was retired on 29 Nov 2026.)
         if: env.HAVE_CONF == 'true' && env.SKIP_PULL_DAY != 'true'
         run: |
           set -euo pipefail

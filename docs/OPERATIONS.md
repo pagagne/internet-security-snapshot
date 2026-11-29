@@ -1,4 +1,4 @@
-# Operations: how the study runs without depending on one Claude chat (updated 23 Nov 2026)
+# Operations: how the study runs without depending on one Claude chat (updated 29 Nov 2026)
 
 From the **cutover on Mon <!-- date:cutover -->23 Nov 2026<!-- /date -->**, everything the annual study needs lives in this
 repository. A Claude chat is a convenience, not a dependency: any new Claude session, or a
@@ -36,9 +36,9 @@ reaches an existing file and section. The schedule, `docs/ANNUAL_PLAN.md`, sits 
 beside this guide and now also lists every automatic workflow timer, read from the workflow
 files. **The manual is kept as Markdown only, no PDFs
 (author's decision, 31 Oct 2026).** The Backup workflow (monthly, or its Run button) copies it
-to Drive `manual/` (single file, parts, contents page). Its private Appendix C (full bio,
-correspondence index, Drive inventory) stays as Markdown in Drive `manual/private/appendix-c.md`,
-never in the repository; Claude keeps it current.
+to Drive `manual/` (single file, parts, contents page). The private Appendix C was retired on
+29 Nov 2026 (author): its three records (full bio, correspondence index, Drive inventory) are
+kept current as the Claude project docs author-bio, correspondence and private-backup-inventory.
 
 ## The schedule is code
 - **Source:** `docs/schedule/schedule.yaml`. Edit it, then run
