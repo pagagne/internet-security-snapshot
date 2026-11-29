@@ -44,6 +44,8 @@ jobs:
           if [ "$HAVE" != "true" ]; then echo "::warning title=Manual not published::MANUAL_REPO_TOKEN secret missing (docs/OPERATIONS.md)"; echo "skip=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
         if: steps.tok.outputs.skip != 'yes'
+        with:
+          fetch-depth: 0   # full history: every document's last-changed stamp comes from git (author, 29 Nov 2026)
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
         if: steps.tok.outputs.skip != 'yes'
         with:

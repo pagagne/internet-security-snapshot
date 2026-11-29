@@ -32,7 +32,10 @@ change, written from git by `python -m snapshot.docdates stamp` (run it after ed
 fails when a date is out of date; the registered plan, the landing page, generated files and
 logs keep their titles, listed under `undated` in `config/manual.yaml`); and
 `python -m snapshot.links check` (also in Checks) confirms that every link between documents
-reaches an existing file and section. The schedule, `docs/ANNUAL_PLAN.md`, sits in Part IV
+reaches an existing file and section. **Time stamps (author, 29 Nov 2026):** every document in the manual
+carries "Last changed: <date, time> UTC" beside its source line, and every part file and
+contents entry the newest of those, all read from git (the Manual publish workflow checks out
+full history so the stamps are right). The schedule, `docs/ANNUAL_PLAN.md`, sits in Part IV
 beside this guide and now also lists every automatic workflow timer, read from the workflow
 files. **The manual is kept as Markdown only, no PDFs
 (author's decision, 31 Oct 2026).** The Backup workflow (monthly, or its Run button) copies it
