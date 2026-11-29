@@ -183,7 +183,8 @@ INTRO_DRAFT = [
     "",
     "**How to read it.** The banner at the top shows whether each core data source answered today. The "
     "timeline under it shows where the study stands, and the line under that what happened last and what "
-    "comes next. The mission follows, then the rings, which show how much of the data the study needs is "
+    "comes next. After this introduction, a dated timeline lays out each step from the first test runs to the "
+    "first scored quarter. The mission follows, then the rings, which show how much of the data the study needs is "
     "already collected. The latest results have their own page, linked here, with every question explained "
     "and a scorecard; each quarter's provisional and final report is kept as its own page and PDF. "
     "A result is labelled Improving, Worsening, Rising or Falling only when the registered rule says so; a "

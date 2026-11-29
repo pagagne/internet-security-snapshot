@@ -10,6 +10,15 @@
   <img alt="Days until the next study run (dry runs, the pilot run and the quarterly pulls), redrawn daily from the study calendar" src="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/landing/countdown-light.svg">
 </picture>
 
+## Timeline: from the first test runs to the first scored quarter
+
+<img src="docs/diagrams/dated_flow.svg" width="680" alt="Dated data flow: collect, hand check, publish and the two locks, December 2026 to May 2027">
+
+Four lanes run across the months: when the data is collected, when the author checks it by hand,
+when results are published, and the two locks (the core freeze on 29 December, after which the
+scored rules cannot change, and the document lock on 17 February). Every date is drawn from the
+study's schedule and moves with it. More: [`docs/LOCK_READINESS.md`](docs/LOCK_READINESS.md).
+
 ## Mission
 
 Artificial intelligence has officially entered the cybersecurity fight. No one can say exactly
@@ -133,15 +142,6 @@ cutover, the pilot run and every quarterly run:
 **Standard operating procedure:** [`docs/SOP_MANUAL_RUNS.md`](docs/SOP_MANUAL_RUNS.md), how
 every workflow is run, checked and recovered. The banner is redrawn daily by the Source status
 workflow; the rings come from `config/coverage.yaml` (`docs/WORKFLOWS.md`, section 14).
-
-## Timeline: from the first test runs to the first scored quarter
-
-<img src="docs/diagrams/dated_flow.svg" width="680" alt="Dated data flow: collect, hand check, publish and the two locks, December 2026 to May 2027">
-
-Four lanes run across the months: when the data is collected, when the author checks it by hand,
-when results are published, and the two locks (the core freeze on 29 December, after which the
-scored rules cannot change, and the document lock on 17 February). Every date is drawn from the
-study's schedule and moves with it. More: [`docs/LOCK_READINESS.md`](docs/LOCK_READINESS.md).
 
 ## Key documents
 
