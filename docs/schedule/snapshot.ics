@@ -1689,8 +1689,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 TRANSP:TRANSPARENT
-SUMMARY:[Paul] Snapshot: Write the revised Censys research-access request (
- narrow ask)
+SUMMARY:✅ DONE [Paul] Snapshot: Write the revised Censys research-access 
+ request (narrow ask)
 DESCRIPTION:Responsible: Paul (author)\n\nAuthor's decision 18 Nov 2026 to 
  revisit the declined request (ticket RS-536) sooner than the 15 Mar 2027 r
  eview. In your own words (Censys rejects AI-written requests). Claude's br
