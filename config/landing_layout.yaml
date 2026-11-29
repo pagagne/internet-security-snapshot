@@ -29,6 +29,7 @@ sections:
   - {readme: Mission,                  status: live}
   - {readme: "How the study works: four tracks", status: live}   # author, 17 Nov 2026 (wording approved)
   - {readme: "Data coverage: what the study collects so far", status: live}
+  - {readme: "Timeline: from the first test runs to the first scored quarter", status: live}   # author, 29 Nov 2026 (dated data-flow diagram)
   - {draft: results,                   status: draft, cleared: false, wording_approved: 2026-11-06}   # one line linking to results.md (scorecard there only, 6 Nov)
   - {readme: Principles,               status: live, page: none}        # replaced by the draft below (proposed 6 Nov)
   - {draft: principles,                status: draft, cleared: true, wording_approved: 2026-11-06}   # no figures
