@@ -69,6 +69,9 @@ def _anchor(path: str) -> str:
     return "doc-" + re.sub(r"[^a-z0-9]+", "-", path.lower()).strip("-")
 
 
+IMG = re.compile(r'(<img\b[^>]*?\bsrc=")([^"]+)"')
+
+
 def _fix_links(text: str, src: str, out_dir: str, included: set[str], where=None) -> str:
     """where(doc) gives the file a manual section lives in, for the split GitHub copy
     (None: everything is in one file)."""
@@ -90,7 +93,17 @@ def _fix_links(text: str, src: str, out_dir: str, included: set[str], where=None
             return f"[{label}]({where(resolved) if where else ''}#{_anchor(resolved)})"
         base_url = PRIVATE_URL if resolved.startswith(PRIVATE) else REPO_URL   # private files live in the private repository
         return f"[{label}]({base_url}{resolved}{'#' + frag if frag else ''})"
-    return LINK.sub(sub, text)
+    def img(m):                                    # HTML pictures (<img src="...">), e.g. the README timeline
+        target = m.group(2)
+        if re.match(r"^[a-z]+:|^/|^#", target):
+            return m.group(0)
+        resolved = Path(base, target).as_posix()
+        resolved = re.sub(r"(^|/)\./", r"\1", resolved)
+        while "/../" in "/" + resolved:
+            resolved = re.sub(r"[^/]+/\.\./", "", resolved, count=1)
+        rel = Path(*([".."] * len(Path(out_dir).parts)), resolved).as_posix()
+        return f'{m.group(1)}{rel}"'
+    return IMG.sub(img, LINK.sub(sub, text))
 
 
 def _shift_headings(text: str, by: int = 2) -> str:
