@@ -1,6 +1,6 @@
 # Annual plan: every action item, by who does it
 
-Built from the schedule as of 28 Nov 2026 (the date of its last change).
+Built from the schedule as of 29 Nov 2026 (the date of its last change).
 
 Generated from `docs/schedule/schedule.yaml` by `python -m snapshot.schedule build`; do not edit by hand.
 The same items are in the calendar feeds `docs/schedule/snapshot.ics` (everything) and
@@ -43,6 +43,7 @@ Every workflow that GitHub starts on its own timer, read from `.github/workflows
 | Claude | Scan conference talk lists for AI-attack cases (twice a year) | day 15, Jan, Jul, 2027-01 to 2028-01 |
 | Claude | Send the second coder this quarter's blinded sample | day 29, Jan, Apr, Jul, Oct, 2027-04 to 2028-01 |
 | Claude | Summarize provisional-to-final changes; prepare the release | day 1, Feb, May, Aug, Nov, 2027-02 to 2028-02 |
+| Claude | Quarterly document refresh after the final run | day 2, Feb, May, Aug, Nov, 2027-02 to 2028-02 |
 | Claude | Score the second coder's answer file; publish agreement | day 13, Feb, May, Aug, Nov, 2027-05 to 2028-02 |
 | Claude | Draft the annual check against reference data (previous year) | day 1, Mar, 2029-03 to 2030-03 |
 | Claude | Sync review before the provisional report (three passes; findings to the author) | day 28, Mar, Jun, Sep, Dec, 2026-12 to 2027-12 |
@@ -141,6 +142,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sat 28 Nov 2026, 10:00 ET | Paul | Confirm two-factor sign-in and offline recovery codes on every study account (R18) |
 | Mon 30 Nov 2026 | Paul | Write the revised Censys research-access request (narrow ask) |
 | Mon 30 Nov 2026 | Claude | Probe whether AI-written security fixes can be told apart (decide before building) |
+| Mon 30 Nov 2026 | Claude | Bring every document copy into step and record its fingerprint (copy check) |
 | Mon 30 Nov 2026 | Claude | Mock-up of the pilot timeline section of the run-health page, for the author's approval |
 | Mon 30 Nov 2026 | Claude | Sync review (three passes; findings to the author) |
 | Tue 01 Dec 2026 | Claude | Read the dry-run quality report; prepare the hand-check lists |
@@ -152,12 +154,14 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Thu 03 Dec 2026 | Paul | Set up the monthly local backup on your computer |
 | Thu 03 Dec 2026 | Paul | Choose and confirm the pilot witness (applications closed 2 Dec) |
 | Thu 03 Dec 2026 | Claude | Build the pilot witness guide (ready for the 5-6 Dec getting-started call) |
+| Thu 03 Dec 2026 | Claude | Mark the pilot-witness role closed everywhere (applications closed 2 Dec) |
 | Thu 03 Dec 2026, 10:00 ET | Paul | Move the quarterly pull into the container (if the dry run passed) |
 | Fri 04 Dec 2026 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
 | Fri 04 Dec 2026 | Claude | First monthly local backup copy (4th of each month, early evening) |
 | Fri 04 Dec 2026, 10:00 ET | Paul | Landing page, Discussions, Zenodo |
 | Sat 05 Dec 2026 | Paul | Register on Handshake and connect the approved schools - started early, 28 Oct |
 | Sat 05 Dec 2026, 10:00 ET | Paul | Pilot witness getting started (one video call; Claude prepares the notes) |
+| Sun 06 Dec 2026 | Claude | Add the dated data-flow diagram to the diagrams, after the author's approval |
 | Sun 06 Dec 2026, 10:00 ET | Paul | Review the go-live draft with Claude |
 | Mon 07 Dec 2026 | Claude | Retry the deps.dev patch-adoption prototype (X16, one retry) |
 | Mon 07 Dec 2026 | Claude | Sync review (three passes; findings to the author) |
@@ -186,6 +190,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Mon 21 Dec 2026 | Claude | Sync review (three passes; findings to the author) |
 | Mon 21 Dec 2026, 10:00 ET | Paul | Core-freeze decision session |
 | Tue 22 Dec 2026 | Claude | Prepare the core freeze (core-v1.2) |
+| Tue 22 Dec 2026 | Claude | Update the lock-readiness list after the core-freeze session |
 | Wed 23 Dec 2026 | Claude | Draft the release checklist and the corrections policy (R23, R24) |
 | Mon 28 Dec 2026 | Claude | Sync review before the provisional report (three passes; findings to the author) |
 | Mon 28 Dec 2026, 10:00 ET | Paul | Approve the release checklist and the corrections policy (R23, R24) |
@@ -227,6 +232,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Mon 01 Feb 2027 | Claude | Sync review (three passes; findings to the author) |
 | Mon 01 Feb 2027 | Claude | Pilot witness follows the pilot pull (1 Jan) and the final run (1 Feb) |
 | Mon 01 Feb 2027, 06:00 UTC | GitHub | Quarterly pull, final run |
+| Tue 02 Feb 2027 | Claude | Quarterly document refresh after the final run |
 | Tue 02 Feb 2027, 10:00 ET | Paul | Final-run check and approve the final results |
 | Wed 03 Feb 2027 | Claude | Prepare the 8 Feb session |
 | Wed 03 Feb 2027 | Claude | Compare the pilot with what we expected (docs/PILOT_EXPECTATIONS.md) |
@@ -283,6 +289,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sat 01 May 2027 | Claude | Summarize provisional-to-final changes; prepare the release |
 | Sat 01 May 2027 | Claude | Publish the external review beside the Q1 2027 final report |
 | Sat 01 May 2027, 06:00 UTC | GitHub | Quarterly pull, final run |
+| Sun 02 May 2027 | Claude | Quarterly document refresh after the final run |
 | Sun 02 May 2027, 10:00 ET | Paul | Final-run check and approve the final results |
 | Tue 04 May 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
 | Thu 06 May 2027, 10:00 ET | Paul | Review the go-live draft with Claude |
@@ -315,6 +322,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Thu 29 Jul 2027 | Claude | Send the second coder this quarter's blinded sample |
 | Sun 01 Aug 2027 | Claude | Summarize provisional-to-final changes; prepare the release |
 | Sun 01 Aug 2027, 06:00 UTC | GitHub | Quarterly pull, final run |
+| Mon 02 Aug 2027 | Claude | Quarterly document refresh after the final run |
 | Mon 02 Aug 2027, 10:00 ET | Paul | Final-run check and approve the final results |
 | Wed 04 Aug 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
 | Fri 06 Aug 2027, 10:00 ET | Paul | Review the go-live draft with Claude |
@@ -343,6 +351,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Fri 29 Oct 2027 | Claude | Send the second coder this quarter's blinded sample |
 | Mon 01 Nov 2027 | Claude | Summarize provisional-to-final changes; prepare the release |
 | Mon 01 Nov 2027, 06:00 UTC | GitHub | Quarterly pull, final run |
+| Tue 02 Nov 2027 | Claude | Quarterly document refresh after the final run |
 | Tue 02 Nov 2027, 10:00 ET | Paul | Final-run check and approve the final results |
 | Thu 04 Nov 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
 | Sat 06 Nov 2027, 10:00 ET | Paul | Review the go-live draft with Claude |
@@ -374,6 +383,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Mon 31 Jan 2028 | Paul | Confirm whether scan data was obtained for the annual check |
 | Tue 01 Feb 2028 | Claude | Summarize provisional-to-final changes; prepare the release |
 | Tue 01 Feb 2028, 06:00 UTC | GitHub | Quarterly pull, final run |
+| Wed 02 Feb 2028 | Claude | Quarterly document refresh after the final run |
 | Wed 02 Feb 2028, 10:00 ET | Paul | Final-run check and approve the final results |
 | Thu 10 Feb 2028, 07:17 UTC | GitHub | Rebuild check of the latest frozen bundle |
 | Sun 13 Feb 2028 | Claude | Score the second coder's answer file; publish agreement |
@@ -538,6 +548,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sat 28 Nov 2026 | Build the AI-infrastructure additions to X5, X11 and X3 before the dry run | Author's decisions 19 Nov 2026 (cards): the proposed X29 is folded into existing measures, because X5 and X11 already covered most of it. X5: AI orchestration and serving products added to the product list with tests, race times in the quarterly run, shared control and data planes on a separate line, disputed or never-patched flaws on a third. X11: GreyNoise AI-product tag activity (the 90-day view) in the quarterly collector, counts only, after the author's note to GreyNoise; exposure totals only if Censys or Shadowserver agree. X3: the new "way in" value for leaked AI-provider keys, with a back-fill of existing rows. Proposal privately in exploratory/docs/x29-ai-infrastructure-proposal.md. Ready for the 1-2 Dec dry run. |
 | Sat 28 Nov 2026 | Build X30 (AI software supply chain) and X31 (AI-generated reports) before the dry run | Author's decisions 19 Nov 2026 (cards). X30: read the OpenSSF malicious-packages records through OSV for npm and PyPI, match them to a dated list of AI libraries and providers, count per quarter beside all malicious records; start a dated log of poisoned models, datasets and agent skills on AI hubs from primary reports. X31: rejected and disputed CVE records per quarter from the CVE List already pulled; a dated log of disclosure channels closed or paused because of report volume, from primary statements; the open-source fix-time comparison. Tests for both; exploratory, never scored. Ready for the 1-2 Dec dry run. |
 | Mon 30 Nov 2026 | Probe whether AI-written security fixes can be told apart (decide before building) | Author's decision 19 Nov 2026 (cards): probe first. Check, on a sample of open-source fix commits for flaws in the study's lists, whether AI authorship can be seen reliably (commit trailers such as co-authored-by lines, bot accounts, tool labels on pull requests) and how often, without contacting anyone. Report what is visible and what is not, with a recommendation on whether a measure is worth building; the author decides. |
+| Mon 30 Nov 2026 | Bring every document copy into step and record its fingerprint (copy check) | New copy check (29 Nov 2026, docs/LOCK_READINESS.md section 6): for each copy in the private exploratory/docs/artifacts/copies.yaml (Claude project docs, artifacts, the Google Doc "Volunteer Roles", the Handshake posting), compare it with its source, update it, then run python -m snapshot.copies mark SOURCE. From then on the morning report runs python -m snapshot.copies check and names any stale copy. |
 | Mon 30 Nov 2026 | Mock-up of the pilot timeline section of the run-health page, for the author's approval | Update the run-health mock-up with the "Pilot, start to finish" section (author, 15 Nov 2026) and show it to the author; his changes go into the 27 Nov build (pages-build). Live from the 1 Dec practice run, before the pilot witness starts on 9 Dec. |
 | Mon 30 Nov 2026 | Sync review (three passes; findings to the author) | docs/SYNC_REVIEW.md: repository, sync between repository, Claude docs, calendars and scheduled tasks, and everything that runs on its own. Findings to the author as Confirmed / Fixed / Conflicts resolved / Still for you. Weekly, every Monday, until the 17 Feb 2027 document lock (author, 16 Nov 2026: the busiest stretch, dry runs to pilot), then quarterly; 28 Dec is the quarterly review. Done by the primary chat (the daily work queue leaves sync-review issues to it). While the author travels (7-19 Dec), findings wait for him; fixes Claude can make go ahead. Also glance at the risk watch list (private exploratory/docs/RISK_REVIEW.md) and report any signal that has turned red. |
 | Tue 01 Dec 2026 | Read the dry-run quality report; prepare the hand-check lists | First check that the Schedule workflow really started the quarterly pull (first end-to-end test, exploratory/docs/WORKFLOW_REVIEW_2026-10-27.md item 4); if not, start it by hand. Then load the review lists (including the race list) into the Hand Check app. |
@@ -545,7 +556,9 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Wed 02 Dec 2026 | Re-run the validation with VulnCheck exploitation dates from the 1 Dec dry run | Added 17 Nov 2026. The 17 Nov validation passed 4 of 5, but T_exploit was the KEV date for every case (VulnCheck not yet collected), so the exploitation checks passed only through the "later, explained by free-source coverage" clause. Re-run snapshot.validate with the dry run's events (CISA KEV plus VulnCheck KEV) and add the result to review/VALIDATION_RESULT.md; the author's blind fix dates are not changed. |
 | Wed 02 Dec 2026 | Colour the VulnCheck slice of the core ring if the dry run brought its data | VulnCheck gave permission on 11 Nov 2026 and its collector runs for the first time in the 1 Dec dry run. If that run's VulnCheck pull succeeded (run log and the bundle's private part), set collected: true for "Second exploited list (VulnCheck)" in config/coverage.yaml; the landing rings redraw on the push. If it failed, fix the collector first and say so in the morning report. Shadowserver's two slices stay gray until its permission and collector. |
 | Thu 03 Dec 2026 | Build the pilot witness guide (ready for the 5-6 Dec getting-started call) | Decided 28 Nov 2026 (BUILD_OUT item 56). One self-contained page: each run's steps in the registered plan's own words with links to the public evidence; a checksum check in the browser; notes saved in the witness's browser and exported as a file; an "anything else" box on every step; nothing stored on the study's side. Optional for the witness. Shown to the author by 4 Dec, offered in the 5-6 Dec getting-started call, first used at the 15 Dec test run. Public material only: no private data, no exploratory figures. |
+| Thu 03 Dec 2026 | Mark the pilot-witness role closed everywhere (applications closed 2 Dec) | README volunteer roles, docs/reviewer/PILOT_WITNESS.md, the roles page artifact, and the Google Doc "Volunteer Roles" (the author, unless the Google Docs connector is on): "open now" becomes "applications closed 2 December 2026". Late window only if nobody suitable applied. Mark each copy with snapshot.copies. |
 | Fri 04 Dec 2026 | First monthly local backup copy (4th of each month, early evening) | The monthly scheduled task writes git bundles of both repositories (full history) and the latest backup files into Documents/Snapshot-backup on the author's computer, with SHA256SUMS. Needs the Claude desktop app open. Check that the files arrived and the sums match; see the private exploratory/docs/BACKUP.md. |
+| Sun 06 Dec 2026 | Add the dated data-flow diagram to the diagrams, after the author's approval | Drafted 29 Nov 2026 (docs/LOCK_READINESS.md section 9): sources to report with each step's date (pull, evaluation, hand check, publish, copies, document refresh). Shown at the 6 Dec go-live review; once approved, added under docs/diagrams/ and stamped like the others. |
 | Mon 07 Dec 2026 | Retry the deps.dev patch-adoption prototype (X16, one retry) | Research review 12 Nov, decision 11: the 25 Oct runs did not finish cleanly, so X16 gets its one retry here: a lighter research run of depsdev_adoption (today's share of dependents on affected versions). Result goes to the 21 Dec decision session; no clean result means X16 is dropped there. |
 | Mon 07 Dec 2026 | Sync review (three passes; findings to the author) | docs/SYNC_REVIEW.md: repository, sync between repository, Claude docs, calendars and scheduled tasks, and everything that runs on its own. Findings to the author as Confirmed / Fixed / Conflicts resolved / Still for you. Weekly, every Monday, until the 17 Feb 2027 document lock (author, 16 Nov 2026: the busiest stretch, dry runs to pilot), then quarterly; 28 Dec is the quarterly review. Done by the primary chat (the daily work queue leaves sync-review issues to it). While the author travels (7-19 Dec), findings wait for him; fixes Claude can make go ahead. Also glance at the risk watch list (private exploratory/docs/RISK_REVIEW.md) and report any signal that has turned red. |
 | Thu 10 Dec 2026 | Build the "Publish results" workflow (the 2 Jan switch and every later results update) | Author's decisions, 1 Nov 2026 (guarded flip) and 5 Nov 2026 (one process for every update). One Run-button workflow, used the same way for the 2 Jan switch, each provisional and final quarterly report, the annual report and the 2028 closing re-run: it builds the public page from config/landing_layout.yaml, copies the results page, scorecard, theme panels, report and PDF to the public repository, and refuses unless the author's approval for that report is recorded, the privacy scan is clean, no section still says SIMULATION and, for the first switch, every draft section is cleared. Approvals: Claude prompts the author for each one (option card) once the private draft has rebuilt with the new results, and records his answer, dated, in a public approvals file the workflow reads. After the switch the page layout stays fixed; only the results line, scorecard and results page change. One-page checklist in docs/SOP_MANUAL_RUNS.md. Rehearsed on the 15 Dec dry run with the simulated results (nothing published). Refuses to publish while a release-hold issue is open (R9, W1; author, 19 Nov 2026). Its completion also republishes the website (the Website workflow runs after it), so one approval refreshes the README page and the site together (author, 19 Nov 2026). |
@@ -562,6 +575,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Fri 18 Dec 2026 | Work all the outside leads into the AI-attack log from their primary reports | Author's decisions 19 Nov 2026: all the confirmed or strong leads from the outside incidents ledger (exploratory/ai-trackers-leads-2026-11.csv) worked before the pilot; each entered only from its own primary report, never from the ledger; a report that names several groups gets one entry per named group only when it describes that group's own activity, each linked to the shared report (a new field). Roughly 10-15 hours; newest months first; progress in the session logs. Before the 29 Dec freeze. |
 | Mon 21 Dec 2026 | Sync review (three passes; findings to the author) | docs/SYNC_REVIEW.md: repository, sync between repository, Claude docs, calendars and scheduled tasks, and everything that runs on its own. Findings to the author as Confirmed / Fixed / Conflicts resolved / Still for you. Weekly, every Monday, until the 17 Feb 2027 document lock (author, 16 Nov 2026: the busiest stretch, dry runs to pilot), then quarterly; 28 Dec is the quarterly review. Done by the primary chat (the daily work queue leaves sync-review issues to it). While the author travels (7-19 Dec), findings wait for him; fixes Claude can make go ahead. Also glance at the risk watch list (private exploratory/docs/RISK_REVIEW.md) and report any signal that has turned red. |
 | Tue 22 Dec 2026 | Prepare the core freeze (core-v1.2) | Deviation rows, LOCKED.yaml checksums (including the workflows locked under decision item 22), freeze summary and the OSF update text. |
+| Tue 22 Dec 2026 | Update the lock-readiness list after the core-freeze session | docs/LOCK_READINESS.md: strike what the 21 Dec session decided, list what moved to the document lock, and check every date against the schedule. Kept current at each sync review until the 17 Feb document lock. |
 | Wed 23 Dec 2026 | Draft the release checklist and the corrections policy (R23, R24) | Checklist used before every public release from 1 Jan (privacy scan clean, permission conditions met, credits, case counts shown, wording checked for overreach); corrections policy: how a published error is fixed, dated and announced, the original kept visible. |
 | Wed 30 Dec 2026 | Draft the minimum hand check for a heavy quarter (R16) | Which hand-check items must be done every quarter and which may be deferred, and how a deferral is recorded (watch-list W12). For the author's approval on 3 Jan. |
 | Wed 30 Dec 2026 | Add the two AI-attack counts to the X3 log (R7) before the 2 Jan sweep | Each quarter report the count from the same sources as the previous quarter and the count from all sources (watch-list W14), so a wider search is not read as more attacks. |

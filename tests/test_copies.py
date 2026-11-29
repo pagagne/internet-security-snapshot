@@ -1,0 +1,48 @@
+"""Copy-drift tracker (snapshot.copies, 29 Nov 2026)."""
+import datetime as dt
+import subprocess
+
+import yaml
+
+from snapshot import copies
+
+
+def _repo(tmp_path, name):
+    d = tmp_path / name
+    d.mkdir()
+    subprocess.run(["git", "init", "-q", str(d)], check=True)
+    return d
+
+
+def test_check_and_mark(tmp_path, capsys):
+    pub, priv = _repo(tmp_path, "pub"), _repo(tmp_path, "priv")
+    (pub / "docs").mkdir()
+    (pub / "docs" / "A.md").write_text("one\n")
+    (priv / "START.md").write_text("private\n")
+    man = tmp_path / "copies.yaml"
+    man.write_text(yaml.safe_dump({"copies": [
+        {"source": "docs/A.md", "copy": "project claude/a.md", "keeper": "primary chat"},
+        {"source": "private:START.md", "copy": "project claude/start.md", "keeper": "primary chat"},
+        {"source": "docs/GONE.md", "copy": "artifact X", "keeper": "primary chat"},
+    ]}))
+    assert copies.check(man, pub, priv) == 1
+    out = capsys.readouterr().out
+    assert "NEVER MARKED" in out and "SOURCE MISSING" in out
+
+    assert copies.mark(man, pub, priv, "docs/A.md", None, dt.date(2026, 11, 29)) == 0
+    assert copies.mark(man, pub, priv, "private:START.md", None) == 0
+    data = yaml.safe_load(man.read_text())
+    data["copies"] = data["copies"][:2]
+    man.write_text(yaml.safe_dump(data))
+    assert copies.check(man, pub, priv) == 0
+
+    (pub / "docs" / "A.md").write_text("two\n")
+    assert copies.check(man, pub, priv) == 1
+    assert "STALE" in capsys.readouterr().out
+
+
+def test_mark_unknown_source(tmp_path):
+    pub, priv = _repo(tmp_path, "pub"), _repo(tmp_path, "priv")
+    man = tmp_path / "copies.yaml"
+    man.write_text(yaml.safe_dump({"copies": []}))
+    assert copies.mark(man, pub, priv, "docs/NOPE.md", None) == 2

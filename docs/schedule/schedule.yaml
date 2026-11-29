@@ -546,6 +546,61 @@ items:
     the author by 4 Dec, offered in the 5-6 Dec getting-started call, first used at the
     15 Dec test run. Public material only: no private data, no exploratory figures.
 
+- id: copies-baseline
+  owner: claude
+  primary: true
+  title: Bring every document copy into step and record its fingerprint (copy check)
+  date: 2026-11-30
+  details: >
+    New copy check (29 Nov 2026, docs/LOCK_READINESS.md section 6): for each copy in the private
+    exploratory/docs/artifacts/copies.yaml (Claude project docs, artifacts, the Google Doc
+    "Volunteer Roles", the Handshake posting), compare it with its source, update it, then run
+    python -m snapshot.copies mark SOURCE. From then on the morning report runs
+    python -m snapshot.copies check and names any stale copy.
+
+- id: roles-closed
+  owner: claude
+  primary: true
+  title: Mark the pilot-witness role closed everywhere (applications closed 2 Dec)
+  date: 2026-12-03
+  details: >
+    README volunteer roles, docs/reviewer/PILOT_WITNESS.md, the roles page artifact, and the
+    Google Doc "Volunteer Roles" (the author, unless the Google Docs connector is on): "open now"
+    becomes "applications closed 2 December 2026". Late window only if nobody suitable applied.
+    Mark each copy with snapshot.copies.
+
+- id: dated-flow-diagram
+  owner: claude
+  primary: true
+  title: Add the dated data-flow diagram to the diagrams, after the author's approval
+  date: 2026-12-06
+  details: >
+    Drafted 29 Nov 2026 (docs/LOCK_READINESS.md section 9): sources to report with each step's
+    date (pull, evaluation, hand check, publish, copies, document refresh). Shown at the 6 Dec
+    go-live review; once approved, added under docs/diagrams/ and stamped like the others.
+
+- id: lock-readiness-after-freeze
+  owner: claude
+  primary: true
+  title: Update the lock-readiness list after the core-freeze session
+  date: 2026-12-22
+  details: >
+    docs/LOCK_READINESS.md: strike what the 21 Dec session decided, list what moved to the
+    document lock, and check every date against the schedule. Kept current at each sync review
+    until the 17 Feb document lock.
+
+- id: quarterly-doc-refresh
+  owner: claude
+  primary: true
+  title: Quarterly document refresh after the final run
+  repeat: {months: [2, 5, 8, 11], day: 2, from: 2027-02, until: 2028-02}
+  details: >
+    Added 29 Nov 2026 (docs/LOCK_READINESS.md section 7). The day after each final run: read the
+    documents that quote dates or results (README, How It Works, the role pages, the lock-readiness
+    list, the go-live draft) and update them so none describes a quarter that has passed; run the
+    copy check and update every stale copy. Locked documents change only by a logged entry under
+    docs/CHANGE_POLICY.md.
+
 - id: local-backup-setup
   owner: author
   title: Set up the monthly local backup on your computer

@@ -1,4 +1,4 @@
-# Critical documents register (updated 23 Nov 2026)
+# Critical documents register (updated 29 Nov 2026)
 
 The documents the study depends on: what each is for, who keeps it, where every copy lives,
 whether it is a **reference** document (rules and procedures, changed rarely and deliberately) or
@@ -38,6 +38,8 @@ the private repository `pagagne/snapshot-manual`; everything else is in this pub
 | `docs/SOP_MANUAL_RUNS.md` | Running workflows by hand; the one-primary-chat procedure | Claude, author adopts | P `sop-manual-runs.md` | Reference | Adopted 8 Feb 2027; locks 17 Feb |
 | `docs/WORKFLOWS.md` | What each workflow does and how critical it is | Claude | P `workflows.md` | Reference | Workflows lock 29 Dec 2026; this page 17 Feb 2027 |
 | `docs/SYNC_REVIEW.md` | Checklist that keeps copies in step | Claude | - | Reference | 17 Feb 2027 |
+| `docs/LOCK_READINESS.md` | What to finish before the core freeze and the document lock; what keeps changing; the first report section by section | Claude | - | Living until the lock | Updated at each sync review; closed 17 Feb 2027 |
+| Private `exploratory/docs/artifacts/copies.yaml` | Every copy outside its source file, with the fingerprint when last brought into step (`python -m snapshot.copies`) | Primary chat | - | Living | Never |
 | `docs/HANDOVER.md` | Repository rules (24 Oct handover) | Claude | P `handover-session-1.md` | Reference | 17 Feb 2027 |
 | `docs/HAND_CHECK.md` | Written rules for the hand decisions | Claude, author approves | - | Reference | 17 Feb 2027 |
 | `docs/CHANGE_POLICY.md` | How anything locked may change | Author | - | Reference | Locked with the core, 29 Dec 2026 |

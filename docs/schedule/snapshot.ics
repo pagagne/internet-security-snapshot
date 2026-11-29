@@ -1723,6 +1723,25 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decision 19 Nov 2026 (cards): p
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:copies-baseline@2026-11-30@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Bring every document copy into step and record i
+ ts fingerprint (copy check)
+DESCRIPTION:Responsible: Claude\n\nNew copy check (29 Nov 2026\, https://gi
+ thub.com/pagagne/internet-security-snapshot/blob/main/docs/LOCK_READINESS.
+ md section 6): for each copy in the private https://github.com/pagagne/sna
+ pshot-manual/blob/main/exploratory/docs/artifacts/copies.yaml (Claude proj
+ ect docs\, artifacts\, the Google Doc "Volunteer Roles"\, the Handshake po
+ sting)\, compare it with its source\, update it\, then run python -m snaps
+ hot.copies mark SOURCE. From then on the morning report runs python -m sna
+ pshot.copies check and names any stale copy.\n\nSource: https://github.com
+ /pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:pilot-timeline-mockup@2026-11-30@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261130
@@ -1933,6 +1952,23 @@ DESCRIPTION:Responsible: Claude\n\nDecided 28 Nov 2026 (BUILD_OUT item 56).
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:roles-closed@2026-12-03@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Mark the pilot-witness role closed everywhere (a
+ pplications closed 2 Dec)
+DESCRIPTION:Responsible: Claude\n\nREADME volunteer roles\, https://github.
+ com/pagagne/internet-security-snapshot/blob/main/docs/reviewer/PILOT_WITNE
+ SS.md\, the roles page artifact\, and the Google Doc "Volunteer Roles" (th
+ e author\, unless the Google Docs connector is on): "open now" becomes "ap
+ plications closed 2 December 2026". Late window only if nobody suitable ap
+ plied. Mark each copy with snapshot.copies.\n\nSource: https://github.com/
+ pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:container-pull@2026-12-03@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261203T150000Z
@@ -2040,6 +2076,24 @@ DESCRIPTION:Responsible: Paul (author)\n\nBefore the author's travel (7-18
  urce: https://github.com/pagagne/internet-security-snapshot/blob/main/docs
  /schedule/schedule.yaml
 CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
+UID:dated-flow-diagram@2026-12-06@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Add the dated data-flow diagram to the diagrams\
+ , after the author's approval
+DESCRIPTION:Responsible: Claude\n\nDrafted 29 Nov 2026 (https://github.com/
+ pagagne/internet-security-snapshot/blob/main/docs/LOCK_READINESS.md sectio
+ n 9): sources to report with each step's date (pull\, evaluation\, hand ch
+ eck\, publish\, copies\, document refresh). Shown at the 6 Dec go-live rev
+ iew\; once approved\, added under https://github.com/pagagne/internet-secu
+ rity-snapshot/tree/main/docs/diagrams and stamped like the others.\n\nSour
+ ce: https://github.com/pagagne/internet-security-snapshot/blob/main/docs/s
+ chedule/schedule.yaml
+CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:go-live-review@2026-12-06@internet-security-snapshot
@@ -2564,6 +2618,22 @@ DESCRIPTION:Responsible: Claude\n\nDeviation rows\, LOCKED.yaml checksums (
  including the workflows locked under decision item 22)\, freeze summary an
  d the OSF update text.\n\nSource: https://github.com/pagagne/internet-secu
  rity-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:lock-readiness-after-freeze@2026-12-22@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Update the lock-readiness list after the core-fr
+ eeze session
+DESCRIPTION:Responsible: Claude\n\nhttps://github.com/pagagne/internet-secu
+ rity-snapshot/blob/main/docs/LOCK_READINESS.md: strike what the 21 Dec ses
+ sion decided\, list what moved to the document lock\, and check every date
+  against the schedule. Kept current at each sync review until the 17 Feb d
+ ocument lock.\n\nSource: https://github.com/pagagne/internet-security-snap
+ shot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -3293,6 +3363,25 @@ DESCRIPTION:Responsible: GitHub\n\nCron in https://github.com/pagagne/inter
  s snapshot-<quarter>-final.\n\nSource: https://github.com/pagagne/internet
  -security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:GitHub (automatic)
+END:VEVENT
+BEGIN:VEVENT
+UID:quarterly-doc-refresh@2027-02-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly document refresh after the final run
+DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (https://github.com/pa
+ gagne/internet-security-snapshot/blob/main/docs/LOCK_READINESS.md section 
+ 7). The day after each final run: read the documents that quote dates or r
+ esults (README\, How It Works\, the role pages\, the lock-readiness list\,
+  the go-live draft) and update them so none describes a quarter that has p
+ assed\; run the copy check and update every stale copy. Locked documents c
+ hange only by a logged entry under https://github.com/pagagne/internet-sec
+ urity-snapshot/blob/main/docs/CHANGE_POLICY.md.\n\nSource: https://github.
+ com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.ya
+ ml
+CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:approve-final@2027-02-02@internet-security-snapshot
@@ -4254,6 +4343,25 @@ DESCRIPTION:Responsible: GitHub\n\nCron in https://github.com/pagagne/inter
 CATEGORIES:GitHub (automatic)
 END:VEVENT
 BEGIN:VEVENT
+UID:quarterly-doc-refresh@2027-05-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly document refresh after the final run
+DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (https://github.com/pa
+ gagne/internet-security-snapshot/blob/main/docs/LOCK_READINESS.md section 
+ 7). The day after each final run: read the documents that quote dates or r
+ esults (README\, How It Works\, the role pages\, the lock-readiness list\,
+  the go-live draft) and update them so none describes a quarter that has p
+ assed\; run the copy check and update every stale copy. Locked documents c
+ hange only by a logged entry under https://github.com/pagagne/internet-sec
+ urity-snapshot/blob/main/docs/CHANGE_POLICY.md.\n\nSource: https://github.
+ com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.ya
+ ml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:approve-final@2027-05-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20270502T140000Z
@@ -4794,6 +4902,25 @@ DESCRIPTION:Responsible: GitHub\n\nCron in https://github.com/pagagne/inter
 CATEGORIES:GitHub (automatic)
 END:VEVENT
 BEGIN:VEVENT
+UID:quarterly-doc-refresh@2027-08-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly document refresh after the final run
+DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (https://github.com/pa
+ gagne/internet-security-snapshot/blob/main/docs/LOCK_READINESS.md section 
+ 7). The day after each final run: read the documents that quote dates or r
+ esults (README\, How It Works\, the role pages\, the lock-readiness list\,
+  the go-live draft) and update them so none describes a quarter that has p
+ assed\; run the copy check and update every stale copy. Locked documents c
+ hange only by a logged entry under https://github.com/pagagne/internet-sec
+ urity-snapshot/blob/main/docs/CHANGE_POLICY.md.\n\nSource: https://github.
+ com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.ya
+ ml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:approve-final@2027-08-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20270802T140000Z
@@ -5265,6 +5392,25 @@ DESCRIPTION:Responsible: GitHub\n\nCron in https://github.com/pagagne/inter
  s snapshot-<quarter>-final.\n\nSource: https://github.com/pagagne/internet
  -security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:GitHub (automatic)
+END:VEVENT
+BEGIN:VEVENT
+UID:quarterly-doc-refresh@2027-11-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20271102
+DTEND;VALUE=DATE:20271103
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly document refresh after the final run
+DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (https://github.com/pa
+ gagne/internet-security-snapshot/blob/main/docs/LOCK_READINESS.md section 
+ 7). The day after each final run: read the documents that quote dates or r
+ esults (README\, How It Works\, the role pages\, the lock-readiness list\,
+  the go-live draft) and update them so none describes a quarter that has p
+ assed\; run the copy check and update every stale copy. Locked documents c
+ hange only by a logged entry under https://github.com/pagagne/internet-sec
+ urity-snapshot/blob/main/docs/CHANGE_POLICY.md.\n\nSource: https://github.
+ com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.ya
+ ml
+CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:approve-final@2027-11-02@internet-security-snapshot
@@ -5777,6 +5923,25 @@ DESCRIPTION:Responsible: GitHub\n\nCron in https://github.com/pagagne/inter
  s snapshot-<quarter>-final.\n\nSource: https://github.com/pagagne/internet
  -security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:GitHub (automatic)
+END:VEVENT
+BEGIN:VEVENT
+UID:quarterly-doc-refresh@2028-02-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20280202
+DTEND;VALUE=DATE:20280203
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly document refresh after the final run
+DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (https://github.com/pa
+ gagne/internet-security-snapshot/blob/main/docs/LOCK_READINESS.md section 
+ 7). The day after each final run: read the documents that quote dates or r
+ esults (README\, How It Works\, the role pages\, the lock-readiness list\,
+  the go-live draft) and update them so none describes a quarter that has p
+ assed\; run the copy check and update every stale copy. Locked documents c
+ hange only by a logged entry under https://github.com/pagagne/internet-sec
+ urity-snapshot/blob/main/docs/CHANGE_POLICY.md.\n\nSource: https://github.
+ com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.ya
+ ml
+CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:approve-final@2028-02-02@internet-security-snapshot
