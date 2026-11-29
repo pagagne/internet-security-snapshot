@@ -69,6 +69,7 @@ def _anchor(path: str) -> str:
     return "doc-" + re.sub(r"[^a-z0-9]+", "-", path.lower()).strip("-")
 
 
+GH_LINK = re.compile(r"\]\(([^)#\s]*)#doc-")
 IMG = re.compile(r'(<img\b[^>]*?\bsrc=")([^"]+)"')
 
 
@@ -302,7 +303,9 @@ def build_parts(root: Path | None = None) -> dict[str, str]:
                                                     lambda k, d=d: f"parts/{home[d]}#{_chapter_anchor(d, k)}")]
         I += ["", "</details>", ""]
     out[INDEX] = "\n".join(I).rstrip() + "\n"
-    return out
+    # GitHub renames every id to "user-content-<id>" and maps plain #links with a script that the
+    # GitHub mobile app does not run, so link to the renamed ids directly (author, 29 Nov 2026).
+    return {f: GH_LINK.sub(r"](\1#user-content-doc-", txt) for f, txt in out.items()}
 
 
 def unlisted(root: Path | None = None) -> list[str]:
