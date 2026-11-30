@@ -547,6 +547,21 @@ items:
     box on every step; nothing stored on the study's side. Optional for the witness. Shown to
     the author by 4 Dec, offered in the 5-6 Dec getting-started call, first used at the
     15 Dec test run. Public material only: no private data, no exploratory figures.
+  done: 2026-11-30 (built and reviewed by the author the same day; site/witness/, preview artifact)
+
+- id: witness-guide-qa
+  owner: claude
+  title: Final check of the pilot witness guide on the live website, before it is shared
+  date: 2026-12-04
+  time: "14:00"
+  details: >
+    Asked by the author 30 Nov 2026. After the website goes live that morning: open the guide at
+    its real address and test every link (run-health page and study website included), the
+    "Find a run's report" steps against the current folder names, the seven data-check steps
+    with a real downloaded run (the result must show all files matching), notes saved and
+    reloaded, "Save my notes as a file", and dark mode. Check each plan quote against
+    prereg/PREREGISTRATION.md and each date against this schedule. Fix what is wrong, update the
+    preview, and tell the author it is ready (or what is left) before the 5-6 Dec call.
 
 - id: copies-baseline
   owner: claude

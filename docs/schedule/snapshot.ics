@@ -1955,8 +1955,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Build the pilot witness guide (ready for the 5-6
-  Dec getting-started call)
+SUMMARY:✅ DONE [Claude] Snapshot: Build the pilot witness guide (ready fo
+ r the 5-6 Dec getting-started call)
 DESCRIPTION:Responsible: Claude\n\nDecided 28 Nov 2026 (BUILD_OUT item 56).
   One self-contained page: each run's steps in the registered plan's own wo
  rds with links to the public evidence\; a checksum check in the browser\; 
@@ -2054,6 +2054,27 @@ DESCRIPTION:Responsible: Paul (author)\n\nClaude has built the website\, it
  urce: https://github.com/pagagne/internet-security-snapshot/blob/main/docs
  /schedule/schedule.yaml
 CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
+UID:witness-guide-qa@2026-12-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20261204T190000Z
+DTEND:20261204T193000Z
+SUMMARY:[Claude] Snapshot: Final check of the pilot witness guide on the li
+ ve website\, before it is shared
+DESCRIPTION:Responsible: Claude\n\nAsked by the author 30 Nov 2026. After t
+ he website goes live that morning: open the guide at its real address and 
+ test every link (run-health page and study website included)\, the "Find a
+  run's report" steps against the current folder names\, the seven data-che
+ ck steps with a real downloaded run (the result must show all files matchi
+ ng)\, notes saved and reloaded\, "Save my notes as a file"\, and dark mode
+ . Check each plan quote against https://github.com/pagagne/internet-securi
+ ty-snapshot/blob/main/prereg/PREREGISTRATION.md and each date against this
+  schedule. Fix what is wrong\, update the preview\, and tell the author it
+  is ready (or what is left) before the 5-6 Dec call.\n\nSource: https://gi
+ thub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedu
+ le.yaml
+CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:handshake-register@2026-12-05@internet-security-snapshot
