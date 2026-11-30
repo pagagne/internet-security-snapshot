@@ -1,4 +1,4 @@
-# Build-out record (updated 29 Nov 2026)
+# Build-out record (updated 30 Nov 2026)
 
 The author's request of 19 Nov 2026: a record, in the manual, of every question or prompt put to
 the author while the study is being built, with Claude's answer or recommendation and the
