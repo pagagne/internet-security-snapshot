@@ -158,7 +158,7 @@ const STEPS = [
    look: [["The run log for the 15 December test run", "https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml", ": did it start at its time and finish?"], ["Read its report", "#rep-h", " (four steps, below): which sources were collected and which had gaps."], ["In the same report", "#rep-h", ", check anything held back, and why."], ["Do the data check", "#sum-h", " (seven steps, below) on the run dated 15 or 16 December."]]},
   {id: "decide", title: "Decision session on the core methods", when: "21 December 2026",
    plan: "Pilot quarter: Q4 2026 (this plan is frozen after Q4 began). Its results are published and labeled pilot.",
-   look: [["The decision record", "https://github.com/pagagne/internet-security-snapshot/blob/main/docs/CORE_FREEZE_DECISIONS.md", ", after the session: what was decided, with reasons."], ["The deviations log", "https://github.com/pagagne/internet-security-snapshot/blob/main/prereg/DEVIATIONS.md", ": is every change to the registered plan listed, dated and explained?"]]},
+   look: [["Open the decision record", "https://github.com/pagagne/internet-security-snapshot/blob/main/docs/CORE_FREEZE_DECISIONS.md", " and scroll to the table \"The decisions at a glance\". It lists the 30 questions in plain words."], ["", "", "Read the last column, \"Decision (21 Dec 2026) and reason\". After the session every row should show an answer (promote to core, keep exploratory, drop, confirm or change), the date, and a short reason. A row still marked \"To be decided\" should say when it will be settled."], ["", "", "If a row's reason is missing or unclear, the number in the first column leads to the detailed table lower down, with the background and evidence for that item."], ["Open the deviations log", "https://github.com/pagagne/internet-security-snapshot/blob/main/prereg/DEVIATIONS.md", ": every answer that changes the registered plan should have its own dated row there, saying what changed and why."], ["", "", "Write down in the boxes below any decision without a reason, or any change missing from the deviations log."]]},
   {id: "lock", title: "Core lock and OSF update", when: "29 December 2026",
    plan: "The pilot quarter (Q4 2026) counts toward a two-quarter run, so the first labels can appear at Q1 2027. Any label that rests on the pilot quarter is flagged.",
    look: [["The study's releases on GitHub", "https://github.com/pagagne/internet-security-snapshot/releases", ": the core-v1.2 release should appear with its date."], ["The OSF registration", "https://doi.org/10.17605/OSF.IO/3XT82", ": its update should list every deviation."]]},
@@ -189,11 +189,11 @@ STEPS.forEach((s, i) => {
   c.append(h, el("p", {className: "when"}, s.when));
   c.append(el("p", {className: "muted"}, "The registered plan:"), el("blockquote", {}, s.plan));
   c.append(el("h3", {}, "What to look at"));
-  const ul = el("ul");
+  const ul = el(s.id === "decide" ? "ol" : "ul");
   s.look.forEach(([t, url, rest]) => {
-    const li = el("li"), a = el("a", {href: url}, t);
-    if (!url.startsWith("#")) { a.target = "_blank"; a.rel = "noopener"; }
-    li.append(a, document.createTextNode(rest)); ul.append(li);
+    const li = el("li");
+    if (url) { const a = el("a", {href: url}, t); if (!url.startsWith("#")) { a.target = "_blank"; a.rel = "noopener"; } li.append(a); }
+    li.append(document.createTextNode(rest)); ul.append(li);
   });
   c.append(ul);
   for (const [k, lab] of [["seen", "What I saw"], ["else", "Anything else"]]) {
