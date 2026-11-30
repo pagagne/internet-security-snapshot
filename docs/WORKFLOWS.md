@@ -90,7 +90,7 @@ skipped. On 27 Oct: "frozen files and recomputed figures match".
 ## 3. Schedule: the study's calendar, running itself
 
 **When:** five times a day, in the afternoon and evening Eastern time (15:37, 20:07, 21:23,
-22:37 and 23:43 UTC, since the 5 Nov 2026 timer move). Claude's daily work queue (8:32 ET) also
+22:37 and 23:43 UTC, since the 5 Nov 2026 timer move). The primary chat's morning report (07:00 ET; the daily work queue did this until 30 Nov 2026) also
 starts it if it has not run that day. Each issue for Claude that needs the primary chat gets the
 label `primary-chat` (16 Nov 2026).
 
@@ -302,7 +302,7 @@ writes up the 2027 roll-up on 4 Jan 2028. The baseline was taken on 31 Oct 2026.
 Added 29 Oct 2026 at the author's request, as the starting point for the <!-- date:workflows-doc -->14 Dec<!-- /date --> lock list.
 
 ```
-Claude work queue (08:32 ET, outside GitHub)
+Claude morning report (07:00 ET, outside GitHub)
    └─ starts Schedule if it missed its daily run
 Schedule (5x daily)
    ├─ opens the day's issues
@@ -329,7 +329,7 @@ be judged by how critical it is to the study; the 14 Dec review confirms or chan
 | Rebuild check | **Core**: proves the figures can be recomputed | Results still produced, but unverified; the reproducibility promise in the plan is broken. |
 | Checks | **Core safeguard**: guards the locked plan and every change | Errors and changes to the locked core could reach main unnoticed. |
 | Privacy scan | **Core safeguard**: keeps keys, personal details and unpublishable figures out of public view | A leak could stay public unnoticed until the next push (Checks scans every push, but not run-reports). |
-| Schedule | **Support**: runs the calendar, the dry runs and the watchdog | Reminders, dry runs and the watchdog stop; the Claude work queue restarts it. The quarterly pulls still run on their own timer, but a skipped one would go unnoticed. |
+| Schedule | **Support**: runs the calendar, the dry runs and the watchdog | Reminders, dry runs and the watchdog stop; the primary chat's morning report restarts it. The quarterly pulls still run on their own timer, but a skipped one would go unnoticed. |
 | Backup | **Support**: monthly and weekly private copies in Drive, restore and rebuild tests | One fewer copy; the pull still saves its own data to Drive. |
 | Diagrams | **Support**: cross-check of the pictures | None for the results; Checks still verifies the diagrams. |
 | Honeypot capture | **Exploratory** (X14) | One exploratory context series pauses; core results unaffected. |
@@ -349,9 +349,9 @@ Schedule keeps time, and Quarterly pull does the collecting. Rebuild check and C
 nothing went wrong. Backup and the pull's own backup step keep a private copy in Drive. Research
 probe and Honeypot capture feed the exploratory side.
 
-**Not a GitHub workflow:** Claude's daily work queue, a scheduled Claude task at 8:32 ET. It
-checks that Schedule ran (and starts it if not) and, from the 23 Nov 2026 cutover, picks up the
-Claude items it can finish from the public repository alone (those not labelled `primary-chat`).
+**Not a GitHub workflow:** the primary chat's morning report, a scheduled Claude task at 07:00 ET (it took over this check when the daily work queue was retired, 30 Nov 2026). It
+checks that Schedule ran (and starts it once if not), does the due Claude items and messages the
+author only when something needs him.
 
 **Also not a workflow:** Dependabot, GitHub's own watchman (switched on 29 Oct). It reads the
 study's package list (`requirements.txt`, an exact copy of `requirements.lock`, 61 packages) and

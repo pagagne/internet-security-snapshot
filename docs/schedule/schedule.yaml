@@ -2324,6 +2324,18 @@ items:
     counted, never named); credit "data comes from the Official MCP Registry"; label the
     Anthropic origin of the MCP standard as a conflict of interest. Tests; private outputs; first
     reading with the 6 Jan 2027 pilot sweep. ClawHub is not added.
+- id: howitworks-retire
+  owner: claude
+  primary: true   # Claude Doc and copy tracker
+  title: Replace the How It Works Claude document with a pointer to GitHub (after the witness is chosen)
+  date: 2026-12-05
+  minutes: 20
+  details: >
+    Author's decision 30 Nov 2026 (decision sheet docs/decisions/2026-11-30-simplify-process.md,
+    item 1; BUILD_OUT item 60). The link was sent to pilot-witness applicants, so it stays until
+    the witness is chosen and confirmed (3-4 Dec). Then put one short paragraph at the top of the
+    Claude document saying the current version is docs/HOW_IT_WORKS.md on GitHub (and the
+    website from 4 Dec), and remove its two entries from the private copies.yaml.
 - id: deep-dive-1
   owner: claude
   primary: true   # primary chat only: needs the private repository and the project docs
@@ -2331,7 +2343,7 @@ items:
   date: 2026-12-08
   minutes: 240
   details: >
-    Added 29 Nov 2026 (author), one of three passes before the 1 Jan pilot run. Every study document, public and private, and every copy of one: each link opened and checked (links check, plus the outside links by hand where a script cannot), each date checked against the schedule and the records, and the wording read for consistency across documents (the same term, figure, rule and name everywhere; one list of terms kept in the private repository). Errors are fixed at once where they are plain; anything that changes meaning goes to the author as one list. Findings and fixes go in the private exploratory/docs/deep-dive-2026-12.md and the session log; every fixed copy is marked with snapshot.copies. The author proofreads each document alongside (author-proofread).
+    Added 29 Nov 2026 (author), one of three passes before the 1 Jan pilot run. Every study document, public and private, and every copy of one: each link opened and checked (links check, plus the outside links by hand where a script cannot), each date checked against the schedule and the records, and the wording read for consistency across documents (the same term, figure, rule and name everywhere; one list of terms kept in the private repository). Errors are fixed at once where they are plain; anything that changes meaning goes to the author as one list. Findings and fixes go in the private exploratory/docs/deep-dive-2026-12.md and the session log; every fixed copy is marked with snapshot.copies. The author proofreads each document alongside (author-proofread). As each page is proofread, dated "author's decision" notes move out of the running text into docs/BUILD_OUT.md, leaving one link to the reasons (BUILD_OUT item 60, part 5); check that every moved decision is in the log.
     Pass 1 covers everything; findings wait for the author while he travels (7-18 Dec).
 - id: deep-dive-2
   owner: claude
@@ -2340,7 +2352,7 @@ items:
   date: 2026-12-17
   minutes: 180
   details: >
-    Added 29 Nov 2026 (author). Every study document, public and private, and every copy of one: each link opened and checked (links check, plus the outside links by hand where a script cannot), each date checked against the schedule and the records, and the wording read for consistency across documents (the same term, figure, rule and name everywhere; one list of terms kept in the private repository). Errors are fixed at once where they are plain; anything that changes meaning goes to the author as one list. Findings and fixes go in the private exploratory/docs/deep-dive-2026-12.md and the session log; every fixed copy is marked with snapshot.copies. The author proofreads each document alongside (author-proofread).
+    Added 29 Nov 2026 (author). Every study document, public and private, and every copy of one: each link opened and checked (links check, plus the outside links by hand where a script cannot), each date checked against the schedule and the records, and the wording read for consistency across documents (the same term, figure, rule and name everywhere; one list of terms kept in the private repository). Errors are fixed at once where they are plain; anything that changes meaning goes to the author as one list. Findings and fixes go in the private exploratory/docs/deep-dive-2026-12.md and the session log; every fixed copy is marked with snapshot.copies. The author proofreads each document alongside (author-proofread). As each page is proofread, dated "author's decision" notes move out of the running text into docs/BUILD_OUT.md, leaving one link to the reasons (BUILD_OUT item 60, part 5); check that every moved decision is in the log.
     Pass 2 re-checks everything after the 15-16 Dec full dry run and the author's proofreading
     notes so far, and confirms every pass-1 fix held. Findings for the 21 Dec session.
 - id: deep-dive-3
@@ -2350,7 +2362,7 @@ items:
   date: 2026-12-27
   minutes: 180
   details: >
-    Added 29 Nov 2026 (author). Every study document, public and private, and every copy of one: each link opened and checked (links check, plus the outside links by hand where a script cannot), each date checked against the schedule and the records, and the wording read for consistency across documents (the same term, figure, rule and name everywhere; one list of terms kept in the private repository). Errors are fixed at once where they are plain; anything that changes meaning goes to the author as one list. Findings and fixes go in the private exploratory/docs/deep-dive-2026-12.md and the session log; every fixed copy is marked with snapshot.copies. The author proofreads each document alongside (author-proofread).
+    Added 29 Nov 2026 (author). Every study document, public and private, and every copy of one: each link opened and checked (links check, plus the outside links by hand where a script cannot), each date checked against the schedule and the records, and the wording read for consistency across documents (the same term, figure, rule and name everywhere; one list of terms kept in the private repository). Errors are fixed at once where they are plain; anything that changes meaning goes to the author as one list. Findings and fixes go in the private exploratory/docs/deep-dive-2026-12.md and the session log; every fixed copy is marked with snapshot.copies. The author proofreads each document alongside (author-proofread). As each page is proofread, dated "author's decision" notes move out of the running text into docs/BUILD_OUT.md, leaving one link to the reasons (BUILD_OUT item 60, part 5); check that every moved decision is in the log.
     Pass 3 is the final check after the 21 Dec decisions and the author's proofreading: every
     link, date and wording clean before the 28 Dec sync review, the 29 Dec freeze and the 1 Jan
     pilot run. Report to the author: what was fixed in all three passes, and anything left.

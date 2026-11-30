@@ -164,8 +164,9 @@ does not depend on Claude to keep collecting data.
    run that never comes:
    1. *The watchdog* (above): every Schedule run starts any important job that is 10 hours
       overdue, once, and opens a watchdog issue.
-   2. *The morning work queue* (a fresh Claude session at 08:32 ET each day, from the
-      <!-- date:cutover -->23 Nov<!-- /date --> cutover): if GitHub skipped the Schedule run altogether, it starts it.
+   2. *The morning report* (the primary chat, 07:00 ET each day; this check moved there from the
+      daily work queue when that was retired on 30 Nov 2026): if GitHub skipped the Schedule run
+      altogether, it starts it once.
    3. *The author*: a failed run gets the Re-run button (step 3 below); the six workflows with a
       Run button (section 4) can be started by hand for the reasons listed there. Never for a run
       that is only late.
@@ -240,7 +241,7 @@ the test chats are then deleted and the primary carries on.
 3. It updates the primary-chat note in both places (date, which chat, who promoted it).
 4. It lists the scheduled tasks (`list_triggers`), pauses the old primary's chat-bound tasks
    (those tied to the old chat's session), and recreates them for itself from START HERE,
-   section 6. The daily work queue is not tied to a chat and is left alone.
+   section 6. (The daily work queue, which was not tied to a chat, was retired on 30 Nov 2026.)
 5. It reads the latest session logs and open issues, then tells the author in one message that it
    is the primary and what is due next.
 6. If the old chat comes back, it is now read-only: the instructions and the note say so.
@@ -250,10 +251,9 @@ the test chats are then deleted and the primary carries on.
 pasted, so the two never differ.
 
 **What never changes with the chat.** The GitHub timers, the watchdog, the study calendar feed
-(built from `docs/schedule/schedule.yaml`) and the daily work queue keep running whichever chat
-is primary. From the 23 Nov 2026 cutover the work queue does only the `owner:claude` issues not
-labelled `primary-chat`; the morning report, sync reviews and every labelled task stay with the
-primary chat. `docs/HANDOVER.md` (the
+(built from `docs/schedule/schedule.yaml`) keep running whichever chat is primary. Since
+30 Nov 2026 every `owner:claude` issue is done by the primary chat (the daily work queue was
+retired that day; decision sheet `docs/decisions/2026-11-30-simplify-process.md`). `docs/HANDOVER.md` (the
 24 Oct handover from the first session) is read for its repository rules only, never as the
 starting point. Keeping START HERE and the note current is part of every sync review
 (`docs/SYNC_REVIEW.md`).
@@ -298,8 +298,8 @@ Added 5 Nov 2026 (author's request). Two Claude sessions work on the study, with
   (the AI-attack log, the tool sweeps, session logs, morning reports) and keeps the Claude
   documents in step with their repository copies, using the private artifact map
   (`exploratory/docs/artifacts/README.md`).
-- **The daily work queue** is a scheduled Claude task that starts fresh each morning with the
-  public repository only; a test on 5 Nov 2026 confirmed it cannot attach the private one. Until
+- **The daily work queue** (retired 30 Nov 2026; kept here for the record) was a scheduled
+  Claude task that started fresh each morning with the public repository only; a test on 5 Nov 2026 confirmed it cannot attach the private one. Until
   <!-- date:cutover -->23 Nov 2026<!-- /date --> it only comments on issues. From the cutover it works only the owner:claude issues
   without the label `primary-chat` (those it can finish from the public repository alone); the
   morning report, the sync reviews and every labelled task stay with the primary chat (author,
@@ -414,5 +414,12 @@ key made 17 Nov 2026. Managed at: GreyNoise, the workspace menu, API Key. Expiry
 that page (author, 17 Nov 2026), so "none stated"; Martin's grant also names no end date. If it stops working: the probe or collector records a GreyNoise gap; nothing
 else depends on it. To renew: make a new key there.
 
-**Pending:** a CrowdSec or Shadowserver key, if granted, is added here and to the key
-register the same day, with its expiry and limits.
+**Shadowserver (`SHADOWSERVER_API_KEY` and `SHADOWSERVER_API_SECRET`, awaited).** Permission
+granted 29 Nov 2026 (by script, non-commercial, cite Shadowserver); key and secret asked for the
+same day. Used by: the quarterly pull and the research task `shadowserver_probe`, through the
+documented API (signed requests). When they arrive, the author stores both as GitHub secrets
+(never in chat), adds them to the table above and the key register with any expiry, and tells
+Claude.
+
+**Pending:** a CrowdSec key, if granted, is added here and to the key register the same day,
+with its expiry and limits.

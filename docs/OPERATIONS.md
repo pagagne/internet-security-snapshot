@@ -10,7 +10,7 @@ person, can pick up the work from the files and issues below.
 |---|---|---|
 | **Author** | `docs/schedule/schedule.yaml` (`owner: author`) | Shared calendar feed; a GitHub issue labelled `owner:author` opens two days before |
 | **External reviewer** | `docs/schedule/schedule.yaml` (`owner: reviewer`) | The reviewer's own calendar feed (below); no GitHub issues, since the reviewer is not a repository member. The author and Claude items around each reviewer task open issues as usual |
-| **Claude** | `docs/schedule/schedule.yaml` (`owner: claude`) | A GitHub issue labelled `owner:claude` opens on the day; the daily Claude work-queue task picks it up |
+| **Claude** | `docs/schedule/schedule.yaml` (`owner: claude`) | A GitHub issue labelled `owner:claude` opens on the day; the primary chat does it (the daily work queue was retired on 30 Nov 2026) |
 | **GitHub (automatic)** | Workflow crons, plus `dispatch:` items in the schedule | Actions tab; dispatched runs leave a closed `owner:github` issue as a record |
 
 The full list, grouped by owner, is `docs/ANNUAL_PLAN.md` (generated; do not edit by hand).
@@ -59,8 +59,8 @@ kept current as the Claude project docs author-bio, correspondence and private-b
 - **Daily job:** `.github/workflows/schedule.yml` runs at 15:37, 20:07, 21:23, 22:37 and 23:43
   UTC. GitHub starts scheduled runs late at busy times (4 to 8 hours late, measured 28 Oct -
   5 Nov 2026), so the daily timers moved to the evening on 5 Nov for a one-week trial (author).
-  As a last safety net the daily Claude work queue (08:32 ET) starts it by hand if no run has
-  succeeded that day. It opens each due
+  As a last safety net the primary chat's morning report (07:00 ET) starts it once if no run has
+  succeeded that day (moved there from the daily work queue when it was retired, 30 Nov 2026). It opens each due
   author/Claude issue once (each issue carries a hidden `schedule-uid` marker, so reruns never
   duplicate) and starts any `dispatch:` run that has no cron of its own, such as the <!-- date:dry-run -->1 Dec<!-- /date --> dry
   run. If a day is missed, the next run catches up on anything from the previous 6 days.
@@ -258,7 +258,9 @@ not affected.)
   repository `pagagne/snapshot-manual` (Claude project copy: `claude/START-HERE-NEW-CHAT.md`). It
   has the setup, the reading order and where things stand, and sends you back here. Do not start
   from `docs/HANDOVER.md`: that is the 24 Oct handover, kept for its repository rules.
-- **The daily work queue** (scheduled task; public repository only): start at step 1 below.
+- **The primary chat, or any session doing the dated Claude work:** start at step 1 below. (The
+  daily work queue that did this until 30 Nov 2026 was retired: decision sheet
+  `docs/decisions/2026-11-30-simplify-process.md`, item 4.)
 
 The full takeover procedure is in `docs/SOP_MANUAL_RUNS.md`, section 7.
 
@@ -266,8 +268,8 @@ The full takeover procedure is in `docs/SOP_MANUAL_RUNS.md`, section 7.
 2. If the Schedule workflow has no successful run today, start it
    (`gh api -X POST repos/pagagne/internet-security-snapshot/actions/workflows/schedule.yml/dispatches -f ref=main`)
    so today's issues exist.
-3. List open issues labelled `owner:claude`, oldest first (the work queue skips those also
-   labelled `primary-chat`; the primary chat does them). Each says what to do and points at
+3. List open issues labelled `owner:claude`, oldest first (all belong to the primary chat since
+   30 Nov 2026; the `primary-chat` label no longer matters). Each says what to do and points at
    the files involved. Do it, commit (small doc fixes to `main`; code by one pull request at a
    time), comment with what was done, and close the issue.
 4. If an item needs the author, comment on the issue and, for anything time-critical, tell the
@@ -275,9 +277,9 @@ The full takeover procedure is in `docs/SOP_MANUAL_RUNS.md`, section 7.
 5. New work or changed dates go into `docs/schedule/schedule.yaml` (then `build`), not into a
    chat reminder.
 
-The daily **Claude work-queue** scheduled task (on the author's Claude account) does exactly
-this and ends silently when no `owner:claude` issue is open. Until the cutover it only
-confirms it can see the queue; the dated check-ins below do the work until then.
+The daily **Claude work-queue** scheduled task did this from 24 Oct to 30 Nov 2026 and was then
+retired (author, 30 Nov 2026): almost every Claude item needed the private repository, mail or
+the author's approval, so it had little to do. It is disabled, not deleted.
 
 ## One primary chat (author, 16 Nov 2026)
 Only one chat in the Claude project is the primary; it is named in the private
@@ -286,12 +288,14 @@ Only one chat in the Claude project is the primary; it is named in the private
 changes) until the author tells it "you are now primary"; it then updates both notes, retires
 the old primary's chat-bound scheduled tasks and recreates them for itself. The rule is also in
 the project's custom instructions, which every chat in the project reads first. The cutover moved
-up to <!-- date:cutover -->23 Nov<!-- /date -->: from then the daily work queue does the dated
+up to <!-- date:cutover -->23 Nov<!-- /date -->: from then until its retirement on 30 Nov 2026 the daily work queue did the dated
 `owner:claude` issues it can finish from the public repository alone, while the morning report
 (it reads the private session logs), the sync reviews and every other Claude task stay with the
-primary chat. **Who does which task (author, 16 Nov 2026):** a Claude item in
-`docs/schedule/schedule.yaml` belongs to the primary chat unless it is marked `queue: true`; its
-issue then carries the label `primary-chat`, and the work queue leaves it alone. Only tasks that
+primary chat. **Who does which task (author, 16 Nov 2026; simplified 30 Nov 2026):** since the work queue was
+retired every Claude item belongs to the primary chat. The `queue: true` marker and the
+`primary-chat` label remain in the schedule and the issues but no longer change who does the work.
+Before that: a Claude item belonged to the primary chat unless it was marked `queue: true`; its
+issue then carried the label `primary-chat`, and the work queue left it alone. Only tasks that
 need nothing but the public repository are marked `queue: true` (for example terms summaries, a
 quality-report check, the workflow documentation). Anything that needs the private repository, a
 Claude document or artifact, a project doc, mail or the author's approval cards stays with the
@@ -305,22 +309,22 @@ check-ins are retired once they have run.
 
 | When (ET) | Task | Where it reports |
 |---|---|---|
-| Daily, 08:32 | Claude work queue: restarts Schedule if GitHub skipped it; from <!-- date:cutover -->23 Nov<!-- /date --> does the `owner:claude` issues not labelled `primary-chat` | A fresh session each day (push notification if it reports) |
-| Daily, 07:00 | Morning report: the previous day's session log, overnight runs, replies awaited, today's list; refreshes the project doc `claude/WHATS-DUE.md`; each run schedules the next | The primary chat |
+| Daily, 07:00 | Morning report: restarts Schedule if GitHub skipped it, does the due Claude items, checks replies and runs, refreshes the project doc `claude/WHATS-DUE.md`, and messages the author only when something needs him (from 1 Dec 2026); each run schedules the next | The primary chat |
 | Saturdays, 08:00 | Weekly newsletter review, reporting only what helps the study; each run schedules the next | The primary chat |
-| Mondays, 09:00, 23 Nov 2026 to 15 Feb 2027 | Weekly sync review and due `primary-chat` issues; each run schedules the next | The primary chat |
+| Mondays, 09:00, 23 Nov 2026 to 15 Feb 2027 | Weekly sync review and due Claude issues; on 7 and 14 Dec automated checks only (the documentation deep dives of 8, 17 and 27 Dec are December's review); each run schedules the next | The primary chat |
 | Fri 20 Nov, 09:00 | Reply check: CrowdSec and Shadowserver (GreyNoise answered 17-19 Nov) | The primary chat |
 
 The full message of each chat-bound task is in START HERE, section 6 (finished one-off tasks are
 in this file's history).
 
-Refreshed 19 Nov 2026 (the race-list check retired: done early). Every task above except the work queue delivers into one chat and stops
+Refreshed 19 Nov 2026 (the race-list check retired: done early). Every task above delivers into one chat and stops
 if that chat is lost: a new chat recreates them from section 6 of `START_HERE_NEW_CHAT.md`
 (private repository, root; the full message of each task is there).
 
 Some one-off tasks are tied to the author's computer "Shofar" and wait until it is on. The
 eight duplicates of 28 Oct that were tied to it were paused on 29 Oct (author). From the <!-- date:cutover -->23 Nov<!-- /date -->
-cutover the work queue takes over the dated work; new dates go into the schedule, not into
+cutover the dated work comes from the schedule's issues (done by the primary chat since the work queue's
+retirement on 30 Nov 2026); new dates go into the schedule, not into
 chat reminders.
 
 ## Documents moved to the private repository (5 Nov 2026)
@@ -336,7 +340,16 @@ list, the reviewer invitation, second-coder page and sample worksheet, and this 
 handover (the daily work queue reads them). Public files mention moved documents by their
 private path, `exploratory/docs/...`, and do not link to them.
 
-## Documents: repository first, artifacts as backup
+## Documents: repository first, few copies
+
+Simplified 30 Nov 2026 (author, decision sheet `docs/decisions/2026-11-30-simplify-process.md`,
+item 1): only the copies someone reads are kept, tracked in the private
+`exploratory/docs/artifacts/copies.yaml`. The Claude project keeps START HERE, WHAT'S DUE,
+correspondence, the primary-chat note and a few private records; the project copies of this
+guide, the annual plan, the workflows guide, the manual-runs procedure, the pilot expectations
+and the handover are now one-line pointers to GitHub.
+
+## Documents: repository first, artifacts as backup (before 30 Nov 2026)
 - The repository is the **source of truth** for every project document. The Claude artifacts
   (the author's Claude artifacts list) are readable, shareable copies and a backup.
 - When a document changes, change the repository file and the artifact in the same session.
@@ -377,6 +390,12 @@ pick up from the documents alone.
   work that needs judgment, the author's approvals, mail and the private records.
 - *A clear record.* Every task has an issue that opens and closes with a note, so anyone can see
   what was done and when, which matters for a pre-registered study a reviewer will examine.
+
+A week later (30 Nov 2026) the author simplified the process: the daily work queue was retired
+because the primary chat did nearly all the work, the project copies were cut to the few that
+are read, and the morning report became quiet unless something needs the author
+(`docs/decisions/2026-11-30-simplify-process.md`). The resilience above is unchanged: the
+records, the schedule, the issues and the GitHub timers still carry the study.
 
 In short: before the cutover the study depended on one chat remembering; from the cutover it
 depends on the records, and every chat works from them.

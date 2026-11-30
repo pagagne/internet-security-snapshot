@@ -307,3 +307,16 @@ the inquiry log (`docs/INQUIRIES.md`).
     each X25 sweep (new servers, share deprecated, organisation versus individual publishers, never
     named), credited, with the Anthropic origin of the MCP standard labelled as a conflict of
     interest (schedule item mcp-registry-sweep, 13 Dec).
+60. **Simplifying the working process, 30 Nov 2026** (author, all five items of
+    `docs/decisions/2026-11-30-simplify-process.md`, after a plain message with each item's
+    effects and risks). (1) Tracked copies cut from 19 to the ones that are read; the project
+    copies of OPERATIONS, ANNUAL_PLAN, WORKFLOWS, SOP_MANUAL_RUNS, PILOT_EXPECTATIONS and HANDOVER
+    became pointers to GitHub; the How It Works artifact is kept until the witness is chosen,
+    then pointed to GitHub (schedule item howitworks-retire, 5 Dec); the Invitation document is
+    kept because the author edits it for the 12 Jan reviewer invitation. (2) December's review is
+    the three deep-dive passes; Mondays 7 and 14 Dec are automated checks; the full weekly
+    review resumes 4 Jan 2027. (3) The morning report messages the author only when something
+    needs him. (4) The daily work queue was retired (disabled, not deleted); its Schedule restart
+    check moved into the morning report, and every Claude item belongs to the primary chat.
+    (5) Dated decision notes move out of the working documents into this log, page by page, as
+    the author proofreads; each move is checked in the deep-dive passes.

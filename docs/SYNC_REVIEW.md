@@ -6,8 +6,10 @@ Scheduled weekly, every Monday, until the 17 Feb 2027 document lock (author, 16 
 (`sync-review` and `sync-review-quarterly` in `docs/schedule/schedule.yaml`), and on request.
 
 Who runs it: the primary chat (named in the private `PRIMARY_CHAT.md` and the project doc
-`claude/PRIMARY-CHAT.md`), before and after the cutover (author, 16 Nov 2026); the daily work queue
-leaves sync-review issues to it. Each review also checks that the primary-chat note, the project
+`claude/PRIMARY-CHAT.md`), before and after the cutover (author, 16 Nov 2026). In December 2026 the Monday
+reviews of 7 and 14 Dec are automated checks only, and the documentation deep-dive passes of 8, 17
+and 27 Dec are the month's review; the full weekly review resumes 4 Jan 2027 (author, 30 Nov 2026,
+decision sheet `docs/decisions/2026-11-30-simplify-process.md`, item 2). Each review also checks that the primary-chat note, the project
 instructions (source `PROJECT_INSTRUCTIONS.md`) and START HERE agree. Diagrams of both stages: `docs/SOP_MANUAL_RUNS.md`, section 8.
 
 ![Sync flow after the 29 Dec 2026 lock](diagrams/sync_flow_locked.png)
@@ -45,8 +47,8 @@ cannot see.
    than the latest notable event in the session logs (author, 17 Nov 2026); add any missing one.
 8a. The critical-documents register (`docs/DOCUMENT_REGISTER.md`) lists every document the
    study depends on and where each copy lives; add any new one.
-8. Scheduled tasks (Claude account): the work queue is enabled and its prompt matches
-   `docs/OPERATIONS.md`; one-off check-ins are still needed, and none duplicate a schedule item
+8. Scheduled tasks (Claude account): the morning report, the newsletter review and the next
+   sync review are each scheduled once (the daily work queue stays disabled since 30 Nov 2026); one-off check-ins are still needed, and none duplicate a schedule item
    after the cutover.
    `START_HERE_NEW_CHAT.md` (private repository, root, and its Claude project copy) matches:
    its "where things stand" and its list of chat-tied tasks with their messages (author,

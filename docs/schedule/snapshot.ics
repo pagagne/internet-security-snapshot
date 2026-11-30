@@ -2074,6 +2074,26 @@ DESCRIPTION:Responsible: Paul (author)\n\nOrganization: "Internet Security
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
+UID:howitworks-retire@2026-12-05@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Replace the How It Works Claude document with a 
+ pointer to GitHub (after the witness is chosen)
+DESCRIPTION:Responsible: Claude\n\nAuthor's decision 30 Nov 2026 (decision 
+ sheet https://github.com/pagagne/internet-security-snapshot/blob/main/docs
+ /decisions/2026-11-30-simplify-process.md\, item 1\; BUILD_OUT item 60). T
+ he link was sent to pilot-witness applicants\, so it stays until the witne
+ ss is chosen and confirmed (3-4 Dec). Then put one short paragraph at the 
+ top of the Claude document saying the current version is https://github.co
+ m/pagagne/internet-security-snapshot/blob/main/docs/HOW_IT_WORKS.md on Git
+ Hub (and the website from 4 Dec)\, and remove its two entries from the pri
+ vate copies.yaml.\n\nSource: https://github.com/pagagne/internet-security-
+ snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:witness-onboarding@2026-12-05@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261205T150000Z
@@ -2229,10 +2249,14 @@ DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (author)\, one of thre
   one list. Findings and fixes go in the private https://github.com/pagagne
  /snapshot-manual/blob/main/exploratory/docs/deep-dive-2026-12.md and the s
  ession log\; every fixed copy is marked with snapshot.copies. The author p
- roofreads each document alongside (author-proofread). Pass 1 covers everyt
- hing\; findings wait for the author while he travels (7-18 Dec).\n\nSource
- : https://github.com/pagagne/internet-security-snapshot/blob/main/docs/sch
- edule/schedule.yaml
+ roofreads each document alongside (author-proofread). As each page is proo
+ fread\, dated "author's decision" notes move out of the running text into 
+ https://github.com/pagagne/internet-security-snapshot/blob/main/docs/BUILD
+ _OUT.md\, leaving one link to the reasons (BUILD_OUT item 60\, part 5)\; c
+ heck that every moved decision is in the log. Pass 1 covers everything\; f
+ indings wait for the author while he travels (7-18 Dec).\n\nSource: https:
+ //github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sc
+ hedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -2616,10 +2640,14 @@ DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (author). Every study
  ttps://github.com/pagagne/snapshot-manual/blob/main/exploratory/docs/deep-
  dive-2026-12.md and the session log\; every fixed copy is marked with snap
  shot.copies. The author proofreads each document alongside (author-proofre
- ad). Pass 2 re-checks everything after the 15-16 Dec full dry run and the 
- author's proofreading notes so far\, and confirms every pass-1 fix held. F
- indings for the 21 Dec session.\n\nSource: https://github.com/pagagne/inte
- rnet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+ ad). As each page is proofread\, dated "author's decision" notes move out 
+ of the running text into https://github.com/pagagne/internet-security-snap
+ shot/blob/main/docs/BUILD_OUT.md\, leaving one link to the reasons (BUILD_
+ OUT item 60\, part 5)\; check that every moved decision is in the log. Pas
+ s 2 re-checks everything after the 15-16 Dec full dry run and the author's
+  proofreading notes so far\, and confirms every pass-1 fix held. Findings 
+ for the 21 Dec session.\n\nSource: https://github.com/pagagne/internet-sec
+ urity-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -2853,12 +2881,16 @@ DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (author). Every study
  ttps://github.com/pagagne/snapshot-manual/blob/main/exploratory/docs/deep-
  dive-2026-12.md and the session log\; every fixed copy is marked with snap
  shot.copies. The author proofreads each document alongside (author-proofre
- ad). Pass 3 is the final check after the 21 Dec decisions and the author's
-  proofreading: every link\, date and wording clean before the 28 Dec sync 
- review\, the 29 Dec freeze and the 1 Jan pilot run. Report to the author: 
- what was fixed in all three passes\, and anything left.\n\nSource: https:/
- /github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sch
- edule.yaml
+ ad). As each page is proofread\, dated "author's decision" notes move out 
+ of the running text into https://github.com/pagagne/internet-security-snap
+ shot/blob/main/docs/BUILD_OUT.md\, leaving one link to the reasons (BUILD_
+ OUT item 60\, part 5)\; check that every moved decision is in the log. Pas
+ s 3 is the final check after the 21 Dec decisions and the author's proofre
+ ading: every link\, date and wording clean before the 28 Dec sync review\,
+  the 29 Dec freeze and the 1 Jan pilot run. Report to the author: what was
+  fixed in all three passes\, and anything left.\n\nSource: https://github.
+ com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.ya
+ ml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
