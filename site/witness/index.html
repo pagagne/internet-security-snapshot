@@ -73,6 +73,27 @@ study. Use "Save my notes as a file" to keep a copy or to share them when you wr
 </ul>
 </section>
 
+<section class="card" aria-labelledby="rep-h">
+<h2 id="rep-h">Find a run's report</h2>
+<p>Each run leaves a short written report: what it collected, from which sources, what was missing,
+and anything held back. No sign-in is needed to read it.</p>
+<ol class="how">
+<li><strong>Open the folder of reports.</strong> Open <a href="https://github.com/pagagne/internet-security-snapshot/tree/run-reports/reports" target="_blank" rel="noopener">the run reports</a>.
+You see a list of folders.</li>
+<li><strong>Find the run's folder by its date.</strong> Collection runs are the folders whose names
+start with a date, for example <span class="mono">2026-11-23T2313Z-run45278009792</span>: that is
+23 November 2026 at 23:13 (UTC, five hours ahead of New York). Ignore the folders with word names
+such as <span class="mono">privacy-scan</span>; those are other checks.</li>
+<li><strong>Open the quality report.</strong> In the folder, click the file that starts with
+<span class="mono">quality-</span> and ends with <span class="mono">.md</span>. It opens as a short
+readable page. Look for: each source marked collected or missing, and any note on data held back
+and why.</li>
+<li><strong>Other files there, if you are curious.</strong> The file starting with
+<span class="mono">manifest-</span> is the list of fingerprints the data check uses.
+<span class="mono">pull.log</span> is the machine's own step-by-step record. You do not need to open either.</li>
+</ol>
+</section>
+
 <section class="card" aria-labelledby="sum-h">
 <h2 id="sum-h">Check that a run's data was not changed</h2>
 <p>Every run saves a copy of all the data it collected. With that copy comes a list of
@@ -81,20 +102,22 @@ character in a file changed, its fingerprint would no longer match. This check t
 minutes and needs nothing installed.</p>
 <ol class="how">
 <li><strong>Sign in to GitHub.</strong> A free GitHub account is needed to download the data.
-If you don't have one, create it at <a href="https://github.com/signup">github.com/signup</a>.</li>
-<li><strong>Open the run.</strong> Go to <a href="https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml">the list of collection runs</a>
-and click the run you want to check, for example the one dated 15 December.</li>
-<li><strong>Download the data.</strong> On <a href="https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml" target="_blank" rel="noopener">the list of collection runs</a>, click the run.
-(To practise, use <a href="https://github.com/pagagne/internet-security-snapshot/actions/runs/45278009792" target="_blank" rel="noopener">the 23 November test run</a>, which can be downloaded until 21 February.)
-Scroll to the bottom of the run's page, to the box called
-"Artifacts". Click the name that starts with <span class="mono">snapshot-</span>. A zip file
-downloads. Each copy stays there for 90 days; after that, the archived copy is on Zenodo.</li>
-<li><strong>Unzip it.</strong> Double-click the zip file in your Downloads folder. On a Mac this makes
-a folder; on Windows, right-click it and choose "Extract All".</li>
+If you don't have one, create it at <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>.</li>
+<li><strong>Open the list of runs.</strong> Open <a href="https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml" target="_blank" rel="noopener">the list of collection runs</a>.
+Each line is one run, newest at the top, with its date on the right.</li>
+<li><strong>Open one run.</strong> Click the bold title of the run whose date you want (for the pilot steps,
+the date named in that step; to practise now, any run from 23 November). The run's own page opens.</li>
+<li><strong>Download the data.</strong> Scroll to the bottom of the run's page, to the box called
+"Artifacts". Click the name that starts with <span class="mono">snapshot-</span>. A zip file goes to
+your Downloads folder. Each copy stays on GitHub for 90 days; after that, the archived copy is on Zenodo.</li>
+<li><strong>Unzip it.</strong> Open your Downloads folder and double-click the zip file. On a Mac this
+makes a folder with the same name. On Windows, right-click the zip file, choose "Extract All", then "Extract".</li>
 <li><strong>Choose that folder here.</strong> Click the "Choose Files" (or "Browse") button below. Your
-computer's own file window opens: find the folder you just unzipped, click it once, and press
-"Upload" or "Select". The words are your browser's, not ours: nothing is sent anywhere. The page
-only reads the files on your computer to work out their fingerprints, then shows the result.</li>
+computer's own file window opens. Go to Downloads, click the unzipped folder once (do not open it),
+and press "Upload" or "Select". Those words are your browser's: nothing is sent anywhere. The page
+only reads the files on your computer to work out their fingerprints.</li>
+<li><strong>Read the result.</strong> It appears under the button within a minute: green if every file
+matches, red with the file names if any does not.</li>
 </ol>
 <label>The unzipped folder<input type="file" id="sumDir" webkitdirectory directory multiple></label>
 <p id="sumOut" role="status" aria-live="polite"></p>
@@ -130,7 +153,7 @@ const REPO = "https://github.com/pagagne/internet-security-snapshot";
 const STEPS = [
   {id: "dry", title: "Full test run with every available source", when: "15-16 December 2026",
    plan: "Runs: an automated pull at 06:00 UTC on 1 January, 1 April, 1 July and 1 October covering the previous quarter (provisional), and a re-run one month later (final). Dry run: 1 December 2026 on October-November 2026 data, unscored.",
-   look: [["The run log for the 15 December test run", "https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml", ": did it start at its time and finish?"], ["Its run report and list of fingerprints", "https://github.com/pagagne/internet-security-snapshot/tree/run-reports/reports", ": which sources were collected, which had gaps. Each run has its own dated folder."], ["The quality report", "https://github.com/pagagne/internet-security-snapshot/tree/run-reports/reports", ", in the same folder: anything held back, and why."], ["The data check on this page", "#sum-h", ": try it on this run."]]},
+   look: [["The run log for the 15 December test run", "https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml", ": did it start at its time and finish?"], ["Read its report", "#rep-h", " (four steps, below): which sources were collected and which had gaps."], ["In the same report", "#rep-h", ", check anything held back, and why."], ["Do the data check", "#sum-h", " (seven steps, below) on the run dated 15 or 16 December."]]},
   {id: "decide", title: "Decision session on the core methods", when: "21 December 2026",
    plan: "Pilot quarter: Q4 2026 (this plan is frozen after Q4 began). Its results are published and labeled pilot.",
    look: [["The decision record", "https://github.com/pagagne/internet-security-snapshot/blob/main/docs/CORE_FREEZE_DECISIONS.md", ", after the session: what was decided, with reasons."], ["The deviations log", "https://github.com/pagagne/internet-security-snapshot/blob/main/prereg/DEVIATIONS.md", ": is every change to the registered plan listed, dated and explained?"]]},
@@ -139,13 +162,13 @@ const STEPS = [
    look: [["The study's releases on GitHub", "https://github.com/pagagne/internet-security-snapshot/releases", ": the core-v1.2 release should appear with its date."], ["The OSF registration", "https://doi.org/10.17605/OSF.IO/3XT82", ": its update should list every deviation."]]},
   {id: "pull", title: "Pilot collection", when: "1 January 2027, 06:00 UTC",
    plan: "Runs: an automated pull at 06:00 UTC on 1 January ... covering the previous quarter (provisional). Pilot quarter: Q4 2026.",
-   look: [["The run log for 1 January", "https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml", ": did it start on time? (GitHub often starts timed runs a few hours late; the study allows for that.)"], ["The data check on this page", "#sum-h", ": check the run's saved copy."], ["The run-health page", "https://pagagne.github.io/internet-security-snapshot/health/", ": the pilot collection shown as done, with its evidence."]]},
+   look: [["The run log for 1 January", "https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml", ": did it start on time? (GitHub often starts timed runs a few hours late; the study allows for that.)"], ["Do the data check", "#sum-h", " (seven steps, below) on the run dated 1 January."], ["The run-health page", "https://pagagne.github.io/internet-security-snapshot/health/", ": the pilot collection shown as done, with its evidence."]]},
   {id: "hand", title: "Hand-check window", when: "4-28 January 2027",
    plan: "Selection never uses exploitation evidence, EPSS or any other outcome measure. Empty categories are recorded as empty and never filled by hand.",
    look: [["The run-health page", "https://pagagne.github.io/internet-security-snapshot/health/", ": the progress line (items done out of the total, never the answers)."], ["The written hand-check rules", "https://github.com/pagagne/internet-security-snapshot/blob/main/docs/HAND_CHECK.md", ": for the sample the author shows you, do the rules explain each answer?"]]},
   {id: "final", title: "Final run and archive", when: "1 February 2027",
    plan: "A re-run one month later (final).",
-   look: [["The final run's log", "https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml", ": same sources, same steps, a month later."], ["Its run report and list of fingerprints", "https://github.com/pagagne/internet-security-snapshot/tree/run-reports/reports", ": the notes on what changed between the first and final runs."], ["The data check on this page", "#sum-h", ": check the final run's copy."], ["The study's Zenodo archive", "https://zenodo.org/search?q=%22Internet%20Security%20Snapshot%22", ": the permanent copy and its DOI."]]},
+   look: [["The final run's log", "https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml", ": same sources, same steps, a month later."], ["Read its report", "#rep-h", " (four steps, below): the notes on what changed between the first and final runs."], ["Do the data check", "#sum-h", " (seven steps, below) on the run dated 1 February."], ["The study's Zenodo archive", "https://zenodo.org/search?q=%22Internet%20Security%20Snapshot%22", ": the permanent copy and its DOI."]]},
 ];
 const KEY = "pilot-witness-notes-v1";
 let notes = {};
