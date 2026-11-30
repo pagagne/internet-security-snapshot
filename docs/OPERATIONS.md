@@ -1,4 +1,4 @@
-# Operations: how the study runs without depending on one Claude chat (updated 29 Nov 2026)
+# Operations: how the study runs without depending on one Claude chat (updated 30 Nov 2026)
 
 From the **cutover on Mon <!-- date:cutover -->23 Nov 2026<!-- /date -->**, everything the annual study needs lives in this
 repository. A Claude chat is a convenience, not a dependency: any new Claude session, or a
