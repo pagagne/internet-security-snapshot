@@ -1,0 +1,22 @@
+{
+  "title": "Internet Security Snapshot: code and frozen data",
+  "upload_type": "software",
+  "description": "<p>Code, locked rules and frozen public inputs of the Internet Security Snapshot, a pre-registered, self-funded, non-commercial study of whether defenders fix exploited flaws faster than attackers use them, and how AI changes that race, measured quarterly through 2027. Each archived release matches a GitHub release of the study's repository. Pre-registration: <a href=\"https://doi.org/10.17605/OSF.IO/3XT82\">10.17605/OSF.IO/3XT82</a>.</p><p>Code is under the MIT License. Data from outside sources keeps each source's own terms and credit, listed in docs/PERMISSIONS.md; data that a source has not allowed to be shared is not included.</p>",
+  "creators": [
+    {"name": "Gagne, Paul A."}
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "vulnerability management",
+    "known exploited vulnerabilities",
+    "patching",
+    "artificial intelligence",
+    "pre-registered study",
+    "internet security"
+  ],
+  "related_identifiers": [
+    {"identifier": "10.17605/OSF.IO/3XT82", "relation": "isDocumentedBy", "scheme": "doi"},
+    {"identifier": "https://github.com/pagagne/internet-security-snapshot", "relation": "isSupplementTo", "scheme": "url"}
+  ]
+}
