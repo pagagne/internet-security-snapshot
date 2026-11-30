@@ -67,7 +67,8 @@ study. Use "Save my notes as a file" to keep a copy or to share them when you wr
 <ul>
 <li><a href="https://doi.org/10.17605/OSF.IO/3XT82">The registered plan on OSF</a> and the same text in the repository, <a href="https://github.com/pagagne/internet-security-snapshot/blob/main/prereg/PREREGISTRATION.md">prereg/PREREGISTRATION.md</a>.</li>
 <li><a href="https://github.com/pagagne/internet-security-snapshot/blob/main/prereg/DEVIATIONS.md">The deviations log</a>: every change to the plan, dated, with its reason.</li>
-<li><a href="https://github.com/pagagne/internet-security-snapshot/actions">The run logs</a> (GitHub Actions) and <a href="https://github.com/pagagne/internet-security-snapshot/tree/run-reports/reports">the run reports and manifests</a>: what each run collected, with checksums.</li>
+<li><a href="https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml" target="_blank" rel="noopener">The collection runs</a> (GitHub Actions, "Quarterly pull"): every data collection, newest first, each with its log and its data download.</li>
+<li><a href="https://github.com/pagagne/internet-security-snapshot/tree/run-reports/reports" target="_blank" rel="noopener">The run reports</a>: a short written report for each collection run, in a folder named by its date (see "Find a run's report" below).</li>
 <li><a href="https://pagagne.github.io/internet-security-snapshot/health/">The run-health page</a>: each pilot step, its state and its public evidence (the study website goes live on 4 December 2026).</li>
 <li><a href="https://github.com/pagagne/internet-security-snapshot/blob/main/docs/HOW_IT_WORKS.md">How it works</a>, in plain language.</li>
 </ul>
@@ -82,15 +83,16 @@ and anything held back. No sign-in is needed to read it.</p>
 You see a list of folders.</li>
 <li><strong>Find the run's folder by its date.</strong> Collection runs are the folders whose names
 start with a date, for example <span class="mono">2026-11-23T2313Z-run45278009792</span>: that is
-23 November 2026 at 23:13 (UTC, five hours ahead of New York). Ignore the folders with word names
-such as <span class="mono">privacy-scan</span>; those are other checks.</li>
+23 November 2026 at 23:13 (UTC, five hours ahead of New York). The folders lower down with word names
+(such as <span class="mono">privacy-scan</span> or <span class="mono">schedule</span>) are the
+records of the study's other automatic checks. They are public and you may look, but you do not
+need them.</li>
 <li><strong>Open the quality report.</strong> In the folder, click the file that starts with
 <span class="mono">quality-</span> and ends with <span class="mono">.md</span>. It opens as a short
 readable page. Look for: each source marked collected or missing, and any note on data held back
 and why.</li>
-<li><strong>Other files there, if you are curious.</strong> The file starting with
-<span class="mono">manifest-</span> is the list of fingerprints the data check uses.
-<span class="mono">pull.log</span> is the machine's own step-by-step record. You do not need to open either.</li>
+<li><strong>You can skip the other files.</strong> The other two files in the folder are machine
+records (a list of fingerprints that the data check reads for you, and a technical log).</li>
 </ol>
 </section>
 
@@ -168,7 +170,7 @@ const STEPS = [
    look: [["The run-health page", "https://pagagne.github.io/internet-security-snapshot/health/", ": the progress line (items done out of the total, never the answers)."], ["The written hand-check rules", "https://github.com/pagagne/internet-security-snapshot/blob/main/docs/HAND_CHECK.md", ": for the sample the author shows you, do the rules explain each answer?"]]},
   {id: "final", title: "Final run and archive", when: "1 February 2027",
    plan: "A re-run one month later (final).",
-   look: [["The final run's log", "https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml", ": same sources, same steps, a month later."], ["Read its report", "#rep-h", " (four steps, below): the notes on what changed between the first and final runs."], ["Do the data check", "#sum-h", " (seven steps, below) on the run dated 1 February."], ["The study's Zenodo archive", "https://zenodo.org/search?q=%22Internet%20Security%20Snapshot%22", ": the permanent copy and its DOI."]]},
+   look: [["The final run's log", "https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml", ": same sources, same steps, a month later."], ["Read its report", "#rep-h", " (four steps, below): the notes on what changed between the first and final runs."], ["Do the data check", "#sum-h", " (seven steps, below) on the run dated 1 February."], ["The study's Zenodo archive", "https://zenodo.org/search?q=%22Internet%20Security%20Snapshot%22", ": the permanent copy and its DOI. No account is needed to view or download it."]]},
 ];
 const KEY = "pilot-witness-notes-v1";
 let notes = {};
