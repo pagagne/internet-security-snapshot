@@ -34,7 +34,7 @@ p { margin: 0; } a { color: var(--accent); }
 .muted { color: var(--muted); font-size: 0.92rem; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; display: grid; gap: 12px; }
 blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 var(--r) var(--r) 0; }
-ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+ul, ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
 label { font-weight: 600; font-size: 0.92rem; display: grid; gap: 4px; }
 textarea, input[type=text] { width: 100%; font: inherit; color: var(--ink); background: var(--paper);
   border: 1px solid var(--line); border-radius: var(--r); padding: 8px 10px; }
@@ -68,20 +68,38 @@ study. Use "Save my notes as a file" to keep a copy or to share them when you wr
 <li><a href="https://doi.org/10.17605/OSF.IO/3XT82">The registered plan on OSF</a> and the same text in the repository, <a href="https://github.com/pagagne/internet-security-snapshot/blob/main/prereg/PREREGISTRATION.md">prereg/PREREGISTRATION.md</a>.</li>
 <li><a href="https://github.com/pagagne/internet-security-snapshot/blob/main/prereg/DEVIATIONS.md">The deviations log</a>: every change to the plan, dated, with its reason.</li>
 <li><a href="https://github.com/pagagne/internet-security-snapshot/actions">The run logs</a> (GitHub Actions) and <a href="https://github.com/pagagne/internet-security-snapshot/tree/run-reports/reports">the run reports and manifests</a>: what each run collected, with checksums.</li>
-<li><a href="../health/">The run-health page</a>: each pilot step, its state and its public evidence.</li>
+<li><a href="https://pagagne.github.io/internet-security-snapshot/health/">The run-health page</a>: each pilot step, its state and its public evidence (the study website goes live on 4 December 2026).</li>
 <li><a href="https://github.com/pagagne/internet-security-snapshot/blob/main/docs/HOW_IT_WORKS.md">How it works</a>, in plain language.</li>
 </ul>
 </section>
 
 <section class="card" aria-labelledby="sum-h">
-<h2 id="sum-h">Check a file's checksum</h2>
-<p>Each run's manifest lists every data file with its SHA-256 checksum. Download a file, choose it
-here, and paste the checksum from the manifest. Your browser computes the file's checksum on this
-device; the file is not uploaded anywhere.</p>
-<label>File<input type="file" id="sumFile"></label>
-<label>Checksum from the manifest<input type="text" id="sumWant" class="mono" placeholder="64 hexadecimal characters" autocomplete="off"></label>
-<div class="row"><button type="button" id="sumGo">Compare</button></div>
+<h2 id="sum-h">Check that a run's data was not changed</h2>
+<p>Every run saves a copy of all the data it collected. With that copy comes a list of
+"fingerprints": a long code for each file, worked out from its exact contents. If even one
+character in a file changed, its fingerprint would no longer match. This check takes about five
+minutes and needs nothing installed.</p>
+<ol class="how">
+<li><strong>Sign in to GitHub.</strong> A free GitHub account is needed to download the data.
+If you don't have one, create it at <a href="https://github.com/signup">github.com/signup</a>.</li>
+<li><strong>Open the run.</strong> Go to <a href="https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml">the list of collection runs</a>
+and click the run you want to check, for example the one dated 15 December.</li>
+<li><strong>Download the data.</strong> Scroll to the bottom of the run's page, to the box called
+"Artifacts". Click the name that starts with <span class="mono">snapshot-</span>. A zip file
+downloads. Each copy stays there for 90 days; after that, the archived copy is on Zenodo.</li>
+<li><strong>Unzip it.</strong> Double-click the zip file in your Downloads folder. On a Mac this makes
+a folder; on Windows, right-click it and choose "Extract All".</li>
+<li><strong>Choose that folder here.</strong> Click the button below and pick the folder you just
+unzipped. Your browser may ask whether to "upload" it: nothing leaves your computer. The
+checking happens on your own machine.</li>
+</ol>
+<label>The unzipped folder<input type="file" id="sumDir" webkitdirectory directory multiple></label>
 <p id="sumOut" role="status" aria-live="polite"></p>
+<ul id="sumList" class="muted"></ul>
+<p class="muted">What a good result looks like: "All 14 files match their fingerprints." What to do
+if a file does not match: write it in the "Anything else" box for that step, with the file's name,
+and mention it in your note. A file marked "not in the download" usually means that source was not
+allowed to be shared publicly; that is expected and is listed in the run report.</p>
 </section>
 
 <div id="steps" style="display: grid; gap: 22px"></div>
@@ -101,7 +119,7 @@ scored rules. With your consent it is published beside the pilot report, under y
 
 <footer class="muted">Internet Security Snapshot, a pre-registered, non-commercial study
 (<a href="https://doi.org/10.17605/OSF.IO/3XT82">10.17605/OSF.IO/3XT82</a>). Public material only.
-<a href="../">Home</a></footer>
+<a href="https://pagagne.github.io/internet-security-snapshot/">Study website</a></footer>
 </div>
 
 <script>
@@ -177,16 +195,35 @@ document.getElementById("clear").addEventListener("click", () => {
   document.querySelectorAll("#steps textarea").forEach(t => t.value = "");
   status.textContent = "Notes cleared on this device.";
 });
-document.getElementById("sumGo").addEventListener("click", async () => {
-  const out = document.getElementById("sumOut"), f = document.getElementById("sumFile").files[0];
-  const want = document.getElementById("sumWant").value.trim().toLowerCase();
-  if (!f || !/^[0-9a-f]{64}$/.test(want)) { out.className = "result bad"; out.textContent = "Choose a file and paste a 64-character checksum."; return; }
-  if (!(window.crypto && crypto.subtle)) { out.className = "result bad"; out.textContent = "This browser cannot compute checksums here; open the page over https."; return; }
-  out.className = ""; out.textContent = "Computing…";
-  const buf = await crypto.subtle.digest("SHA-256", await f.arrayBuffer());
-  const got = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
-  out.className = "result " + (got === want ? "ok" : "bad");
-  out.textContent = (got === want ? "Match: the file is the one the manifest lists. " : "No match: this file differs from the manifest. ") + "Computed: " + got;
+async function sha256(file) {
+  const buf = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+document.getElementById("sumDir").addEventListener("change", async (ev) => {
+  const out = document.getElementById("sumOut"), list = document.getElementById("sumList");
+  list.textContent = ""; out.className = "";
+  const files = [...ev.target.files];
+  if (!(window.crypto && crypto.subtle)) { out.className = "result bad"; out.textContent = "This browser cannot do the check. Try a recent Chrome, Edge, Firefox or Safari."; return; }
+  const byPath = new Map(files.map(f => [(f.webkitRelativePath || f.name), f]));
+  const manifests = files.filter(f => /(^|\/)manifest[^\/]*\.json$/.test(f.webkitRelativePath || f.name));
+  if (!manifests.length) { out.className = "result bad"; out.textContent = "No list of fingerprints (a file called manifest.json) was found in that folder. Make sure you chose the unzipped folder, not the zip file."; return; }
+  let ok = 0, bad = 0, missing = 0;
+  for (const m of manifests) {
+    const rel = m.webkitRelativePath || m.name, dir = rel.slice(0, rel.lastIndexOf("/") + 1);
+    let data; try { data = JSON.parse(await m.text()); } catch (e) { continue; }
+    for (const e of (data.files || data.entries || [])) {
+      if (!e.sha256 || !e.file_path) continue;
+      const f = byPath.get(dir + e.file_path);
+      const li = document.createElement("li");
+      if (!f) { missing++; li.textContent = "Not in the download: " + e.file_path; list.append(li); continue; }
+      out.textContent = "Checking " + e.file_path + "\u2026";
+      const got = await sha256(f);
+      if (got === e.sha256.toLowerCase()) { ok++; } else { bad++; li.textContent = "DOES NOT MATCH: " + e.file_path; li.style.color = "var(--bad)"; list.prepend(li); }
+    }
+  }
+  if (bad) { out.className = "result bad"; out.textContent = bad + " file(s) do not match their fingerprints. " + ok + " match. Please note the file names below."; }
+  else if (ok) { out.className = "result ok"; out.textContent = "All " + ok + " files match their fingerprints." + (missing ? " " + missing + " listed file(s) were not in the download (see below)." : ""); }
+  else { out.className = "result bad"; out.textContent = "No files could be checked. Make sure you chose the whole unzipped folder."; }
 });
 </script>
 </body>
