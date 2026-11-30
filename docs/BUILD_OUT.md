@@ -293,3 +293,14 @@ the inquiry log (`docs/INQUIRIES.md`).
     report); five schedule items (copies-baseline 30 Nov, roles-closed 3 Dec, dated-flow-diagram
     6 Dec, lock-readiness-after-freeze 22 Dec, quarterly-doc-refresh after each final run). The
     dated timeline view was shown in chat; it joins the diagrams once the author approves it.
+
+59. **Sync review questions, 30 Nov 2026** (author, cards after a plain message with each
+    option's consequences). (a) **"Way in" coding for AI-attack cases: yes, exploratory only, from
+    the January pilot.** Each case in the X3 log gets how the attacker got in (known flaw,
+    misconfiguration, credentials, new flaw), linked to the core where a CVE is named; never
+    scored; a dated note goes in the 29 Dec OSF update (schedule item x3-way-in, 12 Dec). (b) **A
+    flaw that will never get a fix keeps the current rule:** the hand check marks it "no fix yet"
+    (one line added to docs/HAND_CHECK.md), so the race measure counts it in the zero-day share;
+    no code change. (c) **Hand-check dates kept** during the author's 7-18 Dec travel (9, 14 and
+    18 Dec, best effort while travelling). (d) The agent-skill registry question was asked again
+    with the options explained in more detail.

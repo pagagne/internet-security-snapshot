@@ -20,6 +20,11 @@ out and reported as pending.
      "unknown"), with a note why. The fix date is when the fix was available from the vendor,
      not how easy it is to apply: note any cost or hardware limit (a paid licence, new hardware)
      on the card without changing the date (reworded 16 Nov 2026, author).
+   - **A product that will never be fixed is "no fix yet"** (author, 30 Nov 2026): an abandoned
+     or end-of-life product, or a vendor that says no fix is planned, is marked "no fix yet" with a
+     note why. That is what lets the race measure count it as attacked before any fix (the zero-day
+     share); left blank, it would drop out of both figures. Example: CVE-2026-131914
+     (Idunno.AntiCsrf), added to CISA's list on 24 Nov 2026.
 
    **Where fix dates come from (added 18 Nov 2026, author's request).** Before the hand check,
    the code proposes a date for each flaw, trying these sources in order and stopping at the

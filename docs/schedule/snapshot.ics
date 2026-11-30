@@ -2337,6 +2337,25 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026 (cards).
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:x3-way-in@2026-12-12@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Add the "way in" coding to the AI-attack log (X3
+ ) before the pilot
+DESCRIPTION:Responsible: Claude\n\nAuthor's decision 30 Nov 2026 (BUILD_OUT
+  item 59a): exploratory only\, from the January pilot. New column way_in i
+ n the private https://github.com/pagagne/snapshot-manual/blob/main/explora
+ tory/ai_attack_campaigns.csv (known_flaw\, misconfiguration\, credentials\
+ , new_flaw\, not_stated)\, read from each case's primary report\, with the
+  CVE linked where one is named\; a test of allowed values\; back-fill the 
+ existing cases\; a short dated line for the 29 Dec OSF update (exploratory
+  addition\, never scored).\n\nSource: https://github.com/pagagne/internet-
+ security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:i5-baseline-evidence@2026-12-14@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261214

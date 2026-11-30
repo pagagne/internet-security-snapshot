@@ -2297,6 +2297,18 @@ items:
     secret Shadowserver issues as SHADOWSERVER_API_KEY and SHADOWSERVER_API_SECRET, run the probe,
     set the queries from what it shows, and switch collect on. If no key has come by 11 Dec, the
     15 Dec dry run goes without Shadowserver and it joins at the next run that has the key.
+- id: x3-way-in
+  owner: claude
+  primary: true   # private AI-attack log
+  title: Add the "way in" coding to the AI-attack log (X3) before the pilot
+  date: 2026-12-12
+  minutes: 90
+  details: >
+    Author's decision 30 Nov 2026 (BUILD_OUT item 59a): exploratory only, from the January pilot.
+    New column way_in in the private exploratory/ai_attack_campaigns.csv (known_flaw,
+    misconfiguration, credentials, new_flaw, not_stated), read from each case's primary report,
+    with the CVE linked where one is named; a test of allowed values; back-fill the existing
+    cases; a short dated line for the 29 Dec OSF update (exploratory addition, never scored).
 - id: deep-dive-1
   owner: claude
   primary: true   # primary chat only: needs the private repository and the project docs
