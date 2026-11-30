@@ -463,6 +463,13 @@ measures:
     feeds_labels: false
     status: active   # author's decision 30 Oct 2026 (12 Nov review item 12, decided early, as a hand-run sweep)
     method: >
+      Official MCP Registry added (author, 30 Nov 2026, BUILD_OUT item 59d; ClawHub not added):
+      each sweep also counts, from registry.modelcontextprotocol.io (public-domain data, no key,
+      credited "data comes from the Official MCP Registry"), new servers listed per month, the
+      share later marked deprecated, and organisation versus individual publishers (counted, never
+      named). It shows how fast agents gain new abilities, not harm: the registry flags nothing.
+      A preview service whose data may reset. Conflict of interest, labelled as such: the MCP
+      standard was created by Anthropic, whose model does the study's analysis.
       Defence tools added the same day (author, 30 Oct 2026): fixed defensive queries beside the
       offensive ones. Since 31 Oct 2026 (author) every repository is labelled first by how it uses
       AI (hosted closed model, open-weight or local, both, none named), then by tool types, from

@@ -2356,6 +2356,28 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decision 30 Nov 2026 (BUILD_OUT
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:mcp-registry-sweep@2026-12-13@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Add the official MCP Registry count to the AI to
+ ol sweeps (X25) before the January sweep
+DESCRIPTION:Responsible: Claude\n\nAuthor's decision 30 Nov 2026 (BUILD_OUT
+  item 59d\, option A). Build from the 16 Nov registry probe (private https
+ ://github.com/pagagne/snapshot-manual/blob/main/exploratory/docs/skill-reg
+ istry-probe-2026-11-16.md): read registry.modelcontextprotocol.io /v0/serv
+ ers with cursor paging at a light rate\, no key\; fix the probe's date and
+  namespace parsing\; per quarter count new servers by month\, the share ma
+ rked deprecated\, and organisation versus individual publishers (reverse-D
+ NS namespaces\; counted\, never named)\; credit "data comes from the Offic
+ ial MCP Registry"\; label the Anthropic origin of the MCP standard as a co
+ nflict of interest. Tests\; private outputs\; first reading with the 6 Jan
+  2027 pilot sweep. ClawHub is not added.\n\nSource: https://github.com/pag
+ agne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:i5-baseline-evidence@2026-12-14@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261214

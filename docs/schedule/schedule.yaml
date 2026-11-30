@@ -2309,6 +2309,21 @@ items:
     misconfiguration, credentials, new_flaw, not_stated), read from each case's primary report,
     with the CVE linked where one is named; a test of allowed values; back-fill the existing
     cases; a short dated line for the 29 Dec OSF update (exploratory addition, never scored).
+- id: mcp-registry-sweep
+  owner: claude
+  primary: true   # private sweep outputs
+  title: Add the official MCP Registry count to the AI tool sweeps (X25) before the January sweep
+  date: 2026-12-13
+  minutes: 240
+  details: >
+    Author's decision 30 Nov 2026 (BUILD_OUT item 59d, option A). Build from the 16 Nov registry
+    probe (private exploratory/docs/skill-registry-probe-2026-11-16.md): read
+    registry.modelcontextprotocol.io /v0/servers with cursor paging at a light rate, no key; fix
+    the probe's date and namespace parsing; per quarter count new servers by month, the share
+    marked deprecated, and organisation versus individual publishers (reverse-DNS namespaces;
+    counted, never named); credit "data comes from the Official MCP Registry"; label the
+    Anthropic origin of the MCP standard as a conflict of interest. Tests; private outputs; first
+    reading with the 6 Jan 2027 pilot sweep. ClawHub is not added.
 - id: deep-dive-1
   owner: claude
   primary: true   # primary chat only: needs the private repository and the project docs

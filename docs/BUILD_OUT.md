@@ -302,5 +302,8 @@ the inquiry log (`docs/INQUIRIES.md`).
     flaw that will never get a fix keeps the current rule:** the hand check marks it "no fix yet"
     (one line added to docs/HAND_CHECK.md), so the race measure counts it in the zero-day share;
     no code change. (c) **Hand-check dates kept** during the author's 7-18 Dec travel (9, 14 and
-    18 Dec, best effort while travelling). (d) The agent-skill registry question was asked again
-    with the options explained in more detail.
+    18 Dec, best effort while travelling). (d) **Agent-skill registries: the official MCP Registry only**
+    (option A, after the options were explained in detail; ClawHub not added): a quarterly count with
+    each X25 sweep (new servers, share deprecated, organisation versus individual publishers, never
+    named), credited, with the Anthropic origin of the MCP standard labelled as a conflict of
+    interest (schedule item mcp-registry-sweep, 13 Dec).
