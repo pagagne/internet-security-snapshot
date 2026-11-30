@@ -7,6 +7,7 @@ Three parts, published from the site/ folder by .github/workflows/pages.yml:
                            the plan, the reports, the Reviewer's Desk and run health, and the
                            credits block (config/credits.yaml). Built here, committed, checked.
   site/reviewer/           the Reviewer's Desk (already in the repository).
+  site/witness/            the pilot witness guide (BUILD_OUT item 56; static, notes kept in the witness's browser).
   site/health/index.html   run health, built at publish time from the public run-reports branch:
                            the pilot, start to finish; last and next run; source health with
                            pushback and permission state; rebuild and privacy checks; recent runs.
@@ -118,7 +119,7 @@ def home_html() -> str:
     body = f"""
 <h1>Internet Security Snapshot</h1>
 <p class="muted">A pre-registered, self-funded, non-commercial study, quarterly through 2027.</p>
-<nav><a href="health/">Run health</a><a href="reviewer/">Reviewer's Desk</a>
+<nav><a href="health/">Run health</a><a href="reviewer/">Reviewer's Desk</a><a href="witness/">Pilot witness guide</a>
 <a href="{REPO}/blob/main/prereg/PREREGISTRATION.md">The plan</a>
 <a href="https://doi.org/10.17605/OSF.IO/3XT82">OSF registration</a>
 <a href="#reports">Reports</a><a href="{REPO}">Code and documents</a></nav>
