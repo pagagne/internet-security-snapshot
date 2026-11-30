@@ -1039,7 +1039,7 @@ items:
 
 - id: landing-page
   owner: author
-  title: Landing page, Discussions, Zenodo
+  title: Landing page and Discussions
   date: 2026-12-04
   time: "10:00"
   minutes: 60
@@ -1047,7 +1047,8 @@ items:
     Claude has built the website, its publishing workflow (19 Nov) and the Discussions
     welcome post. You: Settings > Pages > Source: GitHub Actions; add the repository variable
     PAGES_ON = on; run the Website workflow once from the Actions tab (steps in
-    docs/WEBSITE.md); switch on Discussions; and Zenodo archiving (zenodo.org, sign in with GitHub). Project
+    docs/WEBSITE.md); and switch on Discussions. Zenodo archiving was switched on early (30 Nov 2026,
+    author; .zenodo.json added); the first archive is release core-v1.2 on 29 Dec. Project
     links may be shared publicly from today.
 
 - id: handshake-register

@@ -1,4 +1,4 @@
-# Handover: session 1 to the continuing session (24 Oct 2026) (updated 16 Nov 2026)
+# Handover: session 1 to the continuing session (24 Oct 2026) (updated 30 Nov 2026)
 
 > **NEW CHAT? This is not the starting point.** A new Claude chat taking over the study starts
 > with **START HERE: NEW CHAT**, the file `START_HERE_NEW_CHAT.md` (private repository
@@ -47,7 +47,7 @@ new session needed on 24 Oct. (Then: read this first, then `exploratory/docs/BUI
 12 Nov research review (includes the decision on race hand-check effort) · 16 Nov validation ·
 <!-- date:permission-follow-ups-exploratory -->13 Nov<!-- /date --> permission follow-ups · 23-24 Nov baseline hand check · <!-- date:dry-run -->1 Dec<!-- /date --> dry run · 2 Dec dry-run hand
 check · 3 Dec move the pull into the container (added by the other session) · <!-- date:landing-page -->4 Dec<!-- /date --> landing page,
-Discussions, Zenodo, delete leftover branch · <!-- date:freeze-session -->21 Dec<!-- /date --> decision session · <!-- date:freeze -->29 Dec<!-- /date --> freeze ·
+Discussions, delete leftover branch (Zenodo on since 30 Nov) · <!-- date:freeze-session -->21 Dec<!-- /date --> decision session · <!-- date:freeze -->29 Dec<!-- /date --> freeze ·
 quarterly: 2nd Jan/Apr/Jul/Oct approve draft and open the 4th-28th hand-check window; 25th
 reminder; 2nd Feb/May/Aug/Nov final-run check · 12 Jan 2027 line up the external reviewer ·
 <!-- date:ai-rule-session -->8 Feb 2027<!-- /date --> AI-credit rule evaluation and PHP2Shell case · Censys application sent 28 Oct 2026, declined 10 Nov (reapply decided 15 March 2027) ·

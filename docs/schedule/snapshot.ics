@@ -2042,16 +2042,17 @@ UID:landing-page@2026-12-04@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261204T150000Z
 DTEND:20261204T160000Z
-SUMMARY:[Paul] Snapshot: Landing page\, Discussions\, Zenodo
+SUMMARY:[Paul] Snapshot: Landing page and Discussions
 DESCRIPTION:Responsible: Paul (author)\n\nClaude has built the website\, it
  s publishing workflow (19 Nov) and the Discussions welcome post. You: Sett
  ings > Pages > Source: GitHub Actions\; add the repository variable PAGES_
  ON = on\; run the Website workflow once from the Actions tab (steps in htt
  ps://github.com/pagagne/internet-security-snapshot/blob/main/docs/WEBSITE.
- md)\; switch on Discussions\; and Zenodo archiving (zenodo.org\, sign in w
- ith GitHub). Project links may be shared publicly from today.\n\nSource: h
- ttps://github.com/pagagne/internet-security-snapshot/blob/main/docs/schedu
- le/schedule.yaml
+ md)\; and switch on Discussions. Zenodo archiving was switched on early (3
+ 0 Nov 2026\, author\; .zenodo.json added)\; the first archive is release c
+ ore-v1.2 on 29 Dec. Project links may be shared publicly from today.\n\nSo
+ urce: https://github.com/pagagne/internet-security-snapshot/blob/main/docs
+ /schedule/schedule.yaml
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
