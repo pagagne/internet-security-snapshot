@@ -32,6 +32,8 @@ import time
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
+import socket
+
 import requests
 
 from ..collect import shadowserver as ss
@@ -53,7 +55,7 @@ class Refused(RuntimeError):
 
 
 def _get(session, url: str, log: list) -> requests.Response:
-    r = session.get(url, headers={"User-Agent": UA + " research probe, with permission (ticket z25efzfv)"}, timeout=60)
+    r = session.get(url, headers={"User-Agent": UA + " research probe, with permission (ticket z25efzfv)"}, timeout=(30, 90))
     challenge = r.status_code == 200 and re.search(r"captcha|cf-chl|challenge-platform|access denied", r.text[:4000], re.I)
     log.append({"url": url.replace(SITE, ""), "status": r.status_code, "bytes": len(r.content),
                 "type": r.headers.get("content-type", ""), "challenge": bool(challenge)})
@@ -62,10 +64,36 @@ def _get(session, url: str, log: list) -> requests.Response:
     return r
 
 
+def reach(session=None) -> dict:
+    """Rebuilt 30 Nov 2026 after the first run's connect timeout: is the name resolvable, does the
+    dashboard's front page answer, and does Shadowserver's main website answer? Two requests."""
+    s = session or requests.Session()
+    out = {}
+    for host in ("dashboard.shadowserver.org", "www.shadowserver.org"):
+        try:
+            out[host + " addresses"] = sorted({a[4][0].count(":") and "ipv6" or "ipv4" for a in socket.getaddrinfo(host, 443)})
+        except OSError as exc:
+            out[host + " addresses"] = f"no address: {exc}"
+    for url in (SITE + "/", "https://www.shadowserver.org/"):
+        try:
+            r = s.get(url, headers={"User-Agent": UA + " research probe, with permission (ticket z25efzfv)"}, timeout=(30, 90))
+            out[url] = r.status_code
+        except (requests.ConnectionError, requests.Timeout) as exc:
+            out[url] = type(exc).__name__
+        time.sleep(PAUSE)
+    return out
+
+
 def dashboard(out: Path, session=None, pause: float = PAUSE) -> dict:
     s = session or requests.Session()
     log, found, n = [], set(), 0
     res = {"site": SITE, "requests": log, "stopped": None, "data_urls": []}
+    if session is None:
+        res["reach"] = reach(s)
+        n = 2
+        if res["reach"].get(SITE + "/") != 200:
+            res["stopped"] = f"dashboard front page did not answer ({res['reach'].get(SITE + '/')}). Not retried."
+            return res
     try:
         for tag in SAMPLE:
             for k, tmpl in enumerate(PAGES):
