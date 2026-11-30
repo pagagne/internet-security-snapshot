@@ -80,3 +80,29 @@ def test_credentials_needed(monkeypatch):
 
 def test_config_starts_empty_and_valid():
     assert ss.load_queries() == []
+
+
+def test_dashboard_probe_stops_on_refusal(tmp_path, monkeypatch):
+    from snapshot.research import shadowserver_probe as sp
+    monkeypatch.setattr(sp.time, "sleep", lambda s: None)
+
+    class R:
+        def __init__(self, status, text):
+            self.status_code, self.text, self.content, self.headers = status, text, text.encode(), {}
+
+    class S:
+        def __init__(self):
+            self.urls = []
+
+        def get(self, url, headers=None, timeout=None):
+            self.urls.append(url)
+            assert "ticket z25efzfv" in headers["User-Agent"]
+            if len(self.urls) == 1:
+                return R(200, '<script>fetch("/statistics/data.json?x=1")</script> seen at 10.0.0.1')
+            return R(429, "slow down")
+
+    s = S()
+    res = sp.dashboard(tmp_path, session=s, pause=0)
+    assert len(s.urls) == 2 and res["stopped"].startswith("refused: 429")   # never retried
+    saved = (tmp_path / "page-cve-2025-5777-0.html").read_text()
+    assert "10.0.0.1" not in saved and "[removed]" in saved
