@@ -25,7 +25,8 @@ def test_health_page_from_run_reports(tmp_path):
     assert "2026Q4 dry-run" in h and "gaps: sec_edgar" in h and "awaiting permission" in h
     assert "actions/runs/123" in h
     assert ">done<" in h                        # the 1 Dec practice run is recorded as run
-    assert "Draft layout" in h                  # until the author approves the mock-up
+    assert "Draft layout" not in h              # mock-up approved by the author, 30 Nov 2026
+    assert "Public evidence" in h and "decision record, once held" in h
 
 
 def test_pilot_step_states():

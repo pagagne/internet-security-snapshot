@@ -1764,8 +1764,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Mock-up of the pilot timeline section of the run
- -health page\, for the author's approval
+SUMMARY:✅ DONE [Claude] Snapshot: Mock-up of the pilot timeline section o
+ f the run-health page\, for the author's approval
 DESCRIPTION:Responsible: Claude\n\nUpdate the run-health mock-up with the "
  Pilot\, start to finish" section (author\, 15 Nov 2026) and show it to the
   author\; his changes go into the 27 Nov build (pages-build). Live from th

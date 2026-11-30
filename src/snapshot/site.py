@@ -191,6 +191,28 @@ def _state(item: dict | None, date: str, today: dt.date, done_by_run: bool = Fal
     return "late" if d < today else "waiting"
 
 
+def _evidence(step: str, sid, date: str, runs: list[dict], state: str) -> str:
+    """Public evidence for a pilot step (author's approved mock-up, 30 Nov 2026): links only to
+    public material, and only once it exists."""
+    def run_link(kinds, since=None):
+        hits = [r for r in runs if r["quarter"] == "2026Q4" and r["run"] in kinds and (since is None or r["stamp"][:10] >= since)]
+        return (f'<a href="{REPO}/actions/runs/{hits[-1]["run_id"]}">run log</a> \u00b7 '
+                f'<a href="{REPO}/tree/run-reports/reports">run report and manifest</a>') if hits else ""
+    if sid in ("dry-run", "dry-run-full"):
+        return run_link({"dry-run"}, date) or '<span class="muted">once it runs</span>'
+    if step.startswith("Decisions"):
+        return f'<a href="{REPO}/blob/main/docs/CORE_FREEZE_DECISIONS.md">decision record</a>' if state == "done" else '<span class="muted">decision record, once held</span>'
+    if step.startswith("Core lock"):
+        return f'<a href="{REPO}/releases/tag/core-v1.2">release core-v1.2</a>' if state == "done" else '<span class="muted">release core-v1.2, once tagged</span>'
+    if step.startswith("Pilot collection"):
+        return run_link({"provisional"}) or '<span class="muted">frozen copy and its checksum, once made</span>'
+    if step.startswith("Hand-check"):
+        return '<span class="muted">progress: items done out of the total (never the answers), from 4 Jan</span>'
+    if step.startswith("Final run"):
+        return run_link({"final"}) or '<span class="muted">final report and Zenodo record, once published</span>'
+    return ""
+
+
 def health_html(reports: Path, today: dt.date | None = None) -> str:
     today = today or dt.date.today()
     sch = _schedule()
@@ -208,7 +230,8 @@ def health_html(reports: Path, today: dt.date | None = None) -> str:
             end = dt.date(2027, 1, 28)
             st = "done" if today > end else ("running" if today >= dt.date(2027, 1, 4) else "waiting")
             date = "2027-01-04 to 2027-01-28"
-        rows.append(f"<tr><td>{date}</td><td>{html.escape(step)}</td><td>{tag(st)}</td></tr>")
+        rows.append(f"<tr><td>{date}</td><td>{html.escape(step)}</td><td>{tag(st)}</td>"
+                    f"<td>{_evidence(step, sid, date, runs, st)}</td></tr>")
     last = runs[-1] if runs else None
     gh = [i for i in sch.values() if i.get("owner") == "github" and str(i.get("date", "")) >= today.isoformat()
           and not i.get("done")]
@@ -242,10 +265,10 @@ def health_html(reports: Path, today: dt.date | None = None) -> str:
 <p class="muted">Updated {today.isoformat()} from the public run reports. Health only: findings and counts
 appear only after the author's review, in the reports. <a href="../">Home</a></p>
 <h2>The pilot, start to finish</h2>
-<div class="draft"><p class="muted">Draft layout, awaiting the author's approval of the mock-up.</p>
-<table><tr><th>When</th><th>Step</th><th>State</th></tr>{''.join(rows)}</table>
-<p class="muted">Hand-check progress (items done out of the total, never the answers) appears from 4 Jan 2027.
-Changes from the plan: <a href="{REPO}/blob/main/prereg/DEVIATIONS.md">the deviations log</a>.</p></div>
+<p class="muted">For the pilot witness and anyone checking that the plan was followed. Health only, no findings.</p>
+<table><tr><th>When</th><th>Step</th><th>State</th><th>Public evidence</th></tr>{''.join(rows)}</table>
+<p class="muted">States: waiting, running, done, late (a step past its date). Changes from the plan, each
+dated: <a href="{REPO}/blob/main/prereg/DEVIATIONS.md">the deviations log</a>.</p>
 <h2>Last and next run</h2>
 <div class="card">Last quarterly run: {f"{last['stamp'][:10]}, {last['quarter']} {last['run']} (<a href='{REPO}/actions/runs/{last['run_id']}'>run log</a>)" if last else "none yet"}<br>
 Next scheduled run: {f"{nxt['date']}, {html.escape(nxt['title'])}" if nxt else "none scheduled"}</div>
