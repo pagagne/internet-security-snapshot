@@ -1,4 +1,4 @@
-# Decision sheet: simplifying the study's working process (30 Nov 2026)
+# Decision sheet: simplifying the study's working process (30 Nov 2026) (updated 30 Nov 2026)
 
 Asked by the author on 30 Nov 2026, a week after the cutover. Nothing here touches the
 registered method, the data collection, the locked core or the privacy rules. Each item is decided
