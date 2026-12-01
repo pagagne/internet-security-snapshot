@@ -261,6 +261,7 @@ items:
   owner: claude
   title: Re-run the validation with VulnCheck exploitation dates from the 1 Dec dry run
   date: 2026-12-02
+  done: "1 Dec 2026 (a day early): PASS 4 of 5 with VulnCheck dates; review/VALIDATION_RESULT.md"
   details: >
     Added 17 Nov 2026. The 17 Nov validation passed 4 of 5, but T_exploit was the KEV date for every
     case (VulnCheck not yet collected), so the exploitation checks passed only through the "later,
@@ -497,6 +498,7 @@ items:
   primary: true
   title: Revision drift - run zero against the 1 Dec dry run
   date: 2026-12-02
+  done: "1 Dec 2026 (a day early): no dates rewritten between run zero and the 1 Dec dry run (KEV dates, CVE publication dates and past EPSS scores unchanged; nothing removed); no which-date-counts question needed"
   details: >
     Author, 23 Nov 2026. Research task revisions (client_payload old_run_id = run zero,
     45278009792; run_id = the 1 Dec dry run): how many shared records changed between the two
@@ -2461,6 +2463,7 @@ items:
   title: Colour the VulnCheck slice of the core ring if the dry run brought its data
   date: 2026-12-02
   minutes: 10
+  done: "1 Dec 2026 (a day early): VulnCheck collected in the dry run; slice coloured"
   details: >
     VulnCheck gave permission on 11 Nov 2026 and its collector runs for the first time in the
     1 Dec dry run. If that run's VulnCheck pull succeeded (run log and the bundle's private part),
