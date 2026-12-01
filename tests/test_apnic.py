@@ -94,3 +94,18 @@ def test_rpki_takes_the_112_day_value_on_the_quarter_end(monkeypatch):
     r = df.iloc[0]
     assert (r.rpki_irov_filtering_pct, r.window_end, r.window_days, r.window_start) == (22.0, "2026-09-30", 112, "2026-06-11")
     assert apnic.rpki(None, ["ZZ"]).iloc[0].window_end == "2026-10-01"
+
+
+def test_empty_shell_is_read_again(monkeypatch):
+    """1 Dec 2026: an empty page shell is retried; the full page is then parsed."""
+    from snapshot.collect import apnic
+
+    class R:
+        def __init__(self, text):
+            self.text, self.encoding = text, "utf-8"
+
+    full = 'x 90 day average (02/09/2026 - 30/11/2026) y'
+    answers = iter([R("<title>DNSSEC World Map</title>"), R(full)])
+    monkeypatch.setattr(apnic, "get", lambda *a, **k: next(answers))
+    monkeypatch.setattr(apnic.time, "sleep", lambda s: None)
+    assert apnic._page("/dnssec", {"w": 90}) == full

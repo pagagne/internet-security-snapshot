@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+import time
 
 import pandas as pd
 
@@ -90,10 +91,25 @@ RPKI_WINDOW = "112"   # APNIC's RPKI series offers 7, 14, 28 and 112 days; 112 i
 RPKI_JSON = BASE + "/cgi-bin/rpki-json-table.pl"
 
 
-def _page(path: str, params: dict | None = None) -> str:
-    r = get(BASE + path, params=params, headers={"Accept": "text/html"}, pause=2.0)
-    r.encoding = r.encoding or "iso-8859-1"
-    return r.text
+EMPTY_TRIES = 4      # 1 Dec 2026: about one answer in three was an empty page shell (no table, no window text)
+EMPTY_WAIT = 15.0    # seconds, times the attempt number; at most 4 reads of one page
+
+
+def _page(path: str, params: dict | None = None, wait: float = EMPTY_WAIT) -> str:
+    """One world-map page. An empty shell (the page without its table, seen intermittently on
+    1 Dec 2026) is read again, at most EMPTY_TRIES times in all, waiting longer each time; a block
+    or challenge is never retried (parse stops on it)."""
+    text = ""
+    for attempt in range(1, EMPTY_TRIES + 1):
+        r = get(BASE + path, params=params, headers={"Accept": "text/html"}, pause=2.0)
+        r.encoding = r.encoding or "iso-8859-1"
+        text = r.text
+        low = text[:5000].lower()
+        if WINDOW.search(text) or any(c in low for c in CHALLENGE):
+            return text
+        if attempt < EMPTY_TRIES:
+            time.sleep(wait * attempt)
+    return text
 
 
 def dnssec(end: dt.date | None) -> pd.DataFrame:
