@@ -72,11 +72,6 @@ Slot c still needs the internet-facing hand check, slot d the AI-credit check.
 
 - Eligible CVEs without product names (fall to slot c by default): 109 of 8,070
 
-## 5b. X5 (exploratory): flaws in AI software
-
-- Eligible CVEs affecting AI software: 76 of 8,070 (0.9%)
-- Quarter CVEs in KEV affecting AI software: 0 of 54
-
 ## 6. AI-credit review load
 
 - Candidates: 512 (1.5% of CVEs); distinct credit texts to review: 192
