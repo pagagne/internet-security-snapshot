@@ -1,0 +1,37 @@
+[pull] kev -> data/raw/2026Q4/dry-run
+::notice title=pull kev::ok in 7s
+[pull] cve -> data/raw/2026Q4/dry-run
+::notice title=pull cve::ok in 170s
+[pull] nvd -> data/raw/2026Q4/dry-run
+::notice title=pull nvd::ok in 107s
+[pull] epss -> data/raw/2026Q4/dry-run
+::notice title=pull epss::ok in 103s
+[pull] sec -> data/raw/2026Q4/dry-run
+[pull] sec search diagnostics: {"\"Item 1.05\" [8-K]": {"total_hits": 5, "hits_read": 5, "forms": {"8-K": 5}, "with_item_1_05": 1}, "\"Item 1.05\" [8-K/A]": {"total_hits": 0, "hits_read": 0, "forms": {}, "with_item_1_05": 0}, "\"Material Cybersecurity Incidents\" [8-K]": {"total_hits": 4, "hits_read": 4, "forms": {"8-K": 4}, "with_item_1_05": 1}, "\"Material Cybersecurity Incidents\" [8-K/A]": {"total_hits": 0, "hits_read": 0, "forms": {}, "with_item_1_05": 0}}
+::notice title=pull sec::ok in 3s
+[pull] radar -> data/raw/2026Q4/dry-run
+::notice title=pull radar::ok in 14s
+[pull] ransomware -> data/raw/2026Q4/dry-run
+::notice title=pull ransomware::ok in 1803s
+[pull] vulncheck -> data/raw/2026Q4/dry-run
+::notice title=pull vulncheck::ok in 7s
+Traceback (most recent call last):
+  File "/home/runner/work/internet-security-snapshot/internet-security-snapshot/src/snapshot/pull.py", line 288, in main
+    PULLERS[name](out, manifest, Path(tmp))
+  File "/home/runner/work/internet-security-snapshot/internet-security-snapshot/src/snapshot/pull.py", line 194, in pull_apnic
+    for measure, table in apnic.fetch(end).items():
+                          ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/internet-security-snapshot/internet-security-snapshot/src/snapshot/collect/apnic.py", line 150, in fetch
+    d = dnssec(end)
+        ^^^^^^^^^^^
+  File "/home/runner/work/internet-security-snapshot/internet-security-snapshot/src/snapshot/collect/apnic.py", line 102, in dnssec
+    return parse("dnssec", _page(PAGES["dnssec"], {"w": DNSSEC_DAYS}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/internet-security-snapshot/internet-security-snapshot/src/snapshot/collect/apnic.py", line 52, in parse
+    raise ValueError(f"APNIC {measure}: window dates not found on the page")
+ValueError: APNIC dnssec: window dates not found on the page
+[pull] apnic -> data/raw/2026Q4/dry-run
+::error title=pull apnic::gap after 3s: ValueError: APNIC dnssec: window dates not found on the page
+[pull] shadowserver: switched off in config/sources.yaml; skipped
+::notice title=pull shadowserver::switched off in config/sources.yaml; not collected
+[pull] manifest: data/raw/2026Q4/dry-run/manifest.json (1 gap(s))

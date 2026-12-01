@@ -1,0 +1,125 @@
+{
+  "quarter": "2026Q4",
+  "run": "dry-run",
+  "gaps": [
+    "apnic"
+  ],
+  "pushback": 0,
+  "cve_published": 34360,
+  "cvss_rate": 0.92534924330617,
+  "cwe_rate": 0.9112922002328289,
+  "count_check": {
+    "rows": [
+      {
+        "year": 2023,
+        "ours": 7806,
+        "nvd": 7779,
+        "diff": 0.003
+      },
+      {
+        "year": 2024,
+        "ours": 11053,
+        "nvd": 11051,
+        "diff": 0.0
+      },
+      {
+        "year": 2025,
+        "ours": 12786,
+        "nvd": 12784,
+        "diff": 0.0
+      },
+      {
+        "year": 2026,
+        "ours": 34360,
+        "nvd": 34361,
+        "diff": -0.0
+      }
+    ],
+    "flags": [],
+    "checked": true
+  },
+  "pools": {
+    "2026-10": {
+      "a_edge": 54,
+      "b_web_collab": 73,
+      "c_other": 3748,
+      "d": 62
+    },
+    "2026-11": {
+      "a_edge": 83,
+      "b_web_collab": 88,
+      "c_other": 4014,
+      "d": 112
+    },
+    "2026-12": {
+      "a_edge": 0,
+      "b_web_collab": 0,
+      "c_other": 10,
+      "d": 0
+    }
+  },
+  "counts": {
+    "cve/cve_records.parquet": 435430,
+    "nvd/nvd_cves.parquet": 34853,
+    "kev/kev_entries.parquet": 1808,
+    "epss/epss_scores.parquet": 7645947,
+    "sec/sec_8k_item105.parquet": 1,
+    "ransomware/ransomware_counts.parquet": 363,
+    "vulncheck/vulncheck_kev.parquet": 6193,
+    "radar/series_ok": 5
+  },
+  "fields": {
+    "cve/cve_records.parquet": {
+      "cve_id": "ok",
+      "state": "ok",
+      "date_published": "ok",
+      "cvss_base": "ok",
+      "cwe_ids": "ok",
+      "affected": "ok",
+      "credit_values": "ok",
+      "has_cisa_adp": "ok",
+      "ssvc_exploitation": "ok"
+    },
+    "nvd/nvd_cves.parquet": {
+      "cve_id": "ok",
+      "nvd_published": "ok",
+      "nvd_status": "ok",
+      "nvd_cvss31": "ok",
+      "nvd_cwe_ids": "ok",
+      "nvd_products": "ok"
+    },
+    "kev/kev_entries.parquet": {
+      "cve_id": "ok",
+      "date_added": "ok",
+      "vendor": "ok",
+      "product": "ok"
+    },
+    "epss/epss_scores.parquet": {
+      "cve": "ok",
+      "date": "ok",
+      "epss": "ok",
+      "percentile": "ok"
+    },
+    "sec/sec_8k_item105.parquet": {
+      "accession": "ok",
+      "form": "ok",
+      "file_date": "ok",
+      "items": "ok"
+    },
+    "ransomware/ransomware_counts.parquet": {
+      "month": "ok",
+      "dimension": "ok",
+      "value": "ok",
+      "count": "ok"
+    }
+  },
+  "window_fraction": 0.663,
+  "drift_flags": [
+    "**apnic: gap this run, ok in the previous run**"
+  ],
+  "history_quarters": [
+    "2026Q3"
+  ],
+  "history_flags": [],
+  "hold_release": false
+}

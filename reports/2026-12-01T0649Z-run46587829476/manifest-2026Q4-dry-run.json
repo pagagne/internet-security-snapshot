@@ -1,0 +1,199 @@
+{
+  "quarter": "2026Q4",
+  "run": "dry-run",
+  "started_at": "2026-12-01T06:07:05Z",
+  "finished_at": "2026-12-01T06:45:33Z",
+  "environment": {
+    "python": "3.12.15",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "requirements_lock_sha256": "0e71de9205abf1674abb255055869c65537ca2fd4c5b700b360e414006f56dd0",
+    "packages": {
+      "duckdb": "2.0.0",
+      "pandas": "3.1.0",
+      "numpy": "2.5.4",
+      "pyarrow": "26.0.0",
+      "scipy": "1.18.1",
+      "lifelines": "0.30.0",
+      "statsmodels": "0.15.0",
+      "ruptures": "1.1.10"
+    },
+    "git_commit": "3bf731044522752129f3b4e7c56849da5454b081",
+    "runner_image": "ubuntu24 20261122.23.1"
+  },
+  "files": [
+    {
+      "source": "cisa_kev",
+      "file_path": "kev/known_exploited_vulnerabilities.json",
+      "sha256": "05be4bfcfd70004c57756f02231e308e4273cd0c0ae513695c91bf45de483b3d",
+      "bytes": 1903958,
+      "source_version": "cisagov/kev-data@2e72167134c741e68926dacbbb632ab543b28f13",
+      "retrieved_at": "2026-12-01T06:07:07Z",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "source": "cisa_kev",
+      "file_path": "kev/kev_entries.parquet",
+      "sha256": "0229258a5e12c7ddd1548cf4b31bb8027759ce0dfa2e2ab712d0dabeade5df08",
+      "bytes": 55767,
+      "source_version": "cisagov/kev-data@2e72167134c741e68926dacbbb632ab543b28f13",
+      "retrieved_at": "2026-12-01T06:07:12Z",
+      "status": "ok",
+      "note": "1808 entries"
+    },
+    {
+      "source": "cve_org",
+      "file_path": "cve/cve_records.parquet",
+      "sha256": "f0f0df3f87b2aed0caddee2f02cc0b02d8de22dd8f16f180ab741feabd6dc0a1",
+      "bytes": 40534054,
+      "source_version": "CVEProject/cvelistV5@758a0e813da51e6a60d39a802b45c47b05aa9f37",
+      "retrieved_at": "2026-12-01T06:10:01Z",
+      "status": "ok",
+      "note": "435430 records; raw JSON pinned by commit, not copied"
+    },
+    {
+      "source": "nvd",
+      "file_path": "nvd/nvd_cves.parquet",
+      "sha256": "f778c2caf3c9c15a2907494284c0ef5426686f398b5fe777453bd0002f12f460",
+      "bytes": 1067636,
+      "source_version": "fkie-cad/nvd-json-data-feeds@403bf4385a32b07c0be921189e9bb418f3606709",
+      "retrieved_at": "2026-12-01T06:11:49Z",
+      "status": "ok",
+      "note": "34853 CVEs published 2026-10-01..2026-11-30; key=yes"
+    },
+    {
+      "source": "epss",
+      "file_path": "epss/epss_scores.parquet",
+      "sha256": "5ff83d39a76ccf6b0fb3f7555f3eb4e50127bf1ddf28c9add2042376b3371d97",
+      "bytes": 53725494,
+      "source_version": "FIRST EPSS model v2026.06.15",
+      "retrieved_at": "2026-12-01T06:13:31Z",
+      "status": "ok",
+      "note": "61 days 2026-10-01..2026-11-30, step 1d; CVE IDs from 2025 on; 0 day(s) missing"
+    },
+    {
+      "source": "sec_edgar",
+      "file_path": "sec/sec_8k_item105.parquet",
+      "sha256": "9802961552d376cf1a05bf6731a8e3e74d8e99ea2f74e733597422377b252807",
+      "bytes": 3385,
+      "source_version": "EDGAR full-text search, retrieved 2026-12-01T06:13:34Z",
+      "retrieved_at": "2026-12-01T06:13:34Z",
+      "status": "ok",
+      "note": "1 filings"
+    },
+    {
+      "source": "sec_edgar",
+      "file_path": "sec/sec_summary.json",
+      "sha256": "fa71837f2a9e4253c604b038e372125d27699b33b8014ade55efa5878d236ee7",
+      "bytes": 806,
+      "source_version": "company_tickers.json, retrieved 2026-12-01T06:13:34Z",
+      "retrieved_at": "2026-12-01T06:13:34Z",
+      "status": "ok",
+      "note": "7965 registrants"
+    },
+    {
+      "source": "cloudflare_radar",
+      "file_path": "radar/attacks_layer7_timeseries.json",
+      "sha256": "9addfef594cc0219f681301ec86999b54736a1a098a4cb8159e37c816d6a857d",
+      "bytes": 887,
+      "source_version": "Radar API, retrieved 2026-12-01T06:13:49Z",
+      "retrieved_at": "2026-12-01T06:13:49Z",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "source": "cloudflare_radar",
+      "file_path": "radar/attacks_layer3_timeseries.json",
+      "sha256": "864dd08f580ec827f9861c0b347e331321f3b2ea295abe12940a1cfe20d64fd9",
+      "bytes": 884,
+      "source_version": "Radar API, retrieved 2026-12-01T06:13:49Z",
+      "retrieved_at": "2026-12-01T06:13:49Z",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "source": "cloudflare_radar",
+      "file_path": "radar/attacks_layer7_by_vertical.json",
+      "sha256": "1301c7811e38651caf13a4acc3cf83829f6a9549ab332145d4142ce9ef4e39c5",
+      "bytes": 802,
+      "source_version": "Radar API, retrieved 2026-12-01T06:13:49Z",
+      "retrieved_at": "2026-12-01T06:13:49Z",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "source": "cloudflare_radar",
+      "file_path": "radar/http_bot_class_timeseries.json",
+      "sha256": "07b39c58aabf851eb0e6179c1c889ba7c177f0273b153142f31f49fbd088a796",
+      "bytes": 1132,
+      "source_version": "Radar API, retrieved 2026-12-01T06:13:49Z",
+      "retrieved_at": "2026-12-01T06:13:49Z",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "source": "cloudflare_radar",
+      "file_path": "radar/ai_bots_by_user_agent_timeseries.json",
+      "sha256": "25d9e38ef0d33c716248b3871dedefb0cecb2d9901b638e22653b29387a86fe1",
+      "bytes": 2609,
+      "source_version": "Radar API, retrieved 2026-12-01T06:13:49Z",
+      "retrieved_at": "2026-12-01T06:13:49Z",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "source": "ransomware_live",
+      "file_path": "ransomware/ransomware_counts.parquet",
+      "sha256": "ac097d6efc5a4e891ec85c90b1eeac0c2906b9b6d53e026ad139f6339e5494d8",
+      "bytes": 5521,
+      "source_version": "ransomware.live API, retrieved 2026-12-01T06:43:52Z",
+      "retrieved_at": "2026-12-01T06:43:52Z",
+      "status": "ok",
+      "note": "aggregate counts only, no victim names; 363 rows"
+    },
+    {
+      "source": "vulncheck_kev",
+      "file_path": "vulncheck/vulncheck_kev.parquet",
+      "sha256": "60c5f4c94d509c967357c1ebbfe9bf8d529bd16abd3b43d89d7230185820f05b",
+      "bytes": 128581,
+      "source_version": "VulnCheck backup vulncheck-kev-1796106714952702617.zip (sha256 19562939ac175b576e91d7d4b5d6303aef3443079e317ffead30494fa56c16b3), retrieved 2026-12-01T06:43:59Z",
+      "retrieved_at": "2026-12-01T06:43:59Z",
+      "status": "ok",
+      "note": "kept privately; derived statistics only are published, credited VulnCheck KEV",
+      "kept_privately": true
+    },
+    {
+      "source": "apnic",
+      "file_path": null,
+      "sha256": null,
+      "bytes": 0,
+      "source_version": null,
+      "retrieved_at": "2026-12-01T06:44:02Z",
+      "status": "gap",
+      "note": "ValueError: APNIC dnssec: window dates not found on the page"
+    }
+  ],
+  "source_switches": {
+    "ransomware_live": {
+      "permission": "granted",
+      "collect": true,
+      "publish": true
+    },
+    "vulncheck": {
+      "permission": "granted",
+      "collect": true,
+      "publish": true
+    },
+    "apnic_labs": {
+      "permission": "granted",
+      "collect": true,
+      "publish": true
+    },
+    "shadowserver": {
+      "permission": "granted",
+      "collect": false,
+      "publish": false
+    }
+  },
+  "server_pushback": {}
+}
