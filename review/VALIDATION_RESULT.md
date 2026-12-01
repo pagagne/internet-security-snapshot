@@ -1,4 +1,4 @@
-# Validation result, 17 Nov 2026 (updated 17 Nov 2026)
+# Validation result, 17 Nov 2026 (updated 1 Dec 2026)
 
 Pre-registration Section 11: the study's pipeline is run on five documented reference cases. Pass: for at least
 4 of 5 cases, the fix date (T_patch) and the CISA listing date (T_kev) match exactly, and the first-exploitation
@@ -31,3 +31,19 @@ Two caveats, stated so the pass is not over-read:
    release of the first fixed version, not the advisory; upgrade advice without a stated fix is "no fix yet").
    The validation answers are not redone under the new rules: they were given before the author saw the
    reference, and redoing them after would not be blind.
+
+## Re-run with VulnCheck KEV dates, 1 Dec 2026
+
+**Result: PASS, 4 of 5 cases** (research task `validation_rerun`, issue #103; row by row:
+`review/validation-result-2026-12-01.csv`). Same inputs as above (the author's blind fix dates are
+not changed), except that T_exploit is now the earliest of CISA KEV and VulnCheck KEV, the registered
+definition (Shadowserver still awaited). VulnCheck KEV was first collected in the 1 Dec dry run.
+Data: VulnCheck KEV (attribution: VulnCheck) and CISA KEV.
+
+- VulnCheck listed five of the six flaws earlier than CISA: Langflow by 23 days, both PaperCut flaws
+  by 4 days and both Zammad flaws by 2 days. PAN-OS: the same day.
+- The exploitation checks now pass on the dates themselves, not only through the free-source
+  coverage clause: PaperCut moves to **within 1 day** of the documented date (was 5 days later);
+  Langflow to 2 days later (was 25); Zammad to 9 days later (was 11); PAN-OS unchanged (17 days
+  later, Volexity's incident response).
+- Zammad still fails, on the fix date only, as on 17 Nov.
