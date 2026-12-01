@@ -91,14 +91,17 @@ RPKI_WINDOW = "112"   # APNIC's RPKI series offers 7, 14, 28 and 112 days; 112 i
 RPKI_JSON = BASE + "/cgi-bin/rpki-json-table.pl"
 
 
-EMPTY_TRIES = 4      # 1 Dec 2026: about one answer in three was an empty page shell (no table, no window text)
-EMPTY_WAIT = 15.0    # seconds, times the attempt number; at most 4 reads of one page
+# 1 Dec 2026: about one answer in three was an empty page shell (no table, no window text), and
+# once the shell lasted a minute and a half. Author (1 Dec): six reads in all, with longer waits
+# before the 5th and 6th. Seconds to wait after reads 1 to 5:
+EMPTY_WAITS = (15, 30, 45, 120, 300)
+EMPTY_TRIES = len(EMPTY_WAITS) + 1
 
 
-def _page(path: str, params: dict | None = None, wait: float = EMPTY_WAIT) -> str:
+def _page(path: str, params: dict | None = None) -> str:
     """One world-map page. An empty shell (the page without its table, seen intermittently on
-    1 Dec 2026) is read again, at most EMPTY_TRIES times in all, waiting longer each time; a block
-    or challenge is never retried (parse stops on it)."""
+    1 Dec 2026) is read again, waiting longer each time (EMPTY_WAITS); a block
+    or challenge is never retried (parse stops on it). At most EMPTY_TRIES reads, about 8.5 minutes."""
     text = ""
     for attempt in range(1, EMPTY_TRIES + 1):
         r = get(BASE + path, params=params, headers={"Accept": "text/html"}, pause=2.0)
@@ -108,7 +111,7 @@ def _page(path: str, params: dict | None = None, wait: float = EMPTY_WAIT) -> st
         if WINDOW.search(text) or any(c in low for c in CHALLENGE):
             return text
         if attempt < EMPTY_TRIES:
-            time.sleep(wait * attempt)
+            time.sleep(EMPTY_WAITS[attempt - 1])
     return text
 
 

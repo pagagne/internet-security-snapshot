@@ -109,3 +109,18 @@ def test_empty_shell_is_read_again(monkeypatch):
     monkeypatch.setattr(apnic, "get", lambda *a, **k: next(answers))
     monkeypatch.setattr(apnic.time, "sleep", lambda s: None)
     assert apnic._page("/dnssec", {"w": 90}) == full
+
+
+def test_six_reads_with_longer_last_waits(monkeypatch):
+    """Author, 1 Dec 2026: six reads in all; the waits before the 5th and 6th are the longest."""
+    from snapshot.collect import apnic
+
+    class R:
+        text, encoding = "<title>DNSSEC World Map</title>", "utf-8"
+
+    calls, waits = [], []
+    monkeypatch.setattr(apnic, "get", lambda *a, **k: calls.append(1) or R())
+    monkeypatch.setattr(apnic.time, "sleep", waits.append)
+    apnic._page("/dnssec")
+    assert len(calls) == 6 and len(waits) == 5
+    assert waits[3] > waits[2] and waits[4] > waits[3]
