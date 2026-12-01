@@ -1803,8 +1803,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Read the dry-run quality report\; prepare the ha
- nd-check lists
+SUMMARY:✅ DONE [Claude] Snapshot: Read the dry-run quality report\; prepa
+ re the hand-check lists
 DESCRIPTION:Responsible: Claude\n\nFirst check that the Schedule workflow r
  eally started the quarterly pull (first end-to-end test\, https://github.c
  om/pagagne/snapshot-manual/blob/main/exploratory/docs/WORKFLOW_REVIEW_2026

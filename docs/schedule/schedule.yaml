@@ -994,6 +994,7 @@ items:
   owner: claude
   title: Read the dry-run quality report; prepare the hand-check lists
   date: 2026-12-01
+  done: "1 Dec 2026: the pull started 06:05 UTC (APNIC missing); 107 items loaded in the Hand Check app as batch dryrun-2026Q4"
   details: >
     First check that the Schedule workflow really started the quarterly pull (first end-to-end
     test, exploratory/docs/WORKFLOW_REVIEW_2026-10-27.md item 4); if not, start it by hand. Then load the
