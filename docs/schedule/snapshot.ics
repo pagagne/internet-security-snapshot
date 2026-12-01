@@ -1290,7 +1290,7 @@ UID:baseline-hand-check-1@2026-11-23@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261123T150000Z
 DTEND:20261123T161500Z
-SUMMARY:[Paul] Snapshot: Baseline-year hand check\, part 1 of 5
+SUMMARY:✅ DONE [Paul] Snapshot: Baseline-year hand check\, part 1 of 5
 DESCRIPTION:Responsible: Paul (author)\n\nIn the Hand Check app\, list "Bas
  eline year". AI-credit spot checks and edge cases\, then the cohort fix da
  tes and internet-facing checks\, month by month. https://github.com/pagagn
@@ -1362,7 +1362,7 @@ UID:baseline-hand-check-2@2026-11-24@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261124T180000Z
 DTEND:20261124T191500Z
-SUMMARY:[Paul] Snapshot: Baseline-year hand check\, part 2 of 5
+SUMMARY:✅ DONE [Paul] Snapshot: Baseline-year hand check\, part 2 of 5
 DESCRIPTION:Responsible: Paul (author)\n\nFinish the cohort and credit item
  s\, then start the race-list fix dates (the first 60 or so\, oldest first)
  . The app keeps your place.\n\nSource: https://github.com/pagagne/internet
@@ -2286,8 +2286,8 @@ UID:baseline-hand-check-3@2026-12-09@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261209T150000Z
 DTEND:20261209T161500Z
-SUMMARY:[Paul] Snapshot: Baseline-year hand check\, part 3 of 5 (race-list 
- fix dates)
+SUMMARY:✅ DONE [Paul] Snapshot: Baseline-year hand check\, part 3 of 5 (r
+ ace-list fix dates)
 DESCRIPTION:Responsible: Paul (author)\n\nAdded 19 Nov 2026 (author's decis
  ion: every flagged race date\, finished in December). List "Baseline year"
   in the Hand Check app\, race-list items\, continuing where you stopped.\n
@@ -2543,8 +2543,8 @@ UID:baseline-hand-check-4@2026-12-14@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261214T150000Z
 DTEND:20261214T161500Z
-SUMMARY:[Paul] Snapshot: Baseline-year hand check\, part 4 of 5 (race-list 
- fix dates)
+SUMMARY:✅ DONE [Paul] Snapshot: Baseline-year hand check\, part 4 of 5 (r
+ ace-list fix dates)
 DESCRIPTION:Responsible: Paul (author)\n\nContinue the race-list fix dates 
  in the "Baseline year" list.\n\nSource: https://github.com/pagagne/interne
  t-security-snapshot/blob/main/docs/schedule/schedule.yaml
@@ -2697,8 +2697,8 @@ UID:baseline-hand-check-5@2026-12-18@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261218T150000Z
 DTEND:20261218T161500Z
-SUMMARY:[Paul] Snapshot: Baseline-year hand check\, part 5 of 5 (race-list 
- fix dates)
+SUMMARY:✅ DONE [Paul] Snapshot: Baseline-year hand check\, part 5 of 5 (r
+ ace-list fix dates)
 DESCRIPTION:Responsible: Paul (author)\n\nFinish the race-list fix dates\; 
  then tell Claude\, who reads the answers from the app and records them\, s
  o the baseline is complete before the 21 Dec session.\n\nSource: https://g

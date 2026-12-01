@@ -463,6 +463,7 @@ items:
   date: 2026-11-23
   time: "10:00"
   minutes: 75
+  done: "1 Dec 2026, about 00:00 ET: whole baseline list finished early (247 answers, about 8.9 hours in the app; 52 far race items skipped by the 29 Nov rule); recorded in review/decisions.csv with 128 rule-accepted credits"
   details: >
     In the Hand Check app, list "Baseline year". AI-credit spot checks and edge cases, then the
     cohort fix dates and internet-facing checks, month by month. docs/HAND_CHECK.md. Five parts
@@ -657,6 +658,7 @@ items:
   date: 2026-11-24
   time: "13:00"   # moved from 10:00 (author, 17 Nov 2026): the handover test is at 10:00
   minutes: 75
+  done: "1 Dec 2026, about 00:00 ET: whole baseline list finished early (247 answers, about 8.9 hours in the app; 52 far race items skipped by the 29 Nov rule); recorded in review/decisions.csv with 128 rule-accepted credits"
   details: >
     Finish the cohort and credit items, then start the race-list fix dates (the first 60 or so,
     oldest first). The app keeps your place.
@@ -667,6 +669,7 @@ items:
   date: 2026-12-09
   time: "10:00"
   minutes: 75
+  done: "1 Dec 2026, about 00:00 ET: whole baseline list finished early (247 answers, about 8.9 hours in the app; 52 far race items skipped by the 29 Nov rule); recorded in review/decisions.csv with 128 rule-accepted credits"
   details: >
     Added 19 Nov 2026 (author's decision: every flagged race date, finished in December). List
     "Baseline year" in the Hand Check app, race-list items, continuing where you stopped.
@@ -677,6 +680,7 @@ items:
   date: 2026-12-14
   time: "10:00"
   minutes: 75
+  done: "1 Dec 2026, about 00:00 ET: whole baseline list finished early (247 answers, about 8.9 hours in the app; 52 far race items skipped by the 29 Nov rule); recorded in review/decisions.csv with 128 rule-accepted credits"
   details: Continue the race-list fix dates in the "Baseline year" list.
 
 - id: baseline-hand-check-5
@@ -685,6 +689,7 @@ items:
   date: 2026-12-18
   time: "10:00"
   minutes: 75
+  done: "1 Dec 2026, about 00:00 ET: whole baseline list finished early (247 answers, about 8.9 hours in the app; 52 far race items skipped by the 29 Nov rule); recorded in review/decisions.csv with 128 rule-accepted credits"
   details: >
     Finish the race-list fix dates; then tell Claude, who reads the answers from the app and
     records them, so the baseline is complete before the 21 Dec session.
