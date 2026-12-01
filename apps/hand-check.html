@@ -582,7 +582,7 @@ th { color: var(--muted); font-weight: 700; }
   state.extra = {};
   fetch("item29-links.json").then((r) => (r.ok ? r.json() : {})).then((m) => {
     state.extra = m || {};
-    state.items = state.items.map((i) => ({ ...i, ...(state.extra[i.id] || {}) })); render();
+    if (state.batchId === "baseline-2025Q4-2026Q3") { state.items = state.items.map((i) => ({ ...i, ...(state.extra[i.id] || {}) })); render(); }
   }).catch(() => {});
 
   function subscribeBatch(id) {
@@ -590,9 +590,18 @@ th { color: var(--muted); font-weight: 700; }
     state.batchId = id; state.items = []; state.answers = {}; state.current = null; state.back = [];
     try { localStorage.setItem("hc-batch", id); } catch {}
     const err = () => setStatus("Lost the connection to your saved answers. Reload the page to reconnect.");
-    state.unsub.push(state.db.collection(`batches/${id}/items`).orderBy("order").onSnapshot((s) => {
-      state.items = s.docs.map((d) => ({ id: d.id, ...d.data(), ...(state.extra[d.id] || {}) })).filter((i) => !i.skip); state.loaded = true; render();
-    }, err));
+    const extra = (iid) => (id === "baseline-2025Q4-2026Q3" ? state.extra[iid] || {} : {});   // the 29 Nov links belong to the baseline batch only
+    // A batch's items may be served beside this page as items-<batch>.json (1 Dec 2026); otherwise they come from the database.
+    fetch(`items-${id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((list) => {
+      if (state.batchId !== id) return;
+      if (Array.isArray(list)) {
+        state.items = list.slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).filter((i) => !i.skip); state.loaded = true; render();
+        return;
+      }
+      state.unsub.push(state.db.collection(`batches/${id}/items`).orderBy("order").onSnapshot((s) => {
+        state.items = s.docs.map((d) => ({ id: d.id, ...d.data(), ...extra(d.id) })).filter((i) => !i.skip); state.loaded = true; render();
+      }, err));
+    });
     state.unsub.push(state.db.collection(`batches/${id}/answers`).onSnapshot((s) => {
       const next = {}; s.docs.forEach((d) => (next[d.id] = d.data())); state.answers = next; renderProgress();
       if (state.view === "report") render();
