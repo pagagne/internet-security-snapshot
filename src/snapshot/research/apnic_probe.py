@@ -31,7 +31,10 @@ UA = "internet-security-snapshot research (APNIC Labs X20 probe, leave granted t
 BASE = "https://stats.labs.apnic.net"
 INDEX: list[str] = []   # 19 Nov 2026: pages already probed
 # 19 Nov 2026 (author: whole quarter, 90 days): do the world maps accept a date and a window?
-VARIANTS: list[str] = []  # tested 19 Nov 2026
+# 1 Dec 2026 (author's go-ahead): the dry run's DNSSEC read failed ("window dates not found").
+# Does the page still carry its window text, and which end dates does it answer for?
+VARIANTS: list[str] = ["/dnssec?w=90", "/dnssec?d=30/10/2026&w=90", "/dnssec?d=30/11/2026&w=90",
+                       "/dnssec?d=29/10/2026&w=90", "/dnssec?d=28/10/2026&w=90", "/dnssec?d=30/08/2026&w=90"]
 _OLD_VARIANTS = ["/dnssec?d=20260930&w=90", "/dnssec?d=09/30/2026&w=90", "/dnssec?d=2026/09/30&w=90", "/dnssec?d=30/08/2026&w=90",
             "/dnssec?d=2026-09-30"]
 COUNTRIES: list[str] = []
@@ -161,14 +164,22 @@ def main(argv=None):
             first = re.search(r'\["<a href=\\"/(?:dnssec|rpki)/([A-Z]{2})\\">.*?\{v: ([\d.]+)', pg["body"])
             lines.append(f"- {v}: HTTP {pg['status']}; window: {m.group(0) if m else 'not found'}; "
                          f"first row: {first.groups() if first else 'none'}")
+            name = re.sub(r"[^A-Za-z0-9]+", "_", v).strip("_")
+            (out / f"variant_{name}.html").write_text(pg["body"])
+            if not m:
+                i = txt.lower().find("day")
+                lines.append(f"  - text near the top: {txt[:400]!r}")
+                for k in re.finditer(r"(average|span|window|\d\d/\d\d/\d{4})", txt[:20000], re.I):
+                    lines.append(f"  - near '{k.group(0)}': {txt[max(0, k.start()-120):k.end()+120]!r}")
+                    break
     except Stopped as e:
         lines.append(f"Stopped: {e}")
     lines.append("")
-    if True:   # 19 Nov 2026: the quarter-aligned collector, once, for 2026Q3
+    if True:   # the collector once, for the dry run's end date (30 Nov 2026)
         import datetime as _dt
         from snapshot.collect import apnic
         try:
-            for m, t in apnic.fetch(_dt.date(2026, 9, 30)).items():
+            for m, t in apnic.fetch(_dt.date(2026, 11, 30)).items():
                 t.to_csv(out / f"collector_{m}.csv", index=False)
                 lines.append(f"Collector check, {m}: {len(t)} countries, window {t.iloc[0]['window_start']}..{t.iloc[0]['window_end']}"
                              f" ({t.iloc[0]['window_days']} days); ends {sorted(t['window_end'].unique())}; series missing {t.attrs.get('missing', [])}")
