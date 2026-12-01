@@ -25,7 +25,7 @@ pieces:
   - {name: "Ransomware postings",              tier: core,      collected: true,  measures: [I7, X21]}
   - {name: "SEC breach filings",               tier: core,      collected: true,  measures: [I7]}
   - {name: "AI credits in flaws",              tier: core,      collected: true,  measures: [I8, X1, X13, X18]}
-  - {name: "Second exploited list (VulnCheck)", tier: core,     collected: false, measures: [I2, I3, I6]}   # permission 11 Nov 2026; collected: true once the 1 Dec dry run brings its data (schedule item vulncheck-ring)
+  - {name: "Second exploited list (VulnCheck)", tier: core,     collected: true,  measures: [I2, I3, I6]}   # permission 11 Nov 2026; first collected in the 1 Dec 2026 dry run (run 46587829476, 6,193 entries)
   - {name: "Exposure scans (Shadowserver)",    tier: core,      collected: false, measures: [I1]}
   - {name: "Honeypot CVE hits (Shadowserver)", tier: core,      collected: false, measures: [I4, I6]}
   - {name: "Public exploit code",              tier: companion, collected: false, measures: [X7]}
@@ -53,4 +53,4 @@ sources:
   - {name: Palo Alto fix dates, url: "https://security.paloaltonetworks.com/json/CVE-2024-3400"}
   - {name: ransomware.live,   url: "https://www.ransomware.live/", ping: false}   # access only through api-pro (condition 1): checked at each pull, not daily (author, 11 Nov 2026)
   - {name: VulnCheck,         url: "https://vulncheck.com/kev", ping: false}   # API needs the token: checked at each pull (permission 11 Nov 2026)
-  - {name: Shadowserver,      pending: true}
+  - {name: Shadowserver,      pending: true}   # permission 29 Nov 2026; stays pending until its collector runs
