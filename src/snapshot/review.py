@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -192,6 +193,13 @@ def race_rows(cve: pd.DataFrame, kev: pd.DataFrame, quarter: str, pause: float =
     return rows
 
 
+EMAIL = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
+
+
+def mask_emails(text: str) -> str:
+    return EMAIL.sub(lambda m: m.group(0) if m.group(0).lower().endswith(("noreply.github.com", "@example.org", "@example.com")) else "[email removed]", text)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cve", required=True, type=Path)
@@ -226,6 +234,10 @@ def main(argv=None) -> int:
     a.out.parent.mkdir(parents=True, exist_ok=True)
     fields = ["month", "slot", "draw_rank", "cve_id", "product", "cvss", "published", "task", "question",
               "credit", "terms", "examples", "auto_rule", "spot_check", "retest", "links", "answer", "patch_date", "patch_source", "notes"]
+    # Contact details stay out of every copy (1 Dec 2026, privacy issue #109): credit texts copied
+    # from CVE records can carry reporters' email addresses; the list (published in the run report
+    # and the public data download) never does.
+    rows = [{k: mask_emails(v) if isinstance(v, str) else v for k, v in r.items()} for r in rows]
     with open(a.out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
     print(pd.DataFrame(stats).to_string(index=False))
