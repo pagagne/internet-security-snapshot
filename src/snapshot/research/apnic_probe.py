@@ -33,7 +33,7 @@ INDEX: list[str] = []   # 19 Nov 2026: pages already probed
 # 19 Nov 2026 (author: whole quarter, 90 days): do the world maps accept a date and a window?
 # 1 Dec 2026 (author's go-ahead): the dry run's DNSSEC read failed ("window dates not found").
 # Does the page still carry its window text, and which end dates does it answer for?
-VARIANTS: list[str] = []  # read 1 Dec 2026 13:43Z (six end dates; two empty shells); now the collector check only
+VARIANTS: list[str] = ["/rpki", "/rpki"]  # 1 Dec 2026 13:47Z: the RPKI world page failed four reads; saved here to see why
 _OLD_VARIANTS = ["/dnssec?d=20260930&w=90", "/dnssec?d=09/30/2026&w=90", "/dnssec?d=2026/09/30&w=90", "/dnssec?d=30/08/2026&w=90",
             "/dnssec?d=2026-09-30"]
 COUNTRIES: list[str] = []
@@ -160,6 +160,7 @@ def main(argv=None):
             pg = fetch(sess, BASE + v)
             txt = visible(pg["body"])
             m = re.search(r"\d+ day (average|span)[^)]*\)", txt)
+            lines.append(f"  - {len(pg['body'])} chars, Content-Type {pg.get('ctype','')}")
             first = re.search(r'\["<a href=\\"/(?:dnssec|rpki)/([A-Z]{2})\\">.*?\{v: ([\d.]+)', pg["body"])
             lines.append(f"- {v}: HTTP {pg['status']}; window: {m.group(0) if m else 'not found'}; "
                          f"first row: {first.groups() if first else 'none'}")
