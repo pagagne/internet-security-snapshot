@@ -197,7 +197,14 @@ EMAIL = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 
 
 def mask_emails(text: str) -> str:
-    return EMAIL.sub(lambda m: m.group(0) if m.group(0).lower().endswith(("noreply.github.com", "@example.org", "@example.com")) else "[email removed]", text)
+    """The name part of an email address is hidden; the domain stays, because it can show where a
+    finder works (author, 1 Dec 2026)."""
+    def one(m):
+        a = m.group(0)
+        if a.lower().endswith(("noreply.github.com", "@example.org", "@example.com")):
+            return a
+        return "[name removed]@" + a.split("@", 1)[1]
+    return EMAIL.sub(one, text)
 
 
 def main(argv=None) -> int:

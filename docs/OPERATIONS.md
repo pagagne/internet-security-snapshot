@@ -1,4 +1,4 @@
-# Operations: how the study runs without depending on one Claude chat (updated 30 Nov 2026)
+# Operations: how the study runs without depending on one Claude chat (updated 1 Dec 2026)
 
 From the **cutover on Mon <!-- date:cutover -->23 Nov 2026<!-- /date -->**, everything the annual study needs lives in this
 repository. A Claude chat is a convenience, not a dependency: any new Claude session, or a
@@ -228,6 +228,10 @@ that day (author's request, 27 Oct).
    Claude project or Drive; repository documents describe people by role. One exception, the
    author's own choice (31 Oct 2026): his name, GitHub profile photo and approved short bio on
    the README's "About the author".
+   These rules protect the people the study deals with (applicants, contacts, reviewers, family).
+   Data copied unchanged from a public source, such as a credit line in a published CVE record, is
+   not a privacy finding (author, 1 Dec 2026). In review lists and run reports the name part of an
+   email address is hidden and the domain kept, because the domain can show where a finder works.
 3. Embargoed or not-yet-public vulnerability information never enters the repository.
 4. Every sweep in addition to the core (the exploratory work: data, analysis and reports) lives
    in the private repository `pagagne/snapshot-manual` with the manual (author's decision,

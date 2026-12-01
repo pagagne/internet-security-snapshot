@@ -1,3 +1,11 @@
+61. **Email addresses from public sources, 1 Dec 2026** (author, cards after a plain message
+    with each option's effects). The watchdog flagged reporters' addresses copied from CVE credit
+    lines into the dry run's public review list (issue #109). Decided: the privacy rules protect
+    the people the study deals with; data copied unchanged from a public source is not a privacy
+    finding (sentence added to `docs/OPERATIONS.md`, "Private by design"). Review lists and run
+    reports hide the name part of an email address and keep the domain, which can show where a
+    finder works. The older copies (run-reports history, the 1 Dec data download) are left as they
+    are (author, 11:12 ET: published data, not sensitive).
 # Build-out record (updated 30 Nov 2026)
 
 The author's request of 19 Nov 2026: a record, in the manual, of every question or prompt put to
