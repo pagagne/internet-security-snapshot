@@ -150,6 +150,7 @@ jobs:
             fi
             if [ "$TASK" = mcp_registry ] && [ -f research-out/compact.csv ]; then   # X25 addition (author, 30 Nov 2026)
               mkdir -p exploratory/mcp_registry_sweeps && cp research-out/compact.csv "exploratory/mcp_registry_sweeps/$day.csv"
+              [ -f research-out/names.sha256.txt ] && cp research-out/names.sha256.txt "exploratory/mcp_registry_sweeps/$day-names.sha256.txt"
             fi
             if [[ "$TASK" =~ ^(github_tools|hf_tools)$ ]]; then python -m snapshot.x25report build > /dev/null; fi
             tools/private.sh save /tmp/private "Research $TASK $GITHUB_RUN_ID"

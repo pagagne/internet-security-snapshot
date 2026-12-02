@@ -23,6 +23,7 @@ import argparse
 import collections
 import csv
 import datetime as dt
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -98,7 +99,7 @@ def fetch(max_pages: int, session=None) -> tuple[list[dict], bool]:
     s.headers["User-Agent"] = UA
     out, cursor = [], None
     for _ in range(max_pages):
-        params = {"limit": 100} | ({"cursor": cursor} if cursor else {})
+        params = {"limit": 100, "version": "latest"} | ({"cursor": cursor} if cursor else {})
         for attempt in range(3):
             r = s.get(URL, params=params, timeout=60)
             if r.status_code == 429 or r.status_code >= 500:
@@ -115,16 +116,35 @@ def fetch(max_pages: int, session=None) -> tuple[list[dict], bool]:
     return out, False
 
 
+def _latest_previous(folder: Path) -> Path | None:
+    files = sorted(folder.glob("*-names.sha256.txt")) if folder.exists() else []
+    return files[-1] if files else None
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--max-pages", type=int, default=1500)   # 2 Dec trial: 400 pages (40,000 entries) were not enough
+    ap.add_argument("--max-pages", type=int, default=1500)
+    ap.add_argument("--previous", type=Path, default=None, help="the previous sweep's names file (hashed)")
     ap.add_argument("--start")   # accepted for the research workflow; unused
     ap.add_argument("--end")
     a = ap.parse_args(argv)
     a.out.mkdir(parents=True, exist_ok=True)
     entries, complete = fetch(a.max_pages)
-    S = summarise(entries) | {"complete": complete, "read_at": f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC"}
+    S = summarise(entries) | {"complete": complete, "read_at": f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC",
+                              "not_latest_entries": sum(1 for e in entries if official(e).get("isLatest") is False)}
+    # 2 Dec trials: every version is its own entry (150,000 entries in 1,500 pages and still not
+    # complete), so the read asks for latest versions only; a server's listing month is then the
+    # date of its latest version, so new servers per quarter come from comparing sweeps: each
+    # sweep keeps its servers' names as hashes only (private), and the next sweep counts the new.
+    hashes = sorted({hashlib.sha256(name_of(e).encode()).hexdigest()[:16] for e in entries if name_of(e)})
+    (a.out / "names.sha256.txt").write_text("\n".join(hashes) + "\n")
+    prev = None
+    prev_file = a.previous or _latest_previous(Path("exploratory/mcp_registry_sweeps"))
+    if prev_file and prev_file.exists():
+        old = set(prev_file.read_text().split())
+        prev = {"previous": prev_file.name, "new_since": len(set(hashes) - old), "gone_since": len(old - set(hashes))}
+    S["since_previous_sweep"] = prev
     (a.out / "mcp_registry.json").write_text(json.dumps(S, indent=1))
     with open(a.out / "compact.csv", "w", newline="") as f:
         w = csv.writer(f)
@@ -139,7 +159,10 @@ def main(argv: list[str] | None = None) -> int:
          f"{S['namespace_kinds'].get('own_domain', 0):,} own-domain namespaces "
          f"(first labels: {', '.join(f'{k} {v}' for k, v in S['first_labels'].items())}).",
          f"Deprecated or deleted now: {S['deprecated_share']:.1%}." if S["deprecated_share"] is not None else "", "",
-         "New servers by month (now deprecated):", ""]
+         ("New servers since the previous sweep ({previous}): {new_since:,}; gone: {gone_since:,}.".format(**S["since_previous_sweep"])
+          if S["since_previous_sweep"] else "No previous sweep to compare with (first reading)."),
+         f"Entries that were not a latest version: {S['not_latest_entries']:,} (0 means the registry honoured version=latest).", "",
+         "Servers by month of their latest version (now deprecated):", ""]
     L += [f"- {m}: {n} ({S['deprecated_by_month'].get(m, 0)})" for m, n in S["by_month"].items()]
     (a.out / "summary.md").write_text("\n".join(L) + "\n")
     print(f"MCP registry: {S['servers']} servers ({'complete' if complete else 'partial'})")
