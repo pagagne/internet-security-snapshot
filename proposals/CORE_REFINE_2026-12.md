@@ -1,4 +1,4 @@
-# Refining the core before the lock: evidence and proposals (2 Dec 2026)
+# Refining the core before the lock: evidence and proposals (2 Dec 2026) (updated 1 Dec 2026)
 
 Asked (author, 1 Dec 2026): "refine and look for improvements" in the four core rule sets
 before the 21 Dec decision session. Evidence: research task `core_refine` on the 1 Dec dry run's
