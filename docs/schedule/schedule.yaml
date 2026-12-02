@@ -2333,6 +2333,7 @@ items:
   title: Add the "way in" coding to the AI-attack log (X3) before the pilot
   date: 2026-12-12
   minutes: 90
+  done: "2 Dec 2026 (early): way_in column back-filled for all 43 cases from their coded entry route (not stated 19, credentials 10, misconfiguration 5, known flaw 4, new flaw 3, other 2), test added, dated line in prereg/DEVIATIONS.md"
   details: >
     Author's decision 30 Nov 2026 (BUILD_OUT item 59a): exploratory only, from the January pilot.
     New column way_in in the private exploratory/ai_attack_campaigns.csv (known_flaw,

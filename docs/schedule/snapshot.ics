@@ -2388,8 +2388,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Add the "way in" coding to the AI-attack log (X3
- ) before the pilot
+SUMMARY:✅ DONE [Claude] Snapshot: Add the "way in" coding to the AI-attac
+ k log (X3) before the pilot
 DESCRIPTION:Responsible: Claude\n\nAuthor's decision 30 Nov 2026 (BUILD_OUT
   item 59a): exploratory only\, from the January pilot. New column way_in i
  n the private https://github.com/pagagne/snapshot-manual/blob/main/explora
