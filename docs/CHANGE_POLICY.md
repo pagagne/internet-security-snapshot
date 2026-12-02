@@ -1,4 +1,4 @@
-# Change policy: locked core and add-on layer (updated 12 Nov 2026)
+# Change policy: locked core and add-on layer (updated 1 Dec 2026)
 
 The study keeps a stable baseline while still learning new things by keeping two layers apart.
 
@@ -15,7 +15,7 @@ The baseline includes the rule changes logged in `prereg/DEVIATIONS.md` on 20–
 2026 (AI-credit term list v1.1 and v1.2, the seeded random draw, plus two clarifications),
 all made before any result or cohort existed. Git tag `core-v1.1` marks it.
 
-**Until the core freeze (31 December 2026)** the core can still change, because no quarter
+**Until the core freeze (29 December 2026)** the core can still change, because no quarter
 has been scored yet: each change is logged in `prereg/DEVIATIONS.md` on the day it is made
 (for example the automatic yes for clear-cut AI credits and the T7 range, 22 October), and
 the open questions are settled at the 21 December decision session
