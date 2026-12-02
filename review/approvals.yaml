@@ -1,0 +1,6 @@
+# The author's approvals for publishing results (snapshot.publish; schedule item
+# publish-results-workflow). One entry per report, written by Claude from the author's answer on an
+# option card once the private draft has rebuilt with the new results. The Publish results workflow
+# refuses any report without an entry here. Keys: report (switch, 2026Q4-pilot, 2027Q1-provisional,
+# 2027Q1-final, ..., annual-2027, closing-2028), approved (date), by (author), note.
+approvals: []

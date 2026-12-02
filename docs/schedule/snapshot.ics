@@ -2301,8 +2301,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Build the "Publish results" workflow (the 2 Jan 
- switch and every later results update)
+SUMMARY:✅ DONE [Claude] Snapshot: Build the "Publish results" workflow (t
+ he 2 Jan switch and every later results update)
 DESCRIPTION:Responsible: Claude\n\nAuthor's decisions\, 1 Nov 2026 (guarded
   flip) and 5 Nov 2026 (one process for every update). One Run-button workf
  low\, used the same way for the 2 Jan switch\, each provisional and final 

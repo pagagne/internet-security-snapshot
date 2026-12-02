@@ -642,6 +642,9 @@ def build(results_dir: Path, out: Path, simulation: bool = True, today: dt.date 
     """Write reports/<key>.md, reports/charts/<key>-T*.png and timeline.png under out.
     Returns {'latest': key or None, 'keys': [...], 'available': {qid: bool}}."""
     res = load_results(results_dir)
+    if not simulation:      # real reports: the Quarterly pull's scored evaluations only (snapshot.publish)
+        res = [(k, R) for k, R in res
+               if "practice_eval" not in str(R.get("_source", "")) and "dry" not in str(R.get("run", ""))]
     info: dict = {"latest": None, "keys": [k for k, _ in res], "available": {}}
     timeline(schedule_points(), today or dt.date.today(), out / "timeline.png")
     if not res:

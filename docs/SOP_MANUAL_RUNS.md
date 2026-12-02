@@ -1,4 +1,4 @@
-# Standard operating procedure: running workflows by hand (updated 30 Nov 2026)
+# Standard operating procedure: running workflows by hand (updated 2 Dec 2026)
 
 **Status:** draft, written 29 Oct 2026 at the author's request. Reviewed by the author with the
 workflow lock list on <!-- date:workflows-review -->20 Dec 2026<!-- /date -->; adopted at the 8 Feb 2027 pilot session; **in force from
@@ -45,7 +45,7 @@ others may change, with every change logged. Source: `docs/diagrams/workflow_run
 4. **During a freeze or decision session** (for example <!-- date:freeze -->29 Dec 2026<!-- /date -->), unless the session asks
    for a run.
 
-## 4. The six Run-button workflows
+## 4. The seven Run-button workflows
 
 ### Checks
 - **Does:** runs every test, including the guard on the locked study plan; changes nothing.
@@ -106,6 +106,30 @@ others may change, with every change logged. Source: `docs/diagrams/workflow_run
   (only you can see it). Changes nothing here.
 - **Run it when:** the private copy looks out of date, or after the token was renewed.
 - **Allowed:** any time; it also runs by itself after every document change.
+
+### Publish results
+- **Does:** builds the public landing, results and appendix pages, the report and its figures
+  from the private evaluation, checks every guard, and (when not a rehearsal) commits them to
+  main; the Website workflow then republishes the site. One process for every results update:
+  the 2 Jan 2027 switch, each provisional and final report, the annual report and the 2028
+  closing re-run (author, 1 and 5 Nov 2026).
+- **Refuses unless:** your approval for that report is in `review/approvals.yaml`; no
+  release-hold issue is open; no page says SIMULATION; every draft section is cleared in
+  `config/landing_layout.yaml`; the privacy scan is clean.
+- **Checklist, every time:**
+  1. Claude tells you the private draft has rebuilt with the new results and asks for your
+     approval on an option card (what is published, and what each answer does).
+  2. Claude records your dated answer in `review/approvals.yaml` (and clears the sections you
+     cleared in the layout) and pushes it.
+  3. You open Actions, Publish results, Run workflow; type the report name exactly as in the
+     approvals file; leave "Rehearsal only" ticked the first time. Read the run's summary: it
+     lists anything that would stop it.
+  4. If the rehearsal shows no reasons, run it again with "Rehearsal only" unticked.
+  5. Check the landing page and the website; tell Claude. If anything is wrong, Claude fixes it
+     and you run it again (a new approval is needed only if the figures change).
+- **Allowed:** only after step 2; never during a quiet period or while a pull is running.
+- **Do not:** untick "Rehearsal only" for a report you have not approved, or type a report
+  name that differs from the approvals file (it will refuse).
 
 ## 5. The API-only workflows
 

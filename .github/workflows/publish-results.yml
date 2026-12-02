@@ -1,0 +1,84 @@
+name: Publish results
+
+# One Run button for every results update (author's decisions 1 Nov 2026, guarded flip, and
+# 5 Nov 2026, one process for every update; schedule item publish-results-workflow). Used the same
+# way for the 2 Jan 2027 switch, each provisional and final quarterly report, the annual report and
+# the 2028 closing re-run. It builds README.md, results.md, appendix.md, reports/ and figures/ from
+# config/landing_layout.yaml and the private evaluations (snapshot.publish), and refuses unless the
+# author's approval is recorded in review/approvals.yaml, no release-hold issue is open, no page says
+# SIMULATION, every draft section is cleared and the privacy scan is clean. Checklist:
+# docs/SOP_MANUAL_RUNS.md, "Publish results". Started by hand only, by the author.
+#
+# Rehearsal (the default): builds the same pages from the simulated practice results, lists every
+# reason it would refuse, saves the pages in the private repository (publish-rehearsal/) and
+# publishes nothing. The Website workflow runs after this one finishes.
+on:
+  workflow_dispatch:
+    inputs:
+      report:
+        description: "Which report: switch, 2026Q4-pilot, 2027Q1-provisional, 2027Q1-final, ... (must match review/approvals.yaml)"
+        required: true
+        type: string
+      rehearsal:
+        description: "Rehearsal only: build and check, publish nothing (untick to publish for real)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: publish-results
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04   # pinned; upgrades are deliberate and logged
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
+        with:
+          python-version: "3.12.15"   # pinned; upgrades are deliberate and logged
+      - run: pip install --require-hashes -r requirements.lock && pip install --no-deps -e .
+      - name: Build the pages and check every guard
+        id: build
+        env:
+          MANUAL_REPO_TOKEN: ${{ secrets.MANUAL_REPO_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ inputs.report }}
+          REHEARSAL: ${{ inputs.rehearsal }}
+        run: |
+          set -euo pipefail
+          [[ "$REPORT" =~ ^[A-Za-z0-9-]+$ ]] || { echo "::error::report name: letters, digits and dashes only"; exit 2; }
+          [ -n "$MANUAL_REPO_TOKEN" ] || { echo "::error::MANUAL_REPO_TOKEN secret missing: the private evaluations cannot be read"; exit 1; }
+          tools/private.sh checkout /tmp/private
+          holds=$(gh api "repos/${GITHUB_REPOSITORY}/issues?state=open&labels=release-hold&per_page=100" --jq length)
+          flag=""; [ "$REHEARSAL" = "true" ] && flag="--rehearsal"
+          set +e; python -m snapshot.publish run --report "$REPORT" --stage /tmp/stage $flag --open-holds "$holds"; rc=$?; set -e
+          cat /tmp/stage/PUBLISH_CHECK.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          exit $rc
+      - name: Rehearsal - save the pages privately
+        if: inputs.rehearsal
+        env:
+          MANUAL_REPO_TOKEN: ${{ secrets.MANUAL_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          d="/tmp/private/publish-rehearsal/$(date -u +%Y-%m-%dT%H%MZ)-${{ inputs.report }}"
+          mkdir -p "$d" && cp -r /tmp/stage/. "$d/"
+          tools/private.sh save /tmp/private "Publish results rehearsal (${{ inputs.report }}) from internet-security-snapshot@${GITHUB_SHA::7}"
+      - name: Publish
+        if: ${{ !inputs.rehearsal }}
+        run: |
+          set -euo pipefail
+          python -m snapshot.publish apply --stage /tmp/stage --to .
+          python -m snapshot.privacy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md results.md appendix.md reports figures 2>/dev/null || true
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -m "Publish results: ${{ inputs.report }} (approved by the author; review/approvals.yaml)"
+          git push

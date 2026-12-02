@@ -138,6 +138,7 @@ def x25_figures(root: Path) -> tuple[str, list[str]]:
 
 LAYOUT = "config/landing_layout.yaml"
 PRACTICE = None   # override in tests; default: runs/research beside the linked private exploratory/
+SIMULATE = True   # False only when snapshot.publish builds a real report (author, 1 Nov 2026 guarded flip)
 
 
 def _practice_dir(root: Path) -> Path:
@@ -218,7 +219,8 @@ def results_section(root: Path, simulate: bool = True) -> list[str]:
     if not key:
         return L + ["The first results appear with the Q4 2026 pilot report on 1 January 2027.", ""]
     run = R.get("run", "final").replace("-", " ")
-    L += [f"**Latest results: {R['quarter'][:4]} {R['quarter'][4:]} {run}** (SIMULATION until the pilot report). "
+    L += [f"**Latest results: {R['quarter'][:4]} {R['quarter'][4:]} {run}**"
+          + (" (SIMULATION until the pilot report). " if simulate else ". ") +
           "Every question, explained, with the scorecard and charts, on the [results page](results.md).", ""]
     return L                      # the scorecard stays on the results page only (author, 6 Nov 2026)
 
@@ -259,7 +261,7 @@ def results_page(root: Path, simulate: bool = True) -> str:
     L = ["# Latest results", ""]
     if not key:
         return "\n".join(L + ["The first results appear with the Q4 2026 pilot report on 1 January 2027.", ""])
-    L += [SIM_NOTE.format(q=R["quarter"], src=R.get("_source", key)), "",
+    L += ([SIM_NOTE.format(q=R["quarter"], src=R.get("_source", key)), ""] if simulate else []) + [
           "## How to read this page", "",
           "Each quarter the study answers seven questions, numbered T1 to T7, that were registered in "
           "advance. Each question is measured by one or two numbers; the table has one row per number.", ""]
@@ -276,9 +278,12 @@ def results_page(root: Path, simulate: bool = True) -> str:
           "direction. A label needs two quarters moving the same way against the previous four, so the first "
           "labels can appear with the Q1 2027 report. A practice quarter gets no label.", "",
           f"**Quarter:** {R['quarter']} ({R.get('run', 'final').replace('-', ' ')}) &nbsp;·&nbsp; **Full report:** "
-          f"[{key}](reports/{key}.md) &nbsp;·&nbsp; **Label:** none in a practice quarter.", "",
+          f"[{key}](reports/{key}.md) &nbsp;·&nbsp; **Label:** "
+          + ("none in a practice quarter." if simulate else "as the registered rule gives it, per row below."), "",
           "| Question | This quarter | 90% interval or range | Label |", "|---|---|---|---|"]
-    L += [f"| {a} | {b} | {c} | simulation |" for a, b, c in RP.summary_rows(R)]
+    labels = R.get("labels") or {}
+    L += [f"| {a} | {b} | {c} | {'simulation' if simulate else labels.get(a.split()[0], 'No clear direction')} |"
+          for a, b, c in RP.summary_rows(R)]
     L += ["", "## Every question at a glance", "",
           "One row per measure and one column per quarter; each cell is coloured by its label once labels "
           "begin.", "", f"![Scorecard](reports/charts/{key}-scorecard.png)", "",
@@ -293,9 +298,9 @@ def results_page(root: Path, simulate: bool = True) -> str:
 def draft_section(root: Path, name: str) -> list[str]:
     L: list[str] = []
     if name == "results":
-        return results_section(root)
+        return results_section(root, SIMULATE)
     if name == "results_page":                 # the results content on page 2 (author, 6 Nov 2026)
-        return results_page(root).split("\n")[2:]
+        return results_page(root, SIMULATE).split("\n")[2:]
     if name == "principles":
         return list(PRINCIPLES_DRAFT)
     if name == "timeline":

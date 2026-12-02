@@ -2279,6 +2279,7 @@ items:
   primary: true   # primary chat only (author, 19 Nov 2026): the post-cutover work queue leaves it
   title: Build the "Publish results" workflow (the 2 Jan switch and every later results update)
   date: 2026-12-10
+  done: "2 Dec 2026 (early, author's go-ahead): .github/workflows/publish-results.yml, snapshot.publish, review/approvals.yaml, checklist in docs/SOP_MANUAL_RUNS.md section 4; local rehearsal lists the expected refusals (no approval, SIMULATION, uncleared sections)"
   details: >
     Author's decisions, 1 Nov 2026 (guarded flip) and 5 Nov 2026 (one process for every
     update). One Run-button workflow, used the same way for the 2 Jan switch, each provisional

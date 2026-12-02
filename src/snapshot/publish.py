@@ -1,0 +1,163 @@
+"""Publish results: one guarded step for every results update (author's decisions 1 Nov 2026,
+guarded flip, and 5 Nov 2026, one process for every update; schedule item publish-results-workflow).
+
+Used the same way for the 2 Jan 2027 switch, each provisional and final quarterly report, the
+annual report and the 2028 closing re-run. It builds the public pages (README.md, results.md,
+appendix.md and reports/) from config/landing_layout.yaml and the evaluations in the private
+repository, then refuses unless:
+
+  1. the author's approval for that report is recorded in review/approvals.yaml (Claude asks him
+     with an option card once the private draft has rebuilt, and records the dated answer);
+  2. no release-hold issue is open (R9, W1; author, 19 Nov 2026);
+  3. no page still says SIMULATION;
+  4. every draft section on the pages is cleared by the author (config/landing_layout.yaml);
+  5. the privacy scan finds nothing in any page.
+
+A rehearsal (--rehearsal) builds the same pages from the simulated practice results, lists every
+reason it would refuse, and publishes nothing; its pages go to the private repository only.
+
+    python -m snapshot.publish run --report KEY --stage DIR [--rehearsal] [--open-holds N]
+    python -m snapshot.publish apply --stage DIR --to PUBLIC_CHECKOUT
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import yaml
+
+from .util import _repo_root
+
+APPROVALS = Path("review/approvals.yaml")
+PUBLISHED = ("README.md", "results.md", "appendix.md", "reports", "figures")
+PRIVATE_LINK = re.compile(r"\(\.\./exploratory/([^)\s]+)\)")
+
+
+def approval(root: Path, report: str) -> dict | None:
+    """The author's recorded approval for this report, or None."""
+    f = root / APPROVALS
+    if not f.exists():
+        return None
+    for a in (yaml.safe_load(f.read_text()) or {}).get("approvals", []) or []:
+        if str(a.get("report")) == report and a.get("by") == "author" and a.get("approved"):
+            return a
+    return None
+
+
+def reasons(root: Path, report: str, pages: dict[str, str], problems: list[str], open_holds: int,
+            rehearsal: bool) -> list[str]:
+    """Every reason the publish must not go ahead (empty list: it may)."""
+    from . import privacy
+    out: list[str] = []
+    if not approval(root, report):
+        out.append(f"no approval by the author recorded for '{report}' in {APPROVALS}")
+    if open_holds:
+        out.append(f"{open_holds} release-hold issue(s) open (publishing waits, R9 and W1)")
+    latest = __import__("snapshot.golive", fromlist=["REPORTS"]).REPORTS.get("latest")
+    if not rehearsal and report != "switch" and latest != report:
+        out.append(f"the latest scored evaluation is '{latest}', not '{report}'")
+    if any("SIMULATION" in t for t in pages.values()):
+        out.append("a page still shows the practice SIMULATION")
+    out += [p for p in problems if "simulation" not in p]
+    for name, text in pages.items():
+        out += [f"{name} line {line}: {kind}" for _, line, kind in privacy.scan_text(name, text)]
+    if rehearsal:
+        out = [f"(rehearsal) {r}" for r in out]
+    return out
+
+
+def build(root: Path, stage: Path, simulate: bool) -> tuple[dict[str, str], list[str]]:
+    """Build the pages into stage/; returns ({file name: text}, layout problems)."""
+    from . import golive, reportpage
+    if stage.exists():
+        shutil.rmtree(stage)
+    stage.mkdir(parents=True)
+    golive.SIMULATE = simulate
+    golive.REPORTS.clear()
+    explo = root / "exploratory"
+    if (explo / "ai_attack_campaigns.csv").exists():
+        golive.attack_log_chart(root)
+    golive.REPORTS.update(reportpage.build(golive._practice_dir(root), stage, simulation=simulate,
+                                           explo=explo.resolve() if explo.exists() else None))
+    layout, readme = golive.load_layout(root), (root / "README.md").read_text()
+    pages, problems = {}, []
+    for pg, fname in golive.PAGES.items():
+        text, pr = golive.compose(root, readme, layout, mirror=False, page=pg)
+        text = _bring_figures(root, text, stage)
+        pages[fname] = text
+        problems += [p for p in pr if p not in problems]
+        (stage / fname).write_text(text)
+    for f in sorted((stage / "reports").glob("*.md")) if (stage / "reports").exists() else []:
+        pages[f"reports/{f.name}"] = f.read_text()
+    return pages, problems
+
+
+def _bring_figures(root: Path, text: str, stage: Path) -> str:
+    """A cleared section's pictures live in the private repository (../exploratory/...): copy each
+    into stage/figures/ and point the page there, so the public page never links to private files."""
+    def one(m):
+        src = root / "exploratory" / m.group(1)
+        dst = stage / "figures" / m.group(1).replace("/", "-")
+        if src.exists():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+        return f"(figures/{dst.name})"
+    return PRIVATE_LINK.sub(one, text)
+
+
+def apply(stage: Path, to: Path) -> list[str]:
+    """Copy the staged pages into the public checkout; returns the paths written."""
+    written = []
+    for name in PUBLISHED:
+        src = stage / name
+        if not src.exists():
+            continue
+        dst = to / name
+        if src.is_dir():
+            shutil.copytree(src, dst, dirs_exist_ok=True)
+        else:
+            shutil.copy2(src, dst)
+        written.append(name)
+    return written
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run", help="build the pages and check every guard")
+    r.add_argument("--report", required=True, help="e.g. switch, 2026Q4-pilot, 2027Q1-provisional")
+    r.add_argument("--stage", required=True, type=Path)
+    r.add_argument("--rehearsal", action="store_true", help="simulated results; never publishes")
+    r.add_argument("--open-holds", type=int, default=0, help="open release-hold issues (the workflow counts them)")
+    p = sub.add_parser("apply", help="copy staged pages into the public checkout")
+    p.add_argument("--stage", required=True, type=Path)
+    p.add_argument("--to", required=True, type=Path)
+    a = ap.parse_args(argv)
+    if a.cmd == "apply":
+        print("written: " + ", ".join(apply(a.stage, a.to)))
+        return 0
+    root = _repo_root()
+    if not (root / "exploratory").exists():
+        print("exploratory/ not linked: publishing needs the private evaluations"); return 1
+    pages, problems = build(root, a.stage, simulate=a.rehearsal)
+    why = reasons(root, a.report, pages, problems, a.open_holds, a.rehearsal)
+    ok = approval(root, a.report)
+    lines = [f"# Publish results: {a.report} ({'rehearsal' if a.rehearsal else 'publish'}), "
+             f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC", "",
+             f"Approval: {('by the author ' + str(ok.get('approved'))) if ok else 'none recorded'}", "",
+             f"Pages built: {len(pages)} ({', '.join(sorted(pages)[:6])}{' ...' if len(pages) > 6 else ''})", "",
+             ("Would refuse:" if a.rehearsal else "Refused:") if why else "All guards pass.", ""]
+    lines += [f"- {w}" for w in why]
+    (a.stage / "PUBLISH_CHECK.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+    if a.rehearsal:
+        return 0
+    return 1 if why else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
