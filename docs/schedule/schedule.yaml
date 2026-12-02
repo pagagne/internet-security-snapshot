@@ -2361,6 +2361,7 @@ items:
   title: Add the official MCP Registry count to the AI tool sweeps (X25) before the January sweep
   date: 2026-12-13
   minutes: 240
+  done: "2 Dec 2026 (early): research task mcp_registry, run with the sweeps from 6 Jan 2027; reads latest versions only (complete in about 15 minutes), keeps hashed server names privately so each sweep counts the servers new since the last; first full reading and baseline saved 2 Dec (private)"
   details: >
     Author's decision 30 Nov 2026 (BUILD_OUT item 59d, option A). Build from the 16 Nov registry
     probe (private exploratory/docs/skill-registry-probe-2026-11-16.md): read
