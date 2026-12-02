@@ -2369,8 +2369,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Build the quarterly X26 reading (agent pull requ
- ests\, Radar user action\, OpenRouter agent share)
+SUMMARY:✅ DONE [Claude] Snapshot: Build the quarterly X26 reading (agent 
+ pull requests\, Radar user action\, OpenRouter agent share)
 DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026 (cards). 
  Turn the x26_probe task into a quarterly collector run with the pull: GitH
  ub counts per agent (exact accounts as the main figure\, branch prefixes a
@@ -3236,6 +3236,23 @@ DESCRIPTION:Responsible: Claude\n\nhttps://github.com/pagagne/internet-secu
  gne/snapshot-manual/blob/main/exploratory/docs/RISK_REVIEW.md) and report 
  any signal that has turned red.\n\nSource: https://github.com/pagagne/inte
  rnet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:x26-reading@2027-01-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly X26 reading (AI coding agents' pull re
+ quests\, Radar user action\, OpenRouter tasks)
+DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026. Start th
+ e Research workflow with task x26_reading and the previous quarter's dates
+  (start\, end)\; private output in runs/research/. Exploratory\, never sco
+ red\; reported together in the final 2027 report with its credits (Cloudfl
+ are CC BY-NC\, OpenRouter CC BY\; Economic Index only beside the others\, 
+ conflict of interest). Never on a pull day.\n\nSource: https://github.com/
+ pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -4428,6 +4445,23 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's request of 27 Oct: what is kept
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:x26-reading@2027-04-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly X26 reading (AI coding agents' pull re
+ quests\, Radar user action\, OpenRouter tasks)
+DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026. Start th
+ e Research workflow with task x26_reading and the previous quarter's dates
+  (start\, end)\; private output in runs/research/. Exploratory\, never sco
+ red\; reported together in the final 2027 report with its credits (Cloudfl
+ are CC BY-NC\, OpenRouter CC BY\; Economic Index only beside the others\, 
+ conflict of interest). Never on a pull day.\n\nSource: https://github.com/
+ pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:watch-case-pick@2027-04-06@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20270406
@@ -4933,6 +4967,23 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's request of 27 Oct: what is kept
  ntory records their checksums. Never copy into the repository.\n\nSource: 
  https://github.com/pagagne/internet-security-snapshot/blob/main/docs/sched
  ule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:x26-reading@2027-07-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly X26 reading (AI coding agents' pull re
+ quests\, Radar user action\, OpenRouter tasks)
+DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026. Start th
+ e Research workflow with task x26_reading and the previous quarter's dates
+  (start\, end)\; private output in runs/research/. Exploratory\, never sco
+ red\; reported together in the final 2027 report with its credits (Cloudfl
+ are CC BY-NC\, OpenRouter CC BY\; Economic Index only beside the others\, 
+ conflict of interest). Never on a pull day.\n\nSource: https://github.com/
+ pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -5544,6 +5595,23 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's request of 27 Oct: what is kept
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:x26-reading@2027-10-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly X26 reading (AI coding agents' pull re
+ quests\, Radar user action\, OpenRouter tasks)
+DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026. Start th
+ e Research workflow with task x26_reading and the previous quarter's dates
+  (start\, end)\; private output in runs/research/. Exploratory\, never sco
+ red\; reported together in the final 2027 report with its credits (Cloudfl
+ are CC BY-NC\, OpenRouter CC BY\; Economic Index only beside the others\, 
+ conflict of interest). Never on a pull day.\n\nSource: https://github.com/
+ pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:watch-case-pick@2027-10-06@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20271006
@@ -6034,6 +6102,23 @@ DESCRIPTION:Responsible: Claude\n\nRead run-reports landing/CHANGES.md (the
  /pagagne/internet-security-snapshot/blob/main/docs/INQUIRIES.md.\n\nSource
  : https://github.com/pagagne/internet-security-snapshot/blob/main/docs/sch
  edule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:x26-reading@2028-01-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20280104
+DTEND;VALUE=DATE:20280105
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly X26 reading (AI coding agents' pull re
+ quests\, Radar user action\, OpenRouter tasks)
+DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026. Start th
+ e Research workflow with task x26_reading and the previous quarter's dates
+  (start\, end)\; private output in runs/research/. Exploratory\, never sco
+ red\; reported together in the final 2027 report with its credits (Cloudfl
+ are CC BY-NC\, OpenRouter CC BY\; Economic Index only beside the others\, 
+ conflict of interest). Never on a pull day.\n\nSource: https://github.com/
+ pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT

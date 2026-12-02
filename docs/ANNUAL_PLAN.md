@@ -39,6 +39,7 @@ Every workflow that GitHub starts on its own timer, read from `.github/workflows
 | Claude | Draft the provisional evaluation; load the hand-check lists | day 1, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
 | Claude | Quarterly web sweep for AI-run attack reports (X3) | day 2, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
 | Claude | Copy the Drive backup's inventory and small private data into the Claude project | day 4, every month, 2026-11 to 2027-12 |
+| Claude | Quarterly X26 reading (AI coding agents' pull requests, Radar user action, OpenRouter tasks) | day 4, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
 | Claude | Choose this quarter's watch cases by the rule | day 6, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
 | Claude | Scan conference talk lists for AI-attack cases (twice a year) | day 15, Jan, Jul, 2027-01 to 2028-01 |
 | Claude | Send the second coder this quarter's blinded sample | day 29, Jan, Apr, Jul, Oct, 2027-04 to 2028-01 |
@@ -222,6 +223,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Mon 04 Jan 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
 | Mon 04 Jan 2027 | Claude | Draft short notes sending the first published results to the data sources |
 | Mon 04 Jan 2027 | Claude | Sync review (three passes; findings to the author) |
+| Mon 04 Jan 2027 | Claude | Quarterly X26 reading (AI coding agents' pull requests, Radar user action, OpenRouter tasks) |
 | Wed 06 Jan 2027 | Claude | Run the AI tool sweeps (X25, GitHub and Hugging Face) and sort them for the author |
 | Wed 06 Jan 2027 | Claude | Choose this quarter's watch cases by the rule |
 | Wed 06 Jan 2027, 10:00 ET | Paul | Review the go-live draft with Claude |
@@ -288,6 +290,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sat 03 Apr 2027 to 28 Apr | Reviewer | Independent review of the Q1 2027 provisional report |
 | Sun 04 Apr 2027 to 28 Apr | Paul | Quarterly hand-check window |
 | Sun 04 Apr 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
+| Sun 04 Apr 2027 | Claude | Quarterly X26 reading (AI coding agents' pull requests, Radar user action, OpenRouter tasks) |
 | Tue 06 Apr 2027 | Claude | Choose this quarter's watch cases by the rule |
 | Tue 06 Apr 2027, 10:00 ET | Paul | Review the go-live draft with Claude |
 | Sat 10 Apr 2027, 07:17 UTC | GitHub | Rebuild check of the latest frozen bundle |
@@ -319,6 +322,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Fri 02 Jul 2027, 10:00 ET | Paul | Approve the provisional draft |
 | Sun 04 Jul 2027 to 28 Jul | Paul | Quarterly hand-check window |
 | Sun 04 Jul 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
+| Sun 04 Jul 2027 | Claude | Quarterly X26 reading (AI coding agents' pull requests, Radar user action, OpenRouter tasks) |
 | Tue 06 Jul 2027 | Claude | Choose this quarter's watch cases by the rule |
 | Tue 06 Jul 2027, 10:00 ET | Paul | Review the go-live draft with Claude |
 | Wed 07 Jul 2027 | Claude | Run the AI tool sweeps (X25, GitHub and Hugging Face) and sort them for the author |
@@ -354,6 +358,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sat 02 Oct 2027, 10:00 ET | Paul | Approve the provisional draft |
 | Mon 04 Oct 2027 to 28 Oct | Paul | Quarterly hand-check window |
 | Mon 04 Oct 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
+| Mon 04 Oct 2027 | Claude | Quarterly X26 reading (AI coding agents' pull requests, Radar user action, OpenRouter tasks) |
 | Wed 06 Oct 2027 | Claude | Choose this quarter's watch cases by the rule |
 | Wed 06 Oct 2027, 10:00 ET | Paul | Review the go-live draft with Claude |
 | Sun 10 Oct 2027, 07:17 UTC | GitHub | Rebuild check of the latest frozen bundle |
@@ -383,6 +388,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sun 02 Jan 2028, 10:00 ET | Paul | Approve the provisional draft |
 | Tue 04 Jan 2028 to 28 Jan | Paul | Quarterly hand-check window |
 | Tue 04 Jan 2028 | Claude | Write up the annual landing-page roll-up |
+| Tue 04 Jan 2028 | Claude | Quarterly X26 reading (AI coding agents' pull requests, Radar user action, OpenRouter tasks) |
 | Thu 06 Jan 2028 | Claude | Choose this quarter's watch cases by the rule |
 | Mon 10 Jan 2028, 07:17 UTC | GitHub | Rebuild check of the latest frozen bundle |
 | Sat 15 Jan 2028 | Claude | Scan conference talk lists for AI-attack cases (twice a year) |

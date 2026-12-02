@@ -375,6 +375,7 @@ items:
   owner: claude
   title: Build the quarterly X26 reading (agent pull requests, Radar user action, OpenRouter agent share)
   date: 2026-12-11
+  done: "2 Dec 2026 (early): research task x26_reading (monthly agent counts, a 100-PR sample per exact agent, Radar summary and daily series, OpenRouter task classification, Economic Index metadata); private output; quarterly item x26-reading added"
   details: >
     Author's decisions 19 Nov 2026 (cards). Turn the x26_probe task into a quarterly collector
     run with the pull: GitHub counts per agent (exact accounts as the main figure, branch
@@ -383,6 +384,17 @@ items:
     classification saved each quarter. Private outputs, tests, credits (Cloudflare CC BY-NC,
     OpenRouter CC BY). First reading with the Q1 2027 report.
 
+
+- id: x26-reading
+  owner: claude
+  title: Quarterly X26 reading (AI coding agents' pull requests, Radar user action, OpenRouter tasks)
+  repeat: {months: [1, 4, 7, 10], day: 4, from: 2027-01, until: 2028-01}
+  details: >
+    Author's decisions 19 Nov 2026. Start the Research workflow with task x26_reading and the
+    previous quarter's dates (start, end); private output in runs/research/. Exploratory, never
+    scored; reported together in the final 2027 report with its credits (Cloudflare CC BY-NC,
+    OpenRouter CC BY; Economic Index only beside the others, conflict of interest). Never on a pull
+    day.
 - id: censys-reapply
   owner: author
   title: Write the revised Censys research-access request (narrow ask)
