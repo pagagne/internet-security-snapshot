@@ -1,0 +1,58 @@
+# PROPOSAL for decision item 1 (21 Dec 2026), v1.2: v1.1 plus 22 more CWEs (marked "# v1.2"), from the
+# CWEs most often left other/unknown under v1.1 in Q2-Q3 2026 (research task core_refine, 2 Dec 2026).
+# Not in force: config/root_cause_map.yaml v1.0 stays locked until the session decides.
+# Changes from v1.0 are marked "# new" (v1.1) or "# v1.2".
+# CWE source order (unchanged): CVE record, Vulnrichment, NVD.
+version: 1.2-proposed
+
+classes:
+  memory_safety:
+    label: Memory safety
+    cwe: [119, 120, 121, 122, 125, 190, 191, 415, 416, 476, 787, 788, 805, 824,
+          129, 131, 457, 680, 822, 823, 843, 908, 761, 762, 763]          # new: index, size, uninitialized, type confusion, bad free
+  injection_code_exec:
+    label: Injection and code execution
+    cwe: [74, 77, 78, 79, 88, 89, 91, 94, 95, 917, 1336,
+          90, 93, 113, 116, 444, 611, 643, 1321,
+          98, 829, 943, 470, 913]   # v1.2: file inclusion, untrusted inclusion, query injection, unsafe reflection, dynamic code                          # new: LDAP, CRLF, smuggling, XXE, XPath, prototype pollution
+  auth_access:
+    label: Authentication and access control
+    cwe: [284, 285, 287, 288, 290, 294, 306, 307, 639, 862, 863, 1390,
+          266, 269, 346, 613, 425, 620, 640, 1220,
+          250, 732, 915, 303, 384, 472]   # v1.2: unnecessary privileges, permissions, mass assignment, auth algorithm, session fixation, assumed-immutable data                        # new: privilege management, origin validation, session expiry, forced browsing, password change/recovery
+  path_file:
+    label: Path traversal and file handling
+    cwe: [22, 23, 35, 59, 73, 434,
+          426, 427, 428]   # v1.2: untrusted or unquoted search paths
+  deserialization:
+    label: Deserialization
+    cwe: [502]
+  request_forgery:
+    label: Request forgery and redirection
+    cwe: [352, 918, 601,
+          441]   # v1.2: confused deputy                                                  # new: open redirect
+  credentials_defaults:
+    label: Credentials and insecure defaults
+    cwe: [259, 521, 798, 1188, 1392, 1393, 522, 256, 257, 312, 313,
+          321, 276]   # v1.2: hard-coded key, insecure default permissions       # new: insufficiently protected or cleartext credentials
+  crypto_verification:                                                    # new class
+    label: Cryptography and signature or certificate verification
+    cwe: [295, 297, 310, 311, 319, 325, 326, 327, 328, 330, 338, 345, 347, 757, 916,
+          354]   # v1.2: integrity check
+  resource_exhaustion:                                                    # new class
+    label: Resource exhaustion and denial of service
+    cwe: [400, 401, 404, 407, 617, 248, 674, 770, 789, 834, 835, 920, 1050, 1333,
+          409]   # v1.2: decompression bomb
+  info_exposure:                                                          # new class
+    label: Information exposure
+    cwe: [200, 201, 209, 215, 359, 497, 532, 538, 552]
+  race_condition:                                                         # new class
+    label: Race conditions
+    cwe: [362, 364, 366, 367]
+  input_validation_generic:                                               # new class
+    label: Improper input validation (unspecific)
+    cwe: [20, 1284, 1287,
+          184, 178, 754]   # v1.2: incomplete deny lists, case handling, unusual conditions
+  other_unknown:
+    label: Other or unknown
+    cwe: []

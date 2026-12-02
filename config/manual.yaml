@@ -14,7 +14,7 @@ parts:
            docs/RESEARCH_PLAN.md, docs/PILOT_EXPECTATIONS.md]
   - name: "Part II. Methods"
     docs: [docs/EVALUATION_FLOW.md, docs/HAND_CHECK.md, review/VALIDATION_RESULT.md, exploratory/docs/HAND_CHECK_APP.md, docs/CHANGE_POLICY.md,
-           docs/CORE_FREEZE_DECISIONS.md, proposals/T1_OPTIONS.md, proposals/ROOT_CAUSE_MAP.md,
+           docs/CORE_FREEZE_DECISIONS.md, proposals/T1_OPTIONS.md, proposals/ROOT_CAUSE_MAP.md, proposals/CORE_REFINE_2026-12.md,
            exploratory/README.md, exploratory/SOURCES.md, exploratory/credit_groups.md,
            exploratory/sweep-trial-2026.md, exploratory/feed-screen-2026-10.md]
   - name: "Part III. The AI tool explosion: AI security tools on GitHub and Hugging Face (X25)"

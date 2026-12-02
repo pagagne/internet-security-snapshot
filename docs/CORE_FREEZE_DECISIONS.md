@@ -1,4 +1,4 @@
-# Core freeze: decisions before scoring starts (updated 30 Nov 2026)
+# Core freeze: decisions before scoring starts (updated 1 Dec 2026)
 
 The core (rules that decide the Improving/Worsening labels) must be final before the
 Q4 2026 pilot is scored on 1-2 January 2027. After the freeze it changes only at a March
@@ -41,7 +41,7 @@ and evidence for each item, under the same number.
 | # | The question, in plain words | Where it stands now (30 Nov 2026) | Decision (21 Dec 2026) and reason |
 |---|---|---|---|
 | 0 | How to measure the days from a fix to the first attack, when the sampled flaws are almost never attacked | Decided 23 Oct: measure it on every flaw first attacked in the quarter. To confirm | To be decided |
-| 1 | Adopt an improved map that sorts more flaws by their cause, leaving fewer as "other" | Open | To be decided |
+| 1 | Adopt an improved map that sorts more flaws by their cause, leaving fewer as "other" | Open. New evidence 2 Dec: "other" is 28.5% of eligible flaws today, 13.7% with map v1.1, about 10% with a v1.2 proposal (`proposals/CORE_REFINE_2026-12.md`) | To be decided |
 | 2 | Count only companies' required cyber-incident filings with the SEC, or voluntary ones too | Open | To be decided |
 | 3 | Make "speed in the tail" (the fastest attacks) a scored measure | Exploratory; open | To be decided |
 | 4 | Keep "time from fix to public attack code" exploratory for a year | Exploratory; open | To be decided |
@@ -49,11 +49,11 @@ and evidence for each item, under the same number.
 | 6 | Bug types exploited | Follows item 1 | To be decided |
 | 7 | Share of flaws attacked before any fix (zero-days) | Decided 23 Oct: stays exploratory until March 2027. To confirm | To be decided |
 | 8 | The AI-attack log and the other context measures | Stay exploratory; their search lists are fixed before the lock | To be decided |
-| 9 | Add new AI tool names, seen in credits, to the word list | Open | To be decided |
+| 9 | Add new AI tool names, seen in credits, to the word list | Open. New evidence 2 Dec: the list misses about a third of disclosed AI credits, mostly tools already on the watchlist; proposal: term list v1.3 | To be decided |
 | 10 | Narrow the word "gateway", which wrongly picked a data-science server as an edge device | Open | To be decided |
 | 11 | Must the AI-credited pick also be reachable from the internet | Open | To be decided |
 | 12 | Automatic "yes" when a credit mentions an AI tool or AI lab | Adopted 22-23 Oct. To confirm or adjust | To be decided |
-| 13 | Count "Anthropic OSS program" credits as an AI tool (conflict of interest: Anthropic) | Open | To be decided |
+| 13 | Count "Anthropic OSS program" credits as an AI tool (conflict of interest: Anthropic) | Open. New evidence 2 Dec: 120 of 370 candidates match only a lab name; proposal: count them as their own band between the floor and the ceiling | To be decided |
 | 14 | Name a direction for the AI-credit share only when its low and high estimates agree | Proposed | To be decided |
 | 15 | Report one more AI-credit estimate, from organizations with an AI bug-finding programme | Proposed | To be decided |
 | 16 | Data sources waiting for permission | None left. Shadowserver's way of supplying the data is still being arranged; if not by 21 Dec, read by hand for the pilot | To be decided |

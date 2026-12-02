@@ -67,11 +67,16 @@ def ai_credit_matches(credit_values: list[str]) -> list[str]:
 
 # Words that suggest an AI tool may be involved, used only to surface possible
 # newcomers for review; they never count as AI credits by themselves.
+# Refined 2 Dec 2026 (research task core_refine on Q2-Q3 2026 credits): about 30% of the scan's
+# hits were noise from a name-number pattern ("Ikram-4", "YLChen-007") and from "Ai" as a first
+# name. "AI" must now be upper case or an ".ai"-style name, and a name-number pattern counts only
+# with a version number ("GLM-5.1"). Real tools kept: ZAST.AI, Fluid Attacks' AI SAST Scanner,
+# bugbunny.ai, aisafe-bot, Atuin Automated Vulnerability Discovery Engine, Taskflow Agent.
 _AI_SIGNAL = re.compile(
-    r"(?<![A-Za-z0-9])(AI|agent|agents|agentic|LLM|model|automated|autonomous|"
-    r"machine learning|neural|copilot|bot)(?![A-Za-z0-9])"
-    r"|(?<![A-Za-z0-9])(?!CVE-|CWE-|GHSA-)[A-Z][A-Za-z]+-\d+(\.\d+)?(?![A-Za-z0-9])",  # e.g. "Foo-3.5", not CVE IDs
-    re.IGNORECASE,
+    r"(?<![A-Za-z0-9])AI(?![A-Za-z0-9])|\.ai\b|[-_]ai\b|\bai[-_]"
+    r"|(?i:(?<![A-Za-z0-9])(agent|agents|agentic|LLM|model|automated|autonomous|"
+    r"machine learning|neural|copilot|bot)(?![A-Za-z0-9]))"
+    r"|(?<![A-Za-z0-9])(?!CVE-|CWE-|GHSA-|TALOS-)[A-Z][A-Za-z]+-\d+\.\d+(?![A-Za-z0-9])",  # a model name with a version, e.g. "Foo-3.5"
 )
 
 
