@@ -841,6 +841,7 @@ items:
   owner: claude
   title: Retry the deps.dev patch-adoption prototype (X16, one retry)
   date: 2026-12-07
+  done: "2 Dec 2026 (early): the one retry ran cleanly (lighter: 40 versions, 30-minute budget, Q3 2026, counts at each stage; run-reports research/2026-12-02T1556Z-depsdev_adoption). For the 21 Dec session: it covers only the few exploited flaws that sit in package registries, and measures today's share only"
   details: >
     Research review 12 Nov, decision 11: the 25 Oct runs did not finish cleanly, so X16 gets
     its one retry here: a lighter research run of depsdev_adoption (today's share of dependents
