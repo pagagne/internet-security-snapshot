@@ -29,6 +29,19 @@ from pathlib import Path
 from snapshot.research import x26_probe as P
 
 SAMPLE = 100
+WAITS = (60, 120, 240)   # 2 Dec trial: GitHub's search API answered 403 (secondary limit) to some searches
+
+
+def _patient(url: str, headers: dict, params: dict | None = None, pause: float = 1.0):
+    """P._get, waiting and trying again (at most three more times) when GitHub answers 403 or 429."""
+    import time
+    body, st = P._get(url, headers, params, pause)
+    for w in WAITS:
+        if st not in (403, 429):
+            break
+        time.sleep(w)
+        body, st = P._get(url, headers, params, pause)
+    return body, st
 CREDITS = ["GitHub search (counts only)", "Cloudflare Radar, CC BY-NC 4.0",
            "OpenRouter, CC BY 4.0", "Anthropic Economic Index (conflict of interest: Claude does the analysis)"]
 
@@ -43,7 +56,7 @@ def months(start: str, end: str) -> list[tuple[str, str]]:
     return out
 
 
-def github(start: str, end: str, get=P._get, pause: float = P.SEARCH_PAUSE) -> dict:
+def github(start: str, end: str, get=_patient, pause: float = P.SEARCH_PAUSE) -> dict:
     h = P.gh_headers()
     res = {"months": {}, "sample": {}}
     for a, b in months(start, end):

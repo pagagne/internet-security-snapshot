@@ -50,11 +50,17 @@ def name_of(entry: dict) -> str:
 
 
 def namespace_kind(name: str) -> str:
-    """Reverse-DNS namespace: io.github.<account>/... is a GitHub account; anything else a domain."""
+    """Reverse-DNS namespace: io.github.<account>/... (or any namespace naming GitHub) is a GitHub
+    account; anything else a verified domain. The 2 Dec trial counted no GitHub accounts at all,
+    so the first labels are also counted (diagnostic, never a publisher's name)."""
     ns = name.split("/", 1)[0].lower()
     if not ns:
         return "unknown"
-    return "github_account" if ns.startswith("io.github.") else "own_domain"
+    return "github_account" if ("github" in ns.split(".")[:2] or ns.startswith("io.github")) else "own_domain"
+
+
+def first_label(name: str) -> str:
+    return name.split("/", 1)[0].split(".", 1)[0].lower() or "-"
 
 
 def _date(v) -> dt.date | None:
@@ -80,8 +86,9 @@ def summarise(entries: list[dict]) -> dict:
     dep = collections.Counter(f"{first[n]:%Y-%m}" for n, s in latest_status.items()
                               if n in first and s in ("deprecated", "deleted"))
     kinds = collections.Counter(namespace_kind(n) for n in first)
+    labels = collections.Counter(first_label(n) for n in first)
     return {"servers": len(first), "entries": len(entries), "by_month": dict(sorted(months.items())),
-            "deprecated_by_month": dict(sorted(dep.items())), "namespace_kinds": dict(kinds),
+            "deprecated_by_month": dict(sorted(dep.items())), "namespace_kinds": dict(kinds), "first_labels": dict(labels.most_common(15)),
             "deprecated_share": (sum(dep.values()) / len(first)) if first else None}
 
 
@@ -111,7 +118,7 @@ def fetch(max_pages: int, session=None) -> tuple[list[dict], bool]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--max-pages", type=int, default=400)
+    ap.add_argument("--max-pages", type=int, default=1500)   # 2 Dec trial: 400 pages (40,000 entries) were not enough
     ap.add_argument("--start")   # accepted for the research workflow; unused
     ap.add_argument("--end")
     a = ap.parse_args(argv)
@@ -129,7 +136,8 @@ def main(argv: list[str] | None = None) -> int:
          f"Read {S['read_at']}: {S['entries']:,} entries, {S['servers']:,} servers"
          + ("" if complete else f" (stopped after {a.max_pages} pages; not complete)") + ".", "",
          f"Publishers: {S['namespace_kinds'].get('github_account', 0):,} GitHub-account namespaces, "
-         f"{S['namespace_kinds'].get('own_domain', 0):,} own-domain namespaces.",
+         f"{S['namespace_kinds'].get('own_domain', 0):,} own-domain namespaces "
+         f"(first labels: {', '.join(f'{k} {v}' for k, v in S['first_labels'].items())}).",
          f"Deprecated or deleted now: {S['deprecated_share']:.1%}." if S["deprecated_share"] is not None else "", "",
          "New servers by month (now deprecated):", ""]
     L += [f"- {m}: {n} ({S['deprecated_by_month'].get(m, 0)})" for m, n in S["by_month"].items()]

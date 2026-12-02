@@ -20,3 +20,10 @@ def test_github_counts_and_sample_keep_no_names():
     s = R["sample"]["GitHub Copilot coding agent"]
     assert s["checked"] == 1 and s["with_human_commit"] == 0
     assert "o/r" not in str(R)
+
+
+def test_patient_retries_after_a_403(monkeypatch):
+    answers = iter([(None, 403), ({"total_count": 3}, "ok")])
+    monkeypatch.setattr(X.P, "_get", lambda *a, **k: next(answers))
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    assert X._patient("u", {}) == ({"total_count": 3}, "ok")
