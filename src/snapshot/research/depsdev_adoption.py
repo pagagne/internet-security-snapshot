@@ -50,20 +50,39 @@ def dependents(system, name, version):
     return (j or {}).get("dependentCount")
 
 
-def probe(start, end, max_versions=150) -> pd.DataFrame:
+STAGES = ["kev_flaws", "with_ghsa", "with_osv", "package_entries", "with_versions"]
+
+
+def probe(start, end, max_versions=40, budget_s=1800, stages=None) -> pd.DataFrame:
+    """The one retry (7 Dec item, done 2 Dec): lighter than 25 Oct (40 newest versions per package,
+    not 150; a 30-minute time budget; counts at each stage, so an empty result says where it
+    stopped). The 25 Oct runs found nothing (first) and ran out of time (second)."""
+    t0 = time.monotonic()
+    st = stages if stages is not None else {}
+    for k in STAGES:
+        st[k] = 0
     kev = pd.DataFrame(_json(KEV_URL)["vulnerabilities"])
     kev = kev[(kev["dateAdded"] >= start) & (kev["dateAdded"] <= end)]
+    st["kev_flaws"] = len(kev)
     rows = []
     for k in kev.itertuples():
-        recs = [r for r in (_json(f"https://api.osv.dev/v1/vulns/{g}") for g in ghsa_ids(k.cveID)) if r]
+        if time.monotonic() - t0 > budget_s:
+            st["stopped_on_time_budget"] = True
+            break
+        ids = ghsa_ids(k.cveID)
+        st["with_ghsa"] += bool(ids)
+        recs = [r for r in (_json(f"https://api.osv.dev/v1/vulns/{g}") for g in ids) if r]
+        st["with_osv"] += bool(recs)
         for a in (a for osv in recs for a in osv.get("affected") or []):
             pkg = a.get("package") or {}
             system = SYS.get(pkg.get("ecosystem", ""))
             if not system:
                 continue
+            st["package_entries"] += 1
             affected = set(a.get("versions") or [])
             info = _json(f"https://api.deps.dev/v3/systems/{system}/packages/{quote(pkg['name'], safe='')}") or {}
             versions = [v["versionKey"]["version"] for v in info.get("versions") or []][-max_versions:]
+            st["with_versions"] += bool(versions)
             dep_aff = dep_all = 0
             for v in versions:
                 n = dependents(system, pkg["name"], v) or 0
@@ -72,6 +91,7 @@ def probe(start, end, max_versions=150) -> pd.DataFrame:
                     dep_aff += n
             rows.append({"cve_id": k.cveID, "kev_added": k.dateAdded, "ecosystem": system, "package": pkg["name"],
                          "versions_checked": len(versions), "affected_versions": len(affected),
+                         "affected_listed_as_ranges_only": not affected and bool(a.get("ranges")),
                          "dependents_all": dep_all, "dependents_on_affected": dep_aff,
                          "share_on_affected": round(dep_aff / dep_all, 3) if dep_all else None})
     return pd.DataFrame(rows)
@@ -79,13 +99,16 @@ def probe(start, end, max_versions=150) -> pd.DataFrame:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--start", default="2026-01-01"); ap.add_argument("--end", default="2026-09-30")
+    ap.add_argument("--start", default="2026-07-01"); ap.add_argument("--end", default="2026-09-30")
     ap.add_argument("--out", required=True, type=Path)
     a = ap.parse_args(argv)
     a.out.mkdir(parents=True, exist_ok=True)
-    d = probe(a.start, a.end)
+    st: dict = {}
+    d = probe(a.start, a.end, stages=st)
     d.to_csv(a.out / "depsdev_adoption.csv", index=False)
-    s = ["# Patch adoption snapshot (deps.dev)", "", f"Package entries: {len(d)} from {d['cve_id'].nunique() if len(d) else 0} KEV flaws", ""]
+    s = ["# Patch adoption snapshot (deps.dev), the one retry", "", f"KEV window {a.start} to {a.end}.",
+         "Stages: " + ", ".join(f"{k} {v}" for k, v in st.items()), "",
+         f"Package entries: {len(d)} from {d['cve_id'].nunique() if len(d) else 0} KEV flaws", ""]
     if len(d):
         s.append(d.sort_values("dependents_all", ascending=False).head(25).to_string(index=False))
     (a.out / "summary.md").write_text("\n".join(s))
