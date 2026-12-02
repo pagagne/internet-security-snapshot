@@ -2145,7 +2145,9 @@ items:
     run 30 Oct 2026), how the tools use AI first, then offensive, defensive and dual-use tools
     (from tool types; renamed 31 Oct 2026); the January sweep is part of the
     pilot. Run both Research tasks, github_tools and hf_tools (Hugging Face; its compact.csv goes
-    to exploratory/hf_sweeps/<date>.csv). After each sweep, copy research-out/compact.csv to exploratory/ai_tool_sweeps/<date>.csv
+    to exploratory/hf_sweeps/<date>.csv), and from 6 Jan 2027 also mcp_registry (the Official MCP
+    Registry count; its compact.csv goes to exploratory/mcp_registry_sweeps/<date>.csv; credit
+    "data comes from the Official MCP Registry"; Anthropic conflict of interest labelled). After each sweep, copy research-out/compact.csv to exploratory/ai_tool_sweeps/<date>.csv
     and run `python -m snapshot.x25report build`, which adds that sweep's catalogue and
     charts (protocol charts as many as the protocols found need) to exploratory/ai_tool_landscape.md and so to The Snapshot manual. Start the Research workflow with task github_tools (docs/OPERATIONS.md),
     sort the results (drop tools that test AI models themselves, copies and unrelated hits),

@@ -3252,20 +3252,24 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 30 Oct 2026: run by h
  rom tool types\; renamed 31 Oct 2026)\; the January sweep is part of the p
  ilot. Run both Research tasks\, github_tools and hf_tools (Hugging Face\; 
  its compact.csv goes to https://github.com/pagagne/snapshot-manual/tree/ma
- in/exploratory/hf_sweeps<date>.csv). After each sweep\, copy research-out/
- compact.csv to https://github.com/pagagne/snapshot-manual/tree/main/explor
- atory/ai_tool_sweeps<date>.csv and run `python -m snapshot.x25report build
- `\, which adds that sweep's catalogue and charts (protocol charts as many 
- as the protocols found need) to https://github.com/pagagne/snapshot-manual
- /blob/main/exploratory/ai_tool_landscape.md and so to The Snapshot manual.
-  Start the Research workflow with task github_tools (https://github.com/pa
- gagne/internet-security-snapshot/blob/main/docs/OPERATIONS.md)\, sort the 
- results (drop tools that test AI models themselves\, copies and unrelated 
- hits)\, compare with the previous sweep (new tools\, growth in stars and f
- orks) and propose additions to https://github.com/pagagne/snapshot-manual/
- blob/main/exploratory/ai_attack_tools.csv. Never on a pull day.\n\nSource:
-  https://github.com/pagagne/internet-security-snapshot/blob/main/docs/sche
- dule/schedule.yaml
+ in/exploratory/hf_sweeps<date>.csv)\, and from 6 Jan 2027 also mcp_registr
+ y (the Official MCP Registry count\; its compact.csv goes to https://githu
+ b.com/pagagne/snapshot-manual/tree/main/exploratory/mcp_registry_sweeps<da
+ te>.csv\; credit "data comes from the Official MCP Registry"\; Anthropic c
+ onflict of interest labelled). After each sweep\, copy research-out/compac
+ t.csv to https://github.com/pagagne/snapshot-manual/tree/main/exploratory/
+ ai_tool_sweeps<date>.csv and run `python -m snapshot.x25report build`\, wh
+ ich adds that sweep's catalogue and charts (protocol charts as many as the
+  protocols found need) to https://github.com/pagagne/snapshot-manual/blob/
+ main/exploratory/ai_tool_landscape.md and so to The Snapshot manual. Start
+  the Research workflow with task github_tools (https://github.com/pagagne/
+ internet-security-snapshot/blob/main/docs/OPERATIONS.md)\, sort the result
+ s (drop tools that test AI models themselves\, copies and unrelated hits)\
+ , compare with the previous sweep (new tools\, growth in stars and forks) 
+ and propose additions to https://github.com/pagagne/snapshot-manual/blob/m
+ ain/exploratory/ai_attack_tools.csv. Never on a pull day.\n\nSource: https
+ ://github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/s
+ chedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -4988,20 +4992,24 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 30 Oct 2026: run by h
  rom tool types\; renamed 31 Oct 2026)\; the January sweep is part of the p
  ilot. Run both Research tasks\, github_tools and hf_tools (Hugging Face\; 
  its compact.csv goes to https://github.com/pagagne/snapshot-manual/tree/ma
- in/exploratory/hf_sweeps<date>.csv). After each sweep\, copy research-out/
- compact.csv to https://github.com/pagagne/snapshot-manual/tree/main/explor
- atory/ai_tool_sweeps<date>.csv and run `python -m snapshot.x25report build
- `\, which adds that sweep's catalogue and charts (protocol charts as many 
- as the protocols found need) to https://github.com/pagagne/snapshot-manual
- /blob/main/exploratory/ai_tool_landscape.md and so to The Snapshot manual.
-  Start the Research workflow with task github_tools (https://github.com/pa
- gagne/internet-security-snapshot/blob/main/docs/OPERATIONS.md)\, sort the 
- results (drop tools that test AI models themselves\, copies and unrelated 
- hits)\, compare with the previous sweep (new tools\, growth in stars and f
- orks) and propose additions to https://github.com/pagagne/snapshot-manual/
- blob/main/exploratory/ai_attack_tools.csv. Never on a pull day.\n\nSource:
-  https://github.com/pagagne/internet-security-snapshot/blob/main/docs/sche
- dule/schedule.yaml
+ in/exploratory/hf_sweeps<date>.csv)\, and from 6 Jan 2027 also mcp_registr
+ y (the Official MCP Registry count\; its compact.csv goes to https://githu
+ b.com/pagagne/snapshot-manual/tree/main/exploratory/mcp_registry_sweeps<da
+ te>.csv\; credit "data comes from the Official MCP Registry"\; Anthropic c
+ onflict of interest labelled). After each sweep\, copy research-out/compac
+ t.csv to https://github.com/pagagne/snapshot-manual/tree/main/exploratory/
+ ai_tool_sweeps<date>.csv and run `python -m snapshot.x25report build`\, wh
+ ich adds that sweep's catalogue and charts (protocol charts as many as the
+  protocols found need) to https://github.com/pagagne/snapshot-manual/blob/
+ main/exploratory/ai_tool_landscape.md and so to The Snapshot manual. Start
+  the Research workflow with task github_tools (https://github.com/pagagne/
+ internet-security-snapshot/blob/main/docs/OPERATIONS.md)\, sort the result
+ s (drop tools that test AI models themselves\, copies and unrelated hits)\
+ , compare with the previous sweep (new tools\, growth in stars and forks) 
+ and propose additions to https://github.com/pagagne/snapshot-manual/blob/m
+ ain/exploratory/ai_attack_tools.csv. Never on a pull day.\n\nSource: https
+ ://github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/s
+ chedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -5858,20 +5866,24 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 30 Oct 2026: run by h
  rom tool types\; renamed 31 Oct 2026)\; the January sweep is part of the p
  ilot. Run both Research tasks\, github_tools and hf_tools (Hugging Face\; 
  its compact.csv goes to https://github.com/pagagne/snapshot-manual/tree/ma
- in/exploratory/hf_sweeps<date>.csv). After each sweep\, copy research-out/
- compact.csv to https://github.com/pagagne/snapshot-manual/tree/main/explor
- atory/ai_tool_sweeps<date>.csv and run `python -m snapshot.x25report build
- `\, which adds that sweep's catalogue and charts (protocol charts as many 
- as the protocols found need) to https://github.com/pagagne/snapshot-manual
- /blob/main/exploratory/ai_tool_landscape.md and so to The Snapshot manual.
-  Start the Research workflow with task github_tools (https://github.com/pa
- gagne/internet-security-snapshot/blob/main/docs/OPERATIONS.md)\, sort the 
- results (drop tools that test AI models themselves\, copies and unrelated 
- hits)\, compare with the previous sweep (new tools\, growth in stars and f
- orks) and propose additions to https://github.com/pagagne/snapshot-manual/
- blob/main/exploratory/ai_attack_tools.csv. Never on a pull day.\n\nSource:
-  https://github.com/pagagne/internet-security-snapshot/blob/main/docs/sche
- dule/schedule.yaml
+ in/exploratory/hf_sweeps<date>.csv)\, and from 6 Jan 2027 also mcp_registr
+ y (the Official MCP Registry count\; its compact.csv goes to https://githu
+ b.com/pagagne/snapshot-manual/tree/main/exploratory/mcp_registry_sweeps<da
+ te>.csv\; credit "data comes from the Official MCP Registry"\; Anthropic c
+ onflict of interest labelled). After each sweep\, copy research-out/compac
+ t.csv to https://github.com/pagagne/snapshot-manual/tree/main/exploratory/
+ ai_tool_sweeps<date>.csv and run `python -m snapshot.x25report build`\, wh
+ ich adds that sweep's catalogue and charts (protocol charts as many as the
+  protocols found need) to https://github.com/pagagne/snapshot-manual/blob/
+ main/exploratory/ai_tool_landscape.md and so to The Snapshot manual. Start
+  the Research workflow with task github_tools (https://github.com/pagagne/
+ internet-security-snapshot/blob/main/docs/OPERATIONS.md)\, sort the result
+ s (drop tools that test AI models themselves\, copies and unrelated hits)\
+ , compare with the previous sweep (new tools\, growth in stars and forks) 
+ and propose additions to https://github.com/pagagne/snapshot-manual/blob/m
+ ain/exploratory/ai_attack_tools.csv. Never on a pull day.\n\nSource: https
+ ://github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/s
+ chedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
