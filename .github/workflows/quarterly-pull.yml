@@ -31,13 +31,17 @@ jobs:
 
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
         with:
-          python-version: "3.12.15"   # pinned; upgrades are deliberate and logged
+          python-version: "3.12.15"   # pinned; the runner's own Python only formats summaries below
 
-      - name: Install
-        run: pip install --require-hashes -r requirements.lock && pip install --no-deps -e .
+      # From the 15 Dec 2026 full dry run (author, 3 Dec 2026): every step that collects, checks
+      # or scores data runs inside the pinned container, the same one the monthly Rebuild check
+      # uses (docs/STATISTICAL_REVIEW_2026-10-24.md, point 8). tools/in-container.sh passes in only
+      # the named secrets each step needs.
+      - name: Build the pinned container
+        run: docker build -q -t snapshot-env .
 
       - name: Unit tests
-        run: pytest -q
+        run: tools/in-container.sh python -m pytest -q -p no:cacheprovider
 
       - name: Pull
         env:
@@ -66,7 +70,7 @@ jobs:
           [ -n "$IN_EPSS_STEP" ] && ARGS+=(--epss-step "$IN_EPSS_STEP")
           set -o pipefail
           mkdir -p data/raw
-          python -m snapshot.pull "${ARGS[@]}" 2>&1 | tee data/raw/pull.log
+          tools/in-container.sh python -m snapshot.pull "${ARGS[@]}" 2>&1 | tee data/raw/pull.log
 
       - name: Keep private data out of public outputs
         if: always()
@@ -74,7 +78,7 @@ jobs:
         # run log and quality report; they go only to the author's private Drive backup.
         # data/private is outside data/raw, so it is never uploaded or published; the backup
         # step at the end sends it to Drive.
-        run: python -m snapshot.private data/raw data/private
+        run: tools/in-container.sh python -m snapshot.private data/raw data/private
 
       - name: Data quality report
         if: always()
@@ -96,7 +100,7 @@ jobs:
           for b in data/raw/*/*/; do
             n=$(echo "$b" | cut -d/ -f3,4 | tr / -)
             RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-              python -m snapshot.quality "$b" --previous /tmp/prev-quality.json --history /tmp/quality-history \
+              tools/in-container.sh python -m snapshot.quality "$b" --previous /tmp/prev-quality.json --history /tmp/quality-history \
               --hold-issue "/tmp/hold-$n.json" > /dev/null || true
             cat "$b/quality.md" >> "$GITHUB_STEP_SUMMARY"
             python -c "import sys; t=open(sys.argv[1]).read()[:60000]; print('::notice title=Data quality ' + sys.argv[1] + '::' + t.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))" "$b/quality.md"
@@ -130,7 +134,7 @@ jobs:
           for b in data/raw/*/*/; do
             q=$(echo "$b" | cut -d/ -f3)
             if [ -f "$b/cve/cve_records.parquet" ]; then
-              python -m snapshot.review --cve "$b/cve/cve_records.parquet" --kev "$b/kev/kev_entries.parquet" --quarter "$q" --out "$b/review-$q.csv" || true
+              tools/in-container.sh python -m snapshot.review --cve "$b/cve/cve_records.parquet" --kev "$b/kev/kev_entries.parquet" --quarter "$q" --out "$b/review-$q.csv" || true
             fi
           done
 
@@ -152,7 +156,7 @@ jobs:
             [ -f "$b/manifest.json" ] && [ -f "$b/cve/cve_records.parquet" ] || continue
             n="$(date -u +%Y-%m-%dT%H%MZ)-$(echo "$b" | cut -d/ -f3,4 | tr / -)"
             pb="data/private/${b#data/raw/}"   # this bundle's private part (VulnCheck KEV and the like)
-            set +e; python -m snapshot.evaluate --bundle "$b" --private-bundle "$pb" --out "/tmp/private/runs/evaluations/$n" > /tmp/eval.log 2>&1; rc=$?; set -e
+            set +e; tools/in-container.sh python -m snapshot.evaluate --bundle "$b" --private-bundle "$pb" --out "/tmp/private/runs/evaluations/$n" > /tmp/eval.log 2>&1; rc=$?; set -e
             echo "evaluation $n: exit $rc, $(find "/tmp/private/runs/evaluations/$n" -type f 2>/dev/null | wc -l) files (saved privately)"
             cp /tmp/eval.log "/tmp/private/runs/evaluations/$n/evaluation.log" 2>/dev/null || true
           done

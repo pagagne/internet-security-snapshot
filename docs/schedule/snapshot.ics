@@ -1990,13 +1990,19 @@ UID:container-pull@2026-12-03@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261203T150000Z
 DTEND:20261203T153000Z
-SUMMARY:[Paul] Snapshot: Move the quarterly pull into the container (if the
-  dry run passed)
-DESCRIPTION:Responsible: Paul (author)\n\nClaude opens the pull request\; y
- ou review and merge\; then Actions > Quarterly pull > Run workflow (2026Q4
- \, dry-run) to test it before 1 Jan. If the dry run failed\, leave it for 
- the 21 Dec session.\n\nSource: https://github.com/pagagne/internet-securit
- y-snapshot/blob/main/docs/schedule/schedule.yaml
+SUMMARY:[Paul] Snapshot: Move the quarterly pull into the container (before
+  the 15 Dec full dry run)
+DESCRIPTION:Responsible: Paul (author)\n\nAuthor\, 3 Dec 2026: done before 
+ the 15 Dec full dry run\, which becomes its test (the 1 Dec dry run failed
+  only on APNIC\, since fixed). Claude opened the pull request on 3 Dec: ev
+ ery step that collects\, checks or scores data runs inside the pinned cont
+ ainer (https://github.com/pagagne/internet-security-snapshot/blob/main/too
+ ls/in-container.sh\; git added to the Dockerfile for the collectors' clone
+ s)\; you review and merge. Optional: a short test run beforehand (Quarterl
+ y pull by API\, a few sources only)\, started only on your word. If the 15
+  Dec run has trouble from the container\, the change is undone for the pil
+ ot.\n\nSource: https://github.com/pagagne/internet-security-snapshot/blob/
+ main/docs/schedule/schedule.yaml
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT

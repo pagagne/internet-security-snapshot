@@ -1027,14 +1027,18 @@ items:
 
 - id: container-pull
   owner: author
-  title: Move the quarterly pull into the container (if the dry run passed)
+  title: Move the quarterly pull into the container (before the 15 Dec full dry run)
   date: 2026-12-03
   time: "10:00"
   minutes: 30
   details: >
-    Claude opens the pull request; you review and merge; then Actions > Quarterly pull > Run
-    workflow (2026Q4, dry-run) to test it before 1 Jan. If the dry run failed, leave it for
-    the 21 Dec session.
+    Author, 3 Dec 2026: done before the 15 Dec full dry run, which becomes its test (the 1 Dec
+    dry run failed only on APNIC, since fixed). Claude opened the pull request on 3 Dec: every
+    step that collects, checks or scores data runs inside the pinned container
+    (tools/in-container.sh; git added to the Dockerfile for the collectors' clones); you review
+    and merge. Optional: a short test run beforehand (Quarterly pull by API, a few sources only),
+    started only on your word. If the 15 Dec run has trouble from the container, the change is
+    undone for the pilot.
 
 - id: pages-build
   owner: claude

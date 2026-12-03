@@ -1,4 +1,4 @@
-# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 30 Nov 2026)
+# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 3 Dec 2026)
 
 Written 29 Nov 2026 at the author's request, as the pilot approaches: one place that lists what
 must be finished before the study locks, what keeps changing after it, what to fix before the
@@ -12,7 +12,7 @@ what the first report will contain, section by section. Every dated item here is
 |---|---|---|
 | 1 Dec 2026 | Dry run of the quarterly pull (October and November data) | GitHub |
 | 2 Dec | Pilot-witness applications close; dry-run hand check | Author |
-| 3 Dec | Pilot witness chosen; quarterly pull moves into the container if the dry run passed | Author |
+| 3 Dec | Pilot witnesses chosen; quarterly pull moves into the container before the 15 Dec full dry run, which tests it (author, 3 Dec) | Author |
 | 30 Nov | Zenodo archiving switched on (first archive: core-v1.2, 29 Dec) | Author, done |
 | 4 Dec | Project website and Discussions switched on; project links may be shared | Author |
 | 5-6 Dec | Pilot witness getting-started call | Author |

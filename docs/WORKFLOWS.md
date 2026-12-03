@@ -1,4 +1,4 @@
-# The study's workflows (updated 30 Nov 2026)
+# The study's workflows (updated 3 Dec 2026)
 
 Written 27 Oct 2026 at the author's request, from the explanation given that day; every workflow
 was tested the same evening (`exploratory/docs/WORKFLOW_REVIEW_2026-10-27.md`). The <!-- date:workflows-doc -->14 Dec<!-- /date --> workflow review
@@ -24,7 +24,7 @@ be run by hand after the pilot: `docs/SOP_MANUAL_RUNS.md`.
 
 | Workflow | File | Starts | Can change | Secrets | Tested |
 |---|---|---|---|---|---|
-| Quarterly pull | `quarterly-pull.yml` | 06:00 on 1 Jan/Apr/Jul/Oct (provisional) and 1 Feb/May/Aug/Nov (final); Schedule (dry runs); no button | repository (tags, run-reports) | NVD, Cloudflare, SEC user agent, ransomware.live, VulnCheck, Shadowserver key and secret (from its issue), Drive | 27 Oct, run 40583009106 |
+| Quarterly pull | `quarterly-pull.yml` | 06:00 on 1 Jan/Apr/Jul/Oct (provisional) and 1 Feb/May/Aug/Nov (final); Schedule (dry runs); no button. Collects and scores inside the pinned container (`tools/in-container.sh`), from the 15 Dec 2026 full dry run | repository (tags, run-reports) | NVD, Cloudflare, SEC user agent, ransomware.live, VulnCheck, Shadowserver key and secret (from its issue), Drive | 27 Oct, run 40583009106 |
 | Rebuild check | `rebuild-check.yml` | 07:17 on the 10th of each month; Run button | run-reports | none | 27 Oct, run 40584529355 |
 | Schedule | `schedule.yml` | 15:37, 20:07, 21:23, 22:37 and 23:43 daily (evening trial from 5 Nov); Run button | issues, run-reports, starts other workflows | none | 27 Oct, run 40583012321 |
 | Checks | `checks.yml` | every push and pull request; Run button | nothing (read only) | none | 27 Oct, test push |
