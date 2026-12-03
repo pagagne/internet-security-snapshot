@@ -639,6 +639,7 @@ items:
   owner: author
   title: Set up the monthly local backup on your computer
   date: 2026-12-03
+  done: "3 Dec 2026: folder changed by the author to G:\\My Drive\\Snapshot-backup (a Google Drive for desktop folder); Claude writes into its local-monthly subfolder; monthly task set for the 4th at 18:00 New York"
   details: >
     Decided 24 Nov 2026: both local routes, into the folder Documents/Snapshot-backup, run on
     the 4th of each month in the early evening (the day after the monthly Drive copy on the

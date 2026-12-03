@@ -1899,7 +1899,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 TRANSP:TRANSPARENT
-SUMMARY:[Paul] Snapshot: Set up the monthly local backup on your computer
+SUMMARY:✅ DONE [Paul] Snapshot: Set up the monthly local backup on your c
+ omputer
 DESCRIPTION:Responsible: Paul (author)\n\nDecided 24 Nov 2026: both local r
  outes\, into the folder Documents/Snapshot-backup\, run on the 4th of each
   month in the early evening (the day after the monthly Drive copy on the 3
