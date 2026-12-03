@@ -13,6 +13,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     OPENBLAS_NUM_THREADS=1 \
     MKL_NUM_THREADS=1
 
+# git: the collectors clone the CVE List, CISA's KEV data and the NVD mirror (added 3 Dec 2026,
+# when the Quarterly pull moved into this container; it changes no computed figure).
+RUN apt-get update && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 COPY requirements.lock ./
 RUN pip install --require-hashes -r requirements.lock
