@@ -1,0 +1,4 @@
+[pull] kev -> data/raw/2026Q4/dry-run
+[pull] vulncheck -> data/raw/2026Q4/dry-run
+[pull] apnic -> data/raw/2026Q4/dry-run
+[pull] manifest: data/raw/2026Q4/dry-run/manifest.json (0 gap(s))

@@ -1,0 +1,27 @@
+{
+  "quarter": "2026Q4",
+  "run": "dry-run",
+  "gaps": [],
+  "pushback": 0,
+  "counts": {
+    "kev/kev_entries.parquet": 1810,
+    "apnic/apnic_dnssec_by_country.parquet": 240,
+    "apnic/apnic_rpki_by_country.parquet": 161,
+    "vulncheck/vulncheck_kev.parquet": 6227
+  },
+  "fields": {
+    "kev/kev_entries.parquet": {
+      "cve_id": "ok",
+      "date_added": "ok",
+      "vendor": "ok",
+      "product": "ok"
+    }
+  },
+  "window_fraction": 0.685,
+  "drift_flags": [],
+  "history_quarters": [
+    "2026Q3"
+  ],
+  "history_flags": [],
+  "hold_release": false
+}

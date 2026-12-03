@@ -1,0 +1,101 @@
+{
+  "quarter": "2026Q4",
+  "run": "dry-run",
+  "started_at": "2026-12-03T14:11:45Z",
+  "finished_at": "2026-12-03T15:00:55Z",
+  "environment": {
+    "python": "3.12.15",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.36",
+    "requirements_lock_sha256": "0e71de9205abf1674abb255055869c65537ca2fd4c5b700b360e414006f56dd0",
+    "packages": {
+      "duckdb": "2.0.0",
+      "pandas": "3.1.0",
+      "numpy": "2.5.4",
+      "pyarrow": "26.0.0",
+      "scipy": "1.18.1",
+      "lifelines": "0.30.0",
+      "statsmodels": "0.15.0",
+      "ruptures": "1.1.10"
+    },
+    "git_commit": null,
+    "runner_image": null
+  },
+  "files": [
+    {
+      "source": "cisa_kev",
+      "file_path": "kev/known_exploited_vulnerabilities.json",
+      "sha256": "c376a07bbfb5b1b9e59210b4836b47fa7bd3008671f74b925a62e5821538f69f",
+      "bytes": 1907769,
+      "source_version": "cisagov/kev-data@cba9bd5ebbcdf6e914d9398f08009795aca87dec",
+      "retrieved_at": "2026-12-03T14:11:46Z",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "source": "cisa_kev",
+      "file_path": "kev/kev_entries.parquet",
+      "sha256": "55b80d414f96266e2188106c5dd41d4e851d0331a68226e1b0f9786bacae8424",
+      "bytes": 55825,
+      "source_version": "cisagov/kev-data@cba9bd5ebbcdf6e914d9398f08009795aca87dec",
+      "retrieved_at": "2026-12-03T14:11:50Z",
+      "status": "ok",
+      "note": "1810 entries"
+    },
+    {
+      "source": "vulncheck_kev",
+      "file_path": "vulncheck/vulncheck_kev.parquet",
+      "sha256": "b0ee36787e1829888525dddbfb2fd9fecfed4a2bffa5a8f919aa13ed962e8dd6",
+      "bytes": 129631,
+      "source_version": "VulnCheck backup vulncheck-kev-1796306539577555420.zip (sha256 3b6a55a5dfae063bf0c795d311f8725593b2502befb63188115e5c3760432aa5), retrieved 2026-12-03T14:11:56Z",
+      "retrieved_at": "2026-12-03T14:11:56Z",
+      "status": "ok",
+      "note": "kept privately; derived statistics only are published, credited VulnCheck KEV",
+      "kept_privately": true
+    },
+    {
+      "source": "apnic_labs",
+      "file_path": "apnic/apnic_dnssec_by_country.parquet",
+      "sha256": "b0a1fbda80e9dbeaed882d97053895a0304638683f25256cabaa4e3a8034d626",
+      "bytes": 22758,
+      "source_version": "stats.labs.apnic.net/dnssec world-map table, retrieved 2026-12-03T15:00:55Z",
+      "retrieved_at": "2026-12-03T15:00:55Z",
+      "status": "ok",
+      "note": "240 countries; 90-day average 2026-09-03..2026-12-01 (quarter not over: latest data); Source: APNIC Labs (stats.labs.apnic.net), used with permission; figures as published.",
+      "kept_privately": true
+    },
+    {
+      "source": "apnic_labs",
+      "file_path": "apnic/apnic_rpki_by_country.parquet",
+      "sha256": "e4fff29f206fa3b0d547ea8d7aa9b3f15d90cb68fc5807578a880fa9ef1fe9ff",
+      "bytes": 13605,
+      "source_version": "stats.labs.apnic.net/rpki world-map table, retrieved 2026-12-03T15:00:55Z",
+      "retrieved_at": "2026-12-03T15:00:55Z",
+      "status": "ok",
+      "note": "161 countries; 112-day sliding 2026-08-13..2026-12-02 (quarter not over: latest data); Source: APNIC Labs (stats.labs.apnic.net), used with permission; figures as published.",
+      "kept_privately": true
+    }
+  ],
+  "source_switches": {
+    "ransomware_live": {
+      "permission": "granted",
+      "collect": true,
+      "publish": true
+    },
+    "vulncheck": {
+      "permission": "granted",
+      "collect": true,
+      "publish": true
+    },
+    "apnic_labs": {
+      "permission": "granted",
+      "collect": true,
+      "publish": true
+    },
+    "shadowserver": {
+      "permission": "granted",
+      "collect": false,
+      "publish": false
+    }
+  },
+  "server_pushback": {}
+}
