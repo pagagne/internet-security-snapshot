@@ -1031,6 +1031,7 @@ items:
   date: 2026-12-03
   time: "10:00"
   minutes: 30
+  done: "3 Dec 2026: pull request 117 merged by the author; short test runs (CISA KEV, VulnCheck, APNIC) inside the container: the first failed on APNIC's empty RPKI world page (fallback added), the second passed with no gaps (run 47123658334)"
   details: >
     Author, 3 Dec 2026: done before the 15 Dec full dry run, which becomes its test (the 1 Dec
     dry run failed only on APNIC, since fixed). Claude opened the pull request on 3 Dec: every

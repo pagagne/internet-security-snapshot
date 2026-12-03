@@ -1990,8 +1990,8 @@ UID:container-pull@2026-12-03@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261203T150000Z
 DTEND:20261203T153000Z
-SUMMARY:[Paul] Snapshot: Move the quarterly pull into the container (before
-  the 15 Dec full dry run)
+SUMMARY:✅ DONE [Paul] Snapshot: Move the quarterly pull into the containe
+ r (before the 15 Dec full dry run)
 DESCRIPTION:Responsible: Paul (author)\n\nAuthor\, 3 Dec 2026: done before 
  the 15 Dec full dry run\, which becomes its test (the 1 Dec dry run failed
   only on APNIC\, since fixed). Claude opened the pull request on 3 Dec: ev
