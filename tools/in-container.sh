@@ -15,5 +15,5 @@ envs=()
 for v in "${pass[@]}"; do
   if [ -n "${!v:-}" ]; then envs+=(-e "$v"); fi
 done
-exec docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e SNAPSHOT_ROOT=/work \
+exec docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e SNAPSHOT_ROOT=/work -e PYTHONUNBUFFERED=1 \
   -v "$PWD:/work" -v /tmp:/tmp -w /work "${envs[@]}" snapshot-env "$@"

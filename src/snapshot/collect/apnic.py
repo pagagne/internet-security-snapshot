@@ -167,7 +167,14 @@ def fetch(end: dt.date | None = None) -> dict[str, pd.DataFrame]:
     """END: the quarter's last day, or None while the quarter is not over (latest data)."""
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     d = dnssec(end)
-    world = parse("rpki", _page(PAGES["rpki"]))       # the country list, with names and regions
+    try:
+        world = parse("rpki", _page(PAGES["rpki"]))   # the country list, with names and regions
+    except ValueError:
+        # 3 Dec 2026 test run: the RPKI world page came back as an empty shell six times running.
+        # It only supplies the country list; the figures come from each country's own series, so
+        # the DNSSEC page's list (same codes, names and regions) stands in. Countries without an
+        # RPKI series are listed as missing, as before.
+        world = d[["cc", "country", "region", "continent"]].drop_duplicates("cc")
     names = world.set_index("cc")[["country", "region", "continent"]]
     r = rpki(end, list(world["cc"]) + ["XA"])
     r = r.join(names, on="cc")

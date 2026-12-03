@@ -124,3 +124,20 @@ def test_six_reads_with_longer_last_waits(monkeypatch):
     apnic._page("/dnssec")
     assert len(calls) == 6 and len(waits) == 5
     assert waits[3] > waits[2] and waits[4] > waits[3]
+
+
+def test_rpki_country_list_falls_back_to_dnssec(monkeypatch):
+    """3 Dec 2026: an empty RPKI world page no longer stops the read."""
+    import pandas as pd
+    from snapshot.collect import apnic
+    d = pd.DataFrame({"cc": ["NA", "FR"], "country": ["Namibia", "France"], "region": ["", ""], "continent": ["", ""]})
+    monkeypatch.setattr(apnic, "dnssec", lambda end: d.copy())
+    monkeypatch.setattr(apnic, "_page", lambda *a, **k: "<title>RPKI World Map</title>")
+    seen = {}
+    def rpki(end, codes):
+        seen["codes"] = codes
+        return pd.DataFrame({"cc": ["FR", "XA"], "rpki_irov_filtering_pct": [50.0, 40.0]})
+    monkeypatch.setattr(apnic, "rpki", rpki)
+    out = apnic.fetch()
+    assert seen["codes"] == ["NA", "FR", "XA"]
+    assert list(out["rpki"]["country"]) == ["France", "World"]
