@@ -1,0 +1,89 @@
+{
+  "quarter": "2026Q4",
+  "run": "dry-run",
+  "started_at": "2026-12-03T13:58:50Z",
+  "finished_at": "2026-12-03T14:07:54Z",
+  "environment": {
+    "python": "3.12.15",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.36",
+    "requirements_lock_sha256": "0e71de9205abf1674abb255055869c65537ca2fd4c5b700b360e414006f56dd0",
+    "packages": {
+      "duckdb": "2.0.0",
+      "pandas": "3.1.0",
+      "numpy": "2.5.4",
+      "pyarrow": "26.0.0",
+      "scipy": "1.18.1",
+      "lifelines": "0.30.0",
+      "statsmodels": "0.15.0",
+      "ruptures": "1.1.10"
+    },
+    "git_commit": null,
+    "runner_image": null
+  },
+  "files": [
+    {
+      "source": "cisa_kev",
+      "file_path": "kev/known_exploited_vulnerabilities.json",
+      "sha256": "c376a07bbfb5b1b9e59210b4836b47fa7bd3008671f74b925a62e5821538f69f",
+      "bytes": 1907769,
+      "source_version": "cisagov/kev-data@cba9bd5ebbcdf6e914d9398f08009795aca87dec",
+      "retrieved_at": "2026-12-03T13:58:51Z",
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "source": "cisa_kev",
+      "file_path": "kev/kev_entries.parquet",
+      "sha256": "55b80d414f96266e2188106c5dd41d4e851d0331a68226e1b0f9786bacae8424",
+      "bytes": 55825,
+      "source_version": "cisagov/kev-data@cba9bd5ebbcdf6e914d9398f08009795aca87dec",
+      "retrieved_at": "2026-12-03T13:58:55Z",
+      "status": "ok",
+      "note": "1810 entries"
+    },
+    {
+      "source": "vulncheck_kev",
+      "file_path": "vulncheck/vulncheck_kev.parquet",
+      "sha256": "aee25d305e82b963c2a676f653b97fbd15fb24eb335046f3c208d66f43846e77",
+      "bytes": 129788,
+      "source_version": "VulnCheck backup vulncheck-kev-1796305627632138156.zip (sha256 b27f8228a0d99c7448e2451dc4049f287e02ae4bc181c08dc720341f4bfbff47), retrieved 2026-12-03T13:59:01Z",
+      "retrieved_at": "2026-12-03T13:59:01Z",
+      "status": "ok",
+      "note": "kept privately; derived statistics only are published, credited VulnCheck KEV",
+      "kept_privately": true
+    },
+    {
+      "source": "apnic",
+      "file_path": null,
+      "sha256": null,
+      "bytes": 0,
+      "source_version": null,
+      "retrieved_at": "2026-12-03T14:07:54Z",
+      "status": "gap",
+      "note": "ValueError: APNIC rpki: window dates not found on the page"
+    }
+  ],
+  "source_switches": {
+    "ransomware_live": {
+      "permission": "granted",
+      "collect": true,
+      "publish": true
+    },
+    "vulncheck": {
+      "permission": "granted",
+      "collect": true,
+      "publish": true
+    },
+    "apnic_labs": {
+      "permission": "granted",
+      "collect": true,
+      "publish": true
+    },
+    "shadowserver": {
+      "permission": "granted",
+      "collect": false,
+      "publish": false
+    }
+  },
+  "server_pushback": {}
+}

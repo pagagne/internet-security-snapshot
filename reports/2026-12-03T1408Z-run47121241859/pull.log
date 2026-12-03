@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/app/src/snapshot/pull.py", line 288, in main
+    PULLERS[name](out, manifest, Path(tmp))
+  File "/app/src/snapshot/pull.py", line 194, in pull_apnic
+    for measure, table in apnic.fetch(end).items():
+                          ^^^^^^^^^^^^^^^^
+  File "/app/src/snapshot/collect/apnic.py", line 170, in fetch
+    world = parse("rpki", _page(PAGES["rpki"]))       # the country list, with names and regions
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/snapshot/collect/apnic.py", line 53, in parse
+    raise ValueError(f"APNIC {measure}: window dates not found on the page")
+ValueError: APNIC rpki: window dates not found on the page
+[pull] kev -> data/raw/2026Q4/dry-run
+[pull] vulncheck -> data/raw/2026Q4/dry-run
+[pull] apnic -> data/raw/2026Q4/dry-run
+[pull] manifest: data/raw/2026Q4/dry-run/manifest.json (1 gap(s))
