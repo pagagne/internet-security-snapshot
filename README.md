@@ -334,11 +334,12 @@ Three unpaid, fully remote roles check that the work is sound. None needs progra
 email to [internetsecuritysnapshot@gmail.com](mailto:internetsecuritysnapshot@gmail.com) with the
 role's name in the subject line and a few lines about yourself.
 
-- **Pilot witness** (open now, apply by 2 December 2026). An independent observer of the
-  study's trial run: watch the full test run in mid-December and the first real quarter in
-  January through the public logs and results, and write a short note by 5 February 2027,
-  published under your name. About 9 to 12 hours in all. No coding or security background
-  needed. Details: [`docs/reviewer/PILOT_WITNESS.md`](docs/reviewer/PILOT_WITNESS.md).
+- **Pilot witness** (filled: applications closed 2 December 2026; a team of two began on
+  5 December). Independent observers of the study's trial run: they watch the full test run in
+  mid-December and the first real quarter in January through the public logs and results, and
+  each writes a short note by 5 February 2027. Details:
+  [`docs/reviewer/PILOT_WITNESS.md`](docs/reviewer/PILOT_WITNESS.md); their guide is on the
+  [website](https://pagagne.github.io/internet-security-snapshot/witness/).
 - **Independent reviewer** (applications 4 January to 15 February 2027). The study's outside
   check: in April 2027, recompute three headline figures with guided worksheets and write a two-
   to five-page review, published as written. About 15 to 19 hours over 14 months. Details:
@@ -347,7 +348,7 @@ role's name in the subject line and a few lines about yourself.
   about 45 minutes a quarter, answering 20 sample questions without seeing the author's answers.
   Details: [`docs/reviewer/SECOND_CODER.md`](docs/reviewer/SECOND_CODER.md).
 
-The pilot witness and the independent reviewer are always two different people, so the reviewer
+The pilot witnesses and the independent reviewer are always different people, so the reviewer
 starts fresh.
 
 ## About the author

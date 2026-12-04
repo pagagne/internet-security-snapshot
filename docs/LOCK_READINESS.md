@@ -1,4 +1,4 @@
-# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 3 Dec 2026)
+# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 4 Dec 2026)
 
 Written 29 Nov 2026 at the author's request, as the pilot approaches: one place that lists what
 must be finished before the study locks, what keeps changing after it, what to fix before the
@@ -17,13 +17,13 @@ what the first report will contain, section by section. Every dated item here is
 | 4 Dec | Project website and Discussions switched on; project links may be shared | Author |
 | 5-6 Dec | Pilot witness getting-started call | Author |
 | 7-18 Dec | Author travelling, internet some days only | - |
-| 15-16 Dec | Full dry run with every available source; the witness follows it | GitHub, Claude |
+| 15-16 Dec | Full dry run with every available source; the witnesses follow it | GitHub, Claude |
 | 21 Dec | Core-freeze decision session (`docs/CORE_FREEZE_DECISIONS.md`, items 0-29) | Author |
 | 29 Dec | **Core freeze**: release core-v1.2 (scored rules and locked workflows) and the OSF update | Author |
 | 1 Jan 2027 | Pilot pull, Q4 2026 (provisional) | GitHub |
 | 2 Jan | Landing page flips live with the pilot report (Publish results) | Author |
 | 1 Feb | Pilot final run | GitHub |
-| 5 Feb | Pilot witness note due | Witness |
+| 5 Feb | Pilot witness notes due (one from each witness) | Witnesses |
 | 8 Feb | SOP for running workflows by hand adopted | Author |
 | 10 Feb | Register cleaned up, every cross-reference checked, lock list ready | Claude |
 | 17 Feb | **Document lock**: the reference documents lock; living records stay open | Author |
@@ -72,7 +72,7 @@ the project instructions and the fixed sections of the new-chat guide, and this 
 
 Before they lock, each must reflect what the pilot taught:
 
-- the pilot witness note (5 Feb) and the independent review (3-5 Feb);
+- the pilot witnesses' notes (5 Feb) and the independent review (3-5 Feb);
 - the comparison with what was expected (`docs/PILOT_EXPECTATIONS.md`, 3 Feb);
 - the evaluation of the registered plan on the pilot (draft 10 Feb, author 17 Feb);
 - the AI-credit rule session (8 Feb) and the SOP adoption (8 Feb);
@@ -178,7 +178,7 @@ start with Q1 2027. Its sections:
    `docs/EVALUATION_FLOW.md`), and that the page is frozen once published; corrections are dated
    notes.
 
-Published beside it, as separate pages: the pilot witness note (5 Feb, under the witness's name),
+Published beside it, as separate pages: the pilot witnesses' notes (5 Feb, each under its writer's name or as "a pilot witness"),
 and later the comparison with the pilot expectations and the plan evaluation.
 
 The first **scored** report (Q1 2027, 1 April) has the same sections, with the labels and the
