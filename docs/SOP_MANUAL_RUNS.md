@@ -1,4 +1,4 @@
-# Standard operating procedure: running workflows by hand (updated 2 Dec 2026)
+# Standard operating procedure: running workflows by hand (updated 4 Dec 2026)
 
 **Status:** draft, written 29 Oct 2026 at the author's request. Reviewed by the author with the
 workflow lock list on <!-- date:workflows-review -->20 Dec 2026<!-- /date -->; adopted at the 8 Feb 2027 pilot session; **in force from
@@ -19,7 +19,8 @@ allowed, and when not to.
 ## 2. The two kinds of workflow
 
 **Run button (author or Claude, any time the rules below allow):** Checks, Privacy scan,
-Schedule, Rebuild check, Diagrams, Backup, Manual publish. They work inside the repository or with the author's own Drive. The
+Schedule, Rebuild check, Diagrams, Backup, Manual publish, Landing snapshot, Website; and
+Publish results, which only the author starts. They work inside the repository or with the author's own Drive. The
 Run box opens with a sentence saying what the workflow does.
 
 **API only, no button (Claude only, and only when asked or scheduled):** Quarterly pull,
@@ -45,7 +46,7 @@ others may change, with every change logged. Source: `docs/diagrams/workflow_run
 4. **During a freeze or decision session** (for example <!-- date:freeze -->29 Dec 2026<!-- /date -->), unless the session asks
    for a run.
 
-## 4. The seven Run-button workflows
+## 4. The ten Run-button workflows
 
 ### Checks
 - **Does:** runs every test, including the guard on the locked study plan; changes nothing.
@@ -106,6 +107,22 @@ others may change, with every change logged. Source: `docs/diagrams/workflow_run
   (only you can see it). Changes nothing here.
 - **Run it when:** the private copy looks out of date, or after the token was renewed.
 - **Allowed:** any time; it also runs by itself after every document change.
+
+### Landing snapshot
+- **Does:** copies the coverage ring, its settings and the day's source banner into the
+  run-reports branch as a dated snapshot, and rebuilds the "what changed" list. Changes nothing
+  on main.
+- **Run it when:** the Schedule workflow missed a snapshot day (the cutover, 1 Jan, 1 Apr,
+  1 Jul, 1 Oct), or Claude asks.
+- **Allowed:** any time outside the quiet periods.
+
+### Website
+- **Does:** rebuilds run health and the home page and republishes the public site
+  (https://pagagne.github.io/internet-security-snapshot/). Writes nothing to the repository.
+- **Run it when:** the site looks out of date, for example after a missed automatic rebuild.
+  It already runs after every site change and after the pull, source status, privacy scan,
+  rebuild check, schedule and Publish results.
+- **Allowed:** any time. It runs only while the variable `PAGES_ON` is `on` (since 4 Dec 2026).
 
 ### Publish results
 - **Does:** builds the public landing, results and appendix pages, the report and its figures

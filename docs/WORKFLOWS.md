@@ -1,4 +1,4 @@
-# The study's workflows (updated 3 Dec 2026)
+# The study's workflows (updated 4 Dec 2026)
 
 Written 27 Oct 2026 at the author's request, from the explanation given that day; every workflow
 was tested the same evening (`exploratory/docs/WORKFLOW_REVIEW_2026-10-27.md`). The <!-- date:workflows-doc -->14 Dec<!-- /date --> workflow review
@@ -18,7 +18,7 @@ be run by hand after the pilot: `docs/SOP_MANUAL_RUNS.md`.
 
 | With a Run button | API only (no button) |
 |---|---|
-| Checks, Privacy scan, Schedule, Rebuild check, Diagrams, Backup, Manual publish, Website | Quarterly pull, Research probe, Honeypot capture, GreyNoise collection, BigQuery check, Feed screen, Source watch |
+| Checks, Privacy scan, Schedule, Rebuild check, Diagrams, Backup, Manual publish, Landing snapshot, Website, Publish results (the author only) | Quarterly pull, Research probe, Honeypot capture, GreyNoise collection, BigQuery check, Feed screen, Source watch |
 
 ## At a glance
 
@@ -40,7 +40,8 @@ be run by hand after the pilot: `docs/SOP_MANUAL_RUNS.md`.
 | Source status | `source-status.yml` | 21:47 UTC daily; no button | run-reports (`landing/`) | `SEC_USER_AGENT`, `VULNCHECK_TOKEN` (keep-alive only, from 17 Nov 2026) | 31 Oct |
 | Diagrams | `diagrams.yml` | when a diagram source changes; Run button | nothing (read only) | none | 27 Oct |
 | BigQuery check | `bigquery-check.yml` | started by Claude through the API; no button | nothing (read only); signs in to Google Cloud without a key | none (keyless sign-in) | 29 Oct |
-| Website | `pages.yml` | changes to the site; after Quarterly pull, Source status, Privacy scan, Rebuild check, Schedule and Publish results; Run button. Skipped until the author switches it on (variable `PAGES_ON` = `on`, 4 Dec 2026) | publishes the site/ folder to GitHub Pages (nothing in the repository) | none | built 19 Nov 2026; first run 4 Dec |
+| Website | `pages.yml` | changes to the site; after Quarterly pull, Source status, Privacy scan, Rebuild check, Schedule and Publish results; Run button. Runs only while the variable `PAGES_ON` is `on` (switched on by the author 4 Dec 2026) | publishes the site/ folder to GitHub Pages (nothing in the repository) | none | built 19 Nov 2026; live 4 Dec 2026, run 47344604489 |
+| Publish results | `publish-results.yml` | Run button only, by the author; rehearsal by default (publishes nothing); first real use 2 Jan 2027 (the flip), then each quarterly report | README.md, results.md, appendix.md, reports/ and figures/ on main; the private repository (rehearsals) | `MANUAL_REPO_TOKEN` | built 25 Nov 2026; first rehearsal 16 Dec 2026 |
 
 ## 1. Quarterly pull: the heart of the study
 
@@ -296,6 +297,34 @@ coverage ring, its settings and the day's banner into run-reports
 `landing/snapshots/<date>-<label>/` with a summary, and rebuilds `landing/CHANGES.md`: what
 changed since the previous snapshot, a roll-up per year and one for the whole study. Claude
 writes up the 2027 roll-up on 4 Jan 2028. The baseline was taken on 31 Oct 2026.
+
+## 16. Website: the public site
+
+**When:** after every change on main to the site files, the site builder, the credits or the
+README; after Quarterly pull, Source status, Privacy scan, Rebuild check, Schedule and Publish
+results finish; and by its Run button. It runs only while the repository variable `PAGES_ON` is
+`on`; the author switched it on at go-live, 4 Dec 2026 (run 47344604489). **What it does:**
+rebuilds the run-health page from the run-reports branch (`python -m snapshot.site health`)
+and the home page from the README, then publishes the `site/` folder (home, run health, the
+Reviewer's Desk and the pilot witness guide) to https://pagagne.github.io/internet-security-snapshot/.
+It writes nothing to the repository. Switching it off: set `PAGES_ON` to anything else (step by
+step in `docs/WEBSITE.md`).
+
+## 17. Publish results: the one button for every results update
+
+**When:** started by hand only, by the author, from its Run button (author's decisions of 1 and
+5 Nov 2026). It has two inputs: which report (for example `switch`, `2026Q4-pilot`,
+`2027Q1-provisional`; it must match `review/approvals.yaml`) and a "rehearsal only" box, ticked
+by default. **What it does:** builds README.md, results.md, appendix.md, reports/ and figures/
+from `config/landing_layout.yaml` and the private evaluations (`snapshot.publish`). It refuses to
+publish unless the author's approval for that report is recorded, no release-hold issue is open,
+no page says SIMULATION, every draft section has been cleared and the privacy scan is clean. A
+rehearsal builds the same pages from the simulated practice results, lists every reason it would
+refuse, saves the pages in the private repository (`publish-rehearsal/`) and publishes nothing.
+The Website workflow runs after it. **When it is used:** the first rehearsal on 16 Dec 2026, the
+flip on 2 Jan 2027 (pilot report), then each provisional and final quarterly report, the annual
+report and the 2028 closing re-run. Checklist: `docs/SOP_MANUAL_RUNS.md`, "Publish results";
+the flip step by step: `docs/WEBSITE.md`.
 
 ## How they depend on each other
 
