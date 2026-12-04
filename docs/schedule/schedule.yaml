@@ -597,6 +597,7 @@ items:
   primary: true
   title: Mark the pilot-witness role closed everywhere (applications closed 2 Dec)
   date: 2026-12-03
+  done: "4 Dec 2026 (author's go-ahead): role marked filled by a team of two in PILOT_WITNESS.md, the README, the roles page, the Volunteer Roles Google Doc and the witness guide"
   details: >
     README volunteer roles, docs/reviewer/PILOT_WITNESS.md, the roles page artifact, and the
     Google Doc "Volunteer Roles" (the author, unless the Google Docs connector is on): "open now"

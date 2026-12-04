@@ -1981,8 +1981,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Mark the pilot-witness role closed everywhere (a
- pplications closed 2 Dec)
+SUMMARY:✅ DONE [Claude] Snapshot: Mark the pilot-witness role closed ever
+ ywhere (applications closed 2 Dec)
 DESCRIPTION:Responsible: Claude\n\nREADME volunteer roles\, https://github.
  com/pagagne/internet-security-snapshot/blob/main/docs/reviewer/PILOT_WITNE
  SS.md\, the roles page artifact\, and the Google Doc "Volunteer Roles" (th
