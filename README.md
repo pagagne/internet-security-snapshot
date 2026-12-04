@@ -38,8 +38,7 @@ At its core, it answers using only free, public data, under a plan pre-registere
 Science Framework (OSF, DOI [10.17605/OSF.IO/3XT82](https://doi.org/10.17605/OSF.IO/3XT82),
 20 October 2026), so the findings cannot be shaped to fit a conclusion.
 
-The study tracks ten core datasets. Seven are collected now, and an eighth from the 1 December
-2026 test run:
+The study tracks ten core datasets. Eight are collected now:
 
 1. **Flaw records:** public records of software flaws, from CVE.org and NVD, plus CISA's
    Vulnrichment analysis.
@@ -56,7 +55,8 @@ The study tracks ten core datasets. Seven are collected now, and an eighth from 
 8. **Exploited flaws, second source:** independent exploitation evidence, from VulnCheck (with
    written permission, 11 November 2026).
 
-Two are pending permission:
+Two are waiting for access (Shadowserver gave written permission on 29 November 2026; collection
+starts once it gives the study a working route):
 
 9. **Exposure scans:** how many internet systems are still exposed to a flaw, from Shadowserver.
 10. **Honeypot hits:** real-world attack observations, from Shadowserver's honeypots.

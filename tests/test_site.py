@@ -20,9 +20,11 @@ def test_health_page_from_run_reports(tmp_path):
         "server_pushback": {"nvd": {"api 429": 2}}}))
     (tmp_path / "landing").mkdir()
     (tmp_path / "landing" / "status.json").write_text(json.dumps({"checked": "2026-12-01", "results": {
-        "NVD": {"state": "ok"}, "Shadowserver": {"state": "pending"}}}))
+        "NVD": {"state": "ok"}, "Shadowserver": {"state": "pending"}, "CrowdSec": {"state": "pending"}}}))
     h = site.health_html(tmp_path, dt.date(2026, 12, 2))
-    assert "2026Q4 dry-run" in h and "gaps: sec_edgar" in h and "awaiting permission" in h
+    assert "2026Q4 dry-run" in h and "gaps: sec_edgar" in h
+    assert "awaiting access" in h        # Shadowserver: permission granted (config/sources.yaml), no route yet
+    assert "awaiting permission" in h    # a source without permission
     assert "actions/runs/123" in h
     assert ">done<" in h                        # the 1 Dec practice run is recorded as run
     assert "Draft layout" not in h              # mock-up approved by the author, 30 Nov 2026

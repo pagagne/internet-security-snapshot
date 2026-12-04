@@ -195,12 +195,16 @@ def _state(item: dict | None, date: str, today: dt.date, done_by_run: bool = Fal
 def _evidence(step: str, sid, date: str, runs: list[dict], state: str) -> str:
     """Public evidence for a pilot step (author's approved mock-up, 30 Nov 2026): links only to
     public material, and only once it exists."""
-    def run_link(kinds, since=None):
+    def run_link(kinds, since=None, first=False):
+        # first=True: the first run on or after the step's date (that dated test run), not a later one
         hits = [r for r in runs if r["quarter"] == "2026Q4" and r["run"] in kinds and (since is None or r["stamp"][:10] >= since)]
-        return (f'<a href="{REPO}/actions/runs/{hits[-1]["run_id"]}">run log</a> \u00b7 '
-                f'<a href="{REPO}/tree/run-reports/reports">run report and manifest</a>') if hits else ""
+        if not hits:
+            return ""
+        pick = hits[0] if first else hits[-1]
+        return (f'<a href="{REPO}/actions/runs/{pick["run_id"]}">run log</a> \u00b7 '
+                f'<a href="{REPO}/tree/run-reports/reports">run report and manifest</a>')
     if sid in ("dry-run", "dry-run-full"):
-        return run_link({"dry-run"}, date) or '<span class="muted">once it runs</span>'
+        return run_link({"dry-run"}, date, first=True) or '<span class="muted">once it runs</span>'
     if step.startswith("Decisions"):
         return f'<a href="{REPO}/blob/main/docs/CORE_FREEZE_DECISIONS.md">decision record</a>' if state == "done" else '<span class="muted">decision record, once held</span>'
     if step.startswith("Core lock"):
@@ -247,11 +251,14 @@ def health_html(reports: Path, today: dt.date | None = None) -> str:
     perms = yaml.safe_load((ROOT / "config/sources.yaml").read_text()).get("permissioned", {})
     words = {"ok": ("ok", "answered"), "error": ("bad", "error"), "unchecked": ("wait", "checked at each pull"),
              "pending": ("wait", "awaiting permission")}
+    granted = {p.get("name") for p in perms.values() if p.get("permission") == "granted"}
 
-    def answer(r):
+    def answer(r, name=""):
         cls, word = words.get(r.get("state"), ("wait", str(r.get("state", "?"))))
+        if r.get("state") == "pending" and name in granted:
+            word = "permission granted; awaiting access"
         return f'<span class="tag {cls}">{html.escape(word)}</span>'
-    src_rows = [f"<tr><td>{html.escape(n)}</td><td>{answer(r)}</td></tr>" for n, r in (status.get("results") or {}).items()]
+    src_rows = [f"<tr><td>{html.escape(n)}</td><td>{answer(r, n)}</td></tr>" for n, r in (status.get("results") or {}).items()]
     perm_rows = [f"<tr><td>{html.escape(p['name'])}</td><td>{html.escape(p['permission'])}</td>"
                  f"<td>{'collected' if p.get('collect') else 'not collected'}</td></tr>" for p in perms.values()]
     rb_when, rb = _latest_line(reports / "reports" / "rebuild-check")
@@ -281,7 +288,7 @@ Next scheduled run: {f"{nxt['date']}, {html.escape(nxt['title'])}" if nxt else "
 <h2>Checks</h2>
 <div class="card">Rebuild check ({rb_when or '-'}): {html.escape(rb)}<br>Privacy scan ({pv_when or '-'}): {html.escape(pv)}</div>
 <h2>Recent runs</h2>
-<table><tr><th>Date</th><th>Run</th><th>Sources</th><th>Server pushback</th><th></th></tr>{recent or '<tr><td colspan=5>none yet</td></tr>'}</table>
+<table><tr><th>Date</th><th>Run</th><th>Sources</th><th>Server pushback</th><th>Log</th></tr>{recent or '<tr><td colspan=5>none yet</td></tr>'}</table>
 <h2>Evaluations</h2>
 <p>Kept private until the author has reviewed them; published with each report.</p>
 """
