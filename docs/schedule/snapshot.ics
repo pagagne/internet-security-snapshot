@@ -2049,7 +2049,7 @@ UID:landing-page@2026-12-04@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261204T150000Z
 DTEND:20261204T160000Z
-SUMMARY:[Paul] Snapshot: Landing page and Discussions
+SUMMARY:✅ DONE [Paul] Snapshot: Landing page and Discussions
 DESCRIPTION:Responsible: Paul (author)\n\nClaude has built the website\, it
  s publishing workflow (19 Nov) and the Discussions welcome post. You: Sett
  ings > Pages > Source: GitHub Actions\; add the repository variable PAGES_
