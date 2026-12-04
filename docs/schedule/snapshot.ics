@@ -2067,8 +2067,8 @@ UID:witness-guide-qa@2026-12-04@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261204T190000Z
 DTEND:20261204T193000Z
-SUMMARY:[Claude] Snapshot: Final check of the pilot witness guide on the li
- ve website\, before it is shared
+SUMMARY:✅ DONE [Claude] Snapshot: Final check of the pilot witness guide 
+ on the live website\, before it is shared
 DESCRIPTION:Responsible: Claude\n\nAsked by the author 30 Nov 2026. After t
  he website goes live that morning: open the guide at its real address and 
  test every link (run-health page and study website included)\, the "Find a
