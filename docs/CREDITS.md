@@ -1,4 +1,4 @@
-# Data sources and credits (updated 19 Nov 2026)
+# Data sources and credits (updated 4 Dec 2026)
 
 Built from `config/credits.yaml` by `python -m snapshot.credits build`; do not edit by hand. The same block is printed on every report page and its PDF, on the landing page and on the website. Terms and permissions behind each line: `docs/TERMS_OF_USE.md`, `docs/PERMISSIONS.md`.
 
@@ -27,7 +27,7 @@ The study uses public and permissioned data. Every source whose data it uses is 
 - Honeypot activity: SANS Technology Institute, Internet Storm Center, https://isc.sans.edu <https://isc.sans.edu/>
 - Data provided by GreyNoise. <https://www.greynoise.io/>
 - AI tool and model counts: public data from GitHub and Hugging Face, read through their official APIs; individuals' projects are never named. <https://huggingface.co/>
-- AI attack log: every case cites the published report it comes from (security firms, government agencies, platforms); titles and links only. <https://github.com/pagagne/internet-security-snapshot/blob/main/config/feeds.yaml>
+- AI attack log: every case cites the published report it comes from (security firms, government agencies, platforms); titles and links only.
 - DNSSEC and RPKI measurements: APNIC Labs (stats.labs.apnic.net), used with permission; figures as published. <https://stats.labs.apnic.net/> (figures from 2026-12-01)
 - Alerts: CERT-FR (ANSSI), under Licence Ouverte 2.0. <https://www.cert.ssi.gouv.fr/>
 - Alerts: JPCERT/CC (www.jpcert.or.jp). <https://www.jpcert.or.jp/>

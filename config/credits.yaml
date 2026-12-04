@@ -115,7 +115,7 @@ sources:
   - key: news_reports
     name: Published reports in the AI attack log
     credit: "AI attack log: every case cites the published report it comes from (security firms, government agencies, platforms); titles and links only."
-    link: https://github.com/pagagne/internet-security-snapshot/blob/main/config/feeds.yaml
+    # no link (author, 4 Dec 2026): the feeds settings file confused readers; the log itself is private
     basis: Each publisher's terms; titles and links only (docs/TERMS_OF_USE.md, Other services)
     part: exploratory
   - key: apnic_labs

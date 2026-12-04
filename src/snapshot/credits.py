@@ -36,7 +36,7 @@ def load(path: Path = CONFIG) -> list[dict]:
     if len(keys) != len(set(keys)):
         raise ValueError("credits.yaml: duplicate key")
     for s in items:
-        for f in ("key", "name", "credit", "link", "basis", "part"):
+        for f in ("key", "name", "credit", "basis", "part"):   # link is optional (author, 4 Dec 2026)
             if not s.get(f):
                 raise ValueError(f"credits.yaml: {s.get('key')} has no {f}")
         if s["part"] not in PARTS:
@@ -55,7 +55,7 @@ def block_md(items: list[dict] | None = None, heading: str = "## Data sources an
             continue
         L += [f"**{title}**", ""]
         for s in rows:
-            line = f"- {s['credit']} <{s['link']}>"
+            line = f"- {s['credit']}" + (f" <{s['link']}>" if s.get("link") else "")
             if s.get("notice"):
                 line += f" {s['notice']}"
             if s.get("from"):
