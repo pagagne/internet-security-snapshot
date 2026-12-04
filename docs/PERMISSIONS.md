@@ -1,4 +1,4 @@
-# Data permissions log (updated 30 Nov 2026)
+# Data permissions log (updated 4 Dec 2026)
 
 Requests to data providers to confirm that this free, non-commercial project may publish
 derived results from their data. Any source that declines is dropped and the change is
@@ -211,10 +211,10 @@ text not kept; no copy in the author's mail. What was asked is in the table abov
   (`snapshot.collect.vulncheck`) takes VulnCheck's offline backup once a pull, keeps a per-CVE table
   in the bundle's private part only, and feeds T_exploit (T1, T3); the VulnCheck-CISA part of I6 is
   computed for the record, but I6 stays "not available" until Shadowserver (decision of 29 Oct).
-  Every chart or table using it says "VulnCheck KEV". Until then VulnCheck KEV
-  and XDB are used privately only; published T1/T3 dates and the I6 agreement check use
-  CISA KEV and Shadowserver. If VulnCheck declines, the change is logged in
-  `prereg/DEVIATIONS.md`.
+  Every chart or table using it says "VulnCheck KEV". Since the 11 Nov permission, published
+  T1/T3 dates use the earliest of CISA KEV and VulnCheck KEV (derived statistics only, credited);
+  the per-CVE table is never republished. XDB stays private. The I6 agreement check waits for
+  Shadowserver. (Sentence corrected 4 Dec 2026: it still described the position before permission.)
 
 ## Keys saved as GitHub repository secrets
 
