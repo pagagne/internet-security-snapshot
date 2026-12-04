@@ -1,4 +1,4 @@
-# How the quarterly report is built (updated 29 Nov 2026)
+# How the quarterly report is built (updated 4 Dec 2026)
 
 Every quarter the study collects public data about software flaws and answers a small set
 of questions about them. The work runs on four separate tracks. This page explains each
@@ -54,10 +54,11 @@ author approves it before anything is published. Every report page carries the c
 source asks for (`docs/CREDITS.md`). GreyNoise and the SANS honeypot data come in through their
 own scheduled runs rather than the quarterly pull, and stay private until reported.
 
-**Every source has now answered.** Shadowserver, asked on 20 October 2026 and followed up on
+**Every core source has now answered.** Shadowserver, asked on 20 October 2026 and followed up on
 10 and 28 November, said yes on 29 November 2026 (download by script for the study,
-non-commercial, citing Shadowserver); its collector is built and tested before the 15 December
-full dry run. A source that says no is dropped and the change is logged publicly; until a
+non-commercial, citing Shadowserver). Its dashboard does not yet accept connections from GitHub's
+servers, so the study asked on 3 December for a working route; until one exists, the figures are
+read by hand, as Shadowserver also allowed, and cited. A source that says no is dropped and the change is logged publicly; until a
 source says yes, nothing derived from it is published.
 
 ## Track A: a fair sample of new serious flaws

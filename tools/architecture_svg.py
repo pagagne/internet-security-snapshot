@@ -17,11 +17,11 @@ BOXES = [
     ("epss", "src", 130, 44, "box", [("epss-1", "EPSS daily archive,", 0), ("epss-2", "NVD, vendor advisories", 0)]),
     ("sec", "src", 184, 44, "box", [("sec-1", "Harm: SEC 8-K", 0), ("sec-2", "breach filings", 0)]),
     ("radar", "src", 238, 44, "box", [("radar-1", "Cloudflare Radar; APNIC", 0), ("radar-2", "Labs (granted 1 Nov)", 0)]),
-    ("shadow", "src", 310, 58, "box", [("shadow-1", "Shadowserver: exposure", 0), ("shadow-2", "series, honeypot stats", 0), ("shadow-3", "granted 29 Nov 2026", 0)]),
+    ("shadow", "src", 310, 58, "box", [("shadow-1", "Shadowserver: exposure", 0), ("shadow-2", "series, honeypot stats", 0), ("shadow-3", "granted, access pending", 0)]),
     ("vulncheck", "src", 376, 58, "box", [("vc-1", "VulnCheck KEV", 0), ("vc-2", "(community tier)", 0), ("vc-3", "granted 11 Nov 2026", 0)]),
     ("ransom", "src", 442, 58, "box", [("rl-1", "Harm: ransomware.live", 0), ("rl-2", "leak-site post counts", 0), ("rl-3", "granted 27 Oct 2026", 0)]),
     ("greynoise", "src", 508, 44, "box", [("gn-1", "GreyNoise (granted 17 Nov),", 0), ("gn-2", "SANS ISC: own runs", 0)]),
-    ("pull", "pull", 76, 476, "box", [("pull-1", "Quarterly pull", 1), ("pull-2", "GitHub Actions,", 0), ("pull-3", "1 Jan, Apr,", 0), ("pull-4", "Jul, Oct", 0), ("pull-5", "", 0), ("pull-6", "final re-run", 0), ("pull-7", "one month later", 0)]),
+    ("pull", "pull", 76, 476, "box", [("pull-1", "Quarterly pull", 1), ("pull-2", "GitHub, pinned", 0), ("pull-3", "container; 1 Jan,", 0), ("pull-4", "Apr, Jul, Oct", 0), ("pull-5", "", 0), ("pull-6", "final re-run", 0), ("pull-7", "one month later", 0)]),
     ("store", "store", 76, 296, "box", [("store-1", "Frozen bundles", 1), ("store-2", "repo releases", 0), ("store-3", "+ Zenodo;", 0), ("store-4", "git pinned", 0), ("store-5", "by commit", 0)]),
     ("private", "store", 382, 170, "box", [("pv-1", "Private backup", 1), ("pv-2", "author's Drive:", 0), ("pv-3", "full data, incl.", 0), ("pv-4", "not yet", 0), ("pv-5", "publishable", 0)]),
     ("normalize", "proc", 76, 96, "box", [("norm-1", "Normalize", 1), ("norm-2", "data checks; row", 0), ("norm-3", "counts vs history", 0), ("norm-4", "(hold if short);", 0), ("norm-5", "cohort rule", 0)]),
@@ -34,7 +34,7 @@ BOXES = [
     ("site", "pub", 508, 44, "box", [("site-1", "Website + run health", 1), ("site-2", "from 4 Dec 2026", 0)]),
 ]
 NOTES = [("await", 16, 302, "Permission granted"),
-         ("key", 16, 578, "Every source has given permission (the last, Shadowserver, on 29 Nov 2026). Highlighted: the author's hand checks.")]
+         ("key", 16, 578, "Every core source has given permission (Shadowserver read by hand until a script route works). Highlighted: the author's hand checks.")]
 
 
 def geom(col, y, h):
