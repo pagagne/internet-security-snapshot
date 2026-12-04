@@ -37,7 +37,7 @@ flowchart LR
 | Track | Question the report answers | Status |
 |---|---|---|
 | A | Once a fix exists, how fast do exposed systems on the internet get updated? | Waiting for internet scan data |
-| B | How soon are flaws attacked, how old are they, and is the fix usually out first? | Reported now (race measure decided 23 Oct 2026) |
+| B | How soon are flaws attacked, how old are they, and is the fix usually out first? | Reported now (race measure adopted 23 Oct 2026; to be confirmed at the 21 Dec 2026 session) |
 | C | How often are flaws found with the help of AI tools? | Reported now |
 | D | Is the number of flaws found rising, and is visible harm rising or falling? | Reported now |
 
@@ -127,8 +127,9 @@ next flaw in the random order is used. Then the date the fix was released is con
 the software maker's own announcement.
 
 **What the report will say.** For each flaw, how quickly the number of vulnerable systems
-visible on the internet fell after the fix. This needs internet scan data, which has been
-requested (Shadowserver); until it arrives, the report lists the sample and its fix dates only.
+visible on the internet fell after the fix. This needs internet exposure data. Shadowserver gave
+permission on 29 Nov 2026, but its dashboard does not yet accept the study's scripts; until a
+working route exists, the report lists the sample and its fix dates only.
 
 ## Track B: every flaw attackers started using this quarter
 
@@ -148,15 +149,16 @@ flowchart TD
 **What happens.** No sampling here: every flaw added for the first time to CISA's list of
 attacked flaws during the quarter is included, typically 75 to 100. For each, three dates
 are recorded: when the flaw was made public, when the fix came out, and when the first attack
-was recorded.
+was recorded (the earlier of CISA's list and VulnCheck's, since VulnCheck's permission of
+11 Nov 2026).
 
 **What the report will say.**
 - **How soon after going public are flaws attacked?** The typical number of days, and the
   share attacked on or before the day the flaw was made public.
 - **How old are the flaws being attacked?** The share of attacks on flaws more than a year old.
 - **The race (scored):** how many days the fix was out before the first attack, across every
-  newly attacked flaw (adopted 23 Oct 2026; reported next to the registered version for four
-  quarters).
+  newly attacked flaw (adopted 23 Oct 2026 and to be confirmed at the 21 Dec 2026 session;
+  reported next to the registered version for four quarters).
 - **Attacked before any fix existed (exploratory):** the zero-day share, reported every
   quarter but not yet scored, because one quarter's figure moves by about 7 points either way.
   It can be promoted at a March review once a year of data shows it is steady. Because CISA
@@ -187,8 +189,8 @@ is itself the thing with the flaw, are decided by hand.
 
 **What the report will say.** The share of the quarter's new flaws whose credits involve AI,
 as two numbers: the headline (any mention of an AI tool or AI lab) and the low end (an AI
-tool named in a clear role, as registered). Q3 2026 test data: 0.81% and 0.43%. A trend is
-called only when both move the same way.
+tool named in a clear role, as registered). Q3 2026 test data: 0.81% and 0.43%. Proposed for
+the 21 Dec 2026 session (decision item 14): a trend is called only when both move the same way.
 
 ## Track D: background trends
 
@@ -202,7 +204,7 @@ flowchart LR
 
 **What happens.** Two simple counts, compared with the same months a year earlier: the number
 of new flaws published, and two signs of real-world harm: posts on ransomware groups' leak
-sites (counts only, no victim names; published only once ransomware.live confirms) and the breach reports US public companies must file with
+sites (counts only, no victim names; ransomware.live gave permission on 27 Oct 2026) and the breach reports US public companies must file with
 the SEC.
 
 **What the report will say.** Whether flaw discovery is rising, and whether visible harm is
@@ -212,8 +214,8 @@ rising or falling.
 
 The study is built so its results can be trusted from one quarter to the next. Its core (the
 seven questions, the rules for picking flaws, the list of AI-tool terms and the root-cause
-groups) was registered publicly in advance and is locked: an automatic check stops any quiet
-change, and only the core decides whether a trend is called Improving, Worsening, Rising or
+groups) was registered publicly in advance and is locked at the 29 Dec 2026 freeze: an automatic check
+already stops any quiet change, and only the core decides whether a trend is called Improving, Worsening, Rising or
 Falling. New ideas can still be explored at any time, but they appear in a separate,
 clearly labelled "Exploratory" section and never affect those labels. The core changes only
 to fix an error or a measure that has stopped working, and then in the open: the old and new
@@ -257,7 +259,7 @@ gantt
 | Date | What happens |
 |---|---|
 | Fri <!-- date:pull-provisional@1 -->1 Jan<!-- /date --> | Q4 2026 (pilot quarter) data pulled automatically; provisional draft reviewed by the author and published within two days, labelled **pilot** |
-| 4–28 Jan | Hand-check window for Q4 2026 (about 1½ hours of work, or about 50 minutes if race fix dates are sampled, at any time in the window; answers due by the 28th) |
+| 4–28 Jan | Hand-check window for Q4 2026 (about 1½ hours of work, with every flagged race fix date checked (decided 12 Nov 2026), at any time in the window; answers due by the 28th) |
 | Mon <!-- date:pull-final@1 -->1 Feb<!-- /date --> | Q4 2026 final report (data pulled again, hand-check results included) |
 | 2–12 Feb | Evaluation of the AI-credit rule on the pilot data: headline (any AI tool or lab mentioned) against the narrow count (AI tool named), a sample of lab-affiliated credits, and spot-check results; outcome goes to the 15 March review |
 | Mon 1 Mar | External reviewer confirmed |
@@ -282,7 +284,7 @@ Data is pulled at 06:00 UTC (1 or 2 a.m. US Eastern) on the dates shown; reports
 built from that pull. Each report is a draft until the author has reviewed it (within two days for a provisional report). A provisional report uses the automatic figures; the hand-checked
 figures (cohort fix dates, unclear AI credits) appear in the final report a month later.
 
-## For the author: decision on the race measure (decided 23 Oct 2026)
+## For the author: decision on the race measure (adopted 23 Oct 2026; to be confirmed 21 Dec 2026)
 
 ```mermaid
 flowchart TD
