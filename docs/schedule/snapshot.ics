@@ -3739,19 +3739,20 @@ DTSTAMP:20261024T000000Z
 DTSTART:20270203T150000Z
 DTEND:20270203T163000Z
 SUMMARY:[Paul] Snapshot: Independent adversarial review of the study (new c
- hat\, Claude Fable 5.1)
+ hat\, Claude Opus 5.5)
 DESCRIPTION:Responsible: Paul (author)\n\nStep-by-step guide: https://githu
  b.com/pagagne/internet-security-snapshot/blob/main/docs/INDEPENDENT_REVIEW
  .md. Author's decisions\, 19 Nov 2026: create a separate\, clean Claude pr
  oject with the working documents Claude prepared (no correspondence\, sess
  ion logs\, backup inventory or handover notes)\; turn off past-chat search
   and memory\; disconnect Gmail and Google Drive for the review\; open a ne
- w chat there on Claude Fable 5.1 and paste the brief\; save its report and
-  bring it to the primary chat\; then reconnect and switch the settings bac
- k on. You decide what to act on\; changes to the registered core wait for 
- the 15 Mar review. Feeds the 10 Feb plan evaluation and the 17 Feb documen
- t lock.\n\nSource: https://github.com/pagagne/internet-security-snapshot/b
- lob/main/docs/schedule/schedule.yaml
+ w chat there on Claude Opus 5.5 (author\, 4 Dec 2026: Fable needs paid usa
+ ge credits) and paste the brief\; save its report and bring it to the prim
+ ary chat\; then reconnect and switch the settings back on. You decide what
+  to act on\; changes to the registered core wait for the 15 Mar review. Fe
+ eds the 10 Feb plan evaluation and the 17 Feb document lock.\n\nSource: ht
+ tps://github.com/pagagne/internet-security-snapshot/blob/main/docs/schedul
+ e/schedule.yaml
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT

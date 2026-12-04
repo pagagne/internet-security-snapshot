@@ -1705,7 +1705,7 @@ items:
 
 - id: independent-review
   owner: author
-  title: Independent adversarial review of the study (new chat, Claude Fable 5.1)
+  title: Independent adversarial review of the study (new chat, Claude Opus 5.5)
   date: 2027-02-03
   time: "10:00"
   minutes: 90
@@ -1714,7 +1714,7 @@ items:
     separate, clean Claude project with the working documents Claude prepared (no
     correspondence, session logs, backup inventory or handover notes); turn off past-chat search
     and memory; disconnect Gmail and Google Drive for the review; open a new chat there on
-    Claude Fable 5.1 and paste the brief; save its report and bring it to the primary chat; then
+    Claude Opus 5.5 (author, 4 Dec 2026: Fable needs paid usage credits) and paste the brief; save its report and bring it to the primary chat; then
     reconnect and switch the settings back on. You decide what to act on; changes to the
     registered core wait for the 15 Mar review. Feeds the 10 Feb plan evaluation and the 17 Feb
     document lock.

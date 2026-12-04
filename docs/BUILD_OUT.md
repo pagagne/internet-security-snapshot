@@ -1,4 +1,4 @@
-# Build-out record (updated 1 Dec 2026)
+# Build-out record (updated 4 Dec 2026)
 
 The author's request of 19 Nov 2026: a record, in the manual, of every question or prompt put to
 the author while the study is being built, with Claude's answer or recommendation and the
@@ -155,7 +155,8 @@ the inquiry log (`docs/INQUIRIES.md`).
     upgraded model; schedule the new-chat test for after the pilot.
 
 32. **An independent, adversarial review of the study.** Agreed: around 3 Feb 2027, after the
-    pilot's final report, Claude Fable 5.1 reviews the whole study in a new chat outside the
+    pilot's final report, Claude Opus 5.5 (Claude Fable 5.1 until 4 Dec 2026, when the author switched
+    it: Fable needs paid usage credits on his plan) reviews the whole study in a new chat outside the
     project, given only the public repository, with past-chat search and memory switched off.
     It covers the method, the race measure, hand-check reliability, dependence on sources,
     statistics, and a privacy reading of every public document for anything from private

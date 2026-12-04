@@ -1,4 +1,4 @@
-# Independent adversarial review in a new chat (updated 19 Nov 2026)
+# Independent adversarial review in a new chat (updated 4 Dec 2026)
 
 The author's decisions of 19 Nov 2026: after the pilot's final report, a different, stronger Claude
 model reviews the whole study as a critic who has never seen it being built. It reads only what
@@ -21,7 +21,11 @@ the public can read, looks hard for weaknesses, and reports to the author. Sched
   the review, so they cannot be reached at all.
 - **Blind:** "search and reference past chats" and memory are switched off first, so it cannot
   see any earlier conversation.
-- **Model:** Claude Fable 5.1 (a different model from the one that built the study).
+- **Model:** Claude Opus 5.5 (author's decision, 4 Dec 2026; was Claude Fable 5.1, which needs paid
+  usage credits on the author's plan). It is the same model as the primary chat, so its
+  independence comes from the clean project, memory and past-chat search switched off, and
+  public files only; a fresh Opus 5.5 chat set up this way gave a useful outside risk review on
+  4 Dec 2026.
 - **When:** about 3 Feb 2027, after the 1 Feb final report; findings feed the 10 Feb plan
   evaluation, the 17 Feb document lock and the 15 Mar annual review.
 - **Scope:** everything: method, the race measure, hand-check reliability, dependence on
@@ -44,7 +48,7 @@ the public can read, looks hard for weaknesses, and reports to the author. Sched
    reference past chats"**, and turn off **memory**.
 3. **Disconnect mail and Drive.** In Settings, under connectors, disconnect Gmail and Google
    Drive (they can be reconnected afterwards in a minute).
-4. **Open a new chat in the clean project** and pick **Claude Fable 5.1** in the model menu.
+4. **Open a new chat in the clean project** and pick **Claude Opus 5.5** in the model menu.
 5. **Paste the brief** and send it. The chat reads the clean project's documents and the public
    repository and writes its report. Answer its questions only about where public files are; do
    not explain the study's reasoning, since the point is to see what a fresh reader understands.
