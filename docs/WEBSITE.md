@@ -1,9 +1,9 @@
-# The project website (updated 19 Nov 2026)
+# The project website (updated 4 Dec 2026)
 
 Built on 19 Nov 2026 (schedule item `pages-build`), published by the Website workflow
 (`.github/workflows/pages.yml`) from the `site/` folder, and switched on by the author on 4 Dec
 2026. Address: https://pagagne.github.io/internet-security-snapshot/ ; the Reviewer's Desk at
-`/reviewer/`; run health at `/health/`. Project links may be shared publicly only from 4 Dec 2026.
+`/reviewer/`; run health at `/health/`. Project links may be shared publicly from 4 Dec 2026.
 
 ## What is on it
 
@@ -17,6 +17,10 @@ Built on 19 Nov 2026 (schedule item `pages-build`), published by the Website wor
 | Run health | Built at each publish from the public run reports: the pilot, start to finish; last and next run; source answers and permission states; rebuild and privacy checks; recent runs | Nobody by hand; health only, never findings or counts |
 
 ## Step by step: switching it on (author, 4 Dec 2026)
+
+Done 4 Dec 2026, 08:31 ET (Website run 47344604489); Discussions switched on the same morning, with
+the welcome post pinned in Announcements. Kept here for the record and in case the site is ever
+switched off and on again.
 
 1. On GitHub, open the repository, then **Settings > Pages**. Under "Build and deployment",
    set **Source** to **GitHub Actions**. Nothing is published yet.
