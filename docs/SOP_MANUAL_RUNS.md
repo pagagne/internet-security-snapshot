@@ -180,6 +180,7 @@ minutes; no scanning or host-level data; no keys in chat.
    far fewer than usual): the run is not lost and the hand check can go ahead. Tell Claude,
    who finds the cause; publishing waits until the author closes the issue, with a note saying
    why the count is right or what was re-run.
+   Why the hold exists, in plain words: `docs/EVALUATION_FLOW.md`, "The Normalize step".
 
 ## 7. If Claude is unavailable
 

@@ -61,6 +61,43 @@ servers, so the study asked on 3 December for a working route; until one exists,
 read by hand, as Shadowserver also allowed, and cited. A source that says no is dropped and the change is logged publicly; until a
 source says yes, nothing derived from it is published.
 
+
+### The Normalize step: what happens to the data before analysis
+
+Added 4 Dec 2026 at the author's request, as the plain explanation to give when asked how the
+collected data is handled. "Normalize" is the stage where the raw data just collected is checked
+and tidied before any analysis. It does three things.
+
+1. **Data checks: is what came in usable?** Every source arrives in its own format (CVE records,
+   CISA's list of attacked flaws, NVD, the attack-likelihood scores and so on). The first job is
+   to put them into one common shape, so a flaw's ID, dates and scores line up across sources.
+   An automatic quality report (`snapshot.quality`) then looks for problems: missing fields,
+   dates that make no sense, and sudden jumps or drops compared with what that source normally
+   looks like. The report is published with every run, so anyone can see what was found.
+2. **Row counts against history: did a source come in short?** For each source, the run counts
+   the records that arrived and compares them with the average of the same source's last four
+   quarters. If a source sends nothing, or fewer than half its usual number, the run does not
+   carry on quietly: it opens a "Release hold" issue on GitHub, and nothing from that quarter is
+   published until the author has looked at it and decided (for example, re-run the pull, or
+   report that measure as not available). A source outage can never look like a real change on
+   the internet. This is safeguard R9 in the risk review; what to do when a hold opens is in
+   `docs/SOP_MANUAL_RUNS.md`, section 6, step 6.
+3. **The cohort rule: which flaws are studied closely?** Thousands of serious flaws are published
+   each quarter, too many to follow one by one, so the registered plan fixes how a small sample
+   is chosen (Track A below): up to 12 a quarter, one per group per month, in four groups
+   (firewalls and VPNs; web and collaboration software; other internet-facing software; flaws
+   credited to an AI tool). Within each group the pick is a seeded random draw: each eligible
+   flaw gets a scrambled number (a SHA-256 key) calculated from the study name, the month, the
+   group and the flaw's ID, and the lowest number wins (`snapshot.cohort`). Nobody chooses, the
+   draw never looks at whether a flaw was later attacked, and anyone can repeat it and get the
+   same picks. A group with no eligible flaw that month stays empty rather than being filled by
+   hand. For the race measure (Track B) there is no sample: every flaw newly added to CISA's
+   attacked list that quarter is counted.
+
+In one sentence: before any numbers are worked out, the data is put into one format, checked for
+gaps and odd changes, held back if a source came in short, and the study sample is picked by a
+fixed random draw that no one can steer. The author's hand checks and the analysis come next.
+
 ## Track A: a fair sample of new serious flaws
 
 ```mermaid
