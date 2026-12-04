@@ -2670,8 +2670,8 @@ items:
     Added 4 Dec 2026 (author's outside review with a fresh chat): work in the checked findings of
     the private exploratory/docs/reviews/2026-12-04-outside-risk-review.md: one lock date for scored
     rules; T1(a) recent and older flaws apart, attack-date sources frozen per quarter, CISA-only
-    figure beside it; item 19 in its stronger form; T7 with and without Anthropic-affiliated
-    credits (item 14); blind fix-date cards and a pass mark (items 20, 29); scoring code on the
+    figure beside it; item 19 in its stronger form; T7 options (item 14: as is; recommended, a
+    neutral check of the share from the single largest source; or with and without Anthropic); blind fix-date cards and a pass mark (items 20, 29); scoring code on the
     lock list (item 22); and the 30 items split into "affects a label" and "defaults to the plan".
     docs/CORE_FREEZE_DECISIONS.md: the case count beside every label (added to item 19); a pass
     mark for second-coder agreement (added to item 20); item 26, the rule for big
