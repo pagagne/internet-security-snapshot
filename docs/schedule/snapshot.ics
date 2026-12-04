@@ -2108,8 +2108,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Replace the How It Works Claude document with a 
- pointer to GitHub (after the witness is chosen)
+SUMMARY:✅ DONE [Claude] Snapshot: Replace the How It Works Claude documen
+ t with a pointer to GitHub (after the witness is chosen)
 DESCRIPTION:Responsible: Claude\n\nAuthor's decision 30 Nov 2026 (decision 
  sheet https://github.com/pagagne/internet-security-snapshot/blob/main/docs
  /decisions/2026-11-30-simplify-process.md\, item 1\; BUILD_OUT item 60). T
