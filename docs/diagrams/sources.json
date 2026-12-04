@@ -147,11 +147,11 @@
     ".github/workflows/checks.yml"
    ],
    "fingerprints": {
-    "docs/WORKFLOWS.md": "352281181bf2b78b",
+    "docs/WORKFLOWS.md": "093afeb9c828e6b9",
     ".github/workflows/checks.yml": "4ad1d78b796c485d",
-    "docs/diagrams/workflow_runs.dot": "c3edf1d46efaff4e"
+    "docs/diagrams/workflow_runs.dot": "147e33bf40994e22"
    },
-   "reviewed_on": "2026-11-24"
+   "reviewed_on": "2026-12-04"
   },
   "indicator_sources": {
    "doc": "docs/INDICATOR_REVIEW_2026-10-29.md",

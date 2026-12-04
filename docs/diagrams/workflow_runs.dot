@@ -23,7 +23,8 @@ digraph workflows {
     backup  [label="Backup\n3rd monthly, Sundays\n(logs saved before 90 days)"];
     manual  [label="Manual publish\nwhen documents change"];
     landing [label="Landing snapshot\ncutover, pilot, quarters"];
-    web     [label="Website\nafter runs and site changes\n(off until 4 Dec)"];
+    web     [label="Website\nafter runs and site changes\n(live since 4 Dec)"];
+    publish [label="Publish results\nthe author only;\nrehearsal by default"];
   }
 
   subgraph cluster_ext {
@@ -57,5 +58,5 @@ digraph workflows {
     { rank=same; sources; sans; gcp; drive; news; greynoise; private; pages; }
   you -> privacy [lhead=cluster_int, color="#1f4e79", label="any of these"];
   claude -> probe [lhead=cluster_ext, color="#b85c1e", label="probes, checks"];
-  pull -> sources; pull -> drive; probe -> sources; honey -> sans; bq -> gcp; backup -> drive; feeds -> news; watch -> sources [style=dashed, label="addresses\nand terms"]; watch -> sans [style=dashed]; status -> sources [style=dashed, label="one light check a day\n(not ransomware.live)"]; manual -> private; gn -> greynoise; gn -> private; backup -> private [style=dashed, label="reads"]; web -> pages;
+  pull -> sources; pull -> drive; probe -> sources; honey -> sans; bq -> gcp; backup -> drive; feeds -> news; watch -> sources [style=dashed, label="addresses\nand terms"]; watch -> sans [style=dashed]; status -> sources [style=dashed, label="one light check a day\n(not ransomware.live)"]; manual -> private; gn -> greynoise; gn -> private; backup -> private [style=dashed, label="reads"]; web -> pages; publish -> web [label="then"]; publish -> private [style=dashed, label="rehearsals"];
 }
