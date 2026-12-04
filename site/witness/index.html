@@ -145,6 +145,8 @@ any problem you saw, whether each step matched the plan, and
 whether the procedures look ready to be locked. Advice is on process and timing only, never on the
 scored rules. With your consent it is published beside the pilot report, under your name or as
 "a pilot witness", as you prefer. Once both notes are in, you are welcome to compare them.</p>
+<label>Your first name (used only to name the saved file, so the two witnesses' files never get mixed up)
+<input type="text" id="who" autocomplete="given-name"></label>
 <div class="row">
 <button type="button" id="save">Save my notes as a file</button>
 <button type="button" class="quiet" id="clear">Clear my notes on this device</button>
@@ -212,13 +214,18 @@ STEPS.forEach((s, i) => {
   }
   box.append(c);
 });
+const who = document.getElementById("who");
+who.value = notes._who || "";
+who.addEventListener("input", () => { notes._who = who.value; persist(); });
 document.getElementById("save").addEventListener("click", () => {
-  const lines = ["Pilot witness notes - Internet Security Snapshot", "Saved " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC", ""];
+  const name = (notes._who || "").trim();
+  const stamp = new Date().toISOString().slice(0, 10);
+  const lines = ["Pilot witness notes - Internet Security Snapshot", (name ? "Witness: " + name : "Witness: (name not given)"), "Saved " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC", ""];
   STEPS.forEach((s, i) => {
     const n = notes[s.id] || {};
     lines.push(`${i + 1}. ${s.title} (${s.when})`, "What I saw: " + (n.seen || "-"), "Anything else: " + (n.else || "-"), "");
   });
-  const a = el("a", {href: URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/plain"})), download: "pilot-witness-notes.txt"});
+  const a = el("a", {href: URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/plain"})), download: "pilot-witness-notes-" + (name.replace(/[^A-Za-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "witness") + "-" + stamp + ".txt"});
   document.body.append(a); a.click(); a.remove();
 });
 document.getElementById("clear").addEventListener("click", () => {
