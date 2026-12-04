@@ -141,7 +141,7 @@ cutover, the pilot run and every quarterly run:
 
 **Standard operating procedure:** [`docs/SOP_MANUAL_RUNS.md`](docs/SOP_MANUAL_RUNS.md), how
 every workflow is run, checked and recovered. The banner is redrawn daily by the Source status
-workflow; the rings come from `config/coverage.yaml` (`docs/WORKFLOWS.md`, section 14).
+workflow; the rings come from `config/coverage.yaml` (`docs/WORKFLOWS.md`, section 15).
 
 ## Key documents
 

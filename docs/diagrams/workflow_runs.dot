@@ -4,7 +4,7 @@
 // Render: dot -Tpng -Gdpi=150 docs/diagrams/workflow_runs.dot -o docs/diagrams/workflow_runs.png
 digraph workflows {
   graph [rankdir=LR, fontname="Helvetica", fontsize=13, nodesep=0.25, ranksep=0.7, newrank=true, compound=true, pad=0.3,
-         label="Red, thick border = LOCKED at the 29 Dec freeze (proposed)    Blue / orange = may change, with every change logged\nLinks between workflows (Schedule starts the dry-run pulls; each pull feeds Rebuild check) are in docs/WORKFLOWS.md",
+         label="Red, thick border = LOCKED at the 29 Dec freeze (proposed)    Blue / orange = may change, with every change logged\nNumbers match the sections of docs/WORKFLOWS.md, where the links between workflows are described",
          labelloc=b];
   node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", width=2.2];
   edge  [fontname="Helvetica", fontsize=9, color="#555555"];
@@ -15,29 +15,29 @@ digraph workflows {
   subgraph cluster_int {
     label="INTERNAL: repository only, Run button"; style="rounded,filled"; fillcolor="#f4f8fd"; color="#1f4e79"; fontcolor="#1f4e79";
     node [fillcolor="#e1ecf8", color="#1f4e79"];
-    checks  [label="Checks\nevery change\n(incl. credits block)"];
-    privacy [label="Privacy scan\ntwice daily"];
-    sched   [label="Schedule\n5x daily (evening)"];
-    rebuild [label="Rebuild check\n10th monthly\nLOCKED", fillcolor="#fbe0e0", color="#a11d1d", penwidth=3];
-    diag    [label="Diagrams\nwhen a diagram changes"];
-    backup  [label="Backup\n3rd monthly, Sundays\n(logs saved before 90 days)"];
-    manual  [label="Manual publish\nwhen documents change"];
-    landing [label="Landing snapshot\ncutover, pilot, quarters"];
-    web     [label="Website\nafter runs and site changes\n(live since 4 Dec)"];
-    publish [label="Publish results\nthe author only;\nrehearsal by default"];
+    checks  [label="4. Checks\nevery change\n(incl. credits block)"];
+    privacy [label="11. Privacy scan\ntwice daily"];
+    sched   [label="3. Schedule\n5x daily (evening)"];
+    rebuild [label="2. Rebuild check\n10th monthly\nLOCKED", fillcolor="#fbe0e0", color="#a11d1d", penwidth=3];
+    diag    [label="9. Diagrams\nwhen a diagram changes"];
+    backup  [label="5. Backup\n3rd monthly, Sundays\n(logs saved before 90 days)"];
+    manual  [label="14. Manual publish\nwhen documents change"];
+    landing [label="16. Landing snapshot\ncutover, pilot, quarters"];
+    web     [label="17. Website\nafter runs and site changes\n(live since 4 Dec)"];
+    publish [label="18. Publish results\nthe author only;\nrehearsal by default"];
   }
 
   subgraph cluster_ext {
     label="EXTERNAL: contacts outside sources, no Run button"; style="rounded,filled"; fillcolor="#fdf6f0"; color="#b85c1e"; fontcolor="#b85c1e";
     node [fillcolor="#fbe7d6", color="#b85c1e"];
-    pull  [label="Quarterly pull\n1st of Jan/Apr/Jul/Oct\nand a month later\n(a short source opens\na release-hold issue)\nLOCKED", fillcolor="#fbe0e0", color="#a11d1d", penwidth=3];
-    honey [label="Honeypot capture\n2nd monthly, 2 files\nan hour apart\nLOCKED", fillcolor="#fbe0e0", color="#a11d1d", penwidth=3];
-    probe [label="Research probe\nwhen asked"];
-    gn    [label="GreyNoise collection\nquarterly (2nd) and\nweekly, Sundays from 22 Nov"];
-    bq    [label="BigQuery check\nwhen asked"];
-    feeds [label="Feed screen\n5th monthly"];
-    watch [label="Source watch\nWednesdays"];
-    status [label="Source status\ndaily (banner)"];
+    pull  [label="1. Quarterly pull\n1st of Jan/Apr/Jul/Oct\nand a month later\n(a short source opens\na release-hold issue)\nLOCKED", fillcolor="#fbe0e0", color="#a11d1d", penwidth=3];
+    honey [label="7. Honeypot capture\n2nd monthly, 2 files\nan hour apart\nLOCKED", fillcolor="#fbe0e0", color="#a11d1d", penwidth=3];
+    probe [label="6. Research probe\nwhen asked"];
+    gn    [label="8. GreyNoise collection\nquarterly (2nd) and\nweekly, Sundays from 22 Nov"];
+    bq    [label="10. BigQuery check\nwhen asked"];
+    feeds [label="12. Feed screen\n5th monthly"];
+    watch [label="13. Source watch\nWednesdays"];
+    status [label="15. Source status\ndaily (banner)"];
   }
 
   subgraph cluster_out {

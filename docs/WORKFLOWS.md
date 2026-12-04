@@ -22,26 +22,26 @@ be run by hand after the pilot: `docs/SOP_MANUAL_RUNS.md`.
 
 ## At a glance
 
-| Workflow | File | Starts | Can change | Secrets | Tested |
+| Workflow (section) | File | Starts | Can change | Secrets | Tested |
 |---|---|---|---|---|---|
-| Quarterly pull | `quarterly-pull.yml` | 06:00 on 1 Jan/Apr/Jul/Oct (provisional) and 1 Feb/May/Aug/Nov (final); Schedule (dry runs); no button. Collects and scores inside the pinned container (`tools/in-container.sh`), from the 15 Dec 2026 full dry run | repository (tags, run-reports) | NVD, Cloudflare, SEC user agent, ransomware.live, VulnCheck, Shadowserver key and secret (from its issue), Drive | 27 Oct, run 40583009106 |
-| Rebuild check | `rebuild-check.yml` | 07:17 on the 10th of each month; Run button | run-reports | none | 27 Oct, run 40584529355 |
-| Schedule | `schedule.yml` | 15:37, 20:07, 21:23, 22:37 and 23:43 daily (evening trial from 5 Nov); Run button | issues, run-reports, starts other workflows | none | 27 Oct, run 40583012321 |
-| Checks | `checks.yml` | every push and pull request; Run button | nothing (read only) | none | 27 Oct, test push |
-| Privacy scan | `privacy.yml` | 21:13 and 23:51 daily; Run button | issues, run-reports | none | 29 Oct |
-| Feed screen | `feed-screen.yml` | 08:41 on the 5th of each month; no button | issues (counts only), the private repository | `MANUAL_REPO_TOKEN` | 29 Oct; private since 31 Oct |
-| Source watch | `source-watch.yml` | Wednesdays 13:17 UTC (not on pull days); no button | issues, run-reports | none | 30 Oct |
-| Manual publish | `manual-publish.yml` | Every change to main that touches a document; after each private sweep; Run button | the private repository pagagne/snapshot-manual (manual only) | `MANUAL_REPO_TOKEN` | 30 Oct |
-| Backup | `backup.yml` | 10:17 UTC on the 3rd of each month and every Sunday (weekly from 18 Nov 2026; skipped on the 1st-2nd); Run button | nothing in the repository (writes to Drive) | Drive, `MANUAL_REPO_TOKEN` (reads the private repository) | 27 Oct, run 40583019078 |
-| Research probe | `research.yml` | started by Claude through the API; no button | run-reports; the private repository for exploratory tasks | GitHub token, `MANUAL_REPO_TOKEN`, Drive (X25); single tasks only: `CLOUDFLARE_TOKEN`, `RANSOMWARE_LIVE_KEY`, `SEC_USER_AGENT`, `OPENROUTER_API_KEY`, `GREYNOISE_API_KEY`, `SHADOWSERVER_API_KEY` and `SHADOWSERVER_API_SECRET` (task shadowserver_probe) | 27 Oct, run 40583022560 |
-| Honeypot capture | `honeypot.yml` | 09:43 on the 2nd of each month; no button | the private repository; run-reports (status line only) | `MANUAL_REPO_TOKEN` | 27 Oct, run 40586462028 |
-| GreyNoise collection | `greynoise.yml` | 14:23 on the 2nd of Jan/Apr/Jul/Oct (quarterly); Sundays 14:23 only when the variable `GREYNOISE_WEEKLY` is `on` (GreyNoise agreed 18 Nov 2026; the author switches it on); no button | the private repository; run-reports (status line only) | `GREYNOISE_API_KEY`, `MANUAL_REPO_TOKEN` | built 18 Nov 2026; first quarterly run 2 Jan 2027 |
-| Landing snapshot | `landing-snapshot.yml` | Schedule: <!-- date:landing-snapshot-cutover -->23 Nov 2026<!-- /date -->, 1 Jan, 1 Apr, 1 Jul, 1 Oct 2027, 1 Jan 2028; Run button | run-reports (`landing/snapshots/`) | none | 31 Oct |
-| Source status | `source-status.yml` | 21:47 UTC daily; no button | run-reports (`landing/`) | `SEC_USER_AGENT`, `VULNCHECK_TOKEN` (keep-alive only, from 17 Nov 2026) | 31 Oct |
-| Diagrams | `diagrams.yml` | when a diagram source changes; Run button | nothing (read only) | none | 27 Oct |
-| BigQuery check | `bigquery-check.yml` | started by Claude through the API; no button | nothing (read only); signs in to Google Cloud without a key | none (keyless sign-in) | 29 Oct |
-| Website | `pages.yml` | changes to the site; after Quarterly pull, Source status, Privacy scan, Rebuild check, Schedule and Publish results; Run button. Runs only while the variable `PAGES_ON` is `on` (switched on by the author 4 Dec 2026) | publishes the site/ folder to GitHub Pages (nothing in the repository) | none | built 19 Nov 2026; live 4 Dec 2026, run 47344604489 |
-| Publish results | `publish-results.yml` | Run button only, by the author; rehearsal by default (publishes nothing); first real use 2 Jan 2027 (the flip), then each quarterly report | README.md, results.md, appendix.md, reports/ and figures/ on main; the private repository (rehearsals) | `MANUAL_REPO_TOKEN` | built 25 Nov 2026; first rehearsal 16 Dec 2026 |
+| 1. Quarterly pull | `quarterly-pull.yml` | 06:00 on 1 Jan/Apr/Jul/Oct (provisional) and 1 Feb/May/Aug/Nov (final); Schedule (dry runs); no button. Collects and scores inside the pinned container (`tools/in-container.sh`), from the 15 Dec 2026 full dry run | repository (tags, run-reports) | NVD, Cloudflare, SEC user agent, ransomware.live, VulnCheck, Shadowserver key and secret (from its issue), Drive | 27 Oct, run 40583009106 |
+| 2. Rebuild check | `rebuild-check.yml` | 07:17 on the 10th of each month; Run button | run-reports | none | 27 Oct, run 40584529355 |
+| 3. Schedule | `schedule.yml` | 15:37, 20:07, 21:23, 22:37 and 23:43 daily (evening trial from 5 Nov); Run button | issues, run-reports, starts other workflows | none | 27 Oct, run 40583012321 |
+| 4. Checks | `checks.yml` | every push and pull request; Run button | nothing (read only) | none | 27 Oct, test push |
+| 11. Privacy scan | `privacy.yml` | 21:13 and 23:51 daily; Run button | issues, run-reports | none | 29 Oct |
+| 12. Feed screen | `feed-screen.yml` | 08:41 on the 5th of each month; no button | issues (counts only), the private repository | `MANUAL_REPO_TOKEN` | 29 Oct; private since 31 Oct |
+| 13. Source watch | `source-watch.yml` | Wednesdays 13:17 UTC (not on pull days); no button | issues, run-reports | none | 30 Oct |
+| 14. Manual publish | `manual-publish.yml` | Every change to main that touches a document; after each private sweep; Run button | the private repository pagagne/snapshot-manual (manual only) | `MANUAL_REPO_TOKEN` | 30 Oct |
+| 5. Backup | `backup.yml` | 10:17 UTC on the 3rd of each month and every Sunday (weekly from 18 Nov 2026; skipped on the 1st-2nd); Run button | nothing in the repository (writes to Drive) | Drive, `MANUAL_REPO_TOKEN` (reads the private repository) | 27 Oct, run 40583019078 |
+| 6. Research probe | `research.yml` | started by Claude through the API; no button | run-reports; the private repository for exploratory tasks | GitHub token, `MANUAL_REPO_TOKEN`, Drive (X25); single tasks only: `CLOUDFLARE_TOKEN`, `RANSOMWARE_LIVE_KEY`, `SEC_USER_AGENT`, `OPENROUTER_API_KEY`, `GREYNOISE_API_KEY`, `SHADOWSERVER_API_KEY` and `SHADOWSERVER_API_SECRET` (task shadowserver_probe) | 27 Oct, run 40583022560 |
+| 7. Honeypot capture | `honeypot.yml` | 09:43 on the 2nd of each month; no button | the private repository; run-reports (status line only) | `MANUAL_REPO_TOKEN` | 27 Oct, run 40586462028 |
+| 8. GreyNoise collection | `greynoise.yml` | 14:23 on the 2nd of Jan/Apr/Jul/Oct (quarterly); Sundays 14:23 only when the variable `GREYNOISE_WEEKLY` is `on` (GreyNoise agreed 18 Nov 2026; the author switches it on); no button | the private repository; run-reports (status line only) | `GREYNOISE_API_KEY`, `MANUAL_REPO_TOKEN` | built 18 Nov 2026; first quarterly run 2 Jan 2027 |
+| 16. Landing snapshot | `landing-snapshot.yml` | Schedule: <!-- date:landing-snapshot-cutover -->23 Nov 2026<!-- /date -->, 1 Jan, 1 Apr, 1 Jul, 1 Oct 2027, 1 Jan 2028; Run button | run-reports (`landing/snapshots/`) | none | 31 Oct |
+| 15. Source status | `source-status.yml` | 21:47 UTC daily; no button | run-reports (`landing/`) | `SEC_USER_AGENT`, `VULNCHECK_TOKEN` (keep-alive only, from 17 Nov 2026) | 31 Oct |
+| 9. Diagrams | `diagrams.yml` | when a diagram source changes; Run button | nothing (read only) | none | 27 Oct |
+| 10. BigQuery check | `bigquery-check.yml` | started by Claude through the API; no button | nothing (read only); signs in to Google Cloud without a key | none (keyless sign-in) | 29 Oct |
+| 17. Website | `pages.yml` | changes to the site; after Quarterly pull, Source status, Privacy scan, Rebuild check, Schedule and Publish results; Run button. Runs only while the variable `PAGES_ON` is `on` (switched on by the author 4 Dec 2026) | publishes the site/ folder to GitHub Pages (nothing in the repository) | none | built 19 Nov 2026; live 4 Dec 2026, run 47344604489 |
+| 18. Publish results | `publish-results.yml` | Run button only, by the author; rehearsal by default (publishes nothing); first real use 2 Jan 2027 (the flip), then each quarterly report | README.md, results.md, appendix.md, reports/ and figures/ on main; the private repository (rehearsals) | `MANUAL_REPO_TOKEN` | built 25 Nov 2026; first rehearsal 16 Dec 2026 |
 
 ## 1. Quarterly pull: the heart of the study
 
@@ -164,7 +164,7 @@ reduces them to counts by attack category and by flaw. It then discards the raw 
 addresses and no attacked URLs are kept. About 40 KB of counts are saved to run-reports under
 `data/isc-honeypot/`. This is exploratory context (X14) and never decides a result.
 
-## 7a. GreyNoise collection: attack-sensor sightings (exploratory X28)
+## 8. GreyNoise collection: attack-sensor sightings (exploratory X28)
 
 **When:** the 2nd of January, April, July and October, after the pull (quarterly); and Sundays,
 only when the repository variable `GREYNOISE_WEEKLY` is `on` (the author sets it once GreyNoise
@@ -177,7 +177,7 @@ each flaw showed activity. Counts only, never IP addresses; results in the priva
 (`exploratory/greynoise/`). Credit: "Data provided by GreyNoise" (Research Community Access,
 granted 17 Nov 2026). Source: `src/snapshot/collect/greynoise.py`.
 
-## 8. Diagrams: a cross-check for the pictures
+## 9. Diagrams: a cross-check for the pictures
 
 **When:** whenever a diagram's Mermaid source changes, and by hand (Run button).
 
@@ -185,7 +185,7 @@ granted 17 Nov 2026). Source: `src/snapshot/collect/greynoise.py`.
 comparison. It can read the repository but not change it (since 27 Oct). Claude renders and
 commits the actual PNGs together with each diagram change.
 
-## 9. BigQuery check: the keyless Google Cloud sign-in
+## 10. BigQuery check: the keyless Google Cloud sign-in
 
 **When:** only when Claude starts it through GitHub's API (added 29 Oct 2026; no Run button:
 it contacts Google).
@@ -196,7 +196,7 @@ and Google returns a pass valid for that run only, for the `snapshot-bq` service
 may only run BigQuery queries. It then runs a free dry run against HTTP Archive and one tiny real
 query capped at 10 MB. The same sign-in is used by the HTTP Archive and deps.dev work.
 
-## 10. Privacy scan: keeps private things out of the public repository
+## 11. Privacy scan: keeps private things out of the public repository
 
 **When:** twice a day, at 21:13 and 23:51 UTC (16:13 and 18:51 ET; moved to the evening on 5 Nov 2026), and by hand (Run button).
 Its own workflow since 29 Oct 2026 at the author's request; before that it was a step inside
@@ -210,7 +210,7 @@ up it opens one `privacy` issue for the author and Claude, giving only the kind 
 where it is, never the value itself. It scans the current files, not the old history: the
 author decided on 27 Oct to leave the history of run-reports as it was (docs/PERMISSIONS.md).
 
-## 11. Feed screen: the monthly net for AI-run attacks
+## 12. Feed screen: the monthly net for AI-run attacks
 
 **When:** the 5th of each month at 08:41 UTC (added 29 Oct 2026, author's decision). No Run
 button: it reads outside websites.
@@ -227,7 +227,7 @@ findings as a pop-up note, a "Read one" tab) go to the private repository; the p
 issue give counts only. After Claude sorts the month, the spreadsheet is rebuilt with the
 decisions (`python -m snapshot.feedsheet`).
 
-## 12. Source watch: early warning that a data source changed
+## 13. Source watch: early warning that a data source changed
 
 **When:** Wednesdays at 13:17 UTC, skipped when that Wednesday is a pull day (added 30 Oct 2026,
 author's decision). No Run button: it reads outside websites.
@@ -240,7 +240,7 @@ whenever their wording changes. Any change opens one `source-watch` issue for Cl
 under `docs/CHANGE_POLICY.md` section 7 (moved: update and log; changed: flag exploratory;
 gone: mark broken, never substitute). It reads no data into the study.
 
-## 13. Manual publish: the private manual
+## 14. Manual publish: the private manual
 
 **When:** after every change on main that touches a document, and by its Run button (added
 30 Oct 2026, author's decision). **What it does:** builds The Snapshot from the public working
@@ -269,7 +269,7 @@ The exploratory files were moved on 31 Oct 2026 by a one-off Private move workfl
 versions remain in this repository's history, and erasing that history is the author's
 decision. Tests that read the private data skip in a public checkout (`tests/conftest.py`).
 
-## 14. Source status: the landing page's banner
+## 15. Source status: the landing page's banner
 
 **When:** daily at 21:47 UTC (added 31 Oct 2026, author's decision; moved from 11:23 UTC on 5 Nov 2026). No Run button: it reads
 outside websites. **What it does:** makes one light request to each core data source in
@@ -288,7 +288,7 @@ the reply, and writes only "OK" or the error code to the run summary. On other d
 request. If the token has expired the step fails, so the run shows red the same evening; the fix
 is a new token in the secret (`docs/SOP_MANUAL_RUNS.md`, section 10).
 
-## 15. Landing snapshot: the page's history
+## 16. Landing snapshot: the page's history
 
 **When:** started by the Schedule workflow at the cutover (<!-- date:cutover -->23 Nov 2026<!-- /date -->), the pilot run (<!-- date:pull-provisional@1 -->1 Jan<!-- /date -->
 2027) and each quarterly run (1 Apr, 1 Jul, 1 Oct 2027, 1 Jan 2028), after that day's source
@@ -298,7 +298,7 @@ coverage ring, its settings and the day's banner into run-reports
 changed since the previous snapshot, a roll-up per year and one for the whole study. Claude
 writes up the 2027 roll-up on 4 Jan 2028. The baseline was taken on 31 Oct 2026.
 
-## 16. Website: the public site
+## 17. Website: the public site
 
 **When:** after every change on main to the site files, the site builder, the credits or the
 README; after Quarterly pull, Source status, Privacy scan, Rebuild check, Schedule and Publish
@@ -310,7 +310,7 @@ Reviewer's Desk and the pilot witness guide) to https://pagagne.github.io/intern
 It writes nothing to the repository. Switching it off: set `PAGES_ON` to anything else (step by
 step in `docs/WEBSITE.md`).
 
-## 17. Publish results: the one button for every results update
+## 18. Publish results: the one button for every results update
 
 **When:** started by hand only, by the author, from its Run button (author's decisions of 1 and
 5 Nov 2026). It has two inputs: which report (for example `switch`, `2026Q4-pilot`,

@@ -1,4 +1,4 @@
-# Operations: how the study runs without depending on one Claude chat (updated 1 Dec 2026)
+# Operations: how the study runs without depending on one Claude chat (updated 4 Dec 2026)
 
 From the **cutover on Mon <!-- date:cutover -->23 Nov 2026<!-- /date -->**, everything the annual study needs lives in this
 repository. A Claude chat is a convenience, not a dependency: any new Claude session, or a
@@ -235,7 +235,7 @@ that day (author's request, 27 Oct).
 3. Embargoed or not-yet-public vulnerability information never enters the repository.
 4. Every sweep in addition to the core (the exploratory work: data, analysis and reports) lives
    in the private repository `pagagne/snapshot-manual` with the manual (author's decision,
-   31 Oct 2026); see `docs/WORKFLOWS.md`, section 13. Public logs and issues carry counts only.
+   31 Oct 2026); see `docs/WORKFLOWS.md`, section 14. Public logs and issues carry counts only.
 5. Exploratory figures never go into public files (author's decision, 31 Oct 2026, after Claude
    briefly quoted October sweep counts in the public inquiry log): public documents say that a
    check or sweep was done and point to the private repository; the figures stay there. The
