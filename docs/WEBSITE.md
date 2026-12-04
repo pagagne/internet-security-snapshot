@@ -5,6 +5,15 @@ Built on 19 Nov 2026 (schedule item `pages-build`), published by the Website wor
 2026. Address: https://pagagne.github.io/internet-security-snapshot/ ; the Reviewer's Desk at
 `/reviewer/`; run health at `/health/`. Project links may be shared publicly from 4 Dec 2026.
 
+**How to find it from the repository** (added 4 Dec 2026, author's question): the README opens
+with a "Website" link under its title; the repository's About box (right-hand side of the front
+page) shows the address once the author ticks "Use your GitHub Pages website" (gear icon beside
+About); Settings, then Pages, says "Your site is live at…" with a Visit site button; and every
+Website workflow run shows the address in its summary. The repository and the website are two
+views of one project: the repository holds the code, plan and evidence and is where things
+change; the website is the plain-language front door, rebuilt from the repository after every
+site change and every run (workflow 17 in `docs/WORKFLOWS.md`).
+
 ## What is on it
 
 | Section | Where it comes from | Who changes it |
