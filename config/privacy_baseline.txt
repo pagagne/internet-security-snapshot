@@ -73,3 +73,18 @@ ef63e5eaf89eb52c
 f25f9a48087f7472
 f7f6c5b556278fca
 fb5333625081392b
+# 4 Dec 2026: the same grandfathered INQUIRIES lines, re-laid out as paragraphs (content unchanged)
+2699ed2cea68a7f0
+3a78377f8397cb14
+45affe52831b5041
+5c1a48b2f00e3806
+6c2f28a62848ff08
+940fcc6ca208ef06
+949d631c26bb1912
+9deca5aab47491ed
+d96e364b393103b9
+de0499370814fbc7
+e6156ac011925de4
+e7eb57c2269d6d81
+f2cc020722479eb1
+f3cfe6ed77d466bd
