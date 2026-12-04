@@ -2039,8 +2039,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: First monthly local backup copy (4th of each mon
- th\, early evening)
+SUMMARY:✅ DONE [Claude] Snapshot: First monthly local backup copy (4th of
+  each month\, early evening)
 DESCRIPTION:Responsible: Claude\n\nThe monthly scheduled task writes git bu
  ndles of both repositories (full history) and the latest backup files into
   Documents/Snapshot-backup on the author's computer\, with SHA256SUMS. Nee

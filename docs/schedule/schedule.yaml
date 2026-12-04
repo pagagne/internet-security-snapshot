@@ -663,6 +663,7 @@ items:
   primary: true
   title: First monthly local backup copy (4th of each month, early evening)
   date: 2026-12-04
+  done: "4 Dec 2026, 18:03 ET: full-history bundles of both repositories (public 21 MB; private 93 MB, sent in five 20 MB parts with a README on joining them) and SHA256SUMS written to C:\\Users\\Paul\\My Drive\\Snapshot-backup\\local-monthly\\2026-12-04; both verified, sizes match"
   details: >
     The monthly scheduled task writes git bundles of both repositories (full history) and the
     latest backup files into Documents/Snapshot-backup on the author's computer, with
