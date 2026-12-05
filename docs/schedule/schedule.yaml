@@ -1305,9 +1305,9 @@ items:
 
 - id: witness-onboarding
   owner: author
-  title: Pilot witness getting started (one video call; Claude prepares the notes)
-  date: 2026-12-05  # was 10 Dec; brought forward with the choice (author, 28 Nov 2026); 5 or 6 Dec
-  time: "10:00"
+  title: Pilot witness getting started (one video call with both witnesses; notes ready)
+  date: 2026-12-05  # was 10 Dec; brought forward with the choice (author, 28 Nov 2026); both confirmed Saturday
+  time: "09:00"  # 14:00 UTC, Google Meet invitation sent 4 Dec
   minutes: 60
   details: >
     Before the author's travel (7-18 Dec, internet some days only): hold the call on Sat 5 or
