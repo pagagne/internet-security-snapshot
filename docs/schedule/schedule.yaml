@@ -1368,21 +1368,21 @@ items:
     https://github.com/pagagne/snapshot-manual/blob/main/exploratory/docs/reviewer/HANDSHAKE_POSTING.md
     (Posting 2). Author's decision 4 Dec 2026: post today, not earlier. Ask Claude in the chat for
     the text and for the statistics-department coordinator emails, which Claude drafts that
-    morning. People already invited to apply when it opens: Yonghan Lin (email, 4 Dec),
-    Lucille Fuller and Max Peters (Handshake messages drafted 4 Dec); tell each it is open.
+    morning. Already invited to apply when it opens: Yonghan Lin (email, 4 Dec); tell her it is
+    open. (Lucille Fuller and Max Peters never replied; dropped, author 5 Dec 2026.)
     The full reviewer invitation: https://github.com/pagagne/internet-security-snapshot/blob/main/docs/reviewer/INVITATION.md
 
 - id: reviewer-post-drafts
   owner: claude
   primary: true
-  title: Draft the reviewer-posting emails for the author (coordinators; Yonghan, Lucille, Max)
+  title: Draft the reviewer-posting emails for the author (coordinators; Yonghan)
   date: 2027-01-04
   details: >
     Added 4 Dec 2026 (author). In the morning, before the author posts the reviewer ad: give him
     the posting text (private exploratory/docs/reviewer/HANDSHAKE_POSTING.md, Posting 2) with its
     links checked; draft short emails to the statistics-department coordinators at the approved
-    schools; and draft "applications are now open" notes to Yonghan Lin (Gmail draft in her
-    thread) and to Lucille Fuller and Max Peters (Handshake text for the author to paste).
+    schools; and draft an "applications are now open" note to Yonghan Lin (Gmail draft in her
+    thread). Lucille Fuller and Max Peters dropped (no reply; author, 5 Dec 2026).
 
 - id: reviewer-line-up
   owner: author

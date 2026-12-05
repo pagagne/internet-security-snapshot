@@ -3211,12 +3211,12 @@ DESCRIPTION:Responsible: Paul (author)\n\nOn each approved board (UGA first
  /docs/reviewer/HANDSHAKE_POSTING.md (Posting 2). Author's decision 4 Dec 2
  026: post today\, not earlier. Ask Claude in the chat for the text and for
   the statistics-department coordinator emails\, which Claude drafts that m
- orning. People already invited to apply when it opens: Yonghan Lin (email\
- , 4 Dec)\, Lucille Fuller and Max Peters (Handshake messages drafted 4 Dec
- )\; tell each it is open. The full reviewer invitation: https://github.com
- /pagagne/internet-security-snapshot/blob/main/docs/reviewer/INVITATION.md\
- n\nSource: https://github.com/pagagne/internet-security-snapshot/blob/main
- /docs/schedule/schedule.yaml
+ orning. Already invited to apply when it opens: Yonghan Lin (email\, 4 Dec
+ )\; tell her it is open. (Lucille Fuller and Max Peters never replied\; dr
+ opped\, author 5 Dec 2026.) The full reviewer invitation: https://github.c
+ om/pagagne/internet-security-snapshot/blob/main/docs/reviewer/INVITATION.m
+ d\n\nSource: https://github.com/pagagne/internet-security-snapshot/blob/ma
+ in/docs/schedule/schedule.yaml
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
@@ -3266,16 +3266,16 @@ DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 TRANSP:TRANSPARENT
 SUMMARY:[Claude] Snapshot: Draft the reviewer-posting emails for the author
-  (coordinators\; Yonghan\, Lucille\, Max)
+  (coordinators\; Yonghan)
 DESCRIPTION:Responsible: Claude\n\nAdded 4 Dec 2026 (author). In the mornin
  g\, before the author posts the reviewer ad: give him the posting text (pr
  ivate https://github.com/pagagne/snapshot-manual/blob/main/exploratory/doc
  s/reviewer/HANDSHAKE_POSTING.md\, Posting 2) with its links checked\; draf
  t short emails to the statistics-department coordinators at the approved s
- chools\; and draft "applications are now open" notes to Yonghan Lin (Gmail
-  draft in her thread) and to Lucille Fuller and Max Peters (Handshake text
-  for the author to paste).\n\nSource: https://github.com/pagagne/internet-
- security-snapshot/blob/main/docs/schedule/schedule.yaml
+ chools\; and draft an "applications are now open" note to Yonghan Lin (Gma
+ il draft in her thread). Lucille Fuller and Max Peters dropped (no reply\;
+  author\, 5 Dec 2026).\n\nSource: https://github.com/pagagne/internet-secu
+ rity-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
