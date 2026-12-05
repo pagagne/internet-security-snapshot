@@ -972,3 +972,8 @@ earlier five-column table was too wide to read).
     post-quantum key exchange (for example from a public traffic dashboard), to watch the
     defenders' side of this shift. Needs the source's terms checked and the author's decision; at
     the earliest after the 29 Dec lock, as exploratory only.
+  - **Follow-up (author, 5 Dec):** the defender side matters as much as the attacker side. Cloudflare
+    Radar reports about 71% of human HTTPS requests on its network using post-quantum key
+    agreement in October 2026, but only about 18% of the origin servers it scans supporting it;
+    its API data is CC BY-NC 4.0. Added to the 21 Dec proposals as an exploratory item for after
+    the lock.

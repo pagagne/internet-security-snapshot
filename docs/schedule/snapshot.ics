@@ -2488,8 +2488,14 @@ DESCRIPTION:Responsible: Claude\n\nAdded 4 Dec 2026 (author's outside revie
  where the race clock starts\, given the growing gap between a public fix a
  nd its CVE record. Also item 29 (author\, 15 Nov 2026): aim the fix-date h
  and check by how close the call is (fixdate_wide and fixdate_wayback resul
- ts\; sample size for the far flaws).\n\nSource: https://github.com/pagagne
- /internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+ ts\; sample size for the far flaws). Also\, for the list of exploratory it
+ ems after the lock (author\, 5 Dec 2026): a defenders'-side reading of pos
+ t-quantum encryption from Cloudflare Radar (free API\, CC BY-NC 4.0\, cred
+ it\; token as a GitHub secret)\, quarterly: the human HTTPS traffic share 
+ and the origin-server readiness share\, and how fast the server gap closes
+ . Not part of the lock\; a short proposal only.\n\nSource: https://github.
+ com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.ya
+ ml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT

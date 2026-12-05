@@ -2713,6 +2713,10 @@ items:
     2026): where the race clock starts, given the growing gap between a public fix and its CVE record. Also item 29
     (author, 15 Nov 2026): aim the fix-date hand check by how close the call is (fixdate_wide and
     fixdate_wayback results; sample size for the far flaws).
+    Also, for the list of exploratory items after the lock (author, 5 Dec 2026): a defenders'-side
+    reading of post-quantum encryption from Cloudflare Radar (free API, CC BY-NC 4.0, credit;
+    token as a GitHub secret), quarterly: the human HTTPS traffic share and the origin-server
+    readiness share, and how fast the server gap closes. Not part of the lock; a short proposal only.
 
 - id: risk-r23-r24-draft
   owner: claude
