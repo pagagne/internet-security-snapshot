@@ -1,4 +1,4 @@
-# Inquiry log (updated 4 Dec 2026)
+# Inquiry log (updated 5 Dec 2026)
 
 Questions raised about how the study would handle something seen outside it: a news story, a
 report, a new data source. Each entry records the question, how the registered plan handles
@@ -929,3 +929,24 @@ earlier five-column table was too wide to read).
     impact is flat or better. A methods reference for how the reports frame results.
   - Watch item: **Java4Shell (CVE-2026-114938) still not on CISA's list**; OpenAI and Cisco's
     Shirudo tool blocked a Java4Shell exploit in a demo (defender-side AI stopgap).
+
+- **5 Dec 2026: weekly newsletter review (67 emails, 28 Nov - 5 Dec; research only, nothing for
+  reports).** Leads to check against primary sources, none entered in the AI attack log (cases
+  first seen in a newsletter stay out, author 1 Nov):
+  - **CISA alert on agentic offensive frameworks (1 Dec, a primary government source, received
+    directly from CISA).** CISA reports responding to many incidents in which attackers used
+    ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI against federal, state and critical
+    infrastructure targets. Its central point bears on the core question: the frameworks do not
+    change the techniques or the flaws attackers target, they raise speed and scale, so patching
+    fast still matters most. It cites the FBI's ARTEX flash, the Canadian Cyber Centre, NCSC-UK,
+    Google and Microsoft. It does not say which flaw the Cairn intrusion used, so the MONAI Label
+    watch item stays open.
+  - **WP Rocket (WordPress) flaw reported exploited days after its fix.** A clean race case if it
+    reaches CISA's list; watch for a KEV listing.
+  - **Several breaches reported as "AI-assisted"** (College Board, DoorDash, a secrets-stealing
+    campaign through the React2Shell flaw). Newsletter reports only; the AI-attack sweep reads the
+    primary reports from its own sources.
+  - **A batch of many wolfSSL advisories at once**, a possible instance of AI-driven report floods
+    (X31 context).
+  - Watch items unchanged: Java4Shell (CVE-2026-114938) still not on CISA's list (no listing in the
+    30 Nov, 3 Dec or 4 Dec additions).
