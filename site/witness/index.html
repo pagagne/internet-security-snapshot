@@ -149,6 +149,7 @@ scored rules. With your consent it is published beside the pilot report, under y
 <input type="text" id="who" autocomplete="given-name"></label>
 <div class="row">
 <button type="button" id="save">Save my notes as a file</button>
+<button type="button" class="quiet" id="copy">Copy my notes</button>
 <button type="button" class="quiet" id="clear">Clear my notes on this device</button>
 </div>
 <p id="store" class="muted" role="status"></p>
@@ -217,7 +218,7 @@ STEPS.forEach((s, i) => {
 const who = document.getElementById("who");
 who.value = notes._who || "";
 who.addEventListener("input", () => { notes._who = who.value; persist(); });
-document.getElementById("save").addEventListener("click", () => {
+function notesText() {
   const name = (notes._who || "").trim();
   const stamp = new Date().toISOString().slice(0, 10);
   const lines = ["Pilot witness notes - Internet Security Snapshot", (name ? "Witness: " + name : "Witness: (name not given)"), "Saved " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC", ""];
@@ -225,8 +226,34 @@ document.getElementById("save").addEventListener("click", () => {
     const n = notes[s.id] || {};
     lines.push(`${i + 1}. ${s.title} (${s.when})`, "What I saw: " + (n.seen || "-"), "Anything else: " + (n.else || "-"), "");
   });
-  const a = el("a", {href: URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/plain"})), download: "pilot-witness-notes-" + (name.replace(/[^A-Za-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "witness") + "-" + stamp + ".txt"});
+  return {text: lines.join("\n"), filename: "pilot-witness-notes-" + (name.replace(/[^A-Za-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "witness") + "-" + stamp + ".txt"};
+}
+// Inside the Claude app (the preview copy) a plain link download is blocked, so use the app's own
+// downloads service there; on the website the normal browser download is used.
+let appDownloads = null;
+if (window.claude && typeof window.claude.use === "function") {
+  window.claude.use("downloads").then(d => { appDownloads = d; }).catch(() => {});
+}
+document.getElementById("save").addEventListener("click", async () => {
+  const {text, filename} = notesText();
+  if (appDownloads) {
+    try { await appDownloads.save({filename, data: text}); status.textContent = "Notes saved as " + filename + "."; }
+    catch (e) { status.textContent = "The file was not saved. Use Copy my notes instead and paste them into an email or document."; }
+    return;
+  }
+  const a = el("a", {href: URL.createObjectURL(new Blob([text], {type: "text/plain"})), download: filename});
   document.body.append(a); a.click(); a.remove();
+  status.textContent = "Notes saved as " + filename + " (look in your Downloads). If nothing appeared, use Copy my notes.";
+});
+document.getElementById("copy").addEventListener("click", async () => {
+  const {text} = notesText();
+  try { await navigator.clipboard.writeText(text); status.textContent = "Notes copied. Paste them into an email or a document."; }
+  catch (e) {
+    const t = el("textarea", {}); t.value = text; document.body.append(t); t.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e2) {}
+    t.remove();
+    status.textContent = ok ? "Notes copied. Paste them into an email or a document." : "Copying was blocked on this device; select the notes in each box and copy them by hand.";
+  }
 });
 document.getElementById("clear").addEventListener("click", () => {
   notes = {};
