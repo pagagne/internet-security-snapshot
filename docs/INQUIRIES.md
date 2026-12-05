@@ -950,3 +950,25 @@ earlier five-column table was too wide to read).
     (X31 context).
   - Watch items unchanged: Java4Shell (CVE-2026-114938) still not on CISA's list (no listing in the
     30 Nov, 3 Dec or 4 Dec additions).
+
+- **5 Dec 2026: Anthropic and OpenAI bring forward their move to post-quantum cryptography (asked
+  by the author).** In a joint statement the two companies said unreleased AI models found
+  weaknesses in some of the cryptography that protects the internet; the findings were reported
+  to the US government and are not being disclosed; they say NIST's post-quantum standards are not
+  affected and there is no immediate public threat. Both will move their own systems to
+  post-quantum cryptography by the end of the first half of 2027 and add safeguards so their
+  models cannot help build attacks on widely used encryption; CISA urged organisations to speed up
+  their own migrations. How the plan handles it:
+  - **Core measures: nothing to count yet.** The core measures start from flaws on CISA's list of
+    exploited vulnerabilities. Undisclosed weaknesses with no CVE and no exploitation are outside
+    them. If any are later published as CVEs in widely used libraries, they enter the cohort like
+    any other flaw, and an AI credit in the CVE record would count toward the AI-credit measure.
+  - **AI attack log: not a case.** It describes AI finding flaws for defenders, not an attack, and
+    it was first seen in the news.
+  - **Context for the report text**: a prominent example of AI finding flaws ahead of attackers,
+    and of a defenders' response measured in months. Anthropic makes the Claude models used to run
+    this study, so the study's existing conflict-of-interest note applies.
+  - **Idea, not adopted**: an exploratory reading of how much of the web's traffic uses
+    post-quantum key exchange (for example from a public traffic dashboard), to watch the
+    defenders' side of this shift. Needs the source's terms checked and the author's decision; at
+    the earliest after the 29 Dec lock, as exploratory only.
