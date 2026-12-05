@@ -2487,6 +2487,8 @@ items:
     private mirror (go-live/README.md), decide section by section which draft sections go
     live on 1 Jan 2027 (results, AI tools, AI attack cases, news feeds); Claude sets cleared: true in
     config/landing_layout.yaml for those you approve.
+    Cleared early on 5 Dec 2026 (author): timeline, news and intro (no study results in them).
+    Left for 20 Dec: results, results_page, x25, hf, attack_log, feed_screen.
 
 - id: landing-flip
   owner: author

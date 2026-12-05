@@ -23,9 +23,9 @@ sections:
   # licence. Results: schedule at the top, the results, then X25, Hugging Face, attack log and
   # feed screen. Appendix: key documents, data sources, workflow schedule.
   - {readme: top,                      status: live}
-  - {draft: timeline,                  status: draft, cleared: false, wording_approved: 2026-11-06}
-  - {draft: news,                      status: draft, cleared: false, bare: true, wording_approved: 2026-11-06}
-  - {draft: intro,                     status: draft, cleared: false, wording_approved: 2026-11-06}
+  - {draft: timeline,                  status: draft, cleared: true, wording_approved: 2026-11-06}   # cleared by the author 5 Dec 2026
+  - {draft: news,                      status: draft, cleared: true, bare: true, wording_approved: 2026-11-06}   # cleared by the author 5 Dec 2026
+  - {draft: intro,                     status: draft, cleared: true, wording_approved: 2026-11-06}   # cleared by the author 5 Dec 2026
   - {readme: "Timeline: from the first test runs to the first scored quarter", status: live}   # author, 29 Nov 2026 (dated data-flow diagram; moved under the introduction 29 Nov)
   - {readme: Mission,                  status: live}
   - {readme: "How the study works: four tracks", status: live}   # author, 17 Nov 2026 (wording approved)

@@ -2759,9 +2759,11 @@ DESCRIPTION:Responsible: Paul (author)\n\nFirst read Claude's 16 Dec rehear
  go-live/README.md)\, decide section by section which draft sections go liv
  e on 1 Jan 2027 (results\, AI tools\, AI attack cases\, news feeds)\; Clau
  de sets cleared: true in https://github.com/pagagne/internet-security-snap
- shot/blob/main/config/landing_layout.yaml for those you approve.\n\nSource
- : https://github.com/pagagne/internet-security-snapshot/blob/main/docs/sch
- edule/schedule.yaml
+ shot/blob/main/config/landing_layout.yaml for those you approve. Cleared e
+ arly on 5 Dec 2026 (author): timeline\, news and intro (no study results i
+ n them). Left for 20 Dec: results\, results_page\, x25\, hf\, attack_log\,
+  feed_screen.\n\nSource: https://github.com/pagagne/internet-security-snap
+ shot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
