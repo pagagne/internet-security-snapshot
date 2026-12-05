@@ -2591,21 +2591,6 @@ DESCRIPTION:Responsible: Claude\n\nQuality report\, gaps per source\, the e
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
-UID:witness-dry-run@2026-12-15@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Pilot witness follows the full dry run (15-16 De
- c)
-DESCRIPTION:Responsible: Claude\n\nSend the witness the dry run's public ru
- n log\, quality report and timings when it finishes\; note any questions t
- hey raise in the session log and answer them. About 2 hours for the witnes
- s.\n\nSource: https://github.com/pagagne/internet-security-snapshot/blob/m
- ain/docs/schedule/schedule.yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
 UID:dry-run-full@2026-12-15@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261215T110000Z
@@ -2651,6 +2636,22 @@ DESCRIPTION:Responsible: Claude\n\nSame research task (old_run_id = the 1 D
  wo windows of how much the sources rewrite in a fortnight\; feeds the 21 D
  ec decision session.\n\nSource: https://github.com/pagagne/internet-securi
  ty-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:witness-dry-run@2026-12-16@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Tell the pilot witnesses the full dry run is rea
+ dy to practise on (optional for them)
+DESCRIPTION:Responsible: Claude\n\nOptional practice since 5 Dec 2026 (auth
+ or): send both witnesses the dry run's public run log and quality report w
+ hen it finishes\, so they can try the guide's questions and the data check
+ \; note any questions they raise in the session log and answer them.\n\nSo
+ urce: https://github.com/pagagne/internet-security-snapshot/blob/main/docs
+ /schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -3070,14 +3071,16 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Pilot witness follows the pilot pull (1 Jan) and
-  the final run (1 Feb)
-DESCRIPTION:Responsible: Claude\n\nAfter each run\, send the witness the pu
- blic run log\, the frozen copy's manifest and the quality report\, and the
-  report page once published. In January the author shows the witness a sam
- ple of the hand checks (author's choice of items). About 4 to 5 hours for 
- the witness in all.\n\nSource: https://github.com/pagagne/internet-securit
- y-snapshot/blob/main/docs/schedule/schedule.yaml
+SUMMARY:[Claude] Snapshot: Tell the pilot witnesses the pilot collection an
+ d lock record are ready to check
+DESCRIPTION:Responsible: Claude\n\nNarrowed 5 Dec 2026 (author): the witnes
+ ses check the 1 Jan pilot collection (five questions) and the lock record 
+ (four questions: 21 Dec decisions\, deviations log\, core-v1.2 release\, O
+ SF update) in one sitting before 2 Feb\, about 3 to 4 hours each in all. A
+ fter the 1 Jan run\, send both the public run log\, the quality report and
+  the run-health link. They no longer follow the 1 Feb final run or review 
+ a hand-check sample.\n\nSource: https://github.com/pagagne/internet-securi
+ ty-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -3680,22 +3683,6 @@ DESCRIPTION:Responsible: Claude\n\nhttps://github.com/pagagne/internet-secu
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
-UID:witness-pilot@2027-02-01@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20270201
-DTEND;VALUE=DATE:20270202
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Pilot witness follows the pilot pull (1 Jan) and
-  the final run (1 Feb)
-DESCRIPTION:Responsible: Claude\n\nAfter each run\, send the witness the pu
- blic run log\, the frozen copy's manifest and the quality report\, and the
-  report page once published. In January the author shows the witness a sam
- ple of the hand checks (author's choice of items). About 4 to 5 hours for 
- the witness in all.\n\nSource: https://github.com/pagagne/internet-securit
- y-snapshot/blob/main/docs/schedule/schedule.yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
 UID:pull-final@2027-02-01@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20270201T060000Z
@@ -3820,12 +3807,13 @@ DTEND;VALUE=DATE:20270206
 TRANSP:TRANSPARENT
 SUMMARY:[Paul] Snapshot: Pilot witness note due\; read it before the proced
  ures are locked (SOP adoption 8 Feb)
-DESCRIPTION:Responsible: Paul (author)\n\nThe witness's short note on any p
- roblems seen and on the timing of locking the procedures. Claude publishes
-  it under the witness's name (with consent) beside the pilot report and li
- sts any points for the 8 Feb SOP adoption. Advice is on process and timing
-  only\, never on the scored rules.\n\nSource: https://github.com/pagagne/i
- nternet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+DESCRIPTION:Responsible: Paul (author)\n\nEach witness's short note\, under
+  the guide's five headings (about you\; the pilot collection\; the lock ch
+ eck\; anything else\; ready to lock and why). Claude publishes it under th
+ e witness's name (with consent) beside the pilot report and lists any poin
+ ts for the 8 Feb SOP adoption. Advice is on process and timing only\, neve
+ r on the scored rules.\n\nSource: https://github.com/pagagne/internet-secu
+ rity-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT

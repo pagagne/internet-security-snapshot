@@ -1,4 +1,4 @@
-# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 4 Dec 2026)
+# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 5 Dec 2026)
 
 Written 29 Nov 2026 at the author's request, as the pilot approaches: one place that lists what
 must be finished before the study locks, what keeps changing after it, what to fix before the
@@ -17,7 +17,7 @@ what the first report will contain, section by section. Every dated item here is
 | 4 Dec | Project website and Discussions switched on; project links may be shared | Author |
 | 5-6 Dec | Pilot witness getting-started call | Author |
 | 7-18 Dec | Author travelling, internet some days only | - |
-| 15-16 Dec | Full dry run with every available source; the witnesses follow it | GitHub, Claude |
+| 15-16 Dec | Full dry run with every available source; the witnesses may practise on it (optional since 5 Dec) | GitHub, Claude |
 | 21 Dec | Core-freeze decision session (`docs/CORE_FREEZE_DECISIONS.md`, items 0-29) | Author |
 | 29 Dec | **Core freeze**: release core-v1.2 (scored rules and locked workflows) and the OSF update | Author |
 | 1 Jan 2027 | Pilot pull, Q4 2026 (provisional) | GitHub |

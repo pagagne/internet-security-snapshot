@@ -1,4 +1,4 @@
-# Pilot witness: role summary (updated 4 Dec 2026)
+# Pilot witness: role summary (updated 5 Dec 2026)
 
 **Internet Security Snapshot** - an independent, self-funded, non-commercial study that asks
 every quarter through 2027 whether defenders are fixing exploitable software flaws faster than
@@ -8,8 +8,8 @@ its plan was registered publicly before any data was collected (OSF, DOI
 
 **Filled. Applications closed on 2 December 2026.** The author chose a **team of two** pilot
 witnesses on 2 December (two independent records make the check stronger than one), and they
-began with a getting-started call on 5 December. About **8 to 11 hours** each, spread over
-**5 December 2026 to 5 February 2027**. Fully remote. Their step-by-step guide is on the website:
+began with a getting-started call on 5 December. After that call the ask was narrowed (author,
+5 Dec 2026): about **3 to 4 hours** each, spread over **5 December 2026 to 5 February 2027**. Fully remote. Their step-by-step guide is on the website:
 https://pagagne.github.io/internet-security-snapshot/witness/
 
 ## What the role is
@@ -25,17 +25,26 @@ eye matters more than any background, and having no stake in the outcome is the 
 
 ## What you would do
 
-1. **5-14 December 2026, getting started (2 to 3 hours).** Read a short overview and the plan,
-   and one video call on 5 December to walk through how the study works.
-2. **15-16 December, watch the full test run (about 2 hours).** Follow the dry run of the whole
-   data collection through its public logs.
-3. **1 January - 1 February 2027, watch the pilot quarter (4 to 5 hours).** The automated
-   collection on 1 January (its logs and a frozen copy of the data), a sample of the January
-   hand checks, and the final run on 1 February.
-4. **By 5 February, write a short note (1 to 2 hours).** Each witness writes their own, without
-   seeing the other's first: a page or two on any problems you saw, and on whether the
-   procedures are ready to lock. With your consent it is published under your name, or as "a
-   pilot witness", as a citable document.
+Narrowed on 5 December 2026, after the getting-started call: one run and one short check, each
+with set yes-or-no questions in the witness guide, then a note with fixed headings.
+
+1. **5-14 December 2026, getting started (about 1 hour).** The video call on 5 December, then
+   read How It Works and skim the guide.
+2. **Optional: 15-16 December, the full test run.** Practice only: try the guide's questions and
+   the data check before anything counts.
+3. **1 January - 2 February 2027, two checks in one sitting (1 to 2 hours).**
+   - *The pilot collection (1 January):* five questions on whether it ran, whether its report
+     accounts for every source, and whether its data matches its fingerprints.
+   - *The lock check:* four questions on whether the 21 December decisions and the 29 December
+     lock were recorded, dated and published before the 1 January collection.
+4. **By 5 February, write a short note (about 1 hour).** Each witness writes their own, without
+   seeing the other's first, under five headings: about you and your check; the pilot
+   collection; the lock check; anything else (process and timing only); ready to lock, and why.
+   With your consent it is published under your name, or as "a pilot witness", as a citable
+   document.
+
+The witnesses are no longer asked to follow the 1 February final run or to review a sample of
+the January hand checks.
 
 ## Who it suits
 

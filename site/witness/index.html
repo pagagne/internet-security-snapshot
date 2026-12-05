@@ -36,9 +36,10 @@ p { margin: 0; } a { color: var(--accent); }
 blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 var(--r) var(--r) 0; }
 ul, ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
 label { font-weight: 600; font-size: 0.92rem; display: grid; gap: 4px; }
-textarea, input[type=text] { width: 100%; font: inherit; color: var(--ink); background: var(--paper);
+textarea, input[type=text], select { width: 100%; font: inherit; color: var(--ink); background: var(--paper);
   border: 1px solid var(--line); border-radius: var(--r); padding: 8px 10px; }
 textarea { min-height: 76px; resize: vertical; }
+select { width: auto; min-height: 44px; margin-top: 4px; }
 .mono, input.mono { font-family: var(--f-mono); font-size: 0.85rem; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 button { font: inherit; font-weight: 600; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
@@ -54,10 +55,19 @@ button.quiet { background: transparent; color: var(--accent); }
 
 <header class="card">
 <h1>Pilot witness guide</h1>
-<p>You are watching the Internet Security Snapshot's pilot, from the full test run in December to
-the final run on 1 February 2027, and checking from the public record that each step happened as
+<p>You are checking, from the public record, that the Internet Security Snapshot's pilot happened as
 the registered plan says. The pilot has a team of two witnesses, each keeping an independent
 record. This page is optional: use it only if it helps. Everything you see here is public.</p>
+<p><strong>What we ask of you (refined 5 December 2026).</strong> Two checks, which you can do in one
+sitting any time between 1 January and 2 February 2027, and then a short note by 5 February. About
+three to four hours in all.</p>
+<ol>
+<li><strong>The pilot collection</strong> on 1 January 2027: did it run as planned? Five yes-or-no questions.</li>
+<li><strong>The lock check</strong>: were the rules decided and locked (21 and 29 December) before that
+collection? Four yes-or-no questions, about ten minutes.</li>
+</ol>
+<p>The 15-16 December test run is optional practice: a chance to try the questions and the data check
+before anything counts. You are not asked to follow the final run or the hand checks.</p>
 <p><strong>Fine to do together:</strong> learning how to use this guide, find a run's report and run
 the data check; comparing notes on where things are and on technical problems; asking the author
 questions together, for example on a shared email thread.<br>
@@ -140,11 +150,21 @@ allowed to be shared publicly; that is expected and is listed in the run report.
 
 <section class="card" aria-labelledby="note-h">
 <h2 id="note-h">Your note (due 5 February 2027)</h2>
-<p>Each witness writes their own short note, in their own words, without seeing the other's first:
-any problem you saw, whether each step matched the plan, and
-whether the procedures look ready to be locked. Advice is on process and timing only, never on the
-scored rules. With your consent it is published beside the pilot report, under your name or as
-"a pilot witness", as you prefer. Once both notes are in, you are welcome to compare them.</p>
+<p>Each witness writes their own short note, in their own words, without seeing the other's first.
+A page or two is plenty. Please use these headings, so the two notes are easy to compare:</p>
+<ol>
+<li><strong>About you and your check:</strong> your name (or "a pilot witness") and the dates you looked.</li>
+<li><strong>The pilot collection:</strong> your answer to each of the five questions, and what you saw for any No or Not sure.</li>
+<li><strong>The lock check:</strong> your answer to each of the four questions, the same way.</li>
+<li><strong>Anything else:</strong> other problems or advice, on process and timing only, never on the scored rules.</li>
+<li><strong>Ready to lock?</strong> Yes, not yet, or no, and in a few sentences why.</li>
+</ol>
+<p>The saved file below follows the same order, so you can start your note from it. With your consent
+the note is published beside the pilot report, under your name or as "a pilot witness", as you
+prefer. Once both notes are in, you are welcome to compare them.</p>
+<label>Ready to lock?
+<select id="ready"><option value="">Choose</option><option>Yes</option><option>Not yet</option><option>No</option></select></label>
+<label>Why, in a few sentences<textarea id="why"></textarea></label>
 <label>Your first name (used only to name the saved file, so the two witnesses' files never get mixed up)
 <input type="text" id="who" autocomplete="given-name"></label>
 <div class="row">
@@ -163,24 +183,18 @@ scored rules. With your consent it is published beside the pilot report, under y
 <script>
 const REPO = "https://github.com/pagagne/internet-security-snapshot";
 const STEPS = [
-  {id: "dry", title: "Full test run with every available source", when: "15-16 December 2026",
-   plan: "Runs: an automated pull at 06:00 UTC on 1 January, 1 April, 1 July and 1 October covering the previous quarter (provisional), and a re-run one month later (final). ... Dry run: 1 December 2026 on October–November 2026 data, unscored.",
-   look: [["The run log for the 15 December test run", "https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml", ": did it start at its time and finish?"], ["Read its report", "#rep-h", " (four steps, below): which sources were collected and which had gaps."], ["In the same report", "#rep-h", ", check anything held back, and why."], ["Do the data check", "#sum-h", " (seven steps, below) on the run dated 15 or 16 December."]]},
-  {id: "decide", title: "Decision session on the core methods", when: "21 December 2026",
-   plan: "Pilot quarter: Q4 2026 (this plan is frozen after Q4 began). Its results are published and labeled pilot.",
-   look: [["Open the decision record", "https://github.com/pagagne/internet-security-snapshot/blob/main/docs/CORE_FREEZE_DECISIONS.md", " and scroll to the table \"The decisions at a glance\". It lists the 30 questions in plain words."], ["", "", "Read the last column, \"Decision (21 Dec 2026) and reason\". After the session every row should show an answer (promote to core, keep exploratory, drop, confirm or change), the date, and a short reason. A row still marked \"To be decided\" should say when it will be settled."], ["", "", "If a row's reason is missing or unclear, the number in the first column leads to the detailed table lower down, with the background and evidence for that item."], ["Open the deviations log", "https://github.com/pagagne/internet-security-snapshot/blob/main/prereg/DEVIATIONS.md", ": every answer that changes the registered plan should have its own dated row there, saying what changed and why."], ["", "", "Write down in the boxes below any decision without a reason, or any change missing from the deviations log."]]},
-  {id: "lock", title: "Core lock and OSF update", when: "29 December 2026",
-   plan: "The pilot quarter (Q4 2026) counts toward a two-quarter run, so the first labels can appear at Q1 2027. Any label that rests on the pilot quarter is flagged.",
-   look: [["The study's releases on GitHub", "https://github.com/pagagne/internet-security-snapshot/releases", ": the core-v1.2 release should appear with its date."], ["The OSF registration", "https://doi.org/10.17605/OSF.IO/3XT82", ": its update should list every deviation."]]},
-  {id: "pull", title: "Pilot collection", when: "1 January 2027, 06:00 UTC",
+  {id: "pull", title: "The pilot collection", when: "1 January 2027, 06:00 UTC · required",
    plan: "Runs: an automated pull at 06:00 UTC on 1 January ... covering the previous quarter (provisional) ... Pilot quarter: Q4 2026 ...",
-   look: [["The run log for 1 January", "https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml", ": did it start on time? (GitHub often starts timed runs a few hours late; the study allows for that.)"], ["Do the data check", "#sum-h", " (seven steps, below) on the run dated 1 January."], ["The run-health page", "https://pagagne.github.io/internet-security-snapshot/health/", ": the pilot collection shown as done, with its evidence."]]},
-  {id: "hand", title: "Hand-check window", when: "4-28 January 2027",
-   plan: "Empty categories are recorded as empty and never filled by hand. ... Selection never uses exploitation evidence, EPSS or any other outcome measure.",
-   look: [["The run-health page", "https://pagagne.github.io/internet-security-snapshot/health/", ": the progress line (items done out of the total, never the answers)."], ["The written hand-check rules", "https://github.com/pagagne/internet-security-snapshot/blob/main/docs/HAND_CHECK.md", ": for the sample the author shows you, do the rules explain each answer?"]]},
-  {id: "final", title: "Final run and archive", when: "1 February 2027",
-   plan: "... and a re-run one month later (final).",
-   look: [["The final run's log", "https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml", ": same sources, same steps, a month later."], ["Read its report", "#rep-h", " (four steps, below): the notes on what changed between the first and final runs."], ["Do the data check", "#sum-h", " (seven steps, below) on the run dated 1 February."], ["The study's Zenodo archive", "https://zenodo.org/search?q=%22Internet%20Security%20Snapshot%22", ": the permanent copy and its DOI. No account is needed to view or download it."]]},
+   look: [["The list of collection runs", "https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml", ": open the run dated 1 January."], ["Its report", "#rep-h", " (four steps, above)."], ["The data check", "#sum-h", " (seven steps, above) on the same run."], ["The run-health page", "https://pagagne.github.io/internet-security-snapshot/health/", ": the pilot collection line."]],
+   checks: ["Did the run dated 1 January start and finish with a green tick? (Starting a few hours late is normal and allowed.)", "Does its quality report mark every source as collected or missing?", "For every source missing, and anything held back, does the report give a reason?", "Does the data check say every file matches its fingerprint?", "Does the run-health page show the pilot collection as done, with a link to its evidence?"]},
+  {id: "lock", title: "The lock check", when: "Decisions 21 December, lock 29 December 2026 · required, about ten minutes",
+   plan: "Pilot quarter: Q4 2026 (this plan is frozen after Q4 began). Its results are published and labeled pilot.",
+   look: [["The decision record", "https://github.com/pagagne/internet-security-snapshot/blob/main/docs/CORE_FREEZE_DECISIONS.md", ": the table \"The decisions at a glance\", last column."], ["The deviations log", "https://github.com/pagagne/internet-security-snapshot/blob/main/prereg/DEVIATIONS.md", ": one dated row per change to the plan."], ["The study's releases", "https://github.com/pagagne/internet-security-snapshot/releases", ": the core-v1.2 release and its date."], ["The OSF registration", "https://doi.org/10.17605/OSF.IO/3XT82", ": its update and date."]],
+   checks: ["Does every row of the decision table show a decision, the date and a short reason (or say when it will be settled)?", "Does every decision that changes the plan have its own dated row in the deviations log?", "Is the core-v1.2 release dated 29 December 2026 or earlier, so before the 1 January collection?", "Does the OSF registration show an update, dated before 1 January, that lists the deviations?"]},
+  {id: "dry", title: "Optional practice: the full test run", when: "15-16 December 2026 · optional",
+   plan: "Runs: an automated pull at 06:00 UTC on 1 January, 1 April, 1 July and 1 October covering the previous quarter (provisional), and a re-run one month later (final). ... Dry run: 1 December 2026 on October–November 2026 data, unscored.",
+   look: [["The list of collection runs", "https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml", ": open the run dated 15 or 16 December."], ["Its report", "#rep-h", ": the same questions as for the pilot collection."], ["The data check", "#sum-h", ": try it once here, so it is familiar on 1 January."]],
+   checks: ["Did the test run start and finish with a green tick?", "Does its quality report mark every source as collected or missing, with a reason for each one missing?", "Does the data check say every file matches?"]},
 ];
 const KEY = "pilot-witness-notes-v1";
 let notes = {};
@@ -199,14 +213,26 @@ STEPS.forEach((s, i) => {
   c.append(h, el("p", {className: "when"}, s.when));
   c.append(el("p", {className: "muted"}, "The registered plan:"), el("blockquote", {}, s.plan));
   c.append(el("h3", {}, "What to look at"));
-  const ul = el(s.id === "decide" ? "ol" : "ul");
+  const ul = el("ul");
   s.look.forEach(([t, url, rest]) => {
     const li = el("li");
     if (url) { const a = el("a", {href: url}, t); if (!url.startsWith("#")) { a.target = "_blank"; a.rel = "noopener"; } li.append(a); }
     li.append(document.createTextNode(rest)); ul.append(li);
   });
   c.append(ul);
-  for (const [k, lab] of [["seen", "What I saw"], ["else", "Anything else"]]) {
+  c.append(el("h3", {}, "The questions"));
+  const ol = el("ol");
+  s.checks.forEach((q, j) => {
+    const li = el("li", {}, q);
+    const sel = el("select", {id: `${s.id}-q${j}`});
+    sel.setAttribute("aria-label", "Answer");
+    for (const v of ["", "Yes", "No", "Not sure"]) sel.append(el("option", {value: v}, v || "Choose"));
+    sel.value = (notes[s.id] || {})["q" + j] || "";
+    sel.addEventListener("change", () => { notes[s.id] = notes[s.id] || {}; notes[s.id]["q" + j] = sel.value; persist(); });
+    li.append(document.createElement("br"), sel); ol.append(li);
+  });
+  c.append(ol);
+  for (const [k, lab] of [["seen", "For any No or Not sure: what you saw, and where"], ["else", "Anything else (process and timing only)"]]) {
     const l = el("label", {}, lab);
     const t = el("textarea", {id: `${s.id}-${k}`});
     t.value = (notes[s.id] || {})[k] || "";
@@ -218,14 +244,22 @@ STEPS.forEach((s, i) => {
 const who = document.getElementById("who");
 who.value = notes._who || "";
 who.addEventListener("input", () => { notes._who = who.value; persist(); });
+for (const [id, k] of [["ready", "_ready"], ["why", "_why"]]) {
+  const f = document.getElementById(id);
+  f.value = notes[k] || "";
+  f.addEventListener(id === "ready" ? "change" : "input", () => { notes[k] = f.value; persist(); });
+}
 function notesText() {
   const name = (notes._who || "").trim();
   const stamp = new Date().toISOString().slice(0, 10);
   const lines = ["Pilot witness notes - Internet Security Snapshot", (name ? "Witness: " + name : "Witness: (name not given)"), "Saved " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC", ""];
   STEPS.forEach((s, i) => {
     const n = notes[s.id] || {};
-    lines.push(`${i + 1}. ${s.title} (${s.when})`, "What I saw: " + (n.seen || "-"), "Anything else: " + (n.else || "-"), "");
+    lines.push(`${i + 1}. ${s.title} (${s.when})`);
+    s.checks.forEach((q, j) => lines.push(`  ${j + 1}) ${q} ${n["q" + j] || "(not answered)"}`));
+    lines.push("What I saw: " + (n.seen || "-"), "Anything else: " + (n.else || "-"), "");
   });
+  lines.push("Ready to lock? " + (notes._ready || "(not answered)"), "Why: " + (notes._why || "-"));
   return {text: lines.join("\n"), filename: "pilot-witness-notes-" + (name.replace(/[^A-Za-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "witness") + "-" + stamp + ".txt"};
 }
 // Inside the Claude app (the preview copy) a plain link download is blocked, so use the app's own
@@ -258,7 +292,7 @@ document.getElementById("copy").addEventListener("click", async () => {
 document.getElementById("clear").addEventListener("click", () => {
   notes = {};
   try { localStorage.removeItem(KEY); } catch (e) {}
-  document.querySelectorAll("#steps textarea").forEach(t => t.value = "");
+  document.querySelectorAll("#steps textarea, #steps select, #why, #ready").forEach(t => t.value = "");
   status.textContent = "Notes cleared on this device.";
 });
 async function sha256(file) {

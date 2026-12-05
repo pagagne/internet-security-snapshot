@@ -1321,22 +1321,23 @@ items:
 
 - id: witness-dry-run
   owner: claude
-  title: Pilot witness follows the full dry run (15-16 Dec)
-  date: 2026-12-15
+  title: Tell the pilot witnesses the full dry run is ready to practise on (optional for them)
+  date: 2026-12-16
   details: >
-    Send the witness the dry run's public run log, quality report and timings when it finishes;
-    note any questions they raise in the session log and answer them. About 2 hours for the
-    witness.
+    Optional practice since 5 Dec 2026 (author): send both witnesses the dry run's public run log
+    and quality report when it finishes, so they can try the guide's questions and the data check;
+    note any questions they raise in the session log and answer them.
 
 - id: witness-pilot
   owner: claude
-  title: Pilot witness follows the pilot pull (1 Jan) and the final run (1 Feb)
-  dates: [2027-01-01, 2027-02-01]
+  title: Tell the pilot witnesses the pilot collection and lock record are ready to check
+  date: 2027-01-01
   details: >
-    After each run, send the witness the public run log, the frozen copy's manifest and the
-    quality report, and the report page once published. In January the author shows the witness
-    a sample of the hand checks (author's choice of items). About 4 to 5 hours for the witness in
-    all.
+    Narrowed 5 Dec 2026 (author): the witnesses check the 1 Jan pilot collection (five questions)
+    and the lock record (four questions: 21 Dec decisions, deviations log, core-v1.2 release,
+    OSF update) in one sitting before 2 Feb, about 3 to 4 hours each in all. After the 1 Jan run,
+    send both the public run log, the quality report and the run-health link. They no longer
+    follow the 1 Feb final run or review a hand-check sample.
 
 - id: witness-note
   owner: author
@@ -1344,7 +1345,8 @@ items:
   date: 2027-02-05
   minutes: 30
   details: >
-    The witness's short note on any problems seen and on the timing of locking the procedures.
+    Each witness's short note, under the guide's five headings (about you; the pilot collection;
+    the lock check; anything else; ready to lock and why).
     Claude publishes it under the witness's name (with consent) beside the pilot report and lists
     any points for the 8 Feb SOP adoption. Advice is on process and timing only, never on the
     scored rules.
