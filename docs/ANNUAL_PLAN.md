@@ -189,10 +189,10 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Wed 16 Dec 2026 | Claude | Rehearse "Publish results" on the full dry run; send the result for the 20 Dec clearing |
 | Wed 16 Dec 2026 | Claude | Revision drift - 1 Dec against 15 Dec dry run |
 | Wed 16 Dec 2026 | Claude | Tell the pilot witnesses the full dry run is ready to practise on (optional for them) |
-| Wed 16 Dec 2026, 10:00 ET | Paul | Hand check on the full dry run; read the findings |
 | Thu 17 Dec 2026 | Claude | Documentation deep dive, pass 2 of 3 (after the full dry run) |
 | Fri 18 Dec 2026 | Claude | Work all the outside leads into the AI-attack log from their primary reports |
 | Fri 18 Dec 2026, 10:00 ET | Paul | Baseline-year hand check, part 5 of 5 (race-list fix dates) |
+| Sat 19 Dec 2026, 10:00 ET | Paul | Hand check on the full dry run; read the findings |
 | Sun 20 Dec 2026 | Paul | Read the I5/T5 decision notes and Claude's evidence (item 25) |
 | Sun 20 Dec 2026 | Paul | Clear the draft landing-page sections for the flip |
 | Sun 20 Dec 2026, 10:00 ET | Paul | Review the workflow page and the lock list |
@@ -459,8 +459,8 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sat 05 Dec 2026, 09:00 ET | Pilot witness getting started (one video call with both witnesses; notes ready) | Before the author's travel (7-18 Dec, internet some days only): hold the call on Sat 5 or Sun 6 Dec at a time that suits the witness's time zone; 5 Dec 10:00 ET is a placeholder. 2 to 3 hours for the witness in all. Claude prepares a short guide and the pilot witness guide page (BUILD_OUT item 56): where the run logs, the frozen data copies and the quality reports are; what the dry run and the pilot do and when; what the note by 5 Feb should cover (problems seen; the timing of locking the procedures). The witness gets read access to what any member of the public can see, plus the hand-check sample the author chooses to show; never private data, keys or the private repository. |
 | Wed 09 Dec 2026, 10:00 ET | Baseline-year hand check, part 3 of 5 (race-list fix dates) | Added 19 Nov 2026 (author's decision: every flagged race date, finished in December). List "Baseline year" in the Hand Check app, race-list items, continuing where you stopped. |
 | Mon 14 Dec 2026, 10:00 ET | Baseline-year hand check, part 4 of 5 (race-list fix dates) | Continue the race-list fix dates in the "Baseline year" list. |
-| Wed 16 Dec 2026, 10:00 ET | Hand check on the full dry run; read the findings | A shorter pass than 2 Dec (only items new since then), then Claude's findings. Anything to fix goes in before the 29 Dec freeze; anything to decide goes to the 21 Dec session. |
 | Fri 18 Dec 2026, 10:00 ET | Baseline-year hand check, part 5 of 5 (race-list fix dates) | Finish the race-list fix dates; then tell Claude, who reads the answers from the app and records them, so the baseline is complete before the 21 Dec session. |
+| Sat 19 Dec 2026, 10:00 ET | Hand check on the full dry run; read the findings | A shorter pass than 2 Dec (only items new since then), then Claude's findings. Anything to fix goes in before the 29 Dec freeze; anything to decide goes to the 21 Dec session. |
 | Sun 20 Dec 2026 | Read the I5/T5 decision notes and Claude's evidence (item 25) | docs/decisions/I5_BASELINE_NOTES.md and Claude's private summary. Decide at the 21 Dec session: which form of I5/T5 is scored, and how the 2026 surge in the baseline year is handled. |
 | Sun 20 Dec 2026 | Clear the draft landing-page sections for the flip | First read Claude's 16 Dec rehearsal summary (schedule item flip-rehearsal). Then, in the private mirror (go-live/README.md), decide section by section which draft sections go live on 1 Jan 2027 (results, AI tools, AI attack cases, news feeds); Claude sets cleared: true in config/landing_layout.yaml for those you approve. Cleared early on 5 Dec 2026 (author): timeline, news and intro (no study results in them). Left for 20 Dec: results, results_page, x25, hf, attack_log, feed_screen. |
 | Sun 20 Dec 2026, 10:00 ET | Review the workflow page and the lock list | docs/WORKFLOWS.md and the draft lock list (decision item 22), for the 21 Dec session; also the draft SOP for manual runs after the pilot (docs/SOP_MANUAL_RUNS.md). |

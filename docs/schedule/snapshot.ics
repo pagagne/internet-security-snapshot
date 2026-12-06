@@ -2665,19 +2665,6 @@ DESCRIPTION:Responsible: Claude\n\nOptional practice since 5 Dec 2026 (auth
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
-UID:dry-run-full-hand-check@2026-12-16@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART:20261216T150000Z
-DTEND:20261216T160000Z
-SUMMARY:[Paul] Snapshot: Hand check on the full dry run\; read the findings
-DESCRIPTION:Responsible: Paul (author)\n\nA shorter pass than 2 Dec (only i
- tems new since then)\, then Claude's findings. Anything to fix goes in bef
- ore the 29 Dec freeze\; anything to decide goes to the 21 Dec session.\n\n
- Source: https://github.com/pagagne/internet-security-snapshot/blob/main/do
- cs/schedule/schedule.yaml
-CATEGORIES:Author
-END:VEVENT
-BEGIN:VEVENT
 UID:deep-dive-2@2026-12-17@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261217
@@ -2739,6 +2726,19 @@ DESCRIPTION:Responsible: Paul (author)\n\nFinish the race-list fix dates\;
  o the baseline is complete before the 21 Dec session.\n\nSource: https://g
  ithub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sched
  ule.yaml
+CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
+UID:dry-run-full-hand-check@2026-12-19@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20261219T150000Z
+DTEND:20261219T160000Z
+SUMMARY:[Paul] Snapshot: Hand check on the full dry run\; read the findings
+DESCRIPTION:Responsible: Paul (author)\n\nA shorter pass than 2 Dec (only i
+ tems new since then)\, then Claude's findings. Anything to fix goes in bef
+ ore the 29 Dec freeze\; anything to decide goes to the 21 Dec session.\n\n
+ Source: https://github.com/pagagne/internet-security-snapshot/blob/main/do
+ cs/schedule/schedule.yaml
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
