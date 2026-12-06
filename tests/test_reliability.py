@@ -116,3 +116,11 @@ def test_retest_rows_show_the_original_prefill_not_the_answer():
     assert r["task"] == "patch_date" and r["retest"] is True
     assert r["patch_date"] == "2026-07-01" and r["patch_source"] == "GitHub release v2"
     assert "2026-07-15" not in str(r)
+
+
+def test_retest_credit_rows_carry_a_cve_so_they_look_like_any_other():
+    from snapshot.review import retest_rows
+    earlier = [_row(item_id="4", kind="credit", cve_id="CVE-7", credit="found with an AI agent", decision="yes")]
+    rows = retest_rows(pd.DataFrame(), earlier, ["2026-10"])
+    assert rows[0]["cve_id"] == "CVE-7" and rows[0]["examples"] == "CVE-7"
+    assert "Applies to 1" in rows[0]["question"] and "yes" not in str(rows[0]["answer"] if "answer" in rows[0] else "")

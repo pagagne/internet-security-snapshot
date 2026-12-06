@@ -140,9 +140,13 @@ def retest_rows(cve: pd.DataFrame, earlier: list[dict], months: list[str]) -> li
     out = []
     for d in earlier:
         if d["kind"] == "credit":
-            out.append({"month": ",".join(months), "slot": "T7", "draw_rank": "", "cve_id": "", "task": "ai_credit",
+            # carry the CVE the credit was first seen on, so the card looks like any other
+            # (a blank CVE list showed "Covers 0 CVEs" and gave the re-shown item away; 5 Dec 2026)
+            cid = d.get("cve_id", "")
+            out.append({"month": ",".join(months), "slot": "T7", "draw_rank": "", "cve_id": cid, "task": "ai_credit",
                         "retest": True, "auto_rule": "", "spot_check": False,
-                        "question": "Does this credit say an AI tool took part?", "credit": d["credit"], "terms": "", "examples": ""})
+                        "question": "Does this credit say an AI tool took part?" + (" Applies to 1 CVE(s)." if cid else ""),
+                        "credit": d["credit"], "terms": "", "examples": cid})
             continue
         cid = d["cve_id"]
         if by_id is None or cid not in by_id.index:
