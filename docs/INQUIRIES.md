@@ -977,3 +977,19 @@ earlier five-column table was too wide to read).
     agreement in October 2026, but only about 18% of the origin servers it scans supporting it;
     its API data is CC BY-NC 4.0. Added to the 21 Dec proposals as an exploratory item for after
     the lock.
+
+- **6 Dec 2026: Vectoral's LLM honeypot report (link from the author).** A security company's
+  blog post (5 Dec 2026) on 14 decoy servers imitating unauthenticated LiteLLM, Ollama and vLLM
+  instances for four weeks from late October: about 427,000 requests from about 11,300
+  addresses; about three quarters inventory and reconnaissance, about 16% clearly hostile; first
+  malicious request within 5 hours; more addresses probing for MCP tool servers than sending
+  prompts. It does not claim the traffic was AI-driven. How the plan handles it:
+  - **AI as a target (exploratory context):** a useful independent comparison for the GreyNoise
+    tag counts on AI products the study already reads (agreed 19 Nov). It can be cited as context
+    in report text, with Vectoral named as the source.
+  - **Not a source:** a single four-week snapshot from one vendor, with no public dataset,
+    licence or schedule; the full data is available only on request to the author of the post.
+    Under the standing rules the study approaches organisations, not individuals, so no request
+    is made unless the author decides otherwise.
+  - **Not an attack-log case:** it reports scanning and exploitation of decoys, not an AI-run
+    attack.
