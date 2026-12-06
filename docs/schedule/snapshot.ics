@@ -2468,34 +2468,38 @@ DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 TRANSP:TRANSPARENT
 SUMMARY:[Claude] Snapshot: Write the proposals for the 21 Dec session (item
- s 19\, 20\, 26\, 27\, 28\, 29)
-DESCRIPTION:Responsible: Claude\n\nAdded 4 Dec 2026 (author's outside revie
- w with a fresh chat): work in the checked findings of the private https://
- github.com/pagagne/snapshot-manual/blob/main/exploratory/docs/reviews/2026
- -12-04-outside-risk-review.md: one lock date for scored rules\; T1(a) rece
- nt and older flaws apart\, attack-date sources frozen per quarter\, CISA-o
- nly figure beside it\; item 19 in its stronger form\; T7 options (item 14:
-  as is\; recommended\, a neutral check of the share from the single larges
- t source\; or with and without Anthropic)\; blind fix-date cards and a pas
- s mark (items 20\, 29)\; scoring code on the lock list (item 22)\; and the
-  30 items split into "affects a label" and "defaults to the plan". https:/
- /github.com/pagagne/internet-security-snapshot/blob/main/docs/CORE_FREEZE_
- DECISIONS.md: the case count beside every label (added to item 19)\; a pas
- s mark for second-coder agreement (added to item 20)\; item 26\, the rule 
- for big provisional-to-final changes\; item 27\, contingency plans for CVE
- \, KEV\, NVD and SEC disruption. Options and a recommendation for each\, w
- ith evidence from the 1 Dec dry run. Also item 28 (author\, 14 Nov 2026): 
- where the race clock starts\, given the growing gap between a public fix a
- nd its CVE record. Also item 29 (author\, 15 Nov 2026): aim the fix-date h
- and check by how close the call is (fixdate_wide and fixdate_wayback resul
- ts\; sample size for the far flaws). Also\, for the list of exploratory it
- ems after the lock (author\, 5 Dec 2026): a defenders'-side reading of pos
- t-quantum encryption from Cloudflare Radar (free API\, CC BY-NC 4.0\, cred
- it\; token as a GitHub secret)\, quarterly: the human HTTPS traffic share 
- and the origin-server readiness share\, and how fast the server gap closes
- . Not part of the lock\; a short proposal only.\n\nSource: https://github.
- com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.ya
- ml
+ s 26 and 28\, and the evidence items)
+DESCRIPTION:Responsible: Claude\n\nDecided early on 6 Dec 2026 (author\; no
+  proposal needed): items 8\, 19 (stronger form\, minimum 10)\, 20 (80% and
+  AC1 0.7)\, 21\, 22 in principle\, 27\, 29 (with blinding) and N2 adopted\
+ ; N1 (one lock date) not adopted\, the February lock stays. Remaining for 
+ 14 Dec: items 26 and 28\, and the evidence items that wait for the dry run
+ . Added 4 Dec 2026 (author's outside review with a fresh chat): work in th
+ e checked findings of the private https://github.com/pagagne/snapshot-manu
+ al/blob/main/exploratory/docs/reviews/2026-12-04-outside-risk-review.md: o
+ ne lock date for scored rules\; T1(a) recent and older flaws apart\, attac
+ k-date sources frozen per quarter\, CISA-only figure beside it\; item 19 i
+ n its stronger form\; T7 options (item 14: as is\; recommended\, a neutral
+  check of the share from the single largest source\; or with and without A
+ nthropic)\; blind fix-date cards and a pass mark (items 20\, 29)\; scoring
+  code on the lock list (item 22)\; and the 30 items split into "affects a 
+ label" and "defaults to the plan". https://github.com/pagagne/internet-sec
+ urity-snapshot/blob/main/docs/CORE_FREEZE_DECISIONS.md: the case count bes
+ ide every label (added to item 19)\; a pass mark for second-coder agreemen
+ t (added to item 20)\; item 26\, the rule for big provisional-to-final cha
+ nges\; item 27\, contingency plans for CVE\, KEV\, NVD and SEC disruption.
+  Options and a recommendation for each\, with evidence from the 1 Dec dry 
+ run. Also item 28 (author\, 14 Nov 2026): where the race clock starts\, gi
+ ven the growing gap between a public fix and its CVE record. Also item 29 
+ (author\, 15 Nov 2026): aim the fix-date hand check by how close the call 
+ is (fixdate_wide and fixdate_wayback results\; sample size for the far fla
+ ws). Also\, for the list of exploratory items after the lock (author\, 5 D
+ ec 2026): a defenders'-side reading of post-quantum encryption from Cloudf
+ lare Radar (free API\, CC BY-NC 4.0\, credit\; token as a GitHub secret)\,
+  quarterly: the human HTTPS traffic share and the origin-server readiness 
+ share\, and how fast the server gap closes. Not part of the lock\; a short
+  proposal only.\n\nSource: https://github.com/pagagne/internet-security-sn
+ apshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT

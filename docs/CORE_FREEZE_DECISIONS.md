@@ -1,4 +1,4 @@
-# Core freeze: decisions before scoring starts (updated 1 Dec 2026)
+# Core freeze: decisions before scoring starts (updated 6 Dec 2026)
 
 The core (rules that decide the Improving/Worsening labels) must be final before the
 Q4 2026 pilot is scored on 1-2 January 2027. After the freeze it changes only at a March
@@ -48,7 +48,7 @@ and evidence for each item, under the same number.
 | 5 | Make "breadth of exploitation" a scored measure | Exploratory; open | To be decided |
 | 6 | Bug types exploited | Follows item 1 | To be decided |
 | 7 | Share of flaws attacked before any fix (zero-days) | Decided 23 Oct: stays exploratory until March 2027. To confirm | To be decided |
-| 8 | The AI-attack log and the other context measures | Stay exploratory; their search lists are fixed before the lock | To be decided |
+| 8 | The AI-attack log and the other context measures | Stay exploratory; their search lists are fixed before the lock | **Confirmed 6 Dec 2026 (author, decided early):** stay exploratory; the sweep's search terms, languages and pages are frozen before 29 Dec. Reason: making them scored would put hand-picked cases into a label |
 | 9 | Add new AI tool names, seen in credits, to the word list | Open. New evidence 2 Dec: the list misses about a third of disclosed AI credits, mostly tools already on the watchlist; proposal: term list v1.3 | To be decided |
 | 10 | Narrow the word "gateway", which wrongly picked a data-science server as an edge device | Open | To be decided |
 | 11 | Must the AI-credited pick also be reachable from the internet | Open | To be decided |
@@ -59,17 +59,19 @@ and evidence for each item, under the same number.
 | 16 | Data sources waiting for permission | None left. Shadowserver's way of supplying the data is still being arranged; if not by 21 Dec, read by hand for the pilot | To be decided |
 | 17 | Who the outside reviewer is | Being recruited; confirm by 1 Mar 2027 | To be decided |
 | 18 | Anything else worth measuring by 2028 | Open discussion | To be decided |
-| 19 | Show beside each label whether a simple statistical test agrees, and how many flaws it rests on | Proposed | To be decided |
-| 20 | Store dates as ranges, and check the hand checks with a second coder and a pass mark | Proposed | To be decided |
-| 21 | Re-run all of 2027 once more on 1 April 2028, when every flaw has had its full follow-up | Proposed | To be decided |
-| 22 | Which automatic workflows are locked with the core, and how they may change | Lock agreed 25 Oct; details open | To be decided |
+| 19 | Show beside each label whether a simple statistical test agrees, and how many flaws it rests on | Proposed | **Adopted 6 Dec 2026 (author, decided early), stronger form:** each label is printed as registered, followed by "supported" or "not supported by the check" and the number of flaws; below 10 flaws the label reads "too few cases". Reason: the registered rule labels noise in about half of quarters; decided before any results |
+| 20 | Store dates as ranges, and check the hand checks with a second coder and a pass mark | Proposed | **Adopted 6 Dec 2026 (author, decided early):** dates as ranges; 20 earlier answers re-shown each quarter; a blind second coder on 20 items; pass mark 80% raw agreement and AC1 at least 0.7, below which the quarter is recoded with tightened notes and the release says so; blind cards (no attack date); a Claude fallback is labelled "AI backup check". Reason: set before any hand-check data, so it cannot be tuned |
+| 21 | Re-run all of 2027 once more on 1 April 2028, when every flaw has had its full follow-up | Proposed | **Adopted 6 Dec 2026 (author, decided early):** re-run all four 2027 quarters on 1 Apr 2028 as a completeness addendum to the March 2028 annual check; published labels never change. Reason: shows how much late information changed the figures |
+| 22 | Which automatic workflows are locked with the core, and how they may change | Lock agreed 25 Oct; details open | **Adopted in principle 6 Dec 2026 (author, decided early):** lock the data-collection workflows, the container and the scoring code (race, evaluate, events modules) in prereg/LOCKED.yaml; they change only at the March review or to fix a breakage, each with a dated deviation; support workflows change with a change-log entry. Exact file list from the 14 Dec workflow document, reviewed 20 Dec. Reason: the 4 Dec outside review found the scoring code was not locked |
 | 23 | Use CISA's "active exploitation" date as an attack date | Reported beside KEV as exploratory from the pilot (12 Nov). To decide for the core | To be decided |
 | 24 | A quarterly "AI in attacks" panel, shown but never labeled | Proposed | To be decided |
 | 25 | How to treat the sharp 2026 rise in published flaws within the comparison year | Notes ready; evidence by 14 Dec | To be decided |
 | 26 | What counts as a big change between the first and final run, and how it is explained | Proposal by 14 Dec | To be decided |
-| 27 | Backup plans if a core data source stops or changes | Proposal by 14 Dec | To be decided |
+| 27 | Backup plans if a core data source stops or changes | Proposal by 14 Dec | **Adopted 6 Dec 2026 (author, decided early):** substitutes are the CVE record and vendor advisories for NVD fields, and OSV or the EU vulnerability database for a CVE or KEV pause; a measure is a gap for a quarter if its source is missing for more than 30 days of it; every substitution is shown on the release and logged. Reason: decided before any source fails, not under pressure |
 | 28 | Where the race clock starts, now that fixes go public weeks before their records | Proposal by 14 Dec | To be decided |
-| 29 | Aim the fix-date hand checks at the close calls | Proposal by 14 Dec | To be decided |
+| 29 | Aim the fix-date hand checks at the close calls | Proposal by 14 Dec | **Adopted 6 Dec 2026 (author, decided early), with blinding:** every flaw first attacked before or within 7 days after its fix is checked in full, the rest sampled; the script picks, and the checker sees only the fix evidence, never the attack date or why it was picked. Reason: effort goes where a day's error changes the result, without biasing the date |
+| N1 | One lock date (29 Dec) for every scored rule, instead of some procedures locking in February after the pilot (4 Dec outside review) | Proposed 5 Dec | **Not adopted 6 Dec 2026 (author, decided early):** the registered February 2027 lock after the pilot stays. Claude had recommended one 29 Dec lock |
+| N2 | Beside each headline figure, a version computed only from CISA's public files that anyone can rerun (4 Dec outside review) | Proposed 5 Dec | **Adopted 6 Dec 2026 (author, decided early):** a reporting addition that never decides a label. Reason: lets outsiders check the method end to end where some inputs stay private |
 
 ## Timeline and detailed table
 
