@@ -1,13 +1,13 @@
 {
- "checked": "2026-12-06 02:46 UTC",
+ "checked": "2026-12-07 02:54 UTC",
  "results": {
   "CVE List": {
-   "state": "error",
-   "code": 403
+   "state": "ok",
+   "code": 200
   },
   "CISA KEV": {
-   "state": "error",
-   "code": 403
+   "state": "ok",
+   "code": 200
   },
   "NVD": {
    "state": "ok",
