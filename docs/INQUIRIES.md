@@ -993,3 +993,14 @@ earlier five-column table was too wide to read).
     is made unless the author decides otherwise.
   - **Not an attack-log case:** it reports scanning and exploitation of decoys, not an AI-run
     attack.
+
+- **6 Dec 2026: banks told to speed up post-quantum encryption (FT report, 3 Dec, link from the
+  author; read through other reports of it, since the archive link is blocked).** After the NSA's
+  2 Dec call for an immediate transition, the ECB is preparing a letter asking the eurozone's
+  largest banks to move faster and report progress, and the Bank of England pressed UK lenders the
+  same week; Boston Consulting Group estimates about $25bn for a rushed global switch against
+  about $12bn for an orderly one, and an EBA survey found about 8% of surveyed banks with an
+  operational roadmap. How the plan handles it: defenders'-side context for the 5 Dec
+  post-quantum entry above (regulators and banks responding in months to AI-found weaknesses).
+  Nothing to count in the core measures. It strengthens the case for the post-quantum reading
+  proposed for after the lock (21 Dec proposals).
