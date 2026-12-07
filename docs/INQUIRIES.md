@@ -1,4 +1,4 @@
-# Inquiry log (updated 5 Dec 2026)
+# Inquiry log (updated 6 Dec 2026)
 
 Questions raised about how the study would handle something seen outside it: a news story, a
 report, a new data source. Each entry records the question, how the registered plan handles
