@@ -1009,3 +1009,15 @@ earlier five-column table was too wide to read).
   post-quantum entry above (regulators and banks responding in months to AI-found weaknesses).
   Nothing to count in the core measures. It strengthens the case for the post-quantum reading
   proposed for after the lock (21 Dec proposals).
+
+- **7 Dec 2026: Censys blog "How ready is the internet for the post-quantum transition?" (3 Dec,
+  link from the author, received in a Censys marketing email).** Research body with company
+  calls to action around it. From Censys's internet-wide scans of TLS services: about 20% of
+  roughly 134 million TLS services support at least one post-quantum key exchange, and about 27%
+  of TLS 1.3 services; support is near-universal behind large cloud and CDN front ends and low on
+  common self-run servers. TLS only (no SSH or certificates), and not weighted by how much a
+  service matters. How the plan handles it: independent context for the defenders' side, close
+  to Cloudflare Radar's 18% server-readiness figure from a different vantage point. Cited as
+  context only, credited to Censys: the study's research access request to Censys is still
+  unanswered, and no Censys data is collected. Adds to the case for the post-quantum reading
+  proposed for after the lock.
