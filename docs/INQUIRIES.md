@@ -1,4 +1,4 @@
-# Inquiry log (updated 6 Dec 2026)
+# Inquiry log (updated 7 Dec 2026)
 
 Questions raised about how the study would handle something seen outside it: a news story, a
 report, a new data source. Each entry records the question, how the registered plan handles
@@ -790,6 +790,11 @@ earlier five-column table was too wide to read).
   (docs/CHANGE_POLICY.md; schedule item `freeze`). The March 2028 option of OSF Preprints is also
   unaffected. Note: OSF's details page gives "February 19, 2026" once for the API, a likely typo
   for 2027.
+  **Follow-up (7 Dec 2026, OSF notice to registration users):** confirms 19 February 2027 as the
+  read-only date and that registrations, their updates, scheduled embargo ends and templates
+  continue; files up to 5 GB can be attached to new registrations, and outputs hosted elsewhere
+  can be linked by DOI. Nothing changes for the study: the 29 Dec update is filed on the
+  registration, as planned.
 
 - **19 Nov 2026: joint advisory on SafePay ransomware (AA26-293A, FBI, CISA, US Secret Service,
   German and UK police; dated 20 Oct 2026; author's find).** SafePay, active since August 2024,
