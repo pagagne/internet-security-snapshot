@@ -1,4 +1,4 @@
-# Pilot witness: role summary (updated 5 Dec 2026)
+# Pilot witness: role summary (updated 8 Dec 2026)
 
 **Internet Security Snapshot** - an independent, self-funded, non-commercial study that asks
 every quarter through 2027 whether defenders are fixing exploitable software flaws faster than
@@ -15,8 +15,9 @@ https://pagagne.github.io/internet-security-snapshot/witness/
 ## What the role is
 
 An independent observer. Before the study collects real data, it runs a full test of the whole
-process, then its first real quarter. The witness watches both and reports plainly what they
-see: you read the run logs and results, ask questions, and note anything unclear, broken or
+process, then its first real quarter. Since 5 December 2026 the witnesses check the first real
+collection (1 January) and that the rules were locked before it, with the test run as optional
+practice, and report plainly what they see: you read the run logs and results, ask questions, and note anything unclear, broken or
 different from the published plan. The two witnesses may help each other with the practical
 side (learning the guide, finding a run's report, running the data check, technical problems,
 asking the author questions together), but keep what each found, whether each step matched the

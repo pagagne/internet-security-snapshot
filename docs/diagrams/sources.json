@@ -189,11 +189,11 @@
     "docs/OPERATIONS.md"
    ],
    "fingerprints": {
-    "docs/SYNC_REVIEW.md": "e1d904074faf6160",
-    "docs/OPERATIONS.md": "ba462e4913594e45",
-    "docs/diagrams/sync_flow_locked.dot": "5754832152dc9462"
+    "docs/SYNC_REVIEW.md": "50b2c47a3ae3e53d",
+    "docs/OPERATIONS.md": "67fde3c7c5195a5f",
+    "docs/diagrams/sync_flow_locked.dot": "a7b116f0c80c430c"
    },
-   "reviewed_on": "2026-11-24"
+   "reviewed_on": "2026-12-08"
   }
  }
 }

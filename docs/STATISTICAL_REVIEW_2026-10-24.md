@@ -1,4 +1,4 @@
-# Statistical review, 24 October 2026 (updated 23 Nov 2026)
+# Statistical review, 24 October 2026 (updated 8 Dec 2026)
 
 > **Historical snapshot (marked 23 Nov 2026).** Accurate as of its date; not a current rule. Later decisions are in `prereg/DEVIATIONS.md`, `docs/CORE_FREEZE_DECISIONS.md` and the schedule.
 
@@ -28,8 +28,8 @@ additions, exploratory measures and quality checks, none of which changes the lo
 | 9 | Docker pinned by digest | Adopted | Point 8 (lockfile and SHA pins in this change; container to follow) |
 | 10 | Interval censoring of dates | Adopted | Point 6 |
 
-Decision items 19 to 21 in `docs/CORE_FREEZE_DECISIONS.md` carry these to the 21 December
-2026 session.
+Decision items 19 to 21 in `docs/CORE_FREEZE_DECISIONS.md` carried these to the 21 December
+2026 session; all three were adopted early, on 6 December 2026 (author).
 
 ## Review points
 

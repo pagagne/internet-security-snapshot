@@ -1,4 +1,4 @@
-# Hand-check procedure (updated 4 Dec 2026)
+# Hand-check procedure (updated 8 Dec 2026)
 
 Some items are flagged by code but need a person to confirm them before they count.
 Nothing unverified is ever estimated or filled in: an item that is not confirmed is left
@@ -51,8 +51,9 @@ out and reported as pending.
    says the fixed versions changed later are always flagged. Every flagged date is checked by
    hand against the vendor's own advisory (12 Nov 2026 decision), which is how flaws from
    vendors with no machine-readable advisories (Fortinet, Ivanti, Check Point and others) get
-   their fix dates. Proposal item 29 (aim the check by how close the call is) is decided at the
-   21 Dec 2026 session.
+   their fix dates. Decision item 29, adopted 6 Dec 2026 (author): every flaw first attacked
+   before, or within 7 days after, its fix is checked in full and the rest are sampled; the
+   script picks, and the checker never sees the attack date or why a flaw was picked.
 
    **Where to look when the links don't settle it (added 18 Nov 2026, author's request).** The
    Hand Check app already gives each item its own links: the CVE record, the NVD page, a
@@ -224,9 +225,11 @@ metadata names them; their answers go to `review/second_coder.csv`, never to
 Yes and No for the yes/no checks, and the share of fix dates within one day with the median
 difference, weighted back to the whole batch. Pooled over the year for the March review.
 Nothing here decides a label. The second coder is lined up with the external reviewer
-(decision item 17). If no human second coder has joined by 1 Mar 2027, the proposed
-fallback (decision item 20, added 18 Nov 2026, decided 21 Dec) is a blind AI backup check by
-Claude, labelled as such, with any later human coding every saved sample.
+(decision item 17). Decision item 20 (adopted 6 Dec 2026, author): the pass mark is 80% raw
+agreement and an AC1 of at least 0.7; below it the quarter is recoded with tightened notes and
+the release says so; cards are blind (no attack date). If no human second coder has joined by
+1 Mar 2027, a blind check by Claude stands in, labelled "AI backup check", never as a second
+person, with any later human coding every saved sample.
 
 ## How to read T7: disclosed, not total
 
@@ -256,7 +259,7 @@ From the practice round (about 30-60 seconds per item) and the rules as of 24 Oc
 | Final-run check (2nd of the following month) | new rows only | 15-30 min |
 
 Decided 12 Nov 2026 (author): every flagged race fix date is checked, not a sample. How the
-checks are aimed at the closest calls is decision item 29 (21 Dec 2026). The same choice applies to the baseline year (four quarters of newly attacked flaws, roughly
+checks are aimed at the closest calls is decision item 29 (adopted 6 Dec 2026, with blinding). The same choice applies to the baseline year (four quarters of newly attacked flaws, roughly
 200-250 flagged dates if all are checked), which the race labels compare against.
 
 Baseline year, as built on 19 Nov 2026: 230 flagged race dates plus about 50 minutes of cohort

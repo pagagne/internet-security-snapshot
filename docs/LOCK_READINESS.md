@@ -1,4 +1,4 @@
-# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 5 Dec 2026)
+# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 8 Dec 2026)
 
 Written 29 Nov 2026 at the author's request, as the pilot approaches: one place that lists what
 must be finished before the study locks, what keeps changing after it, what to fix before the
@@ -101,15 +101,19 @@ Found on 29 Nov:
 1. **Volunteer-role copies still showed the old witness dates.** The roles page (Claude artifact)
    was corrected on 29 Nov. The Google Doc "Volunteer Roles" still says 7 December: the Google
    Docs editor is not connected, so the author changes it, or turns that connector on.
+   **Done:** the Google Doc was brought up to date once the editor was connected (4-5 Dec).
 2. **After 2 Dec the role is closed.** The README, the role page, the roles page and the Google
    Doc still say "open now"; on 3 Dec they change to "applications closed" (schedule item).
+   **Done 4 Dec:** every copy says the role is filled by a team of two.
 3. **Stale copies of changed documents.** The new copy check (section 6) lists every copy whose
    source changed since it was last brought into step. On 29 Nov none of the project docs or
    artifacts had a recorded fingerprint yet; the 30 Nov review brings each into step and records it.
-4. **Travel window.** Four author items fall in 7-18 Dec (hand check parts 3-5, the full dry-run
-   hand check on 16 Dec). Decided at the 30 Nov review.
-5. **Before the flip (2 Jan):** the Publish results workflow (10 Dec), clearing the draft landing
-   sections (20 Dec), the release checklist (28 Dec), and the "not measured" wording for T2 and T4
+   **Done:** all 11 copies are recorded and in step (checked 8 Dec).
+4. **Travel window.** Four author items fell in 7-18 Dec (hand check parts 3-5, the full dry-run
+   hand check on 16 Dec). Decided at the 30 Nov review; the full dry-run hand check moved to
+   19 Dec, after the trip (author, 6 Dec).
+5. **Before the flip (2 Jan):** the Publish results workflow (built early, 2 Dec; rehearsal 16
+   Dec), clearing the draft landing sections (three cleared 5 Dec, six left for 20 Dec), the release checklist (28 Dec), and the "not measured" wording for T2 and T4
    if the Shadowserver collector (permission granted 29 Nov 2026) brings no usable data by then.
 
 ## 6. Keeping copies in step

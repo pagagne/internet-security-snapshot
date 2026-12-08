@@ -1,4 +1,4 @@
-# The Internet Security Snapshot: How It Works and What It Will Show (updated 5 Dec 2026)
+# The Internet Security Snapshot: How It Works and What It Will Show (updated 8 Dec 2026)
 
 23 October 2026, updated 7 November 2026 · Paul Gagne
 
@@ -44,7 +44,7 @@ Track A is picked by a fixed random draw that anyone can repeat, so nobody choos
 
 ## Why some checks are done by hand
 
-A few questions need a person reading a vendor's page or a credit line, not a program matching words. The author answers them in a private Hand Check app, about 1½ hours a quarter, with every flagged race fix date checked (decided 12 November 2026; how the closest calls are aimed is decision item 29 on 21 December), under written rules ([HAND_CHECK.md](HAND_CHECK.md)).
+A few questions need a person reading a vendor's page or a credit line, not a program matching words. The author answers them in a private Hand Check app, about 1½ hours a quarter, with every flagged race fix date checked (decided 12 November 2026; the closest calls, a flaw attacked before or within 7 days after its fix, are all checked and the rest sampled, with the checker blind to the attack date: decision item 29, adopted 6 December), under written rules ([HAND_CHECK.md](HAND_CHECK.md)).
 
 | Hand check | Why a program cannot do it alone |
 | --- | --- |

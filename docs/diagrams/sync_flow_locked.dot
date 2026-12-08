@@ -4,7 +4,7 @@
 // Render: dot -Tpng -Gdpi=150 docs/diagrams/sync_flow_locked.dot -o docs/diagrams/sync_flow_locked.png
 digraph sync_locked {
   graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.6, ranksep=0.55, pad=0.3,
-         label="From the 29 Dec 2026 lock. Locked parts change only through a dated, logged deviation the author approves.\nDashed: the work queue lists changed documents in the issue; the primary chat updates the matching Claude documents.",
+         label="From the 29 Dec 2026 lock. Locked parts change only through a dated, logged deviation the author approves.\nThe primary chat does the dated work from the schedule's issues (the daily work queue was retired 30 Nov 2026).",
          labelloc=b];
   node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", width=2.4, height=0.7, penwidth=0.8];
   edge  [color="#5F5E5A", arrowsize=0.7];
@@ -12,15 +12,11 @@ digraph sync_locked {
   gh     [label="GitHub runs\nworkflows locked 29 Dec", fillcolor="#F1EFE8", color="#5F5E5A", fontcolor="#2C2C2A"];
   pub    [label="Public repository\ncore frozen, sync checklist", fillcolor="#E1F5EE", color="#0F6E56", fontcolor="#04342C"];
   priv   [label="Private repository\nlogs, sweeps, artifact map", fillcolor="#EEEDFE", color="#534AB7", fontcolor="#26215C"];
-  queue  [label="Daily work queue (Claude)\npublic-only Claude issues\n(not labelled primary-chat)", fillcolor="#FAECE7", color="#993C1D", fontcolor="#4A1B0C"];
-  chat   [label="Primary chat (Claude)\nprivate work, Claude docs, morning\nreports, sync reviews", fillcolor="#FAECE7", color="#993C1D", fontcolor="#4A1B0C"];
-  people [label="Author, pilot witness, reviewer\nauthor approves;\nothers read the public side", fillcolor="#F1EFE8", color="#5F5E5A", fontcolor="#2C2C2A"];
+  chat   [label="Primary chat (Claude)\nprivate work, Claude docs, morning\nreports, sync reviews,\nschedule issues", fillcolor="#FAECE7", color="#993C1D", fontcolor="#4A1B0C"];
+  people [label="Author, pilot witnesses, reviewer\nauthor approves;\nothers read the public side", fillcolor="#F1EFE8", color="#5F5E5A", fontcolor="#2C2C2A"];
 
   gh -> pub; gh -> priv;
   {rank=same; pub; priv;}
-  queue -> pub;
   chat -> priv; chat -> pub;
-  queue -> chat [style=dashed];
-  {rank=same; queue; chat;}
-  queue -> people [style=invis]; chat -> people [style=invis];
+  chat -> people [style=invis];
 }
