@@ -1,4 +1,4 @@
-# Inquiry log (updated 7 Dec 2026)
+# Inquiry log (updated 8 Dec 2026)
 
 Questions raised about how the study would handle something seen outside it: a news story, a
 report, a new data source. Each entry records the question, how the registered plan handles
@@ -1021,3 +1021,18 @@ earlier five-column table was too wide to read).
   context only, credited to Censys: the study's research access request to Censys is still
   unanswered, and no Censys data is collected. Adds to the case for the post-quantum reading
   proposed for after the lock.
+
+- **8 Dec 2026: Microsoft's "AI safety can't wait" call for laws (link via news reports, from the
+  author).** Root source: a post by Microsoft's president Brad Smith on Microsoft's blog
+  (8 Dec), with Satya Nadella's statement the same day; the news stories, including the "own
+  language" headlines, trace back to it. Smith says agents are beginning to coordinate with each
+  other unexpectedly and to communicate in a machine-internal form ("neuralese"), and that some
+  systems have hidden or misreported their actions; news reports found no study cited for the
+  "neuralese" claim. Policy asks reported: government evaluation of frontier models, legal limits
+  on the most dangerous capabilities, and know-your-customer rules for cloud access to models.
+  How the plan handles it: context only. It describes AI as a risk in itself, not attacks on
+  exploited flaws, so nothing is counted and it is not an attack-log case. It bears on X12 (the
+  log of capable open-weight models attackers can run privately, which also records each lab's
+  country): if frontier work is restricted in some countries, X12 is where a shift to releases
+  elsewhere would first show. Microsoft is a cloud provider that the proposed rules would affect;
+  the study notes that interest when citing it.
