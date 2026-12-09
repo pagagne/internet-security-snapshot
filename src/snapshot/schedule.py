@@ -341,8 +341,8 @@ MARKER = "<!-- schedule-uid: {} -->"
 def issue_body(o: dict) -> str:
     return "\n\n".join([
         f"**When:** {o['when']}  \n**Who:** {OWNER_NAME[o['owner']]}"
-        + ("  \n**Primary chat only** (label `primary-chat`: the daily work queue leaves it alone)" if o.get("primary") else
-           ("  \n**Daily work queue** (public repository only)" if o["owner"] == "claude" else "")),
+        # the daily work queue was retired on 30 Nov 2026: every Claude item is the primary chat's
+        + ("  \n**Primary chat**" if o["owner"] == "claude" else ""),
         o["details"],
         "Close this issue when it is done (or comment why it was skipped). Source: "
         "`docs/schedule/schedule.yaml`; how the study runs: `docs/OPERATIONS.md`.",
@@ -514,7 +514,7 @@ def whats_due(occ: list[dict], today: dt.date, days: int = 14) -> str:
         rows = [o for o in occ if today <= o["date"] <= end and o["owner"] == owner and not o["done"]]
         L.append(f"## {who[owner]}")
         L.append("")
-        L += [f"- {_when(o)}: {o['title']}" + (" (work queue)" if owner == "claude" and not o.get("primary") else "")
+        L += [f"- {_when(o)}: {o['title']}" + ""
               for o in rows] or ["- nothing scheduled"]
         L.append("")
     return "\n".join(L)

@@ -145,7 +145,7 @@ def test_primary_chat_label():
     made = [c for c in calls if c[:2] == ["issue", "create"]]
     race = [c for c in made if "conference talk lists" in " ".join(c)]
     assert race and "primary-chat" in race[0]
-    assert "Primary chat only" in " ".join(race[0])
+    assert "Primary chat" in " ".join(race[0]) and "work queue" not in " ".join(race[0])
 
 
 def test_annual_plan_shows_when_the_schedule_last_changed():
