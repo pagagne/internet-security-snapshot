@@ -2359,8 +2359,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Get every available source ready for the full dr
- y run
+SUMMARY:✅ DONE [Claude] Snapshot: Get every available source ready for th
+ e full dry run
 DESCRIPTION:Responsible: Claude\n\nAuthor's request of 26 Oct: a second dry
   run before the pilot using all available data. By 14 Dec every source in 
  use is collected by the quarterly pull or by its own workflow\, with the e

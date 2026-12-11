@@ -1114,6 +1114,7 @@ items:
   owner: claude
   title: Get every available source ready for the full dry run
   date: 2026-12-11
+  done: "11 Dec 2026: every scripted source ready (pull, honeypot and GreyNoise workflows); known gaps (Shadowserver route; X15 and X19 collectors not built; X17 and X22 read by hand) recorded on #128 for the 15 Dec review"
   details: >
     Author's request of 26 Oct: a second dry run before the pilot using all available data.
     By 14 Dec every source in use is collected by the quarterly pull or by its own workflow,
