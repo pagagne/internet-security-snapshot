@@ -1,4 +1,4 @@
-# Inquiry log (updated 9 Dec 2026)
+# Inquiry log (updated 10 Dec 2026)
 
 Questions raised about how the study would handle something seen outside it: a news story, a
 report, a new data source. Each entry records the question, how the registered plan handles
@@ -1036,3 +1036,22 @@ earlier five-column table was too wide to read).
   country): if frontier work is restricted in some countries, X12 is where a shift to releases
   elsewhere would first show. Microsoft is a cloud provider that the proposed rules would affect;
   the study notes that interest when citing it.
+
+- **10 Dec 2026: OpenRouter's "State of AI, 2026" report (8 Dec; summary from the author).**
+  OpenRouter's yearly report on its own traffic, December 2025 to November 2026 (3.13 quadrillion
+  tokens, 209 billion requests): API keys it classes as agents sent 79% of tokens in November and
+  used a tool in 80% of requests (1% for human keys); open-weight models handled 78% of tokens by
+  late November (31% a year earlier), most of them from labs based in China, while closed models
+  kept most of the spending; the average paid price per token fell 84%. One platform with heavy
+  developer use, a proprietary agent classifier, and a yearly report rather than a series. How the
+  plan handles it:
+  - **X26 (how much people hand over to AI):** dated context for the first reports. The quarterly
+    X26 reading already uses OpenRouter's Data API (approved 19 Nov); the report's agent share is
+    not in that API, so it is cited, not measured.
+  - **X12 and the proposed relocation measure (8 Dec draft):** the Data API's daily tokens per
+    model allow a quarterly "share of open-weight use by the developer's country" to sit beside
+    X12's supply count; proposed as a fifth outcome (O5) in the draft, not adopted.
+  - **The race (context):** cheaper tokens and always-on agents lower the cost of automated
+    scanning and exploitation as much as of legitimate work; a reason to read the race measures
+    with X12 and X26 beside them. Nothing counted.
+  - Advertising-funded publishing and data-centre load are outside the study's scope.
