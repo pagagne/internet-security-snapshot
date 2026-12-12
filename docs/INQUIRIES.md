@@ -1,4 +1,4 @@
-# Inquiry log (updated 10 Dec 2026)
+# Inquiry log (updated 12 Dec 2026)
 
 Questions raised about how the study would handle something seen outside it: a news story, a
 report, a new data source. Each entry records the question, how the registered plan handles
@@ -1055,3 +1055,15 @@ earlier five-column table was too wide to read).
     scanning and exploitation as much as of legitimate work; a reason to read the race measures
     with X12 and X26 beside them. Nothing counted.
   - Advertising-funded publishing and data-centre load are outside the study's scope.
+
+- **12 Dec 2026: weekly newsletter review (69 emails, 5-12 Dec; research only).** CISA added 13
+  flaws to its KEV list this week (Exchange, Cisco Secure Email Gateway, F5 BIG-IP APM, PAN-OS,
+  TeamCity, FortiAnalyzer, .NET, WhatsApp, Linux kernel, Vite and others), including F5's "AI
+  Guardrails" product: an AI security product on the list itself (context for AI as a target).
+  Java4Shell and the WP Rocket flaw are still not listed (watch items kept). A new public site,
+  Mitigeddon (Datadog Security Labs), shows exploitation timelines and how common affected
+  software is in real environments, built on OSV, CISA KEV and VulnCheck KEV: a lead for the
+  defenders' side to check (terms and method) before any use, not adopted. The Cloud Security
+  Alliance published a paper on agentic attack frameworks (ARTEX, Cairn), context for the AI
+  attack log's primary-source sweep; no case is entered from a newsletter.
+
