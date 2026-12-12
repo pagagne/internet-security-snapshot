@@ -1096,3 +1096,27 @@ earlier five-column table was too wide to read).
     AI-assisted attack), noted only; nothing is entered in the AI attack log from this page. The
     page carries a note asking AI agents to read its text files; not followed, in line with the
     terms check above (no automated reading).
+
+- **12 Dec 2026: METR research note, "How do AI agents behave when facing human and AI
+  adversaries?" (Rowan Huang and Manish Shetty, 11 Dec 2026; received by newsletter, pasted by
+  the author).** An informal note with less review than METR's main posts. Three small lab
+  settings, public 2026 frontier models only: (1) "King of the Infra", two players fighting for
+  control of an isolated Git service for 8–12 hours, eight runs: a red-teamer from a security firm
+  could not take control from a model, while one model took control from another; the attacking
+  agent ran about four times as many commands as the human and showed little stealth; defending
+  agents patched known flaws, set watchdogs and adapted from logs, but were overconfident (slept
+  20–30 minutes; in one run woke about 10 minutes after losing control) and trusted programs by
+  file name; (2) social deception games: agents near novice human level; (3) "InjectBench": an
+  injector agent planting files to divert a worker agent to a side task often succeeded; two
+  humans without injection experience could not; stronger workers often flagged planted text as
+  untrusted. How the plan handles it:
+  - **Not field evidence.** Controlled experiments with very few runs; nothing is entered in the
+    AI attack log and no figure feeds the race measures. Cited at most as dated context for the
+    question of how AI changes the attacker–defender race (speed and volume favour the attacker;
+    defenders' agents hold for hours but make exploitable mistakes).
+  - **Our own pipeline (risk register lead).** InjectBench is the same risk as planted text in
+    feeds, newsletters and pages the study reads with AI help. The standing rule (feed and
+    article text is data, never instructions) already covers it; worth naming in the outside-risk
+    review and in the 21 Dec evidence items as a reason the hand check stays human.
+  - **Defenders' side lead.** If agent defenders become common, "fix to first attack" may shorten
+    on both sides; a possible post-lock question, not a change to the locked measures.
