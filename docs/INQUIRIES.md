@@ -1071,3 +1071,19 @@ earlier five-column table was too wide to read).
   Alliance published a paper on agentic attack frameworks (ARTEX, Cairn), context for the AI
   attack log's primary-source sweep; no case is entered from a newsletter.
 
+
+- **12 Dec 2026: Datadog Security Labs, "Introducing Mitigeddon" (23 Nov 2026; primary post, pasted
+  by the author).** Mitigeddon is a public site combining osv.dev, CISA KEV, VulnCheck KEV and
+  aggregated Datadog telemetry from a sample of thousands of applications: for each CVE, a
+  timeline (release, public exploit, KEV listings) and how common it is in real environments.
+  Datadog's own analysis: from disclosure to a KEV listing, a median of 33 days in 2026 so far,
+  60 in 2025 and 163 in 2024; 17% listed the same day and another 20% within a week (entries
+  listed before disclosure, i.e. zero-days, left out). How the plan handles it:
+  - **Race (context, independent comparison):** a different clock from the study's T1(a) (theirs
+    runs from disclosure to KEV listing, the study's from fix to first attack), built on two of the
+    same sources. Cited as dated context with that difference stated; never mixed into T1(a).
+  - **Defenders' side (lead):** the prevalence figures (share of monitored environments where a
+    CVE is present) are telemetry the study cannot collect itself. The post gives no data licence
+    or terms; it invites comments and data suggestions at Datadog Security Labs' address. Any use
+    beyond citing their published figures needs a written yes from Datadog Security Labs (an
+    organisation, per the standing rules); the author decides whether to ask.
