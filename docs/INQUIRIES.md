@@ -1087,3 +1087,12 @@ earlier five-column table was too wide to read).
     or terms; it invites comments and data suggestions at Datadog Security Labs' address. Any use
     beyond citing their published figures needs a written yes from Datadog Security Labs (an
     organisation, per the standing rules); the author decides whether to ask.
+  - **Live site, same day (pasted by the author; data dated 10 Dec 2026).** The site's figures run
+    slightly ahead of the post: median 34 days from disclosure in 2026 so far (61 in 2025, 204 in
+    2024, 417 in 2023); 38% exploited within a week (24% in 2025); 119,566 CVEs published in 2026
+    (+158% on 2025) and 1,812 known exploited (+110%); about 1 in 115 CVEs exploited in the wild.
+    If cited, the site's figures are quoted with their "data last updated" date, since they move.
+    Its "latest exploited" list includes an MCP bridge flaw (an attack on AI tooling, not an
+    AI-assisted attack), noted only; nothing is entered in the AI attack log from this page. The
+    page carries a note asking AI agents to read its text files; not followed, in line with the
+    terms check above (no automated reading).
