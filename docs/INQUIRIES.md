@@ -1063,7 +1063,11 @@ earlier five-column table was too wide to read).
   Java4Shell and the WP Rocket flaw are still not listed (watch items kept). A new public site,
   Mitigeddon (Datadog Security Labs), shows exploitation timelines and how common affected
   software is in real environments, built on OSV, CISA KEV and VulnCheck KEV: a lead for the
-  defenders' side to check (terms and method) before any use, not adopted. The Cloud Security
+  defenders' side to check (terms and method) before any use, not adopted. Terms checked 12 Dec: the
+  site was not in search results and could not be opened from here; if it falls under Datadog's
+  general website terms, those allow viewing for personal, non-commercial use and forbid scraping,
+  so at most hand reading with credit, or a request to Datadog Security Labs, unless its own page
+  says otherwise. The Cloud Security
   Alliance published a paper on agentic attack frameworks (ARTEX, Cairn), context for the AI
   attack log's primary-source sweep; no case is entered from a newsletter.
 
