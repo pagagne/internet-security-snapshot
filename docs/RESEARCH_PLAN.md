@@ -1,4 +1,4 @@
-# Research window, 23 Oct - 15 Nov 2026: improving the project under two plans (updated 29 Nov 2026)
+# Research window, 23 Oct - 15 Nov 2026: improving the project under two plans (updated 14 Dec 2026)
 
 Review with the author: Thu 12 Nov, 10:00 (calendar). Next fixed date: 16 Nov validation.
 Permission follow-ups: GreyNoise and CrowdSec <!-- date:permission-follow-ups-exploratory -->13 Nov<!-- /date -->, Shadowserver (second follow-up sent 28 Nov 2026; Shadowserver said yes on 29 Nov 2026, so Plan 1 applies to it). Without a reply by then, Plan 2 is the default for the
@@ -222,4 +222,4 @@ X20 (APNIC Labs), X21, X22 as applied 29 Oct; web patch adoption registered as X
 X16 deps.dev retried by the <!-- date:deps-dev-retry -->7 Dec<!-- /date --> prototype. Decided: X12 releases counted from Hugging Face by 25
 labs (text models, near-duplicates grouped; Epoch checks older quarters) and a coding "capable"
 bar on Terminal-Bench at 30%, with a security bar once a public benchmark scores enough open
-models (search by <!-- date:x12-security-bench -->14 Dec<!-- /date -->; schedule item `x12-security-bench`).
+models (search by <!-- date:x12-security-bench -->18 Dec<!-- /date -->; schedule item `x12-security-bench`).

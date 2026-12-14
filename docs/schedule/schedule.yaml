@@ -1164,7 +1164,7 @@ items:
   owner: claude
   queue: true
   title: Document and test every GitHub workflow; draft the lock list
-  date: 2026-12-14
+  date: 2026-12-15  # moved from 14 Dec (Claude, 14 Dec): after the full dry run, ready for the 20 Dec review
   details: >
     docs/WORKFLOWS.md (written 27 Oct in plain language; extend it from exploratory/docs/WORKFLOW_REVIEW_2026-10-27.md): for each
     workflow, what starts it, its permissions and secrets, inputs
@@ -1216,7 +1216,7 @@ items:
 - id: i5-baseline-evidence
   owner: claude
   title: Prepare the I5/T5 baseline evidence for decision item 25
-  date: 2026-12-14
+  date: 2026-12-16  # moved from 14 Dec (Claude, 14 Dec): uses the 15 Dec full dry run
   details: >
     Privately (snapshot-manual): quarterly published-record counts 2017 to Q4 2026 with the
     NVD cross-check; the 2026 quarters as growth rates and as seasonally adjusted levels
@@ -2509,7 +2509,7 @@ items:
 - id: x12-security-bench
   owner: claude
   title: Find a public security benchmark for the X12 "capable" bar; build the grouped release count
-  date: 2026-12-14
+  date: 2026-12-18  # moved from 14 Dec (Claude, 14 Dec): bar recommendation in the Drafts doc section 4; collector build
   minutes: 90
   details: >
     12 Nov research review, decisions 7 and 8 (config/exploratory.yaml X12): look for a public
@@ -2700,6 +2700,7 @@ items:
 - id: risk-freeze-proposals
   owner: claude
   title: Write the proposals for the 21 Dec session (items 26 and 28, and the evidence items)
+  done: "2026-12-14: items 26, 28 (section 3), evidence list and post-quantum proposal in the Drafts doc; evidence figures added after the 15 Dec dry run"
   date: 2026-12-14
   details: >
     Decided early on 6 Dec 2026 (author; no proposal needed): items 8, 19 (stronger form, minimum

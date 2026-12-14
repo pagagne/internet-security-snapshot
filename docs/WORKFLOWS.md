@@ -1,7 +1,7 @@
-# The study's workflows (updated 4 Dec 2026)
+# The study's workflows (updated 14 Dec 2026)
 
 Written 27 Oct 2026 at the author's request, from the explanation given that day; every workflow
-was tested the same evening (`exploratory/docs/WORKFLOW_REVIEW_2026-10-27.md`). The <!-- date:workflows-doc -->14 Dec<!-- /date --> workflow review
+was tested the same evening (`exploratory/docs/WORKFLOW_REVIEW_2026-10-27.md`). The <!-- date:workflows-doc -->15 Dec<!-- /date --> workflow review
 (schedule item `workflows-doc`) adds failure handling and the lock list for decision item 22.
 
 A workflow is a script GitHub runs for the study on its own computers: on a timer, when
@@ -328,7 +328,7 @@ the flip step by step: `docs/WEBSITE.md`.
 
 ## How they depend on each other
 
-Added 29 Oct 2026 at the author's request, as the starting point for the <!-- date:workflows-doc -->14 Dec<!-- /date --> lock list.
+Added 29 Oct 2026 at the author's request, as the starting point for the <!-- date:workflows-doc -->15 Dec<!-- /date --> lock list.
 
 ```
 Claude morning report (07:00 ET, outside GitHub)

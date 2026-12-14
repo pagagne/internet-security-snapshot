@@ -2438,37 +2438,13 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decision 30 Nov 2026 (BUILD_OUT
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
-UID:i5-baseline-evidence@2026-12-14@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Prepare the I5/T5 baseline evidence for decision
-  item 25
-DESCRIPTION:Responsible: Claude\n\nPrivately (snapshot-manual): quarterly p
- ublished-record counts 2017 to Q4 2026 with the NVD cross-check\; the 2026
-  quarters as growth rates and as seasonally adjusted levels against each b
- aseline median\; PELT changepoints\; the five-largest-CNA sensitivity\; wh
- at each option in https://github.com/pagagne/internet-security-snapshot/bl
- ob/main/docs/decisions/I5_BASELINE_NOTES.md would label for the pilot\, us
- ing the 15 Dec full dry run. Rerun the surge breakdown (research task cve_
- surge\, author 7 Nov 2026) so it includes November\, and update the privat
- e briefing 'Where the 2026 flaw surge comes from'. Also check (author's fi
- nd\, 8 Nov): the share of severity scores from issuers rather than NIST si
- nce NIST stopped scoring every record in April\, and that fake or rejected
-  records are excluded. Send the author a short summary before 21 Dec.\n\nS
- ource: https://github.com/pagagne/internet-security-snapshot/blob/main/doc
- s/schedule/schedule.yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
 UID:risk-freeze-proposals@2026-12-14@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Write the proposals for the 21 Dec session (item
- s 26 and 28\, and the evidence items)
+SUMMARY:✅ DONE [Claude] Snapshot: Write the proposals for the 21 Dec sess
+ ion (items 26 and 28\, and the evidence items)
 DESCRIPTION:Responsible: Claude\n\nDecided early on 6 Dec 2026 (author\; no
   proposal needed): items 8\, 19 (stronger form\, minimum 10)\, 20 (80% and
   AC1 0.7)\, 21\, 22 in principle\, 27\, 29 (with blinding) and N2 adopted\
@@ -2533,52 +2509,6 @@ DESCRIPTION:Responsible: Claude\n\nhttps://github.com/pagagne/internet-secu
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
-UID:workflows-doc@2026-12-14@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Document and test every GitHub workflow\; draft 
- the lock list
-DESCRIPTION:Responsible: Claude\n\nhttps://github.com/pagagne/internet-secu
- rity-snapshot/blob/main/docs/WORKFLOWS.md (written 27 Oct in plain languag
- e\; extend it from https://github.com/pagagne/snapshot-manual/blob/main/ex
- ploratory/docs/WORKFLOW_REVIEW_2026-10-27.md): for each workflow\, what st
- arts it\, its permissions and secrets\, inputs and outputs\, what happens 
- on failure and who notices\, and its latest successful run (link). Run any
-  workflow without a successful run since its last change (rebuild check on
-  the dry run's bundle\; quarterly pull inside the container\; the daily ho
- neypot collector). Draft the lock list for decision item 22: data workflow
- s (quarterly pull\, rebuild check\, daily collectors\, Dockerfile) locked 
- like the core\; support workflows (Checks\, Schedule\, Diagrams\, Research
- \, Pages\, Backup) under a change log. Evaluate each workflow's function a
- nd how critical it is to the study (author\, 29 Oct): confirm or change th
- e role table in https://github.com/pagagne/internet-security-snapshot/blob
- /main/docs/WORKFLOWS.md\, "How they depend on each other".\n\nSource: http
- s://github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/
- schedule.yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
-UID:x12-security-bench@2026-12-14@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Find a public security benchmark for the X12 "ca
- pable" bar\; build the grouped release count
-DESCRIPTION:Responsible: Claude\n\n12 Nov research review\, decisions 7 and
-  8 (https://github.com/pagagne/internet-security-snapshot/blob/main/config
- /exploratory.yaml X12): look for a public security benchmark (capture-the-
- flag or vulnerability tasks) that scores enough open-weight models to set 
- a second bar\, and propose a threshold for the 21 Dec session\; build the 
- X12 collector (Hugging Face by the 25 labs\, text models\, near-duplicates
-  grouped\, history from January 2023) and check it against Epoch AI for qu
- arters over six months old.\n\nSource: https://github.com/pagagne/internet
- -security-snapshot/blob/main/docs/schedule/schedule.yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
 UID:baseline-hand-check-4@2026-12-14@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261214T150000Z
@@ -2605,6 +2535,33 @@ DESCRIPTION:Responsible: Claude\n\nQuality report\, gaps per source\, the e
  or the author with anything that needs a decision on 21 Dec.\n\nSource: ht
  tps://github.com/pagagne/internet-security-snapshot/blob/main/docs/schedul
  e/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:workflows-doc@2026-12-15@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Document and test every GitHub workflow\; draft 
+ the lock list
+DESCRIPTION:Responsible: Claude\n\nhttps://github.com/pagagne/internet-secu
+ rity-snapshot/blob/main/docs/WORKFLOWS.md (written 27 Oct in plain languag
+ e\; extend it from https://github.com/pagagne/snapshot-manual/blob/main/ex
+ ploratory/docs/WORKFLOW_REVIEW_2026-10-27.md): for each workflow\, what st
+ arts it\, its permissions and secrets\, inputs and outputs\, what happens 
+ on failure and who notices\, and its latest successful run (link). Run any
+  workflow without a successful run since its last change (rebuild check on
+  the dry run's bundle\; quarterly pull inside the container\; the daily ho
+ neypot collector). Draft the lock list for decision item 22: data workflow
+ s (quarterly pull\, rebuild check\, daily collectors\, Dockerfile) locked 
+ like the core\; support workflows (Checks\, Schedule\, Diagrams\, Research
+ \, Pages\, Backup) under a change log. Evaluate each workflow's function a
+ nd how critical it is to the study (author\, 29 Oct): confirm or change th
+ e role table in https://github.com/pagagne/internet-security-snapshot/blob
+ /main/docs/WORKFLOWS.md\, "How they depend on each other".\n\nSource: http
+ s://github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/
+ schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -2639,6 +2596,30 @@ DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (author\, card). After
  ce flip's remaining reasons. While the author travels (7-18 Dec) the summa
  ry waits for him.\n\nSource: https://github.com/pagagne/internet-security-
  snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:i5-baseline-evidence@2026-12-16@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Prepare the I5/T5 baseline evidence for decision
+  item 25
+DESCRIPTION:Responsible: Claude\n\nPrivately (snapshot-manual): quarterly p
+ ublished-record counts 2017 to Q4 2026 with the NVD cross-check\; the 2026
+  quarters as growth rates and as seasonally adjusted levels against each b
+ aseline median\; PELT changepoints\; the five-largest-CNA sensitivity\; wh
+ at each option in https://github.com/pagagne/internet-security-snapshot/bl
+ ob/main/docs/decisions/I5_BASELINE_NOTES.md would label for the pilot\, us
+ ing the 15 Dec full dry run. Rerun the surge breakdown (research task cve_
+ surge\, author 7 Nov 2026) so it includes November\, and update the privat
+ e briefing 'Where the 2026 flaw surge comes from'. Also check (author's fi
+ nd\, 8 Nov): the share of severity scores from issuers rather than NIST si
+ nce NIST stopped scoring every record in April\, and that fake or rejected
+  records are excluded. Send the author a short summary before 21 Dec.\n\nS
+ ource: https://github.com/pagagne/internet-security-snapshot/blob/main/doc
+ s/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -2719,6 +2700,25 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026: all the
  west months first\; progress in the session logs. Before the 29 Dec freeze
  .\n\nSource: https://github.com/pagagne/internet-security-snapshot/blob/ma
  in/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:x12-security-bench@2026-12-18@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Find a public security benchmark for the X12 "ca
+ pable" bar\; build the grouped release count
+DESCRIPTION:Responsible: Claude\n\n12 Nov research review\, decisions 7 and
+  8 (https://github.com/pagagne/internet-security-snapshot/blob/main/config
+ /exploratory.yaml X12): look for a public security benchmark (capture-the-
+ flag or vulnerability tasks) that scores enough open-weight models to set 
+ a second bar\, and propose a threshold for the 21 Dec session\; build the 
+ X12 collector (Hugging Face by the 25 labs\, text models\, near-duplicates
+  grouped\, history from January 2023) and check it against Epoch AI for qu
+ arters over six months old.\n\nSource: https://github.com/pagagne/internet
+ -security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
