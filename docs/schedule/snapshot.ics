@@ -2683,6 +2683,29 @@ DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (author). Every study
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:shadowserver-pgp-key@2026-12-18@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+TRANSP:TRANSPARENT
+SUMMARY:[Paul] Snapshot: Make a PGP key on a computer and send the public k
+ ey to Shadowserver\; store the key and secret as GitHub secrets
+DESCRIPTION:Responsible: Paul (author)\n\nAdded 14 Dec 2026 (author): Shado
+ wserver issued the honeypot API key on 14 Dec (ticket z25efzfv)\; the secr
+ et comes encrypted once the author sends his PGP public key to the Shadows
+ erver contact who wrote. On a computer (Kleopatra from Gpg4win on Windows\
+ , or GPG Suite on a Mac\; no suitable phone app while travelling): create 
+ the key\, export the public key as an .asc file\, attach it to the Gmail d
+ raft "[Ticket #z25efzfv] Public key for the honeypot API secret" and send.
+  When the encrypted secret arrives\, decrypt it and store SHADOWSERVER_API
+ _KEY and SHADOWSERVER_API_SECRET as GitHub secrets (never in chat)\; then 
+ Claude runs the probe and switches on the honeypot collector (#124) before
+  the 1 Jan pilot. Exposure statistics stay hand-read (Shadowserver will no
+ t unblock GitHub).\n\nSource: https://github.com/pagagne/internet-security
+ -snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
 UID:ai-log-leads-2026-11@2026-12-18@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261218

@@ -2359,6 +2359,22 @@ items:
     the permissions record and the code, and fixing plain errors at once. The author keeps
     reviewing documents as he likes and tells Claude what he finds. Ends 26 Dec, before the
     28 Dec sync review and the 29 Dec freeze.
+- id: shadowserver-pgp-key
+  owner: author
+  title: Make a PGP key on a computer and send the public key to Shadowserver; store the key and secret as GitHub secrets
+  date: 2026-12-18
+  minutes: 30
+  details: >
+    Added 14 Dec 2026 (author): Shadowserver issued the honeypot API key on 14 Dec (ticket
+    z25efzfv); the secret comes encrypted once the author sends his PGP public key to the
+    Shadowserver contact who wrote. On a computer (Kleopatra from Gpg4win on Windows, or GPG Suite
+    on a Mac; no suitable phone app while travelling): create the key, export the public key as an
+    .asc file, attach it to the Gmail draft "[Ticket #z25efzfv] Public key for the honeypot API
+    secret" and send. When the encrypted secret arrives, decrypt it and store SHADOWSERVER_API_KEY
+    and SHADOWSERVER_API_SECRET as GitHub secrets (never in chat); then Claude runs the probe and
+    switches on the honeypot collector (#124) before the 1 Jan pilot. Exposure statistics stay
+    hand-read (Shadowserver will not unblock GitHub).
+
 - id: shadowserver-collector
   owner: claude
   primary: true   # primary chat only: permission record and private outputs
