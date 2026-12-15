@@ -27,7 +27,7 @@ from pathlib import Path
 
 CSS = """
 @page { size: Letter; margin: 18mm 16mm 18mm 16mm; }
-body { font-family: "DejaVu Sans", Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1f2328; }
+body { font-family: "Liberation Sans", "DejaVu Sans", Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1f2328; }
 h1 { font-size: 18pt; margin: 0 0 8pt; } h2 { font-size: 13pt; margin: 16pt 0 6pt; border-bottom: 1px solid #d8dee4; padding-bottom: 3pt; break-after: avoid; }
 table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 9.5pt; break-inside: avoid; }
 td, th { border: 1px solid #d0d7de; padding: 4pt 6pt; text-align: left; vertical-align: top; } th { background: #f6f8fa; }
