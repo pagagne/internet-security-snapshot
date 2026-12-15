@@ -2538,33 +2538,6 @@ DESCRIPTION:Responsible: Claude\n\nQuality report\, gaps per source\, the e
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
-UID:workflows-doc@2026-12-15@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Document and test every GitHub workflow\; draft 
- the lock list
-DESCRIPTION:Responsible: Claude\n\nhttps://github.com/pagagne/internet-secu
- rity-snapshot/blob/main/docs/WORKFLOWS.md (written 27 Oct in plain languag
- e\; extend it from https://github.com/pagagne/snapshot-manual/blob/main/ex
- ploratory/docs/WORKFLOW_REVIEW_2026-10-27.md): for each workflow\, what st
- arts it\, its permissions and secrets\, inputs and outputs\, what happens 
- on failure and who notices\, and its latest successful run (link). Run any
-  workflow without a successful run since its last change (rebuild check on
-  the dry run's bundle\; quarterly pull inside the container\; the daily ho
- neypot collector). Draft the lock list for decision item 22: data workflow
- s (quarterly pull\, rebuild check\, daily collectors\, Dockerfile) locked 
- like the core\; support workflows (Checks\, Schedule\, Diagrams\, Research
- \, Pages\, Backup) under a change log. Evaluate each workflow's function a
- nd how critical it is to the study (author\, 29 Oct): confirm or change th
- e role table in https://github.com/pagagne/internet-security-snapshot/blob
- /main/docs/WORKFLOWS.md\, "How they depend on each other".\n\nSource: http
- s://github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/
- schedule.yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
 UID:dry-run-full@2026-12-15@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261215T110000Z
@@ -2680,6 +2653,33 @@ DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (author). Every study
  ding notes so far\, and confirms every pass-1 fix held. Findings for the 2
  1 Dec session.\n\nSource: https://github.com/pagagne/internet-security-sna
  pshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:workflows-doc@2026-12-17@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Document and test every GitHub workflow\; draft 
+ the lock list
+DESCRIPTION:Responsible: Claude\n\nhttps://github.com/pagagne/internet-secu
+ rity-snapshot/blob/main/docs/WORKFLOWS.md (written 27 Oct in plain languag
+ e\; extend it from https://github.com/pagagne/snapshot-manual/blob/main/ex
+ ploratory/docs/WORKFLOW_REVIEW_2026-10-27.md): for each workflow\, what st
+ arts it\, its permissions and secrets\, inputs and outputs\, what happens 
+ on failure and who notices\, and its latest successful run (link). Run any
+  workflow without a successful run since its last change (rebuild check on
+  the dry run's bundle\; quarterly pull inside the container\; the daily ho
+ neypot collector). Draft the lock list for decision item 22: data workflow
+ s (quarterly pull\, rebuild check\, daily collectors\, Dockerfile) locked 
+ like the core\; support workflows (Checks\, Schedule\, Diagrams\, Research
+ \, Pages\, Backup) under a change log. Evaluate each workflow's function a
+ nd how critical it is to the study (author\, 29 Oct): confirm or change th
+ e role table in https://github.com/pagagne/internet-security-snapshot/blob
+ /main/docs/WORKFLOWS.md\, "How they depend on each other".\n\nSource: http
+ s://github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/
+ schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
