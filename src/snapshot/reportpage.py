@@ -439,6 +439,8 @@ def report_md(key: str, R: dict, series: list[tuple[str, dict]], simulation: boo
     L.append("")
     for qid, name, ask, how in QUESTIONS:
         L += [f"### {qid}. {name}", "", f"*{ask}*", "", how, "", f"![{qid}](charts/{key}-{qid}.png)", ""]
+        if qid in ("T3", "T6"):
+            L += (R.get("_detail") or {}).get(qid, [])
         if qid == "T1":
             if R.get("_race_curve"):
                 L += race_curve_md(key, R["_race_curve"])
@@ -461,7 +463,7 @@ def report_md(key: str, R: dict, series: list[tuple[str, dict]], simulation: boo
           f"- Still an assumed fix date (the hand check replaces these): {R.get('prefill_assumed')}",
           "- Whole calendar years of published records: " + ", ".join(
               f"{y} {v:,}" for y, v in (R.get("I5_calendar_years") or {}).items()), "",
-          "### Not available yet", ""] + [f"- {k}: {v}" for k, v in (R.get("not_computable") or {}).items()]
+          ""] + (R.get("_detail") or {}).get("data", []) + ["### Not available yet", ""] + [f"- {k}: {v}" for k, v in (R.get("not_computable") or {}).items()]
     from .credits import block_md
     L += [""] + (extra or []) + ["", block_md().rstrip(), "", "## About this report", "",
           f"Run: {q}, {run}. Source: {R.get('_source')}. Method: the pre-registration (OSF DOI 10.17605/OSF.IO/3XT82) "
@@ -525,6 +527,101 @@ def race_curve_md(key: str, D: dict) -> list[str]:
         L[-1] += (f" The dashed line is an illustration, not a result: it moves the {D['n_unverified']} fix dates "
                   "not yet verified by hand 10 days earlier, to show how much the picture rests on them.")
     return L + [""]
+
+
+# --- Detail charts (author, 15 Dec 2026: "The pilot run should include this level of detailed
+# reporting and more"): when the first attack came against the public warning, where the fix dates
+# came from, ransomware posts by group and month by month across every quarter on record.
+def _bar_chart(names, vals, title, ylabel, path: Path, simulation: bool, colors=None, horizontal=False):
+    plt, fig, ax = _ax((6.4, 3.4))
+    if horizontal:
+        ax.barh(names[::-1], vals[::-1], color=(colors or [ACCENT] * len(vals))[::-1])
+        for y, v in enumerate(vals[::-1]):
+            ax.text(v, y, f" {v:,}", va="center", fontsize=8)
+        ax.set_xlabel(ylabel, fontsize=8)
+    else:
+        ax.bar(names, vals, color=colors or ACCENT, width=.6)
+        for x, v in enumerate(vals):
+            ax.text(x, v, f"{v:,}", ha="center", va="bottom", fontsize=8)
+        ax.set_ylabel(ylabel, fontsize=8)
+    ax.set_title(title, loc="left", fontsize=10)
+    ax.tick_params(labelsize=8)
+    _finish(plt, fig, path, simulation)
+
+
+def warning_groups(events, quarter_end) -> dict | None:
+    """First attack against the CVE's publication (the public warning), for newly listed flaws
+    published in the last twelve months: before, same day, after."""
+    import pandas as pd
+    e = events.copy()
+    for c in ("t0", "t_exploit"):
+        e[c] = pd.to_datetime(e[c], errors="coerce")
+    qe = pd.Timestamp(quarter_end)
+    e = e[e["t0"].notna() & e["t_exploit"].notna() & (e["t0"] > qe - pd.Timedelta(days=365)) & (e["t0"] <= qe)]
+    if len(e) < 5:
+        return None
+    d = (e["t_exploit"] - e["t0"]).dt.days
+    return {"n": int(len(e)), "before": int((d < 0).sum()), "same_day": int((d == 0).sum()),
+            "after": int((d > 0).sum()), "after_within_week": int(((d > 0) & (d <= 7)).sum())}
+
+
+def ransomware_history(results: list[tuple[str, dict]]) -> dict[str, int]:
+    """Month -> posts from every evaluation on record (newer runs win for a month they share)."""
+    out: dict[str, int] = {}
+    for _, R in results:
+        out.update(R.get("I7a_ransomware_postings") or {})
+    return dict(sorted(out.items()))
+
+
+def detail_parts(key: str, R: dict, all_results: list[tuple[str, dict]], charts: Path, simulation: bool) -> dict[str, list[str]]:
+    """Markdown lines per section ('T1', 'T3', 'T6', 'data') for the detail charts drawn here."""
+    import pandas as pd
+    L: dict[str, list[str]] = {"T3": [], "T6": [], "data": []}
+    ev = Path(R.get("_dir", "")) / "events.csv"
+    if R.get("_dir") and ev.exists():
+        W = warning_groups(pd.read_csv(ev), _quarter_end(R["quarter"]))
+        if W:
+            f = f"{key}-T3-warning.png"
+            _bar_chart(["Attacked before\nthe warning", "Attacked the\nsame day", "Attacked after\nthe warning"],
+                       [W["before"], W["same_day"], W["after"]],
+                       f"When was each flaw first attacked, against its public warning? ({W['n']} flaws)",
+                       "Flaws", charts / f, simulation, colors=[ACCENT, ACCENT, LIGHT])
+            L["T3"] += [f"![When attacks came against the warning](charts/{f})", "",
+                        f"Of the {W['n']} newly listed flaws published in the last twelve months, {W['before']} were "
+                        f"attacked before their CVE was published (no warning at all), {W['same_day']} on the day it "
+                        f"was published, and {W['after']} after it ({W['after_within_week']} of them within a week).", ""]
+    src = R.get("prefill_sources") or {}
+    if src:
+        items = sorted(src.items(), key=lambda kv: -kv[1])
+        f = f"{key}-data-fix-sources.png"
+        _bar_chart([k for k, _ in items], [v for _, v in items],
+                   f"Where the fix dates came from ({sum(src.values())} flaws)", "Flaws", charts / f, simulation,
+                   colors=[LIGHT if k == "assumed" else ACCENT for k, _ in items], horizontal=True)
+        L["data"] += [f"![Where the fix dates came from](charts/{f})", "",
+                      "\"assumed\" fix dates have no source yet; the author's hand check replaces them before the final report.", ""]
+    hist = ransomware_history(all_results)
+    if len(hist) >= 2:
+        f = f"{key}-T6-ransomware-months.png"
+        plt, fig, ax = _ax((6.4, 3.2))
+        ax.plot(list(hist), list(hist.values()), color=ACCENT, lw=2, marker="o", ms=3)
+        ax.set_ylim(0, max(hist.values()) * 1.15)
+        ax.set_ylabel("Posts", fontsize=8)
+        ax.set_title(f"Ransomware leak-site posts per month ({list(hist)[0]} to {list(hist)[-1]})", loc="left", fontsize=10)
+        ax.tick_params(labelsize=7); plt.setp(ax.get_xticklabels(), rotation=45, ha="right")
+        _finish(plt, fig, charts / f, simulation)
+        L["T6"] += [f"![Ransomware posts per month](charts/{f})", "",
+                    "Leak-site posts are organisations that ransomware groups name on their own websites to pressure "
+                    "them into paying: claims, not confirmed breaches. Monthly totals from ransomware.live, counted "
+                    "once per group and organisation; no names are kept. The latest month may be partial.", ""]
+    grp = R.get("I7a_ransomware_by_group") or {}
+    if grp:
+        f = f"{key}-T6-ransomware-groups.png"
+        _bar_chart(list(grp), list(grp.values()),
+                   f"The ten most active ransomware groups this quarter (of {R.get('I7a_ransomware_groups_active', '?')} active)",
+                   "Posts", charts / f, simulation, horizontal=True)
+        L["T6"] += [f"![Most active ransomware groups](charts/{f})", "",
+                    "Group names as the groups call themselves; counts only.", ""]
+    return L
 
 
 # --- The three streams and the exploratory parts (author, 1 Nov 2026) ----------------------------
@@ -728,6 +825,7 @@ def build(results_dir: Path, out: Path, simulation: bool = True, today: dt.date 
             if D:
                 race_curve_chart(D, out / "reports" / "charts" / f"{key}-T1-race-over-time.png", simulation)
                 R = R | {"_race_curve": D}
+        R = R | {"_detail": detail_parts(key, R, res[: i + 1], out / "reports" / "charts", simulation)}
         final_key = finals.get(R["quarter"]) if R.get("run") == "provisional" else None
         md = out / "reports" / f"{key}.md"
         flow_diagram(out / "reports" / "charts" / f"{key}-flow.png")

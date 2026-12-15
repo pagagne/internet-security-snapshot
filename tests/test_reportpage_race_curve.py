@@ -39,3 +39,16 @@ def test_race_curve_text_marks_the_illustration():
 
 def test_race_curve_needs_five_flaws():
     assert r.race_curve_data(_events().head(3), "2026-12-31") is None
+
+
+def test_warning_groups_split_before_same_after():
+    e = _events()
+    e.loc[0, "t_exploit"] = "2026-10-25"      # before publication
+    W = r.warning_groups(e, "2026-12-31")
+    assert W["n"] == 10 and W["before"] == 1 and W["same_day"] == 0 and W["after"] == 9
+
+
+def test_ransomware_history_joins_runs():
+    h = r.ransomware_history([("a", {"I7a_ransomware_postings": {"2026-07": 1, "2026-08": 2}}),
+                              ("b", {"I7a_ransomware_postings": {"2026-08": 3, "2026-10": 4}})])
+    assert h == {"2026-07": 1, "2026-08": 3, "2026-10": 4}

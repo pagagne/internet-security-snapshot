@@ -190,6 +190,11 @@ def evaluate(bundle: Path, pause: float = 0.3, nvd=None, private: Path | None = 
         rw = pd.read_parquet(rw_path)
         tot = rw[rw["dimension"] == "all"]
         R["I7a_ransomware_postings"] = {m: int(c) for m, c in zip(tot["month"], tot["count"])}
+        grp = rw[(rw["dimension"] == "group") & (rw["value"] != "unknown")]
+        if len(grp):                         # group names only, never victims (author, 15 Dec 2026)
+            top = grp.groupby("value")["count"].sum().sort_values(ascending=False).head(10)
+            R["I7a_ransomware_by_group"] = {g: int(c) for g, c in top.items()}
+            R["I7a_ransomware_groups_active"] = int(grp["value"].nunique())
     sec_path = bundle / "sec/sec_8k_item105.parquet"
     if sec_path.exists():
         sec = pd.read_parquet(sec_path).drop_duplicates("accession")
