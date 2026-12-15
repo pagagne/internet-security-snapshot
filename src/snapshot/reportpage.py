@@ -438,7 +438,8 @@ def report_md(key: str, R: dict, series: list[tuple[str, dict]], simulation: boo
           for a, b, c in rows]
     L.append("")
     for qid, name, ask, how in QUESTIONS:
-        L += [f"### {qid}. {name}", "", f"*{ask}*", "", how, "", f"![{qid}](charts/{key}-{qid}.png)", ""]
+        main = (R.get("_detail") or {}).get(f"{qid}_main")
+        L += [f"### {qid}. {name}", "", f"*{ask}*", "", how, ""] + (main or [f"![{qid}](charts/{key}-{qid}.png)", ""])
         if qid in ("T3", "T6"):
             L += (R.get("_detail") or {}).get(qid, [])
         if qid == "T1":
@@ -573,6 +574,49 @@ def ransomware_history(results: list[tuple[str, dict]]) -> dict[str, int]:
     return dict(sorted(out.items()))
 
 
+SPEED_DAYS = [-28, -21, -14, -7, -3, -1, 0, 1, 3, 7, 14, 21, 30, 45, 60, 90]
+
+
+def speed_curve_data(events, quarter_end) -> dict | None:
+    """T3 as a curve (author, 15 Dec 2026: the median sits near zero, "down in the mud"): for newly
+    listed flaws published in the last twelve months, the share already attacked by each day before
+    or after the CVE's publication."""
+    import pandas as pd
+    e = events.copy()
+    for c in ("t0", "t_exploit"):
+        e[c] = pd.to_datetime(e[c], errors="coerce")
+    qe = pd.Timestamp(quarter_end)
+    e = e[e["t0"].notna() & e["t_exploit"].notna() & (e["t0"] > qe - pd.Timedelta(days=365)) & (e["t0"] <= qe)]
+    if len(e) < 5:
+        return None
+    d = (e["t_exploit"] - e["t0"]).dt.days
+    return {"n": int(len(e)), "days": SPEED_DAYS,
+            "attacked": [round(100 * float((d <= x).mean()), 1) for x in SPEED_DAYS]}
+
+
+def speed_curve_chart(curves: list[tuple[str, dict]], path: Path, simulation: bool) -> None:
+    """curves: [(label, data)], newest last; earlier quarters in grey for comparison."""
+    plt, fig, ax = _ax((6.4, 3.4))
+    xs = list(range(len(SPEED_DAYS)))
+    for i, (lab, D) in enumerate(curves):
+        last = i == len(curves) - 1
+        ax.plot(xs, D["attacked"], color="#D2562B" if last else GRAY, lw=2.2 if last else 1.2,
+                marker="o" if last else None, ms=3, label=f"{lab} ({D['n']} flaws)")
+    i0 = SPEED_DAYS.index(0)
+    ax.axvline(i0, color="#888", lw=0.8)
+    ax.text(i0, 98, " CVE published", fontsize=7, color="#555", va="top")
+    ax.set_xticks(xs, [("+" if v > 0 else "") + str(v) for v in SPEED_DAYS], fontsize=7)
+    ax.set_xlabel("Days from the CVE's publication (spacing widens away from day 0)", fontsize=8)
+    ax.set_ylim(0, 100); ax.set_ylabel("% already attacked", fontsize=8)
+    D = curves[-1][1]
+    at0 = D["attacked"][i0]; at7 = D["attacked"][SPEED_DAYS.index(7)]
+    ax.set_title(f"T3 Speed of attack: {at0:.0f}% attacked by publication day, {at7:.0f}% within a week",
+                 loc="left", fontsize=10)
+    ax.legend(fontsize=7, frameon=False, loc="lower right")
+    ax.tick_params(labelsize=7)
+    _finish(plt, fig, path, simulation)
+
+
 def detail_parts(key: str, R: dict, all_results: list[tuple[str, dict]], charts: Path, simulation: bool) -> dict[str, list[str]]:
     """Markdown lines per section ('T1', 'T3', 'T6', 'data') for the detail charts drawn here."""
     import pandas as pd
@@ -590,6 +634,20 @@ def detail_parts(key: str, R: dict, all_results: list[tuple[str, dict]], charts:
                         f"Of the {W['n']} newly listed flaws published in the last twelve months, {W['before']} were "
                         f"attacked before their CVE was published (no warning at all), {W['same_day']} on the day it "
                         f"was published, and {W['after']} after it ({W['after_within_week']} of them within a week).", ""]
+    curves = []
+    for k, Rk in all_results:
+        evk = Path(Rk.get("_dir", "")) / "events.csv"
+        if Rk.get("_dir") and evk.exists() and k.endswith(R.get("run", "final")):
+            Dk = speed_curve_data(pd.read_csv(evk), _quarter_end(Rk["quarter"]))
+            if Dk:
+                curves.append((k.split("-")[0], Dk))
+    if curves:
+        f = f"{key}-T3-speed-curve.png"
+        speed_curve_chart(curves[-4:], charts / f, simulation)
+        L["T3_main"] = [f"![T3](charts/{f})", "",
+                        "*Speed of attack.* Each point is the share of newly listed flaws already attacked by that "
+                        "many days before or after the CVE was published; the median alone sits near zero and hides "
+                        "the shape. Earlier quarters in grey.", ""]
     src = R.get("prefill_sources") or {}
     if src:
         items = sorted(src.items(), key=lambda kv: -kv[1])

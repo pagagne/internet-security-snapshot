@@ -52,3 +52,9 @@ def test_ransomware_history_joins_runs():
     h = r.ransomware_history([("a", {"I7a_ransomware_postings": {"2026-07": 1, "2026-08": 2}}),
                               ("b", {"I7a_ransomware_postings": {"2026-08": 3, "2026-10": 4}})])
     assert h == {"2026-07": 1, "2026-08": 3, "2026-10": 4}
+
+
+def test_speed_curve_shares_by_day():
+    D = r.speed_curve_data(_events(), "2026-12-31")
+    i0 = D["days"].index(0)
+    assert D["n"] == 10 and D["attacked"][i0] == 10.0 and D["attacked"][D["days"].index(7)] == 80.0
