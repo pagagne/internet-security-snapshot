@@ -58,3 +58,9 @@ def test_speed_curve_shares_by_day():
     D = r.speed_curve_data(_events(), "2026-12-31")
     i0 = D["days"].index(0)
     assert D["n"] == 10 and D["attacked"][i0] == 10.0 and D["attacked"][D["days"].index(7)] == 80.0
+
+
+def test_backfill_months_span_years():
+    import datetime as dt
+    from snapshot.research.ransomware_backfill import months
+    assert months(dt.date(2023, 11, 1), dt.date(2024, 2, 1)) == [(2023, 11), (2023, 12), (2024, 1), (2024, 2)]

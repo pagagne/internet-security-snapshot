@@ -101,8 +101,13 @@ def i6_agreement(kev: pd.DataFrame, vc: pd.DataFrame, qs: pd.Timestamp, qe: pd.T
     kappa = None if pe == 1 else round((po - pe) / (1 - pe), 3)
     both = [x for x in pop if x in c.index and x in v.index]
     lag = (c[both] - v[both]).dt.days if both else pd.Series(dtype=float)
+    # Author, 15 Dec 2026 (deviation): kappa is not reported. In the 15 Dec dry run CISA's list was
+    # wholly inside VulnCheck's, so kappa is 0 whatever the real agreement; the overlap shares and
+    # the lead time are reported instead (kappa kept in the record only, as a check).
     return {"n": n, "on_cisa": int(on_c.sum()), "on_vulncheck": int(on_v.sum()), "on_both": len(both),
-            "cohen_kappa": kappa,
+            "share_cisa_also_on_vulncheck": round(len(both) / int(on_c.sum()), 3) if int(on_c.sum()) else None,
+            "share_vulncheck_only": round((int(on_v.sum()) - len(both)) / n, 3) if n else None,
+            "cohen_kappa_not_reported": kappa,
             "median_days_vulncheck_before_cisa": float(lag.median()) if len(lag) else None,
             "share_vulncheck_first": round(float((lag > 0).mean()), 3) if len(lag) else None,
             "note": "VulnCheck KEV and CISA KEV; Shadowserver pending. Credit: VulnCheck KEV."}
@@ -327,7 +332,7 @@ def report(R: dict) -> str:
           "Whole calendar years (to compare with published annual totals):"]
     L += [f"- {y}: {_fmt(c)}" for y, c in R["I5_calendar_years"].items()]
     L += ["", "How I5 is scored with the 2026 surge in its baseline is core-freeze item 25 (21 Dec).", "",
-          "## I8. Share of flaws credited to AI (range)", ""] + _block(R["I8"]) + ["", "## I7. Breaches and ransomware", ""]
+          "## I8. Share of flaws credited to AI (range)", ""] + _block(R["I8"], skip=("ceiling", "ceiling_pct")) + ["", "## I7. Breaches and ransomware", ""]
     if "I7a_ransomware_postings" in R:
         L.append("- Ransomware postings by month (ransomware.live, totals only): " + ", ".join(
             f"{m} {_fmt(c)}" for m, c in R["I7a_ransomware_postings"].items()))
@@ -340,7 +345,8 @@ def report(R: dict) -> str:
         L += ["", "## VulnCheck KEV and CISA KEV (part of I6, for the record; I6 itself needs Shadowserver)", "",
               f"- Flaws with an exploitation signal in the two quarters: {_fmt(i6.get('n'))}",
               f"- On CISA KEV: {_fmt(i6.get('on_cisa'))}; on VulnCheck KEV: {_fmt(i6.get('on_vulncheck'))}; on both: {_fmt(i6.get('on_both'))}",
-              f"- Cohen's kappa: {_fmt(i6.get('cohen_kappa'))}",
+              f"- Share of CISA KEV flaws also on VulnCheck KEV: {_pct(i6['share_cisa_also_on_vulncheck']) if i6.get('share_cisa_also_on_vulncheck') is not None else '-'}",
+              f"- Share on VulnCheck KEV only: {_pct(i6['share_vulncheck_only']) if i6.get('share_vulncheck_only') is not None else '-'}",
               f"- Median days VulnCheck KEV listed a shared flaw before CISA: {_fmt(i6.get('median_days_vulncheck_before_cisa'))}",
               f"- Share listed first by VulnCheck KEV: {_pct(i6['share_vulncheck_first']) if i6.get('share_vulncheck_first') is not None else '-'}",
               "", "Source: VulnCheck KEV (community data), with CISA KEV; Shadowserver pending."]

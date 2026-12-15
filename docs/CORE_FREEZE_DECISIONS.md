@@ -53,7 +53,7 @@ and evidence for each item, under the same number.
 | 10 | Narrow the word "gateway", which wrongly picked a data-science server as an edge device | Open | To be decided |
 | 11 | Must the AI-credited pick also be reachable from the internet | Open | To be decided |
 | 12 | Automatic "yes" when a credit mentions an AI tool or AI lab | Adopted 22-23 Oct. To confirm or adjust | To be decided |
-| 13 | Count "Anthropic OSS program" credits as an AI tool (conflict of interest: Anthropic) | Open. New evidence 2 Dec: 120 of 370 candidates match only a lab name; proposal: count them as their own band between the floor and the ceiling | To be decided |
+| 13 | Count "Anthropic OSS program" credits as an AI tool (conflict of interest: Anthropic) | Open. New evidence 2 Dec: 120 of 370 candidates match only a lab name; proposal: count them as their own band between the floor and the ceiling | **Decided 15 Dec 2026 (author):** any credit naming an AI company counts in the headline (also a person by affiliation, and a company named with no role); T7 reported as floor and headline, no ceiling (`prereg/DEVIATIONS.md`) |
 | 14 | Name a direction for the AI-credit share only when its low and high estimates agree | Proposed | To be decided |
 | 15 | Report one more AI-credit estimate, from organizations with an AI bug-finding programme | Proposed | To be decided |
 | 16 | Data sources waiting for permission | None left. Shadowserver's way of supplying the data is still being arranged; if not by 21 Dec, read by hand for the pilot | To be decided |

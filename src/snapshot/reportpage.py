@@ -132,9 +132,11 @@ def _draw(qid: str, series: list[tuple[str, dict]], plt, ax) -> bool:
         ok = bool(rw)
     elif qid == "T7":
         i8 = R["I8"]
-        names = ["Floor", "Headline", "Ceiling"]
-        vals = [i8.get("floor_pct", 0), i8.get("hand_pct", 0), i8.get("ceiling_pct", 0)]
-        ax.bar(names, vals, color=[LIGHT, ACCENT, LIGHT], width=.6)
+        # Floor and headline only (author, 15 Dec 2026: any mention of an AI company counts in the
+        # headline, so the ceiling equals it and is not shown)
+        names = ["Floor: AI tool named", "Headline: AI tool or AI company"]
+        vals = [i8.get("floor_pct", 0), i8.get("hand_pct", 0)]
+        ax.bar(names, vals, color=[LIGHT, ACCENT], width=.5)
         for x, v in enumerate(vals):
             ax.text(x, v, f"{v:.1f}%", ha="center", va="bottom", fontsize=9)
         ax.set_ylabel("% of the quarter's CVE records")
@@ -393,7 +395,7 @@ def summary_rows(R: dict) -> list[tuple[str, str, str]]:
     if (R.get("I7b_sec_8k_item105") or {}).get("per_1000") is not None:
         rows.append(("T6 SEC cyber-incident filings per 1,000 companies", f"{R['I7b_sec_8k_item105']['per_1000']:.2f}", "-"))
     rows.append(("T7 Share of CVE records crediting AI (headline)", f"{i8.get('hand_pct', 0):.1f}%",
-                 f"floor {i8.get('floor_pct', 0):.1f}%, ceiling {i8.get('ceiling_pct', 0):.1f}%"))
+                 f"floor {i8.get('floor_pct', 0):.1f}% (AI tool named)"))   # no ceiling (author, 15 Dec 2026)
     return rows
 
 
