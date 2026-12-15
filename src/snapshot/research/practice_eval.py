@@ -265,6 +265,14 @@ SOURCE_ORDER = ["GitHub", "Microsoft", "Cisco", "Linux kernel", "Siemens", "Red 
                 "OSV fixing commit", "deps.dev release", "dated advisory link", "CNA disclosure date", "assumed", "other"]
 
 
+def _none_text(k: str) -> str:
+    """Plain words for a bound that has no value (15 Dec 2026 dry-run review: a bare '-' read like
+    a missing figure)."""
+    if k == "median_days_low":
+        return "no lower bound (most fix dates are open-ended until the hand check)"
+    return "not available"
+
+
 def _pct(v):
     return f"{100 * v:.0f}%" if isinstance(v, float) and v <= 1 else _fmt(v)
 
@@ -299,7 +307,7 @@ def report(R: dict) -> str:
     b = R["I3"].get("bounds") or {}
     if b:
         L += ["", "Range allowing for uncertain dates:"] + [
-            f"- {BOUNDS[k]}: {_pct(v) if 'share' in k else ('-' if v is None else _fmt(v))}" for k, v in b.items() if k in BOUNDS]
+            f"- {BOUNDS[k]}: {_pct(v) if 'share' in k else (_none_text(k) if v is None else _fmt(v))}" for k, v in b.items() if k in BOUNDS]
         if b.get("note"):
             L += ["", f"_{b['note']}_"]
     L += ["", "## I5. Growth in published CVE records", "",
