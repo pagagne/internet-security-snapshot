@@ -65,7 +65,7 @@ def load_results(d: Path) -> list[tuple[str, dict]]:
     for f in sorted(found, key=lambda p: p.parent.name):
         R = json.loads(f.read_text())
         key = f"{R['quarter']}-{R.get('run', 'final')}"
-        best[key] = (f.parent.name, R)           # later folders (newer runs) win
+        best[key] = (f.parent.name, R | {"_dir": str(f.parent)})   # later folders (newer runs) win
     order = lambda k: (k.rsplit("-", 1)[0], 0 if k.endswith("-provisional") else 1)   # provisional, then final
     return [(k, best[k][1] | {"_source": best[k][0]}) for k in sorted(best, key=order)]
 
@@ -440,6 +440,8 @@ def report_md(key: str, R: dict, series: list[tuple[str, dict]], simulation: boo
     for qid, name, ask, how in QUESTIONS:
         L += [f"### {qid}. {name}", "", f"*{ask}*", "", how, "", f"![{qid}](charts/{key}-{qid}.png)", ""]
         if qid == "T1":
+            if R.get("_race_curve"):
+                L += race_curve_md(key, R["_race_curve"])
             b = R["I3"].get("bounds") or {}
             L += [f"- Flaws counted: {R['I3'].get('n')}; with both dates: {R['I3'].get('n_measured')}",
                   f"- Share attacked before any fix existed (exploratory X10): {_n(R['I3'].get('zero_day_share_x10'), True)}",
@@ -465,6 +467,64 @@ def report_md(key: str, R: dict, series: list[tuple[str, dict]], simulation: boo
           f"Run: {q}, {run}. Source: {R.get('_source')}. Method: the pre-registration (OSF DOI 10.17605/OSF.IO/3XT82) "
           "and docs/EVALUATION_FLOW.md. This page is frozen once published; corrections are added as dated notes.", ""]
     return "\n".join(L)
+
+
+# --- The race over time (author, 15 Dec 2026: "This is good and becomes standard in all reports") --
+RACE_WEEKS = list(range(-4, 14))
+UNVERIFIED = ("assumed", "CNA disclosure date")
+
+
+def race_curve_data(events, quarter_end) -> dict | None:
+    """Weekly cumulative shares, relative to each flaw's fix date, for flaws first listed in the
+    quarter whose CVE was published in the twelve months before the quarter's end: share published
+    and share attacked by each week, plus an illustration with every still-unverified fix date
+    (pre-fill 'assumed' or 'CNA disclosure date', not yet hand-checked) moved 10 days earlier.
+    The illustration is never a result; it shows how much the picture rests on those dates."""
+    import pandas as pd
+    e = events.copy()
+    for c in ("t0", "t_patch", "t_exploit"):
+        e[c] = pd.to_datetime(e[c], errors="coerce")
+    qe = pd.Timestamp(quarter_end)
+    e = e[e["t0"].notna() & e["t_patch"].notna() & e["t_exploit"].notna()
+          & (e["t0"] > qe - pd.Timedelta(days=365)) & (e["t0"] <= qe)]
+    if len(e) < 5:
+        return None
+    src = e.get("t_patch_source", pd.Series("", index=e.index)).fillna("").astype(str)
+    unver = e.get("prefill_source", pd.Series("", index=e.index)).isin(UNVERIFIED) & ~src.str.startswith("author")
+    pub = (e["t0"] - e["t_patch"]).dt.days
+    att = (e["t_exploit"] - e["t_patch"]).dt.days
+    att10 = (e["t_exploit"] - e["t_patch"].where(~unver, e["t_patch"] - pd.Timedelta(days=10))).dt.days
+    cum = lambda d: [round(100 * float((d <= 7 * w).mean()), 1) for w in RACE_WEEKS]
+    return {"n": int(len(e)), "n_unverified": int(unver.sum()), "weeks": RACE_WEEKS,
+            "published": cum(pub), "attacked": cum(att), "attacked_if_10_days_earlier": cum(att10)}
+
+
+def race_curve_chart(D: dict, path: Path, simulation: bool) -> None:
+    plt, fig, ax = _ax((6.4, 3.4))
+    x = D["weeks"]
+    ax.plot(x, D["published"], color="#2F6FD0", lw=2, label="CVE published")
+    ax.plot(x, D["attacked"], color="#D2562B", lw=2, label="Attacked")
+    if D["n_unverified"]:
+        ax.plot(x, D["attacked_if_10_days_earlier"], color="#2E9E6B", lw=2, ls="--",
+                label=f"Attacked, if the {D['n_unverified']} unverified fix dates were 10 days earlier (illustration)")
+    ax.axvline(0, color="#888", lw=0.8)
+    ax.set_ylim(0, 100); ax.set_xlim(x[0], x[-1])
+    ax.set_xlabel("Weeks from the fix (0 = fix day)", fontsize=8); ax.set_ylabel("% of flaws", fontsize=8)
+    ax.set_title(f"The race over time: share of flaws published and attacked ({D['n']} flaws)", loc="left", fontsize=10)
+    ax.legend(fontsize=7, frameon=False, loc="lower right")
+    ax.tick_params(labelsize=8)
+    _finish(plt, fig, path, simulation)
+
+
+def race_curve_md(key: str, D: dict) -> list[str]:
+    L = [f"![The race over time](charts/{key}-T1-race-over-time.png)", "",
+         f"*The race over time.* For the {D['n']} newly listed flaws published in the last twelve months: by each "
+         "week before or after the fix, the share whose CVE had been published and the share already attacked. "
+         "The gap between the two lines is the defenders' head start."]
+    if D["n_unverified"]:
+        L[-1] += (f" The dashed line is an illustration, not a result: it moves the {D['n_unverified']} fix dates "
+                  "not yet verified by hand 10 days earlier, to show how much the picture rests on them.")
+    return L + [""]
 
 
 # --- The three streams and the exploratory parts (author, 1 Nov 2026) ----------------------------
@@ -499,6 +559,11 @@ def flow_diagram(path: Path) -> None:
 DECISION_WORDS = {"logged": "Logged as a new case", "second source": "Second source for a logged case",
                   "already logged": "Already in the log", "your judgement": "Author's judgement pending",
                   "excluded": "Excluded", "": "Not yet sorted"}
+
+
+def _quarter_end(quarter: str) -> str:
+    y, q = int(quarter[:4]), int(quarter[-1])
+    return {1: f"{y}-03-31", 2: f"{y}-06-30", 3: f"{y}-09-30", 4: f"{y}-12-31"}[q]
 
 
 def _quarter_months(quarter: str) -> list[str]:
@@ -656,6 +721,13 @@ def build(results_dir: Path, out: Path, simulation: bool = True, today: dt.date 
             ok = chart(qid, series, out / "reports" / "charts" / f"{key}-{qid}.png", simulation)
             if i == len(res) - 1:
                 info["available"][qid] = ok
+        ev = Path(R.get("_dir", "")) / "events.csv"
+        if R.get("_dir") and ev.exists():
+            import pandas as pd
+            D = race_curve_data(pd.read_csv(ev), _quarter_end(R["quarter"]))
+            if D:
+                race_curve_chart(D, out / "reports" / "charts" / f"{key}-T1-race-over-time.png", simulation)
+                R = R | {"_race_curve": D}
         final_key = finals.get(R["quarter"]) if R.get("run") == "provisional" else None
         md = out / "reports" / f"{key}.md"
         flow_diagram(out / "reports" / "charts" / f"{key}-flow.png")
