@@ -153,3 +153,22 @@ def test_annual_plan_shows_when_the_schedule_last_changed():
     from snapshot import schedule as S
     assert S.STAMP.read_text().split(" ")[0] == S.schedule_hash()
     assert f"Built from the schedule as of" in S.PLAN.read_text().splitlines()[2]
+
+
+def test_facts_block_from_schedule(tmp_path):
+    """Current-facts page: the schedule block is rebuilt from schedule.yaml (author, 14 Dec 2026)."""
+    import datetime as dt
+    from snapshot import schedule as s
+    away = [{"from": dt.date(2026, 12, 7), "to": dt.date(2026, 12, 18), "note": "travelling"}]
+    occ, ms = s.expand(s.load()), s.load_milestones()
+    during = s.facts_block(occ, ms, away, dt.date(2026, 12, 14))
+    after = s.facts_block(occ, ms, away, dt.date(2026, 12, 20))
+    assert "Author away until Fri 18 Dec 2026: travelling" in during
+    assert "Author available" in after and "away until" not in after
+    assert during.startswith(s.FACTS_START) and during.endswith(s.FACTS_END)
+    f = tmp_path / "facts.md"
+    f.write_text("# Facts\n\n" + s.FACTS_START + "\nold\n" + s.FACTS_END + "\n\n## Rest\n")
+    assert s.update_facts(f, dt.date(2026, 12, 14))
+    t = f.read_text()
+    assert "old" not in t and "## Rest" in t and "Next milestones:" in t
+    assert not s.update_facts(f, dt.date(2026, 12, 14))

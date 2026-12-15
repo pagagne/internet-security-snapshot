@@ -520,17 +520,84 @@ def whats_due(occ: list[dict], today: dt.date, days: int = 14) -> str:
     return "\n".join(L)
 
 
+def load_away(path: Path = SOURCE) -> list[dict]:
+    """The author's away periods (top-level `away:` in schedule.yaml; added 14 Dec 2026)."""
+    out = []
+    for a in yaml.safe_load(path.read_text()).get("away") or []:
+        out.append({"from": dt.date.fromisoformat(str(a["from"])),
+                    "to": dt.date.fromisoformat(str(a["to"])), "note": a.get("note", "")})
+    return out
+
+
+FACTS_START, FACTS_END = "<!-- schedule:start -->", "<!-- schedule:end -->"
+
+
+def facts_block(occ: list[dict], milestones: list[dict], away: list[dict], today: dt.date) -> str:
+    """The schedule-driven part of CURRENT_FACTS.md: away status, the next milestones and the
+    author's items for two weeks. Rebuilt from docs/schedule/schedule.yaml with every morning
+    report (author, 14 Dec 2026: the facts page is tied to the schedule, not edited by hand)."""
+    L = [FACTS_START, f"## From the schedule (rebuilt {today:%d %b %Y} from docs/schedule/schedule.yaml)", ""]
+    now = [a for a in away if a["from"] <= today <= a["to"]]
+    soon = [a for a in away if today < a["from"] <= today + dt.timedelta(days=30)]
+    if now:
+        L += [f"- Author away until {a['to']:%a %d %b %Y}" + (f": {a['note']}" if a["note"] else "") for a in now]
+    else:
+        L.append("- Author available (no away period today).")
+    L += [f"- Author away {a['from']:%d %b} to {a['to']:%d %b %Y}" + (f": {a['note']}" if a["note"] else "")
+          for a in soon]
+    by_uid = {o["uid"]: o for o in occ}
+    by_id: dict[str, list[dict]] = {}
+    for o in occ:
+        by_id.setdefault(o["id"], []).append(o)
+    ms = []
+    for m in milestones:
+        if "when" in m:
+            d = dt.datetime.strptime(str(m["when"]), "%d %b %Y").date()
+        else:
+            ds = [o["date"] for ref in m["at"]
+                  for o in ([by_uid[ref]] if ref in by_uid else by_id.get(ref, [])[:1])]
+            ds = [x for x in ds if x >= today]
+            if not ds:
+                continue
+            d = min(ds)
+        if d >= today:
+            ms.append((d, m["text"]))
+    ms.sort()
+    L += ["", "Next milestones:", ""] + [f"- {d:%a %d %b %Y}: {t}" for d, t in ms[:8]]
+    end = today + dt.timedelta(days=14)
+    mine = [o for o in occ if today <= o["date"] <= end and o["owner"] == "author" and not o["done"]]
+    L += ["", "The author's items, next two weeks:", ""]
+    L += [f"- {_when(o)}: {o['title']}" for o in mine] or ["- none"]
+    L += ["", FACTS_END]
+    return "\n".join(L)
+
+
+def update_facts(path: Path, today: dt.date) -> bool:
+    """Replace the block between the schedule markers in `path`; True if the file changed."""
+    text = path.read_text()
+    i, j = text.index(FACTS_START), text.index(FACTS_END) + len(FACTS_END)
+    new = text[:i] + facts_block(expand(load()), load_milestones(), load_away(), today) + text[j:]
+    if new != text:
+        path.write_text(new)
+    return new != text
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("build"); sub.add_parser("check")
     d = sub.add_parser("due"); d.add_argument("--date")
     w = sub.add_parser("whats-due"); w.add_argument("--date"); w.add_argument("--days", type=int, default=14)
+    f = sub.add_parser("facts"); f.add_argument("file"); f.add_argument("--date")
     x = sub.add_parser("act"); x.add_argument("--date"); x.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "whats-due":
         today = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(dt.timezone.utc).date()
         print(whats_due(expand(load()), today, a.days))
+        return 0
+    if a.cmd == "facts":
+        today = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(dt.timezone.utc).date()
+        print("updated" if update_facts(Path(a.file), today) else "unchanged")
         return 0
     if a.cmd in ("due", "act"):
         today = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(dt.timezone.utc).date()
