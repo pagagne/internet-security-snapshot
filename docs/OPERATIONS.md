@@ -323,6 +323,28 @@ chooses facts to keep in a small database and overwrites a fact when it changes.
 - *Readable and reversible.* A wrong memory is worse than none; here every memory is a file a
   person can read, audit and roll back.
 
+**Against lost detail (author, 14 Dec 2026).** Prompted by a second article ("The Bitter Lesson
+for Agent Memory", Hatchery, December 2026), whose finding is that memory systems which summarise
+or condense at write time lose details that later tasks need, while agents that search the full
+raw record do better. The study's answer, kept through 2027:
+
+- *The raw record is the source of truth and is never condensed away.* Git history of both
+  repositories, GitHub issues and their comments, the original emails in Gmail with copies in the
+  Drive correspondence folder, the session logs, and each quarter's frozen data with checksums.
+  Summaries (the current facts, the start-here guide, a chat's own compressed memory) are only a
+  quick index into it.
+- *Every summary points to its source.* Each line of the current facts names where the fact comes
+  from, so a reader goes one step from the summary to the full record.
+- *Look it up, don't recall it.* Before acting on a fact that matters (a date, a decision, a
+  permission, what someone wrote), Claude checks the source itself: searching both repositories
+  (`git grep`, `git log -S`), the session logs, the issue, or the original email. This applies
+  above all after a long chat's memory has been compressed: the compressed summary is a pointer,
+  never the evidence.
+- *Decisions are kept in the author's own words.* Session logs quote the author's decision
+  verbatim (or near-verbatim) with where he gave it, so the wording is never lost to a paraphrase.
+- *Stale summaries are caught.* A line the source contradicts is fixed the same day; the weekly
+  sync review follows every current-facts line back to its source (`docs/SYNC_REVIEW.md`, step 10c).
+
 **Its weak spot** is size: a new chat has a fair amount to read before it is useful, which is why
 the one-page current facts come first. Within a long chat, Claude re-reads the files rather than
 trusting its compressed recollection.

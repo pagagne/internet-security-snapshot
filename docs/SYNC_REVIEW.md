@@ -1,4 +1,4 @@
-# Sync review: keeping everything in step (updated 30 Nov 2026)
+# Sync review: keeping everything in step (updated 14 Dec 2026)
 
 A repeatable check that the repository, the Claude docs, the calendars, the scheduled tasks
 and the Reviewer's Desk all say the same thing. First run 24 Oct 2026 at the author's request.
@@ -60,6 +60,12 @@ cannot see.
 10b. Privacy: `python -m snapshot.privacy` and `python -m snapshot.privacy --ref origin/run-reports`
     both clean (the daily scan does this too); read the newest session logs and decision sheets
     for names, contacts or not-yet-public information the patterns cannot catch.
+10c. Current facts (`CURRENT_FACTS.md`, private root, and its project copy; author, 14 Dec 2026):
+    follow each line's pointer to its source (file, decision record, issue or original email) and
+    confirm it still says the same; fix or remove any line the source contradicts (the source
+    wins). The block "From the schedule" is generated: check only that it was rebuilt this week.
+    Check too that the week's session logs record the author's decisions in his own words with a
+    pointer to where he gave them (the raw record), not only a summary.
 11. Claude project docs (map: `docs/artifacts/README.md`; `claude/operations.md`,
     `claude/annual-plan.md`, `claude/handover-session-1.md`, `claude/session-logs.md`,
     `claude/pilot-expectations.md`): re-upload any whose repository file changed; the private
