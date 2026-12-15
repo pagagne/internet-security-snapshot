@@ -1,0 +1,12 @@
+[pull] kev -> data/raw/2026Q4/dry-run
+[pull] cve -> data/raw/2026Q4/dry-run
+[pull] nvd -> data/raw/2026Q4/dry-run
+[pull] epss -> data/raw/2026Q4/dry-run
+[pull] sec -> data/raw/2026Q4/dry-run
+[pull] sec search diagnostics: {"\"Item 1.05\" [8-K]": {"total_hits": 7, "hits_read": 7, "forms": {"8-K": 7}, "with_item_1_05": 3}, "\"Item 1.05\" [8-K/A]": {"total_hits": 0, "hits_read": 0, "forms": {}, "with_item_1_05": 0}, "\"Material Cybersecurity Incidents\" [8-K]": {"total_hits": 6, "hits_read": 6, "forms": {"8-K": 6}, "with_item_1_05": 3}, "\"Material Cybersecurity Incidents\" [8-K/A]": {"total_hits": 0, "hits_read": 0, "forms": {}, "with_item_1_05": 0}}
+[pull] radar -> data/raw/2026Q4/dry-run
+[pull] ransomware -> data/raw/2026Q4/dry-run
+[pull] vulncheck -> data/raw/2026Q4/dry-run
+[pull] apnic -> data/raw/2026Q4/dry-run
+[pull] shadowserver: switched off in config/sources.yaml; skipped
+[pull] manifest: data/raw/2026Q4/dry-run/manifest.json (0 gap(s))
