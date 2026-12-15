@@ -1,0 +1,98 @@
+"""Test count for T6(b) (author, 15 Dec 2026: count all cyber-incident 8-K filings, Items 1.05, 8.01
+and 7.01, with Item 1.05 also shown alone; final on 21 Dec as a deviation).
+
+SEC EDGAR full-text search for initial Form 8-K filings (amendments counted apart) whose text
+mentions a cyber incident, split by the items they report. Item 1.05 filings are taken as cyber by
+definition; an Item 8.01 or 7.01 filing counts only when its text matches one of the incident
+phrases below. Company names are not stored (CIK only). Exploratory until decided; never scored.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+from pathlib import Path
+
+import pandas as pd
+
+from ..collect.sec import SEARCH, _headers
+from ..collect.http import get
+
+PHRASES = ('"cybersecurity incident"', '"cyber incident"', '"ransomware attack"', '"unauthorized access"',
+           '"unauthorized third party"', '"threat actor"', '"Material Cybersecurity Incidents"', '"Item 1.05"')
+
+
+def search(query: str, start: dt.date, end: dt.date, form: str) -> list[dict]:
+    rows, offset, total = [], 0, None
+    while total is None or offset < total:
+        params = {"q": query, "forms": form, "dateRange": "custom",
+                  "startdt": start.isoformat(), "enddt": end.isoformat(), "from": offset}
+        data = get(SEARCH, params=params, headers=_headers(), pause=0.2).json()
+        hits = data["hits"]["hits"]
+        total = min(data["hits"]["total"]["value"], 10000)
+        for h in hits:
+            s = h["_source"]
+            rows.append({"accession": s.get("adsh") or h["_id"].split(":")[0], "form": form,
+                         "file_date": s.get("file_date"), "items": ",".join(s.get("items") or []),
+                         "cik": (s.get("ciks") or [None])[0], "phrase": query})
+        if not hits:
+            break
+        offset += len(hits)
+    return rows
+
+
+def classify(items: str) -> str:
+    it = set(items.split(","))
+    if "1.05" in it:
+        return "1.05"
+    if "8.01" in it:
+        return "8.01"
+    if "7.01" in it:
+        return "7.01"
+    return "other"
+
+
+def count(start: dt.date, end: dt.date) -> tuple[pd.DataFrame, dict]:
+    rows = [r for q in PHRASES for form in ("8-K", "8-K/A") for r in search(q, start, end, form)]
+    df = pd.DataFrame(rows)
+    if df.empty:
+        return df, {}
+    df = (df.groupby("accession").agg(form=("form", "first"), file_date=("file_date", "first"),
+                                     items=("items", "first"), cik=("cik", "first"),
+                                     phrases=("phrase", lambda s: " ".join(sorted(set(s)))))
+            .reset_index())
+    df["kind"] = df["items"].map(classify)
+    init = df[df["form"] == "8-K"]
+    summ = {"initial_1_05": int((init["kind"] == "1.05").sum()),
+            "initial_8_01": int((init["kind"] == "8.01").sum()),
+            "initial_7_01": int((init["kind"] == "7.01").sum()),
+            "initial_other_items": int((init["kind"] == "other").sum()),
+            "amendments": int((df["form"] == "8-K/A").sum()),
+            "companies_initial_cyber": int(init[init["kind"] != "other"]["cik"].nunique())}
+    return df, summ
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--start", required=True)
+    ap.add_argument("--end", required=True)
+    ap.add_argument("--out", type=Path, default=Path("research-out"))
+    a = ap.parse_args(argv)
+    a.out.mkdir(parents=True, exist_ok=True)
+    s, e = dt.date.fromisoformat(a.start), dt.date.fromisoformat(a.end)
+    lines = ["# SEC cyber-incident 8-K test count", ""]
+    q = s
+    while q <= e:                                    # quarter by quarter
+        qe = min(e, (pd.Timestamp(q) + pd.offsets.QuarterEnd(0)).date())
+        df, summ = count(q, qe)
+        df.to_csv(a.out / f"filings_{q}_{qe}.csv", index=False)
+        lines += [f"## {q} to {qe}", ""] + [f"- {k}: {v}" for k, v in summ.items()] + [""]
+        q = qe + dt.timedelta(days=1)
+    lines += ["Initial filings only in the item counts; 8.01 and 7.01 filings matched an incident phrase "
+              "(a hand check of a sample is needed before the decision). Company names not stored."]
+    (a.out / "README.md").write_text("\n".join(lines) + "\n")
+    print("done")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

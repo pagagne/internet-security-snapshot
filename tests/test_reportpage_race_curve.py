@@ -64,3 +64,9 @@ def test_backfill_months_span_years():
     import datetime as dt
     from snapshot.research.ransomware_backfill import months
     assert months(dt.date(2023, 11, 1), dt.date(2024, 2, 1)) == [(2023, 11), (2023, 12), (2024, 1), (2024, 2)]
+
+
+def test_sec_cyber_classify_items():
+    from snapshot.research.sec_cyber_count import classify
+    assert classify("1.05,9.01") == "1.05" and classify("8.01") == "8.01" and classify("7.01,9.01") == "7.01"
+    assert classify("2.02") == "other"
