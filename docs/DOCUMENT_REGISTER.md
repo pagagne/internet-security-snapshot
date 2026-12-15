@@ -1,4 +1,4 @@
-# Critical documents register (updated 29 Nov 2026)
+# Critical documents register (updated 14 Dec 2026)
 
 The documents the study depends on: what each is for, who keeps it, where every copy lives,
 whether it is a **reference** document (rules and procedures, changed rarely and deliberately) or
@@ -50,6 +50,7 @@ the private repository `pagagne/snapshot-manual`; everything else is in this pub
 
 | Document | Purpose | Keeper | Copies | Kind | Locks |
 |---|---|---|---|---|---|
+| `CURRENT_FACTS.md` (private root) | One page of current facts, read first by a new chat; its schedule block is rebuilt from the schedule each morning | Primary chat | P `CURRENT-FACTS.md` | Living (schedule block generated) | Never (living) |
 | `START_HERE_NEW_CHAT.md` (private root) | Short reference for a new chat: setup, reading order, where things stand, tasks to recreate | Primary chat | P `START-HERE-NEW-CHAT.md` | Living (status section) | Sections 1-4 and 7: 17 Feb 2027; status section stays open |
 | `PRIMARY_CHAT.md` (private root) | Names the primary chat | Primary chat | P `PRIMARY-CHAT.md` | Living | Never (changes on promotion) |
 | `PROJECT_INSTRUCTIONS.md` (private root) | Source text of the project's custom instructions | Primary chat, author pastes | Project settings | Reference | 17 Feb 2027 |

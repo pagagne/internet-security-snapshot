@@ -1,4 +1,4 @@
-# Operations: how the study runs without depending on one Claude chat (updated 4 Dec 2026)
+# Operations: how the study runs without depending on one Claude chat (updated 14 Dec 2026)
 
 From the **cutover on Mon <!-- date:cutover -->23 Nov 2026<!-- /date -->**, everything the annual study needs lives in this
 repository. A Claude chat is a convenience, not a dependency: any new Claude session, or a
@@ -257,7 +257,9 @@ not affected.)
 **Where to start depends on who you are** (author's request, 11 Nov 2026):
 
 - **A new Claude chat taking over the study** (a Claude Code session started from the Claude
-  project, promoted by the author; see "One primary chat" below): start with
+  project, promoted by the author; see "One primary chat" below): first read the one-page
+  **current facts**, `CURRENT_FACTS.md` at the root of the private repository (project copy
+  `claude/CURRENT-FACTS.md`; see "How a new chat remembers" below), then start with
   **START HERE: NEW CHAT**, the file `START_HERE_NEW_CHAT.md` at the root of the private
   repository `pagagne/snapshot-manual` (Claude project copy: `claude/START-HERE-NEW-CHAT.md`). It
   has the setup, the reading order and where things stand, and sends you back here. Do not start
@@ -284,6 +286,46 @@ The full takeover procedure is in `docs/SOP_MANUAL_RUNS.md`, section 7.
 The daily **Claude work-queue** scheduled task did this from 24 Oct to 30 Nov 2026 and was then
 retired (author, 30 Nov 2026): almost every Claude item needed the private repository, mail or
 the author's approval, so it had little to do. It is disabled, not deleted.
+
+## How a new chat remembers: the written memory (author, 14 Dec 2026)
+An AI chat keeps nothing between sessions, and a long chat compresses its own memory as it runs.
+The study therefore keeps no important knowledge in any chat. Its memory is a set of plain files
+that any new session reads first, all under version control:
+
+1. **Current facts** (`CURRENT_FACTS.md`, private root; project copy `claude/CURRENT-FACTS.md`):
+   one page, one line per fact, each dated and marked with who decided it. Read before anything
+   else. Its block "From the schedule" (whether the author is away, the next milestones and the
+   author's items for two weeks) is rebuilt from `docs/schedule/schedule.yaml` by every morning
+   report with `python -m snapshot.schedule facts <file>`; the author's away periods are the
+   `away:` list in that file. The other lines (decisions in force, data sources, who the study
+   is waiting on, standing practice) change the same day their fact changes. If a line disagrees
+   with its source file, the source file wins.
+2. **START HERE: NEW CHAT** (private root): setup, reading order, where things live, and the
+   scheduled tasks to recreate.
+3. **Session logs** (private `exploratory/sessions/`): what was done, decided and left open each day.
+4. **The schedule** (`docs/schedule/schedule.yaml`): every date, the single source.
+5. **The decision records** (`docs/CORE_FREEZE_DECISIONS.md`, `docs/decisions/`,
+   `prereg/DEVIATIONS.md`) and the **correspondence index** (project doc `claude/correspondence.md`).
+
+**How it differs from an agent that keeps its own memory.** Added after the author compared the
+approach with a December 2026 newsletter article on agent memory, in which the agent itself
+chooses facts to keep in a small database and overwrites a fact when it changes.
+
+- *Nothing is silently overwritten.* Every earlier version stays in the Git history, and every
+  decision carries its date and who made it, so the reason for a change can always be found.
+- *The AI does not decide what matters.* The author decides; Claude records, and important
+  records go through the author's review.
+- *One writer.* Only the primary chat writes (see "One primary chat" below); other chats are
+  read-only, so two sessions cannot leave conflicting memories.
+- *Checked by machine.* The copy tracker (`snapshot.copies`), the document-date stamps and the
+  weekly sync review catch notes that have gone stale (for example the leftover mentions of the
+  retired work queue found on 9 Dec 2026).
+- *Readable and reversible.* A wrong memory is worse than none; here every memory is a file a
+  person can read, audit and roll back.
+
+**Its weak spot** is size: a new chat has a fair amount to read before it is useful, which is why
+the one-page current facts come first. Within a long chat, Claude re-reads the files rather than
+trusting its compressed recollection.
 
 ## One primary chat (author, 16 Nov 2026)
 Only one chat in the Claude project is the primary; it is named in the private
