@@ -568,9 +568,18 @@ def warning_groups(events, quarter_end) -> dict | None:
             "after": int((d > 0).sum()), "after_within_week": int(((d > 0) & (d <= 7)).sum())}
 
 
-def ransomware_history(results: list[tuple[str, dict]]) -> dict[str, int]:
-    """Month -> posts from every evaluation on record (newer runs win for a month they share)."""
+HISTORY_CSV = Path("exploratory/ransomware_history.csv")   # private backfill, Jan 2023 on (author, 15 Dec 2026)
+
+
+def ransomware_history(results: list[tuple[str, dict]], history_csv: Path | None = HISTORY_CSV) -> dict[str, int]:
+    """Month -> posts: the private backfill first (when present), then every evaluation on record
+    (newer runs win for a month they share)."""
     out: dict[str, int] = {}
+    if history_csv is not None and Path(history_csv).exists():
+        import pandas as pd
+        h = pd.read_csv(history_csv)
+        h = h[h["dimension"] == "all"].groupby("month")["count"].sum()
+        out.update({str(m): int(c) for m, c in h.items()})
     for _, R in results:
         out.update(R.get("I7a_ransomware_postings") or {})
     return dict(sorted(out.items()))

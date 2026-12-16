@@ -50,7 +50,7 @@ def test_warning_groups_split_before_same_after():
 
 def test_ransomware_history_joins_runs():
     h = r.ransomware_history([("a", {"I7a_ransomware_postings": {"2026-07": 1, "2026-08": 2}}),
-                              ("b", {"I7a_ransomware_postings": {"2026-08": 3, "2026-10": 4}})])
+                              ("b", {"I7a_ransomware_postings": {"2026-08": 3, "2026-10": 4}})], history_csv=None)
     assert h == {"2026-07": 1, "2026-08": 3, "2026-10": 4}
 
 
@@ -77,3 +77,10 @@ def test_sec_strict_incident_sentences():
     assert describes_incident("On November 3, 2026, the Company detected a cybersecurity incident affecting certain systems.")
     assert not describes_incident("Forward-looking statements include risks such as a cybersecurity incident that could adversely affect us.")
     assert not describes_incident("We have not experienced material losses.")
+
+
+def test_ransomware_history_reads_backfill(tmp_path):
+    f = tmp_path / "h.csv"
+    f.write_text("month,dimension,value,count\n2023-01,all,all,5\n2026-08,all,all,9\n2023-01,group,x,5\n")
+    h = r.ransomware_history([("b", {"I7a_ransomware_postings": {"2026-08": 3}})], history_csv=f)
+    assert h == {"2023-01": 5, "2026-08": 3}
