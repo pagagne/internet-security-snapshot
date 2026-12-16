@@ -676,7 +676,12 @@ def detail_parts(key: str, R: dict, all_results: list[tuple[str, dict]], charts:
         ax.set_ylim(0, max(hist.values()) * 1.15)
         ax.set_ylabel("Posts", fontsize=8)
         ax.set_title(f"Ransomware leak-site posts per month ({list(hist)[0]} to {list(hist)[-1]})", loc="left", fontsize=10)
-        ax.tick_params(labelsize=7); plt.setp(ax.get_xticklabels(), rotation=45, ha="right")
+        ax.tick_params(labelsize=7)
+        if len(hist) > 18:                     # long history: label January and July only
+            ks = list(hist)
+            ax.set_xticks([i for i, k in enumerate(ks) if k[5:] in ("01", "07")],
+                          [k for k in ks if k[5:] in ("01", "07")])
+        plt.setp(ax.get_xticklabels(), rotation=45, ha="right")
         _finish(plt, fig, charts / f, simulation)
         L["T6"] += [f"![Ransomware posts per month](charts/{f})", "",
                     "Leak-site posts are organisations that ransomware groups name on their own websites to pressure "
