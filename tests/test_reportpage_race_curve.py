@@ -70,3 +70,10 @@ def test_sec_cyber_classify_items():
     from snapshot.research.sec_cyber_count import classify
     assert classify("1.05,9.01") == "1.05" and classify("8.01") == "8.01" and classify("7.01,9.01") == "7.01"
     assert classify("2.02") == "other"
+
+
+def test_sec_strict_incident_sentences():
+    from snapshot.research.sec_cyber_count import describes_incident
+    assert describes_incident("On November 3, 2026, the Company detected a cybersecurity incident affecting certain systems.")
+    assert not describes_incident("Forward-looking statements include risks such as a cybersecurity incident that could adversely affect us.")
+    assert not describes_incident("We have not experienced material losses.")
