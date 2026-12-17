@@ -1152,3 +1152,20 @@ earlier five-column table was too wide to read).
   would use Cloudflare Radar's client-side share; Censys gives the server side, by protocol, and
   shows VPNs far behind. Censys declined research access (10 Nov), so the dashboard is cited only,
   after a terms check, and read by hand once a quarter if the author wants it; never collected.
+
+- **17 Dec 2026: Censys ARC "Agentic offensive frameworks" dashboard (updated 17 Dec 2026; pasted
+  by the author).** Web consoles of AI-driven offensive frameworks exposed on the internet, from
+  Censys scans: 31 frameworks; about 5,900 hosts (United States 1,110, Hong Kong 1,047, China 712,
+  then the Netherlands, South Korea, Singapore, France, Germany, Japan; 52 other countries 1,259).
+  One framework dominates: about 4,200 consoles on 3,850 hosts, +886 in seven days and at its peak
+  today. Others rose and fell fast (one peaked at 1,666 consoles on 6 Nov and is at 514; another
+  peaked at 733 on 18 Nov and is at 134). Ten frameworks were first labelled on 17 Dec, so the
+  last week's rise is partly labelling. Hosts often run other services: databases 390, AI services
+  200 (for example model proxies), open directories 190, proxies 138, recon tools 95, C2 servers
+  31. Limits: some frameworks are dual-use penetration-testing tools, so a console is not
+  proof of attack; labels change; one scanner's view. How the plan handles it: a candidate
+  exploratory measure of AI attack tooling actually deployed (consoles, hosts, frameworks, the
+  largest framework's share), read by hand once a quarter and cited, proposed for the post-lock
+  list beside the post-quantum measure; a point for the author's 22 Dec Censys request (a
+  quarterly history would let the study track it properly). Never collected, never in the attack
+  log on its own (a console is not an attack).
