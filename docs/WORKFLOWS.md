@@ -1,4 +1,4 @@
-# The study's workflows (updated 15 Dec 2026)
+# The study's workflows (updated 17 Dec 2026)
 
 Written 27 Oct 2026 at the author's request, from the explanation given that day; every workflow
 was tested the same evening (`exploratory/docs/WORKFLOW_REVIEW_2026-10-27.md`). The <!-- date:workflows-doc -->17 Dec<!-- /date --> workflow review
@@ -325,6 +325,61 @@ The Website workflow runs after it. **When it is used:** the first rehearsal on 
 flip on 2 Jan 2027 (pilot report), then each provisional and final quarterly report, the annual
 report and the 2028 closing re-run. Checklist: `docs/SOP_MANUAL_RUNS.md`, "Publish results";
 the flip step by step: `docs/WEBSITE.md`.
+
+## Reference: triggers, permissions, secrets and last success (checked 17 Dec 2026)
+
+Generated from the workflow files and GitHub's run history on 17 Dec 2026 (schedule item
+workflows-doc). A workflow marked "no success since last change" needs a run before it is trusted.
+
+- **Backup to Google Drive** (`backup.yml`): starts on schedule (`17 10 3 * *, 17 10 * * 0`); workflow_dispatch. Permissions: contents: read, actions: read. Secrets: MANUAL_REPO_TOKEN, RCLONE_CONF. Last changed 2026-11-29; last success [2026-12-14](https://github.com/pagagne/internet-security-snapshot/actions/runs/49194744928).
+- **BigQuery check** (`bigquery-check.yml`): starts on repository_dispatch. Permissions: contents: write, id-token: write. Secrets: none. Last changed 2026-10-29; last success [2026-10-29](https://github.com/pagagne/internet-security-snapshot/actions/runs/40974189566).
+- **Checks** (`checks.yml`): starts on push; pull_request; workflow_dispatch. Permissions: contents: read. Secrets: none. Last changed 2026-11-19; last success [2026-12-17](https://github.com/pagagne/internet-security-snapshot/actions/runs/50078755484).
+- **Diagrams** (`diagrams.yml`): starts on push; workflow_dispatch. Permissions: contents: read. Secrets: none. Last changed 2026-10-29; last success [2026-11-19](https://github.com/pagagne/internet-security-snapshot/actions/runs/44617840764).
+- **Feed screen** (`feed-screen.yml`): starts on schedule (`41 8 5 * *`); repository_dispatch. Permissions: contents: write, issues: write. Secrets: MANUAL_REPO_TOKEN. Last changed 2026-11-06; last success [2026-12-05](https://github.com/pagagne/internet-security-snapshot/actions/runs/47548055739).
+- **GreyNoise collection** (`greynoise.yml`): starts on schedule (`23 14 2 1,4,7,10 *, 23 14 * * 0`); repository_dispatch. Permissions: contents: write. Secrets: GREYNOISE_API_KEY, MANUAL_REPO_TOKEN. Last changed 2026-11-19; last success [2026-12-14](https://github.com/pagagne/internet-security-snapshot/actions/runs/49217260691).
+- **Honeypot capture** (`honeypot.yml`): starts on schedule (`43 9 2 * *`); repository_dispatch. Permissions: contents: write. Secrets: MANUAL_REPO_TOKEN. Last changed 2026-11-11; last success [2026-12-03](https://github.com/pagagne/internet-security-snapshot/actions/runs/47101645754).
+- **Landing snapshot** (`landing-snapshot.yml`): starts on repository_dispatch; workflow_dispatch. Permissions: contents: write. Secrets: none. Last changed 2026-10-31; last success [2026-11-23](https://github.com/pagagne/internet-security-snapshot/actions/runs/45090653732).
+- **Manual publish (private)** (`manual-publish.yml`): starts on push; repository_dispatch; workflow_dispatch. Permissions: contents: read. Secrets: MANUAL_REPO_TOKEN. Last changed 2026-11-29; last success [2026-12-17](https://github.com/pagagne/internet-security-snapshot/actions/runs/50078755325).
+- **Website** (`pages.yml`): starts on push; workflow_run; workflow_dispatch. Permissions: contents: read, pages: write, id-token: write. Secrets: none. Last changed 2026-11-19; last success [2026-12-17](https://github.com/pagagne/internet-security-snapshot/actions/runs/49968731484).
+- **Privacy scan** (`privacy.yml`): starts on schedule (`13 21 * * *, 51 23 * * *`); workflow_dispatch. Permissions: contents: write, issues: write. Secrets: none. Last changed 2026-11-05; last success [2026-12-17](https://github.com/pagagne/internet-security-snapshot/actions/runs/49968605039).
+- **Publish results** (`publish-results.yml`): starts on workflow_dispatch. Permissions: contents: write, issues: read. Secrets: MANUAL_REPO_TOKEN. Last changed 2026-12-02; last success none **(no success since last change)**.
+- **Quarterly pull** (`quarterly-pull.yml`): starts on schedule (`0 6 1 1,4,7,10 *, 0 6 1 2,5,8,11 *`); repository_dispatch. Permissions: contents: write, issues: write. Secrets: CLOUDFLARE_TOKEN, MANUAL_REPO_TOKEN, NVD_API_KEY, RANSOMWARE_LIVE_KEY, RCLONE_CONF, SEC_USER_AGENT, SHADOWSERVER_API_KEY, SHADOWSERVER_API_SECRET, VULNCHECK_TOKEN. Last changed 2026-12-03; last success [2026-12-15](https://github.com/pagagne/internet-security-snapshot/actions/runs/49535299683).
+- **Rebuild check** (`rebuild-check.yml`): starts on schedule (`17 7 10 * *`); workflow_dispatch. Permissions: contents: write, actions: read. Secrets: none. Last changed 2026-10-29; last success [2026-12-11](https://github.com/pagagne/internet-security-snapshot/actions/runs/48680315482).
+- **Research probe** (`research.yml`): starts on repository_dispatch. Permissions: contents: write, actions: read. Secrets: CLOUDFLARE_TOKEN, GREYNOISE_API_KEY, MANUAL_REPO_TOKEN, OPENROUTER_API_KEY, RANSOMWARE_LIVE_KEY, RCLONE_CONF, SEC_USER_AGENT, SHADOWSERVER_API_KEY, SHADOWSERVER_API_SECRET, VULNCHECK_TOKEN. Last changed 2026-12-15; last success [2026-12-16](https://github.com/pagagne/internet-security-snapshot/actions/runs/49866765557).
+- **Schedule** (`schedule.yml`): starts on schedule (`37 15 * * *, 7 20 * * *, 23 21 * * *, 37 22 * * *, 43 23 * * *`); workflow_dispatch. Permissions: contents: write, issues: write, actions: write. Secrets: none. Last changed 2026-11-05; last success [2026-12-17](https://github.com/pagagne/internet-security-snapshot/actions/runs/49968463818).
+- **Source status** (`source-status.yml`): starts on schedule (`47 21 * * *`); repository_dispatch. Permissions: contents: write. Secrets: SEC_USER_AGENT, VULNCHECK_TOKEN. Last changed 2026-11-17; last success [2026-12-17](https://github.com/pagagne/internet-security-snapshot/actions/runs/49954828506).
+- **Source watch** (`source-watch.yml`): starts on schedule (`17 13 * * 3`); repository_dispatch. Permissions: contents: write, issues: write. Secrets: SEC_USER_AGENT. Last changed 2026-11-18; last success [2026-12-16](https://github.com/pagagne/internet-security-snapshot/actions/runs/49913426301).
+
+
+Only Publish results has never run: it is started by hand, and its rehearsal was run locally on
+17 Dec 2026 with the same code on the 15 Dec dry run (every guard refused as it should; private
+summary in `publish-rehearsal/`). Recommendation: one rehearsal run in GitHub, with the author's
+yes, before the 2 Jan flip.
+
+## Lock list (draft for decision item 22, 17 Dec 2026; the author reviews it on 20 Dec)
+
+Adopted in principle on 6 Dec 2026: data workflows, the container and the scoring code are locked
+with the core on 29 Dec; support workflows change under a dated change log.
+
+**Locked with the core (a change needs a recorded deviation):**
+- Data workflows: Quarterly pull (`quarterly-pull.yml`), Rebuild check (`rebuild-check.yml`), and the
+  daily or weekly collectors whose data feed measures: Honeypot capture (`honeypot.yml`) and
+  GreyNoise collection (`greynoise.yml`).
+- The container and its pinned packages: `Dockerfile`, `requirements.lock`.
+- Collectors: `src/snapshot/collect/` (kev, cve, nvd, epss, sec, radar, ransomware, vulncheck,
+  apnic, shadowserver, isc_honeypot, greynoise, http).
+- Scoring code: `src/snapshot/race.py`, `events.py`, `evaluate.py`, `labels.py`, `t7.py`,
+  `autoaccept.py` with `config/ai_credit_auto_accept.yaml`, and `agreement.py`.
+
+**Under a change log (changes allowed, each dated in the log):** Checks, Schedule, Diagrams,
+Research probe, Website, Backup, Privacy scan, Manual publish, Publish results, Landing snapshot,
+Source watch, Source status, Feed screen, BigQuery check; and the report and page builders
+(`reportpage.py`, `reportpdf.py`, `golive.py`, `publish.py`), which present results but do not
+compute them.
+
+Open questions for the author: whether Source status (the landing banner) and Feed screen (the
+monthly net for AI-run attacks, which feeds the exploratory attack log) should be locked too; my
+recommendation is no for both, as neither feeds a scored measure.
 
 ## How they depend on each other
 

@@ -522,6 +522,7 @@ items:
   owner: claude
   primary: true
   title: Revision drift - 1 Dec against 15 Dec dry run
+  done: "17 Dec 2026: almost no rewriting of race-clock fields between the two pulls (KEV dates unchanged, 5 CVE publication dates, 24 status changes, nothing removed); private runs/research/2026-12-17T1532Z-revisions; conclusion in the Drafts doc section 7"
   date: 2026-12-16
   details: >
     Same research task (old_run_id = the 1 Dec dry run, run_id = the 15 Dec dry run). With the
@@ -1164,6 +1165,7 @@ items:
   owner: claude
   queue: true
   title: Document and test every GitHub workflow; draft the lock list
+  done: "17 Dec 2026: reference of every workflow and the item 22 lock-list draft in docs/WORKFLOWS.md; Publish results has never run in GitHub (a rehearsal run needs the author's yes)"
   date: 2026-12-17  # moved from 14 Dec, then 15 Dec (Claude): after the dry-run review; ready for the 20 Dec review
   details: >
     docs/WORKFLOWS.md (written 27 Oct in plain language; extend it from exploratory/docs/WORKFLOW_REVIEW_2026-10-27.md): for each
@@ -2474,6 +2476,7 @@ items:
   owner: claude
   primary: true   # primary chat only: needs the private go-live page
   title: Rehearse "Publish results" on the full dry run; send the result for the 20 Dec clearing
+  done: "17 Dec 2026: rehearsed locally with the workflow's code (snapshot.publish run --rehearsal) on the 15 Dec dry run; every guard refused as it should; summary for the 20 Dec clearing in private publish-rehearsal/2026-12-17T1530Z-2026Q4-dry-run/SUMMARY.md"
   date: 2026-12-16
   minutes: 45
   details: >

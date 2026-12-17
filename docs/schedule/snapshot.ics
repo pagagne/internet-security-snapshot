@@ -2558,8 +2558,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Rehearse "Publish results" on the full dry run\;
-  send the result for the 20 Dec clearing
+SUMMARY:✅ DONE [Claude] Snapshot: Rehearse "Publish results" on the full 
+ dry run\; send the result for the 20 Dec clearing
 DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (author\, card). After
   the 15 Dec full dry run\, run the Publish results workflow in its rehears
  al mode on the simulated results (nothing published) and check each refusa
@@ -2601,7 +2601,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Revision drift - 1 Dec against 15 Dec dry run
+SUMMARY:✅ DONE [Claude] Snapshot: Revision drift - 1 Dec against 15 Dec d
+ ry run
 DESCRIPTION:Responsible: Claude\n\nSame research task (old_run_id = the 1 D
  ec dry run\, run_id = the 15 Dec dry run). With the 2 Dec result\, gives t
  wo windows of how much the sources rewrite in a fortnight\; feeds the 21 D
@@ -2661,8 +2662,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Document and test every GitHub workflow\; draft 
- the lock list
+SUMMARY:✅ DONE [Claude] Snapshot: Document and test every GitHub workflow
+ \; draft the lock list
 DESCRIPTION:Responsible: Claude\n\nhttps://github.com/pagagne/internet-secu
  rity-snapshot/blob/main/docs/WORKFLOWS.md (written 27 Oct in plain languag
  e\; extend it from https://github.com/pagagne/snapshot-manual/blob/main/ex
