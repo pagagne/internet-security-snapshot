@@ -1,4 +1,4 @@
-# Inquiry log (updated 12 Dec 2026)
+# Inquiry log (updated 17 Dec 2026)
 
 Questions raised about how the study would handle something seen outside it: a news story, a
 report, a new data source. Each entry records the question, how the registered plan handles
@@ -1120,3 +1120,22 @@ earlier five-column table was too wide to read).
     review and in the 21 Dec evidence items as a reason the hand check stays human.
   - **Defenders' side lead.** If agent defenders become common, "fix to first attack" may shorten
     on both sides; a possible post-lock question, not a change to the locked measures.
+
+- **17 Dec 2026: Censys ARC Flash episode 8, "AI Offensive Frameworks, Post-Quantum Crypto & the
+  Year in Review" (Censys research team; page last modified 10 Dec 2026; link sent by the author
+  from a Censys product email).** Vendor podcast: research context only, nothing entered in the AI
+  attack log from it (newsletter rule). Points for the study:
+  - **Agentic offensive frameworks (AOFs):** the speakers tie one open-sourced framework to about
+    10-13 confirmed attacks within months; their view is that these tools add no new techniques
+    but compress attack timelines, which is what T1 and T3 measure. Censys has a public AOF
+    dashboard. Lead for the 18 Dec outside-leads pass: the attacks enter the AI attack log only
+    from primary reports (government or victim advisories), never from the podcast.
+  - **Defenders' side example:** exposed Rockwell PLCs after the April FBI/CISA/NSA advisory fell
+    from about 5,200 to about 3,300 by recording time (Censys count): exactly the kind of
+    exposure decline T2 and T4 would measure with Shadowserver's data. A speaker cited a Dragos
+    report suggesting the attack tooling may have been AI-derived: lead, primary report needed.
+  - **Post-quantum:** repeats Censys's figure of about 20% of TLS services with post-quantum key
+    exchange (already logged 7 Dec) and notes Chrome's plan on P-256 certificates; relevant to the
+    proposed post-quantum exploratory measure (Drafts doc section 9).
+  - Censys declined research access (10 Nov); its public dashboards may only be cited, after a
+    terms check, never collected.
