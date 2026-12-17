@@ -1139,3 +1139,16 @@ earlier five-column table was too wide to read).
     proposed post-quantum exploratory measure (Drafts doc section 9).
   - Censys declined research access (10 Nov); its public dashboards may only be cited, after a
     terms check, never collected.
+
+- **17 Dec 2026: Censys ARC "Post-quantum cryptography adoption" dashboard (updated 17 Dec 2026;
+  pasted by the author).** Server-side readiness from Censys's daily scans, three protocols:
+  TLS 57.4% of 758M measured services accept post-quantum key exchange (+3.8 points in 19 days;
+  almost all the hybrid X25519MLKEM768; Cloudflare, Akamai and Squarespace near 100%, Oracle 7%;
+  United States 74.7%, Australia 6.8%); SSH 59.0% (mostly the older sntrup method); IKE (VPNs)
+  1.7%. The TLS share differs from Censys's own 7 Dec blog (20.1% of 133.9M services) because the
+  dashboard counts named sites as well as IP services and includes everything Cloudflare serves:
+  different denominators, so the two are not a trend. How the plan handles it: strong defenders'-
+  side context for the proposed post-quantum exploratory measure (Drafts doc section 9), which
+  would use Cloudflare Radar's client-side share; Censys gives the server side, by protocol, and
+  shows VPNs far behind. Censys declined research access (10 Nov), so the dashboard is cited only,
+  after a terms check, and read by hand once a quarter if the author wants it; never collected.
