@@ -2456,6 +2456,7 @@ items:
   primary: true   # primary chat only
   title: Documentation deep dive, pass 2 of 3 (after the full dry run)
   date: 2026-12-17
+  done: 2026-12-17
   minutes: 180
   details: >
     Added 29 Nov 2026 (author). Every study document, public and private, and every copy of one: each link opened and checked (links check, plus the outside links by hand where a script cannot), each date checked against the schedule and the records, and the wording read for consistency across documents (the same term, figure, rule and name everywhere; one list of terms kept in the private repository). Errors are fixed at once where they are plain; anything that changes meaning goes to the author as one list. Findings and fixes go in the private exploratory/docs/deep-dive-2026-12.md and the session log; every fixed copy is marked with snapshot.copies. Claude proofreads each document in full alongside (author-proofread, Claude's since 4 Dec 2026); the author reviews as he likes. As each page is proofread, dated "author's decision" notes move out of the running text into docs/BUILD_OUT.md, leaving one link to the reasons (BUILD_OUT item 60, part 5); check that every moved decision is in the log.
