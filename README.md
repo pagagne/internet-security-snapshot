@@ -165,7 +165,7 @@ workflow; the rings come from `config/coverage.yaml` (`docs/WORKFLOWS.md`, secti
 
 ## Data sources
 
-Status as of 8 Dec 2026. Terms, requests and replies are logged in
+Status as of 17 Dec 2026. Terms, requests and replies are logged in
 [`docs/PERMISSIONS.md`](docs/PERMISSIONS.md); this table is updated with it. "Core" sources feed
 the pre-registered measures; "exploratory" ones are reported separately and never decide a label
 ([`config/exploratory.yaml`](config/exploratory.yaml)).
@@ -197,7 +197,7 @@ the pre-registered measures; "exploratory" ones are reported separately and neve
 |---|---|---|---|
 | Shadowserver | Exposure series (T1b, T2) and honeypot attack statistics (T1, T3, T4) | Asked 20 Oct 2026 | <!-- status:shadowserver -->Granted<!-- /status --> 29 Nov 2026 (download by script for the study, non-commercial; cite Shadowserver); the dashboard refuses GitHub's servers, so a route was asked for on 3 Dec; an API key was issued 14 Dec and its secret follows the author's PGP key; read by hand for the pilot if not working by 21 Dec |
 | VulnCheck KEV (community) | Earlier exploitation dates (T1, T3); agreement checks | Asked 20 Oct 2026 | <!-- status:vulncheck -->Granted<!-- /status --> 11 Nov 2026 (attribution only); derived figures credited "VulnCheck KEV", entries not republished |
-| Censys | Internet exposure counts (T1b, T2) and the annual check | Applied 28 Oct 2026 | Declined 10 Nov 2026; the author decides at the 15 March 2027 review whether to reapply |
+| Censys | Internet exposure counts (T1b, T2) and the annual check | Applied 28 Oct 2026 | Declined 10 Nov 2026; the author plans a new request after his trip (about 22 Dec 2026) |
 | GreyNoise | Attack activity by CVE (exploratory) | Requested 29 Oct 2026 | Granted 17 Nov 2026 (research access, non-commercial, credited "Data provided by GreyNoise"); weekly and quarterly uses agreed 18 and 19 Nov |
 | CrowdSec | Exploitation timelines by CVE (exploratory) | Requested 29 Oct 2026 | Awaiting reply; follow-up <!-- date:permission-follow-ups-exploratory -->13 Nov<!-- /date --> |
 
