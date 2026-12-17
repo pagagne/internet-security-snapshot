@@ -271,8 +271,8 @@ def results_page(root: Path, simulate: bool = True) -> str:
           "- **This quarter:** the measured value for the quarter. \"Not available\" means the data source has "
           "not given permission yet (Shadowserver, for T2 and T4).",
           "- **90% interval or range:** how uncertain the value is. A 90% interval means the true value is "
-          "likely to lie between the two numbers; for the AI share it is the floor and ceiling of what credits "
-          "can show. A dash means none applies.",
+          "likely to lie between the two numbers; for the AI share it is the floor (an AI tool named) beside "
+          "the headline (any AI tool or AI company named). A dash means none applies.",
           "- **Label:** the direction, given only when the registered rule calls it: Improving or Worsening "
           "for questions where better and worse are clear, Rising or Falling for the rest, otherwise No clear "
           "direction. A label needs two quarters moving the same way against the previous four, so the first "
