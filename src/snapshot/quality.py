@@ -113,9 +113,10 @@ def build(bundle: Path) -> tuple[str, dict]:
     M: dict = {"quarter": str(q), "run": man["run"]}
 
     # 1. Completeness ------------------------------------------------------------
-    L += ["## 1. Sources", "", "| Source | Status | Note |", "|---|---|---|"]
+    # One row per file (a source can deliver several), so the file is named (deep dive, 17 Dec 2026).
+    L += ["## 1. Sources", "", "| Source | File | Status | Note |", "|---|---|---|---|"]
     for e in man["files"]:
-        L.append(f"| {e['source']} | {e['status']} | {(e.get('note') or '')[:140]} |")
+        L.append(f"| {e['source']} | {e.get('file_path', '')} | {e['status']} | {(e.get('note') or '')[:140]} |")
     M["gaps"] = [e["source"] for e in man["files"] if e["status"] != "ok"]
     L.append("")
     pb = man.get("server_pushback")

@@ -57,8 +57,8 @@ The study tracks ten core datasets. Eight are collected now:
 8. **Exploited flaws, second source:** independent exploitation evidence, from VulnCheck (with
    written permission, 11 November 2026).
 
-Two are waiting for access (Shadowserver gave written permission on 29 November 2026; collection
-starts once it gives the study a working route):
+Two are waiting for access (Shadowserver gave written permission on 29 November 2026 and issued
+an API key on 14 December; collection starts once the key's secret arrives):
 
 9. **Exposure scans:** how many internet systems are still exposed to a flaw, from Shadowserver.
 10. **Honeypot hits:** real-world attack observations, from Shadowserver's honeypots.
@@ -195,7 +195,7 @@ the pre-registered measures; "exploratory" ones are reported separately and neve
 
 | Source | What it would give the study | Request | Status |
 |---|---|---|---|
-| Shadowserver | Exposure series (T1b, T2) and honeypot attack statistics (T1, T3, T4) | Asked 20 Oct 2026 | <!-- status:shadowserver -->Granted<!-- /status --> 29 Nov 2026 (download by script for the study, non-commercial; cite Shadowserver); the dashboard refuses GitHub's servers, so a route (allow-listing or a key) was asked for on 3 Dec; read by hand for the pilot if none works by 21 Dec |
+| Shadowserver | Exposure series (T1b, T2) and honeypot attack statistics (T1, T3, T4) | Asked 20 Oct 2026 | <!-- status:shadowserver -->Granted<!-- /status --> 29 Nov 2026 (download by script for the study, non-commercial; cite Shadowserver); the dashboard refuses GitHub's servers, so a route was asked for on 3 Dec; an API key was issued 14 Dec and its secret follows the author's PGP key; read by hand for the pilot if not working by 21 Dec |
 | VulnCheck KEV (community) | Earlier exploitation dates (T1, T3); agreement checks | Asked 20 Oct 2026 | <!-- status:vulncheck -->Granted<!-- /status --> 11 Nov 2026 (attribution only); derived figures credited "VulnCheck KEV", entries not republished |
 | Censys | Internet exposure counts (T1b, T2) and the annual check | Applied 28 Oct 2026 | Declined 10 Nov 2026; the author decides at the 15 March 2027 review whether to reapply |
 | GreyNoise | Attack activity by CVE (exploratory) | Requested 29 Oct 2026 | Granted 17 Nov 2026 (research access, non-commercial, credited "Data provided by GreyNoise"); weekly and quarterly uses agreed 18 and 19 Nov |

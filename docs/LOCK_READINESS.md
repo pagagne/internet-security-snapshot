@@ -1,4 +1,4 @@
-# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 8 Dec 2026)
+# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 17 Dec 2026)
 
 Written 29 Nov 2026 at the author's request, as the pilot approaches: one place that lists what
 must be finished before the study locks, what keeps changing after it, what to fix before the
@@ -44,8 +44,9 @@ describe how the study runs. After each, a change is possible only as a dated, l
   evidence due 14 Dec); where the race clock starts (28); the CISA active-exploitation date (23).
 - Reporting rules: the companion check beside every label (19); big provisional-to-final changes
   (26); contingency plans if a core source fails (27); aiming the fix-date hand check (29).
-- Sources: any source without a written yes runs without it for the pilot (16). Shadowserver and
-  CrowdSec are still waiting; VulnCheck, ransomware.live, GreyNoise and APNIC Labs are granted.
+- Sources: any source without a written yes runs without it for the pilot (16). Shadowserver (granted;
+  API key issued 14 Dec, its secret follows the author's PGP key) and CrowdSec are still
+  waiting for data; VulnCheck, ransomware.live, GreyNoise and APNIC Labs are granted.
 - The workflow lock list (22): drafted with the workflow page by 14 Dec, read by the author on
   20 Dec.
 - Exploratory measures: which stay exploratory, which are candidates for March (3-8, 24), and the
@@ -112,8 +113,8 @@ Found on 29 Nov:
 4. **Travel window.** Four author items fell in 7-18 Dec (hand check parts 3-5, the full dry-run
    hand check on 16 Dec). Decided at the 30 Nov review; the full dry-run hand check moved to
    19 Dec, after the trip (author, 6 Dec).
-5. **Before the flip (2 Jan):** the Publish results workflow (built early, 2 Dec; rehearsal 16
-   Dec), clearing the draft landing sections (three cleared 5 Dec, six left for 20 Dec), the release checklist (28 Dec), and the "not measured" wording for T2 and T4
+5. **Before the flip (2 Jan):** the Publish results workflow (built early, 2 Dec; rehearsed locally
+   17 Dec, every safeguard refused as it should; one GitHub rehearsal run with the author's yes), clearing the draft landing sections (three cleared 5 Dec, six left for 20 Dec), the release checklist (28 Dec), and the "not measured" wording for T2 and T4
    if the Shadowserver collector (permission granted 29 Nov 2026) brings no usable data by then.
 
 ## 6. Keeping copies in step
@@ -165,9 +166,9 @@ start with Q1 2027. Its sections:
      its 90% interval, and one table of them all.
    - One section per question, each with its chart: T1 the race (flaws counted, the zero-day
      share, fix dates known only as a range); T2 exposure half-life and T4 old flaws (both need
-     Shadowserver; "not measured" if no permission by 21 Dec); T3 speed of attack; T5 discovery
+     Shadowserver; "not measured" if no data by 21 Dec); T3 speed of attack; T5 discovery
      pressure (with the count check against NVD); T6 breaches (ransomware postings, totals only;
-     SEC cyber-incident filings); T7 AI's share (floor and ceiling).
+     SEC cyber-incident filings); T7 AI's share (floor and headline).
    - Data and checks: flaws added to CISA's list in the quarter, where fix dates came from, how
      many fix dates are still assumed.
    - Not available yet: each measure that could not be computed, and why.

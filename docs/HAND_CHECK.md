@@ -1,4 +1,4 @@
-# Hand-check procedure (updated 8 Dec 2026)
+# Hand-check procedure (updated 17 Dec 2026)
 
 Some items are flagged by code but need a person to confirm them before they count.
 Nothing unverified is ever estimated or filled in: an item that is not confirmed is left
@@ -191,8 +191,9 @@ Credits often do not say how a flaw was found, so T7 is reported as a range each
   ignored; the measure as registered; no judgment involved.
 - **Headline (AI tool or lab mentioned):** any mention of an AI tool or frontier AI lab,
   plus any credits the author answered yes to.
-- **Ceiling:** every credit mentioning any listed AI term; equals the headline except for
-  name collisions and other credits the author rejected.
+- **Ceiling (no longer reported, 15 Dec 2026):** every credit mentioning any listed AI term.
+  Under the 23 Oct rules it always equalled the headline, so it was dropped
+  (`prereg/DEVIATIONS.md`, row of 15 Dec 2026).
 
 Q3 2026 (test data, rules of 23 Oct): low end 0.43%, headline 0.81% of 36,732 CVEs.
 A direction is called only when the low end and the headline move the same way (two quarters
