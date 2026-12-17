@@ -56,5 +56,6 @@ undated:   # titles not given a last-updated date (python -m snapshot.docdates; 
   exploratory/docs/artifacts/*: copies of published reports, kept as published
 excluded:
   docs/manual/THE_SNAPSHOT.md: the manual itself
+  data/background/README.md: a data note beside a background CSV (described in the reports and the 17 Dec session log)
   exploratory/docs/artifacts/listening-version.md: spoken version of a report already included
   exploratory/docs/artifacts/october-assessment-listening-script.md: spoken version of a report already included

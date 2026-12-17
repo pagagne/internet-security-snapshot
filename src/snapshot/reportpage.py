@@ -568,7 +568,9 @@ def warning_groups(events, quarter_end) -> dict | None:
             "after": int((d > 0).sum()), "after_within_week": int(((d > 0) & (d <= 7)).sum())}
 
 
-HISTORY_CSV = Path("exploratory/ransomware_history.csv")   # private backfill, Jan 2023 on (author, 15 Dec 2026)
+# Background series published by the author's decision of 17 Dec 2026 (totals only); the private
+# full file (with groups) is used when present.
+HISTORY_CSV = Path("data/background/ransomware_monthly_2023-01_2026-06.csv")
 
 
 def ransomware_history(results: list[tuple[str, dict]], history_csv: Path | None = HISTORY_CSV) -> dict[str, int]:
@@ -578,7 +580,9 @@ def ransomware_history(results: list[tuple[str, dict]], history_csv: Path | None
     if history_csv is not None and Path(history_csv).exists():
         import pandas as pd
         h = pd.read_csv(history_csv)
-        h = h[h["dimension"] == "all"].groupby("month")["count"].sum()
+        if "dimension" in h.columns:
+            h = h[h["dimension"] == "all"]
+        h = h.groupby("month")["count"].sum()
         out.update({str(m): int(c) for m, c in h.items()})
     for _, R in results:
         out.update(R.get("I7a_ransomware_postings") or {})
@@ -686,7 +690,9 @@ def detail_parts(key: str, R: dict, all_results: list[tuple[str, dict]], charts:
         L["T6"] += [f"![Ransomware posts per month](charts/{f})", "",
                     "Leak-site posts are organisations that ransomware groups name on their own websites to pressure "
                     "them into paying: claims, not confirmed breaches. Monthly totals from ransomware.live, counted "
-                    "once per group and organisation; no names are kept. The latest month may be partial.", ""]
+                    "once per group and organisation; no names are kept. The latest month may be partial. Months "
+                    "before July 2026 are background from the study's backfill of ransomware.live totals "
+                    "(data/background), not scored.", ""]
     grp = R.get("I7a_ransomware_by_group") or {}
     if grp:
         f = f"{key}-T6-ransomware-groups.png"

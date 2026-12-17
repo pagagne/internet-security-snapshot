@@ -284,6 +284,15 @@ def results_page(root: Path, simulate: bool = True) -> str:
     labels = R.get("labels") or {}
     L += [f"| {a} | {b} | {c} | {'simulation' if simulate else labels.get(a.split()[0], 'No clear direction')} |"
           for a, b, c in RP.summary_rows(R)]
+    # The two charts that tell the story at a glance, under the table (author, 17 Dec 2026)
+    for f, title, text in ((f"{key}-T1-race-over-time.png", "The race over time",
+                            "By each week before or after the fix: the share of flaws whose CVE was published (the "
+                            "warning) and the share already attacked. The gap is the defenders' head start."),
+                           (f"{key}-T3-speed-curve.png", "Speed of attack",
+                            "The share of flaws already attacked by each day before or after the CVE was published; "
+                            "earlier quarters in grey.")):
+        if (root / "reports" / "charts" / f).exists():
+            L += ["", f"## {title}", "", text, "", f"![{title}](reports/charts/{f})"]
     L += ["", "## Every question at a glance", "",
           "One row per measure and one column per quarter; each cell is coloured by its label once labels "
           "begin.", "", f"![Scorecard](reports/charts/{key}-scorecard.png)", "",
