@@ -119,7 +119,7 @@ in the middle is the share of the ring that is collected.
 the study is scored on: flaw records, the exploited-flaw lists, exploit likelihood, fix dates, ransomware postings,
 company breach filings and AI credits. Gray slices are sources not yet collected: Shadowserver (permission granted 29 November 2026;
 its dashboard does not accept connections from GitHub's servers, so collection waits for the route asked for on 3 December, and
-the pilot reads its figures by hand if none works by the 21 December session). VulnCheck has been collected since the 1 December 2026 dry run.
+the pilot reads its figures by hand if none works by the 22 December session). VulnCheck has been collected since the 1 December 2026 dry run.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/landing/coverage-exploratory-dark.svg">
@@ -214,7 +214,7 @@ from one is published until its permission is granted.
 | UK ICO, OAIC, PDPC, ENISA | Data-breach notifications outside the US | Exploratory (X22) |
 | Quarterly web sweep, nine languages | AI-run attack reports outside the usual channels | Exploratory (X3) |
 
-A source without a written yes by the <!-- date:freeze-session -->21 Dec 2026<!-- /date --> decision session runs without it for the
+A source without a written yes by the <!-- date:freeze-session -->22 Dec 2026<!-- /date --> decision session runs without it for the
 Q4 2026 pilot; a later yes is switched on at the next quarter's run. Gaps are never filled by
 estimation.
 
@@ -276,7 +276,7 @@ The study uses public and permissioned data. Every source whose data it uses is 
 | 1 Dec 2026 | Dry run on Oct-Nov 2026 data (unscored; started by the Schedule workflow) |
 | 4 Dec 2026 | Public landing page (GitHub Pages) and Discussions opened; project links shared from here on |
 | 15 Dec 2026 | Full dry run with all available sources (1 Oct-14 Dec data; unscored) |
-| 21 Dec 2026 | Core-freeze decision session (docs/CORE_FREEZE_DECISIONS.md) |
+| 22 Dec 2026 | Core-freeze decision session (docs/CORE_FREEZE_DECISIONS.md) |
 | 29 Dec 2026 | Final core freeze: tag core-v1.2, OSF update |
 | 1 Jan / 1 Feb 2027 | Q4 2026 pilot: provisional / final |
 | 1 Mar 2027 | External reviewer confirmed (decision item 17) |

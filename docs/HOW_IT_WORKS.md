@@ -1,4 +1,4 @@
-# The Internet Security Snapshot: How It Works and What It Will Show (updated 8 Dec 2026)
+# The Internet Security Snapshot: How It Works and What It Will Show (updated 18 Dec 2026)
 
 23 October 2026, updated 7 November 2026 · Paul Gagne
 
@@ -94,13 +94,13 @@ AI now works on both sides of the race. Defenders and researchers use it to find
 - **AI and cryptocurrency (added 1 November 2026):** crypto-related cases in the attack log and both tool sweeps are tagged and get their own report section, because AI and crypto are expected to be a very active area in 2027.
 - **How much people hand over to AI (planned, added 6 November 2026):** signals of tasks passing from people to AI agents (pull requests opened by coding agents, AI fetching web pages on a user's behalf, news and surveys by kind of task), and whether incidents differ when a person kept an approval step. Reported in the final 2027 report.
 
-**Beyond the US (being tested).** The main attack list (CISA's) and the harm data (SEC, HHS) see the internet mostly from the US. Four exploratory additions are being tested in autumn 2026: other countries' attack alerts (France, Japan, Germany, Korea) compared with CISA's list; how widely basic internet protections (DNSSEC and route checking) are used, country by country; attack, bot and ransomware trends by region; and data-breach counts from other countries' regulators. The test ends at the 21 December 2026 decision session: sources that pass join the exploratory set, and the rest are listed as tried and dropped.
+**Beyond the US (being tested).** The main attack list (CISA's) and the harm data (SEC, HHS) see the internet mostly from the US. Four exploratory additions are being tested in autumn 2026: other countries' attack alerts (France, Japan, Germany, Korea) compared with CISA's list; how widely basic internet protections (DNSSEC and route checking) are used, country by country; attack, bot and ransomware trends by region; and data-breach counts from other countries' regulators. The test ends at the 22 December 2026 decision session: sources that pass join the exploratory set, and the rest are listed as tried and dropped.
 
 **How the year builds.** The Q4 2026 pilot (January) gives the first look. Q1 2027 (April) is the first scored quarter. At the March 2027 annual review, an exploratory AI measure that has proved reliable can be promoted into the scored core. By Q3 2027 (November) there are four comparable quarters, enough to see whether AI-credited discovery and the attacker's clock are moving together. The first check against better reference data, covering 2027, follows in March 2028.
 
 ## The 2027 calendar
 
-**Before the pilot (2026).** From <!-- date:cutover -->23 Nov<!-- /date --> the repository's own schedule runs the study. A practice run on October and November data follows on 1 December, the project website opens on 4 December, the pilot witness starts by 6 December, and a full practice run with every available source runs on 15 December. The core methods are decided on 21 December and locked on 29 December, and the pages switch to the pilot results on 2 January 2027.
+**Before the pilot (2026).** From <!-- date:cutover -->23 Nov<!-- /date --> the repository's own schedule runs the study. A practice run on October and November data follows on 1 December, the project website opens on 4 December, the pilot witness starts by 6 December, and a full practice run with every available source runs on 15 December. The core methods are decided on 22 December and locked on 29 December, and the pages switch to the pilot results on 2 January 2027.
 
 The year runs on a fixed rhythm: each quarter gets a provisional draft on the 1st, published after the author's review within two days, a hand-check window from the 4th to the 28th, and a final report a month later.
 

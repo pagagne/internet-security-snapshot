@@ -620,7 +620,7 @@ items:
   owner: claude
   primary: true
   title: Update the lock-readiness list after the core-freeze session
-  date: 2026-12-22
+  date: 2026-12-23  # moved from 22 Dec (author, 18 Dec: still travelling; session moved to Tue 22 Dec)
   details: >
     docs/LOCK_READINESS.md: strike what the 21 Dec session decided, list what moved to the
     document lock, and check every date against the schedule. Kept current at each sync review
@@ -1154,7 +1154,7 @@ items:
 - id: dry-run-full-hand-check
   owner: author
   title: Hand check on the full dry run; read the findings
-  date: 2026-12-19  # moved from 16 Dec: the author travels 7-18 Dec (author, 6 Dec 2026)
+  date: 2026-12-21  # moved from 19 Dec (author, 18 Dec: still travelling; session moved to Tue 22 Dec)
   time: "10:00"
   minutes: 60
   details: >
@@ -1182,7 +1182,7 @@ items:
 - id: workflows-review
   owner: author
   title: Review the workflow page and the lock list
-  date: 2026-12-20  # moved from 18 Dec: RV trip 7-19 Dec (author, 12 Nov 2026)
+  date: 2026-12-22  # moved from 20 Dec (author, 18 Dec: still travelling; session moved to Tue 22 Dec)
   time: "10:00"
   minutes: 30
   details: >
@@ -1192,7 +1192,7 @@ items:
 - id: freeze-session
   owner: author
   title: Core-freeze decision session
-  date: 2026-12-21
+  date: 2026-12-22  # moved from 21 Dec (author, 18 Dec: still travelling; session moved to Tue 22 Dec)
   time: "10:00"
   minutes: 90
   details: >
@@ -1233,7 +1233,7 @@ items:
 - id: i5-baseline-read
   owner: author
   title: Read the I5/T5 decision notes and Claude's evidence (item 25)
-  date: 2026-12-20  # moved from 18 Dec: RV trip 7-19 Dec (author, 12 Nov 2026)
+  date: 2026-12-22  # moved from 20 Dec (author, 18 Dec: still travelling; session moved to Tue 22 Dec)
   minutes: 20
   details: >
     docs/decisions/I5_BASELINE_NOTES.md and Claude's private summary. Decide at the 21 Dec
@@ -1243,7 +1243,7 @@ items:
 - id: freeze-prep
   owner: claude
   title: Prepare the core freeze (core-v1.2)
-  date: 2026-12-22
+  date: 2026-12-23  # moved from 22 Dec (author, 18 Dec: still travelling; session moved to Tue 22 Dec)
   details: >
     Deviation rows, LOCKED.yaml checksums (including the workflows locked under decision item
     22), freeze summary and the OSF update text.
@@ -2504,7 +2504,7 @@ items:
 - id: landing-clear-sections
   owner: author
   title: Clear the draft landing-page sections for the flip
-  date: 2026-12-20  # moved from 18 Dec: RV trip 7-19 Dec (author, 12 Nov 2026)
+  date: 2026-12-22  # moved from 20 Dec (author, 18 Dec: still travelling; session moved to Tue 22 Dec)
   minutes: 30
   details: >
     First read Claude's 16 Dec rehearsal summary (schedule item flip-rehearsal). Then, in the

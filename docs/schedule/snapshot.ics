@@ -2737,68 +2737,6 @@ DESCRIPTION:Responsible: Paul (author)\n\nFinish the race-list fix dates\;
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
-UID:dry-run-full-hand-check@2026-12-19@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART:20261219T150000Z
-DTEND:20261219T160000Z
-SUMMARY:[Paul] Snapshot: Hand check on the full dry run\; read the findings
-DESCRIPTION:Responsible: Paul (author)\n\nA shorter pass than 2 Dec (only i
- tems new since then)\, then Claude's findings. Anything to fix goes in bef
- ore the 29 Dec freeze\; anything to decide goes to the 21 Dec session.\n\n
- Source: https://github.com/pagagne/internet-security-snapshot/blob/main/do
- cs/schedule/schedule.yaml
-CATEGORIES:Author
-END:VEVENT
-BEGIN:VEVENT
-UID:i5-baseline-read@2026-12-20@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261220
-DTEND;VALUE=DATE:20261221
-TRANSP:TRANSPARENT
-SUMMARY:[Paul] Snapshot: Read the I5/T5 decision notes and Claude's evidenc
- e (item 25)
-DESCRIPTION:Responsible: Paul (author)\n\nhttps://github.com/pagagne/intern
- et-security-snapshot/blob/main/docs/decisions/I5_BASELINE_NOTES.md and Cla
- ude's private summary. Decide at the 21 Dec session: which form of I5/T5 i
- s scored\, and how the 2026 surge in the baseline year is handled.\n\nSour
- ce: https://github.com/pagagne/internet-security-snapshot/blob/main/docs/s
- chedule/schedule.yaml
-CATEGORIES:Author
-END:VEVENT
-BEGIN:VEVENT
-UID:landing-clear-sections@2026-12-20@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261220
-DTEND;VALUE=DATE:20261221
-TRANSP:TRANSPARENT
-SUMMARY:[Paul] Snapshot: Clear the draft landing-page sections for the flip
-DESCRIPTION:Responsible: Paul (author)\n\nFirst read Claude's 16 Dec rehear
- sal summary (schedule item flip-rehearsal). Then\, in the private mirror (
- go-live/README.md)\, decide section by section which draft sections go liv
- e on 1 Jan 2027 (results\, AI tools\, AI attack cases\, news feeds)\; Clau
- de sets cleared: true in https://github.com/pagagne/internet-security-snap
- shot/blob/main/config/landing_layout.yaml for those you approve. Cleared e
- arly on 5 Dec 2026 (author): timeline\, news and intro (no study results i
- n them). Left for 20 Dec: results\, results_page\, x25\, hf\, attack_log\,
-  feed_screen.\n\nSource: https://github.com/pagagne/internet-security-snap
- shot/blob/main/docs/schedule/schedule.yaml
-CATEGORIES:Author
-END:VEVENT
-BEGIN:VEVENT
-UID:workflows-review@2026-12-20@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART:20261220T150000Z
-DTEND:20261220T153000Z
-SUMMARY:[Paul] Snapshot: Review the workflow page and the lock list
-DESCRIPTION:Responsible: Paul (author)\n\nhttps://github.com/pagagne/intern
- et-security-snapshot/blob/main/docs/WORKFLOWS.md and the draft lock list (
- decision item 22)\, for the 21 Dec session\; also the draft SOP for manual
-  runs after the pilot (https://github.com/pagagne/internet-security-snapsh
- ot/blob/main/docs/SOP_MANUAL_RUNS.md).\n\nSource: https://github.com/pagag
- ne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
-CATEGORIES:Author
-END:VEVENT
-BEGIN:VEVENT
 UID:witness-late-choice@2026-12-20@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261220T190000Z
@@ -2879,10 +2817,58 @@ DESCRIPTION:Responsible: Claude\n\nhttps://github.com/pagagne/internet-secu
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
-UID:freeze-session@2026-12-21@internet-security-snapshot
+UID:dry-run-full-hand-check@2026-12-21@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261221T150000Z
-DTEND:20261221T163000Z
+DTEND:20261221T160000Z
+SUMMARY:[Paul] Snapshot: Hand check on the full dry run\; read the findings
+DESCRIPTION:Responsible: Paul (author)\n\nA shorter pass than 2 Dec (only i
+ tems new since then)\, then Claude's findings. Anything to fix goes in bef
+ ore the 29 Dec freeze\; anything to decide goes to the 21 Dec session.\n\n
+ Source: https://github.com/pagagne/internet-security-snapshot/blob/main/do
+ cs/schedule/schedule.yaml
+CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
+UID:i5-baseline-read@2026-12-22@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:[Paul] Snapshot: Read the I5/T5 decision notes and Claude's evidenc
+ e (item 25)
+DESCRIPTION:Responsible: Paul (author)\n\nhttps://github.com/pagagne/intern
+ et-security-snapshot/blob/main/docs/decisions/I5_BASELINE_NOTES.md and Cla
+ ude's private summary. Decide at the 21 Dec session: which form of I5/T5 i
+ s scored\, and how the 2026 surge in the baseline year is handled.\n\nSour
+ ce: https://github.com/pagagne/internet-security-snapshot/blob/main/docs/s
+ chedule/schedule.yaml
+CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
+UID:landing-clear-sections@2026-12-22@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:[Paul] Snapshot: Clear the draft landing-page sections for the flip
+DESCRIPTION:Responsible: Paul (author)\n\nFirst read Claude's 16 Dec rehear
+ sal summary (schedule item flip-rehearsal). Then\, in the private mirror (
+ go-live/README.md)\, decide section by section which draft sections go liv
+ e on 1 Jan 2027 (results\, AI tools\, AI attack cases\, news feeds)\; Clau
+ de sets cleared: true in https://github.com/pagagne/internet-security-snap
+ shot/blob/main/config/landing_layout.yaml for those you approve. Cleared e
+ arly on 5 Dec 2026 (author): timeline\, news and intro (no study results i
+ n them). Left for 20 Dec: results\, results_page\, x25\, hf\, attack_log\,
+  feed_screen.\n\nSource: https://github.com/pagagne/internet-security-snap
+ shot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
+UID:freeze-session@2026-12-22@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20261222T150000Z
+DTEND:20261222T163000Z
 SUMMARY:[Paul] Snapshot: Core-freeze decision session
 DESCRIPTION:Responsible: Paul (author)\n\nhttps://github.com/pagagne/intern
  et-security-snapshot/blob/main/docs/CORE_FREEZE_DECISIONS.md items 0-29 (2
@@ -2914,10 +2900,24 @@ DESCRIPTION:Responsible: Paul (author)\n\nhttps://github.com/pagagne/intern
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
-UID:freeze-prep@2026-12-22@internet-security-snapshot
+UID:workflows-review@2026-12-22@internet-security-snapshot
 DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
+DTSTART:20261222T150000Z
+DTEND:20261222T153000Z
+SUMMARY:[Paul] Snapshot: Review the workflow page and the lock list
+DESCRIPTION:Responsible: Paul (author)\n\nhttps://github.com/pagagne/intern
+ et-security-snapshot/blob/main/docs/WORKFLOWS.md and the draft lock list (
+ decision item 22)\, for the 21 Dec session\; also the draft SOP for manual
+  runs after the pilot (https://github.com/pagagne/internet-security-snapsh
+ ot/blob/main/docs/SOP_MANUAL_RUNS.md).\n\nSource: https://github.com/pagag
+ ne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
+UID:freeze-prep@2026-12-23@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
 TRANSP:TRANSPARENT
 SUMMARY:[Claude] Snapshot: Prepare the core freeze (core-v1.2)
 DESCRIPTION:Responsible: Claude\n\nDeviation rows\, LOCKED.yaml checksums (
@@ -2927,10 +2927,10 @@ DESCRIPTION:Responsible: Claude\n\nDeviation rows\, LOCKED.yaml checksums (
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
-UID:lock-readiness-after-freeze@2026-12-22@internet-security-snapshot
+UID:lock-readiness-after-freeze@2026-12-23@internet-security-snapshot
 DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
 TRANSP:TRANSPARENT
 SUMMARY:[Claude] Snapshot: Update the lock-readiness list after the core-fr
  eeze session
