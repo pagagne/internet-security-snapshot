@@ -4,7 +4,7 @@ The core (rules that decide the Improving/Worsening labels) must be final before
 Q4 2026 pilot is scored on 1-2 January 2027. After the freeze it changes only at a March
 review (docs/CHANGE_POLICY.md). The exploratory layer stays open at all times.
 
-- **Decision session:** 21 December 2026
+- **Decision session:** 22 December 2026 (moved from 21 Dec; author, 18 Dec)
 - **Freeze:** 29 December 2026 — tag `core-v1.2`, update `prereg/LOCKED.yaml`,
   log in `prereg/DEVIATIONS.md`, file an update on OSF.
 
@@ -13,7 +13,7 @@ review (docs/CHANGE_POLICY.md). The exploratory layer stays open at all times.
 The study has a **core**: the scored rules that decide its headline labels (Improving,
 Worsening, Rising, Falling). It also has an **exploratory layer**: extra measures that are
 reported but never decide a label. Before the core is locked for 2027, the author goes through
-the 30 questions below in one sitting, on 21 December 2026. For each one he chooses:
+the 30 questions below in one sitting, on 22 December 2026. For each one he chooses:
 
 - **Promote to core**: the measure or rule becomes part of the scored rules.
 - **Keep exploratory**: it is still reported, but never decides a label.
@@ -21,7 +21,7 @@ the 30 questions below in one sitting, on 21 December 2026. For each one he choo
 - **Confirm**: an earlier decision stands as written.
 - **Change**: a rule is adjusted (the new wording is recorded).
 
-### What happens on 21 December, step by step
+### What happens on 22 December, step by step
 
 1. Before the session, Claude adds the findings of the 15 December test run and a
    recommendation for each item.
@@ -38,11 +38,11 @@ the 30 questions below in one sitting, on 21 December 2026. For each one he choo
 The first table is the short version. The detailed table further down holds the background
 and evidence for each item, under the same number.
 
-| # | The question, in plain words | Where it stands now (30 Nov 2026) | Decision (21 Dec 2026) and reason |
+| # | The question, in plain words | Where it stands now (30 Nov 2026) | Decision (22 Dec 2026) and reason |
 |---|---|---|---|
 | 0 | How to measure the days from a fix to the first attack, when the sampled flaws are almost never attacked | Decided 23 Oct: measure it on every flaw first attacked in the quarter. To confirm | To be decided |
 | 1 | Adopt an improved map that sorts more flaws by their cause, leaving fewer as "other" | Open. New evidence 2 Dec: "other" is 28.5% of eligible flaws today, 13.7% with map v1.1, about 10% with a v1.2 proposal (`proposals/CORE_REFINE_2026-12.md`) | To be decided |
-| 2 | Count only companies' required cyber-incident filings with the SEC, or voluntary ones too | Open; the author's preference 15 Dec: count all three kinds (Items 1.05, 8.01, 7.01); hand check of 20 filings 19 Dec | To be decided 21 Dec |
+| 2 | Count only companies' required cyber-incident filings with the SEC, or voluntary ones too | Open; the author's preference 15 Dec: count all three kinds (Items 1.05, 8.01, 7.01); hand check of 20 filings 19 Dec | To be decided 22 Dec |
 | 3 | Make "speed in the tail" (the fastest attacks) a scored measure | Exploratory; open | To be decided |
 | 4 | Keep "time from fix to public attack code" exploratory for a year | Exploratory; open | To be decided |
 | 5 | Make "breadth of exploitation" a scored measure | Exploratory; open | To be decided |
@@ -125,7 +125,7 @@ and the test runs.
 | 17 | **External reviewer** for the first scored quarter | Promised in the pre-registration. Since 24 Oct: invitation drafted (`docs/reviewer/INVITATION.md`), university postings planned (UGA first), reviewer tasks scheduled (`owner: reviewer` in `docs/schedule/schedule.yaml`), Reviewer's Desk built (`site/reviewer/`) | Who? Candidates (a security researcher, a statistician, a CVE/KEV practitioner). Scope as in the invitation: the Q1 2027 provisional report against the plan, a spot check of three randomly drawn headline figures from spreadsheet worksheets, a sample of hand decisions, and second coder each quarter; credit as named reviewer and Zenodo contributor. Confirm by 1 Mar 2027; review window 3-28 Apr 2027 | Shortlist of candidates |
 | 18 | Anything else | — | Brainstorm: what would we regret not measuring by 2028? | Notes |
 | 19 | **Companion check beside every label** | Proposed 24 Oct 2026 (reporting addition; the registered rule is unchanged) | Report beside each Improving/Worsening/Rising/Falling label whether a two-quarters-versus-prior-four test at the 10% level supports it, using each quarter's bootstrap standard error? Log it today so it cannot look chosen after results | Simulation: the registered rule labels pure noise in 48% of quarters (61% with autocorrelation); the check in 10% (14%). Code `src/snapshot/labels.py`; `docs/STATISTICAL_REVIEW_2026-10-24.md` point 5 **Added 12 Nov 2026 (risk review, R3):** also show the number of flaws behind each label, so a label resting on a handful of cases is visible; a minimum count is an option. |
-| 20 | **Interval dates, X13 and hand-check reliability** | Proposed 24 Oct 2026 (exploratory and quality; no label effect) | Confirm: race fix dates stored as [fix_lo, fix_hi] and attack dates as exploit_hi, zero-day share reported as a range; X13 (whole-population AI-versus-other comparison, defined in `config/exploratory.yaml`); re-shown items raised from 5 to 20 a quarter and a blinded second coder on 20 items, reported as raw agreement, AC1, kappa and Yes/No agreement | `docs/STATISTICAL_REVIEW_2026-10-24.md` points 6, 7 and 9. **Added 26 Oct (author):** a hand-check note "patched early for selected parties (embargo)" with the private date where known, carried at the early end of the fix-date range; the headline keeps the public release date (`docs/cases/php2shell.md`) **Added 12 Nov 2026 (risk review, R6):** a pass mark for second-coder agreement (for example 80% raw agreement) and what happens below it (recode, tighten the coding notes). **Added 18 Nov 2026 (author): fallback if no human second coder.** If no human second coder has joined by 1 Mar 2027, Claude codes each quarter's saved 20-item sample blind (without seeing the author's answers), reported as an "AI backup check", never as a second person, and with its limits stated (Claude wrote the pre-fill rules and drafts the cards; the study is about AI). Any human who joins later codes every saved sample blind, so the year still gets a human agreement figure at the March review. Until then each release says "no human second coder". Decided with the R6 pass mark on 21 Dec. |
+| 20 | **Interval dates, X13 and hand-check reliability** | Proposed 24 Oct 2026 (exploratory and quality; no label effect) | Confirm: race fix dates stored as [fix_lo, fix_hi] and attack dates as exploit_hi, zero-day share reported as a range; X13 (whole-population AI-versus-other comparison, defined in `config/exploratory.yaml`); re-shown items raised from 5 to 20 a quarter and a blinded second coder on 20 items, reported as raw agreement, AC1, kappa and Yes/No agreement | `docs/STATISTICAL_REVIEW_2026-10-24.md` points 6, 7 and 9. **Added 26 Oct (author):** a hand-check note "patched early for selected parties (embargo)" with the private date where known, carried at the early end of the fix-date range; the headline keeps the public release date (`docs/cases/php2shell.md`) **Added 12 Nov 2026 (risk review, R6):** a pass mark for second-coder agreement (for example 80% raw agreement) and what happens below it (recode, tighten the coding notes). **Added 18 Nov 2026 (author): fallback if no human second coder.** If no human second coder has joined by 1 Mar 2027, Claude codes each quarter's saved 20-item sample blind (without seeing the author's answers), reported as an "AI backup check", never as a second person, and with its limits stated (Claude wrote the pre-fill rules and drafts the cards; the study is about AI). Any human who joins later codes every saved sample blind, so the year still gets a human agreement figure at the March review. Until then each release says "no human second coder". Decided with the R6 pass mark on 22 Dec. |
 | 21 | **2027 closing re-run, 1 April 2028** | Proposed 24 Oct 2026 | Re-run all four 2027 quarters once every 2027 cohort flaw has its full 90-day follow-up (the final run on the 1st of the following month allows only about a month for each quarter's last month), published as a completeness addendum to the March 2028 annual check. Scored labels are not changed | Calendar event 1 Apr 2028; `docs/STATISTICAL_REVIEW_2026-10-24.md` |
 | 22 | **Workflow lock** | Agreed 25 Oct 2026 (author): lock with the core on <!-- date:freeze -->29 Dec<!-- /date --> | Which GitHub workflows are locked and how they may change. Proposed: the data workflows (quarterly pull, rebuild check, the Dockerfile) are fingerprinted in `prereg/LOCKED.yaml` and change only at the March review or to fix a breakage, with a dated deviation row; the support workflows (Checks, Schedule, Diagrams, Research, Pages, Backup) may change with a change-log entry and passing Checks. Every workflow has a successful run since its last change before the lock | `docs/WORKFLOWS.md` (<!-- date:workflows-doc -->17 Dec<!-- /date -->), author review <!-- date:workflows-review -->22 Dec<!-- /date --> |
 | 23 | **CISA "active exploitation" date as an attack date** | Proposed 27 Oct 2026 (author, research review #2 decided early) | Make T_exploit the earlier of the KEV date and CISA Vulnrichment's first "active exploitation" date? Reported beside the KEV figures as exploratory from the Q4 2026 pilot meanwhile | `docs/RESEARCH_PLAN.md` item 3; whether the first "active" date can be read from the repository history (research-review-prep, 11 Nov) |
