@@ -2364,7 +2364,7 @@ items:
 - id: shadowserver-pgp-key
   owner: author
   title: Make a PGP key on a computer and send the public key to Shadowserver; store the key and secret as GitHub secrets
-  date: 2026-12-18
+  date: 2026-12-21  # moved from 18 Dec (author still travelling, home 21 Dec)
   minutes: 30
   details: >
     Added 14 Dec 2026 (author): Shadowserver issued the honeypot API key on 14 Dec (ticket
@@ -2807,8 +2807,8 @@ items:
 # current-facts page and by the morning report (very short messages while away).
 away:
   - from: 2026-12-07
-    to: 2026-12-18
-    note: travelling with patchy internet; morning reports very short
+    to: 2026-12-20
+    note: travelling with patchy internet; morning reports very short (extended 18 Dec by the author; home Monday 21 Dec)
 
 milestones:
 - when: 20 Oct 2026
