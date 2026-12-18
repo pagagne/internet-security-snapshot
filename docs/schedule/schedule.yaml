@@ -1219,6 +1219,7 @@ items:
   owner: claude
   title: Prepare the I5/T5 baseline evidence for decision item 25
   date: 2026-12-16  # moved from 14 Dec (Claude, 14 Dec): uses the 15 Dec full dry run
+  done: "18 Dec 2026: broad surge, rejected records excluded, CNA severity scores (17 Dec); weak seasonality, one changepoint February 2026, NVD agrees within 0.3% (18 Dec); private note exploratory/docs/reviews/2026-12-17-i5-evidence.md"
   details: >
     Privately (snapshot-manual): quarterly published-record counts 2017 to Q4 2026 with the
     NVD cross-check; the 2026 quarters as growth rates and as seasonally adjusted levels

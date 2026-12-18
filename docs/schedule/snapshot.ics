@@ -2577,8 +2577,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Prepare the I5/T5 baseline evidence for decision
-  item 25
+SUMMARY:✅ DONE [Claude] Snapshot: Prepare the I5/T5 baseline evidence for
+  decision item 25
 DESCRIPTION:Responsible: Claude\n\nPrivately (snapshot-manual): quarterly p
  ublished-record counts 2017 to Q4 2026 with the NVD cross-check\; the 2026
   quarters as growth rates and as seasonally adjusted levels against each b
