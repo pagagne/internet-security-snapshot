@@ -45,6 +45,7 @@ jobs:
         if: steps.day.outputs.skip != 'yes'
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}   # the SEC requires a contact User-Agent
+          GITHUB_TOKEN: ${{ github.token }}   # GitHub API addresses: signed requests, so the shared runner's unsigned limit gives no false 403 (16 Dec 2026)
         run: |
           git fetch origin run-reports:run-reports
           git worktree add -q /tmp/rr run-reports

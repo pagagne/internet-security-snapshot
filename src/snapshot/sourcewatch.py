@@ -101,7 +101,12 @@ def check(src: dict) -> tuple[dict, str | None]:
     rec = {"name": src["name"], "kind": src["kind"], "url": src["url"], "used_by": src.get("used_by", "")}
     try:
         ua = os.environ.get(src["ua_env"], "") if src.get("ua_env") else ""
-        r = requests.get(src["url"], headers={"User-Agent": ua or UA}, timeout=60, stream=True)
+        headers = {"User-Agent": ua or UA}
+        # GitHub API addresses are checked with the workflow's own token when present: unsigned
+        # requests share the runner's address limit and came back 403 on 16 Dec 2026, a false alarm.
+        if urlparse(src["url"]).netloc == "api.github.com" and os.environ.get("GITHUB_TOKEN"):
+            headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+        r = requests.get(src["url"], headers=headers, timeout=60, stream=True)
         note_status(src["url"], r.status_code)
         body = b""
         for chunk in r.iter_content(65536):
