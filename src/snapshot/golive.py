@@ -102,7 +102,8 @@ def attack_log_chart(root: Path) -> tuple[str, int, collections.Counter]:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    rows = list(csv.DictReader((root / "exploratory/ai_attack_campaigns.csv").open(encoding="utf-8")))
+    from .x3catalogue import counted
+    rows = counted(list(csv.DictReader((root / "exploratory/ai_attack_campaigns.csv").open(encoding="utf-8"))))
     seen = sorted({r["date_reported"][:7] for r in rows if r["date_reported"]})
     ms, (y, m) = [], map(int, seen[0].split("-"))
     while f"{y}-{m:02d}" <= seen[-1]:                       # every month, so quiet months show as gaps

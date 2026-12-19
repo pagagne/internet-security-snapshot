@@ -133,6 +133,17 @@ measures:
         attackers got in or ran the attack with a stolen or exposed key for an AI service.
         GitGuardian's yearly secrets report is cited as context for how common such leaks are;
         its figures are never added to the log.
+        Fact-checking a lead with no primary report (author, 19 Dec 2026, cards): before a lead is held
+        or dropped for want of a primary report, (1) search harder: extended web search, the reporter's
+        own site and social pages, web-archive copies, and official records (CVE entries, court
+        filings, regulator notices, the victim's own statements); (2) if still none, check each core
+        fact (who, what, when, which AI tool) against at least two independent outlets, not outlets
+        repeating one story, and run the key claims through an independent fact-check; (3) grade:
+        corroborated (two or more independent sources agree on the core facts) is entered with
+        source_grade "corroborated", marked secondary only and listed beside the totals, never
+        counted; single source or disputed is recorded in the leads or sweep log with the reason and
+        not entered; (4) every check is written down. Rows from a primary report carry
+        source_grade "primary". Cases first seen in a newsletter still follow the 1 Nov rule.
 
   - id: X4
     name: Automated and AI traffic against websites (Cloudflare Radar)

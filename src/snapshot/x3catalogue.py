@@ -47,8 +47,15 @@ FOUND_VIA = {
 }
 
 
-def load(root: Path) -> list[dict]:
-    return list(csv.DictReader((root / LOG).open()))
+def counted(rows: list[dict]) -> list[dict]:
+    """Rows that count in the totals: from a primary report. Cases corroborated only by independent
+    outlets (source_grade "corroborated") are listed beside the totals, never counted (author, 19 Dec 2026)."""
+    return [r for r in rows if r.get("source_grade", "primary") != "corroborated"]
+
+
+def load(root: Path, everything: bool = False) -> list[dict]:
+    rows = list(csv.DictReader((root / LOG).open()))
+    return rows if everything else counted(rows)
 
 
 def _reporter(r: dict) -> str:
@@ -113,6 +120,11 @@ def build_text(root: Path | None = None) -> str:
           ("; ".join(f"{k} {v}" for k, v in pc.most_common()) or "none recorded yet") + f". Rows still to check: "
           f"{sum(r['protocols'] == 'to check' for r in rows)}; none named in the report: "
           f"{sum(r['protocols'] == 'not named' for r in rows)}."]
+    side = [r for r in load(root, everything=True) if r.get("source_grade") == "corroborated"]
+    L += ["", "## Listed beside the totals: no primary report (added 19 Dec 2026, author)", "",
+          "Cases whose own report could not be found but whose core facts at least two independent outlets "
+          "confirm. Marked \"secondary only\"; never counted above.", ""]
+    L += [f"- {r['date_reported']}: {r['campaign']} ({r['reported_by']})" for r in side] or ["- none yet"]
     L += ["", "How cases reached the study: " + "; ".join(
         f"{FOUND_VIA[k]} {sum(r['found_via'] == k for r in rows)}" for k in FOUND_VIA
         if any(r["found_via"] == k for r in rows)) + "."]

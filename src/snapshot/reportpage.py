@@ -864,7 +864,8 @@ def crypto_section(explo: Path) -> list[str]:
          "become a measure of its own at the March 2027 review.", ""]
     log = explo / "ai_attack_campaigns.csv"
     if log.exists():
-        rows = list(csv.DictReader(log.open(encoding="utf-8")))
+        from .x3catalogue import counted
+        rows = counted(list(csv.DictReader(log.open(encoding="utf-8"))))
         n = sum(is_crypto(r.get("campaign", ""), r.get("attack_method", ""), r.get("target_sectors", ""), r.get("notes", ""))
                 for r in rows)
         L.append(f"- AI attack log: {n} of {len(rows)} cases touch cryptocurrency.")

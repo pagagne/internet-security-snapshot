@@ -69,6 +69,7 @@ def test_ai_attack_campaign_log_is_well_formed():
         assert r["found_via"] in FOUND_VIA, r["campaign"]
         # added 2026-10-30 (author): open-weight or closed AI, and the network protocols used
         from snapshot.research.github_tools import PROTOCOLS
+        assert r.get("source_grade", "primary") in {"primary", "corroborated"}, r["campaign"]
         assert r["model_weights"] in {"open-weight", "closed", "both", "not named", "to check"}, r["campaign"]
         assert r["protocols"] in {"not named", "to check"} or all(
             x in PROTOCOLS for x in r["protocols"].split(";")), (r["campaign"], r["protocols"])
