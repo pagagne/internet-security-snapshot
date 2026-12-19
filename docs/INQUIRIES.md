@@ -1,4 +1,4 @@
-# Inquiry log (updated 17 Dec 2026)
+# Inquiry log (updated 19 Dec 2026)
 
 Questions raised about how the study would handle something seen outside it: a news story, a
 report, a new data source. Each entry records the question, how the registered plan handles
@@ -1169,3 +1169,4 @@ earlier five-column table was too wide to read).
   list beside the post-quantum measure; a point for the author's 22 Dec Censys request (a
   quarterly history would let the study track it properly). Never collected, never in the attack
   log on its own (a console is not an attack).
+- 19 Dec 2026: weekly newsletter review (private record exploratory/newsletter_reviews/2026-12-19.md). Research only. Watch items unchanged (Java4Shell and WP Rocket not yet in KEV); the Cairn watch closed, as Unit 42's own report names no flaw. Four newsletter-first AI-attack leads kept privately for the 2 Jan quarterly sweep.
