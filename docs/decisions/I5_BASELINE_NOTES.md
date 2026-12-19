@@ -80,7 +80,7 @@ as the private research task `cve_surge`.
 ## Decision (19 Dec 2026)
 
 **Option 1, decided early by the author after re-evaluating the options the same day.** The scored
-form is the seasonally adjusted level against the registered baseline, with the February 2026
+form is the seasonally adjusted level against the registered baseline, with the early-2026
 changepoint flagged and the growth rate printed beside the label. While the baseline still holds
 pre-break quarters, the label text says the rise was one step in 2026, partly from a few issuers
 assigning many more identifiers (private evidence of 17-19 Dec). A clarification, not a deviation.
@@ -93,10 +93,9 @@ only, starting after the February 2026 break, with the seasonally adjusted level
 form, the growth rate printed beside it, and the registered rule's label shown beside it for
 four quarters. Claude had recommended option 1. Details: `prereg/DEVIATIONS.md` (19 Dec 2026).
 
-## Side note: the February 2026 break (19 Dec 2026)
+## Side note: the early-2026 break (19 Dec 2026)
 
-The break flagged beside the label falls in February 2026, the month two leading AI labs released
-models they described as markedly better at finding security flaws. The study measures timing, not
+The break flagged beside the label falls at the turn of February and March 2026 (the old level ends in February; corrected the same day, and the settings of the break test are fixed before the freeze), just after two leading AI labs released models they described as markedly better at finding security flaws. The study measures timing, not
 cause, so it draws no conclusion from this. A private exploratory check with the study's own
 AI-credit matching found that credits naming AI appear in the record from that month and grow
 through 2026, but account for only a small part of the rise in volume; much of the rest comes from
