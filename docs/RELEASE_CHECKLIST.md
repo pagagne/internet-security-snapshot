@@ -8,10 +8,11 @@ it applies from the 1 Jan 2027 provisional release, together with the correction
 landing-page flip, and any public file that carries figures.
 
 **How it is used.** Claude checks items 1 to 17 and records each answer, yes or no, in the run's
-release note. The author answers item 18. If any answer is no, the release waits until the item is
-fixed, or until the author decides in writing to release anyway with the gap stated on the page.
+release note. If any answer is no, the release waits until the item is fixed, or until the author
+decides in writing to release anyway with the gap stated on the page. The checklist is not a
+sign-off: nothing is released until the author signs off himself (last section).
 
-The items are numbered 1 to 18 straight through, so each can be cited by number alone.
+The items are numbered 1 to 17 straight through, so each can be cited by number alone.
 
 ## Privacy and data rules
 1. The privacy scan (`python -m snapshot.privacy`) is clean on the release commit, with no new
@@ -50,5 +51,13 @@ The items are numbered 1 to 18 straight through, so each can be cited by number 
 16. Tests pass; the build is reproducible from the frozen data (checksums match).
 17. Links check clean (`python -m snapshot.links`).
 
-## Sign-off
-18. The author has read the report and said yes in writing (chat or email), with the date.
+## Author's sign-off
+Not a checklist item, and never filled in by Claude. The author signs off each release himself, in
+his own words, after reading the report and the completed checklist. The release note records:
+
+- Release: (which report or page)
+- Signed off by: Paul A. Gagne
+- Date and time:
+- His words, quoted exactly (from chat or email):
+
+Without this record the release does not go out.
