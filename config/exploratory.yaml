@@ -62,7 +62,11 @@ measures:
       German, French and Portuguese) and lists items naming both an AI term and an attack term.
       (2) newsletter: security newsletters sent to the project address, read by Claude weekly
       (Saturdays, from 14 Nov 2026; twice a month before); amended 2026-11-01 (author): newsletters are research only, never shown, and a
-      case first spotted in a newsletter is not entered in the log. (3) conference: a twice-yearly scan of major conferences' talk lists. All
+      case first spotted in a newsletter is not entered in the log; amended again 2026-12-19
+      (author, "Pointers to originals"): every newsletter lead is a pointer to its original
+      report, checked from the quarterly sweep on; a case is entered only from that original
+      report (found_via newsletter), else it goes through the fact-checking routine; newsletter
+      text is still never shown or quoted. (3) conference: a twice-yearly scan of major conferences' talk lists. All
       candidates are confirmed by the author in the hand-check window; counts stay a lower
       bound, and each channel's start date is reported so growth from wider looking is not
       read as growth in attacks.
@@ -143,7 +147,9 @@ measures:
         source_grade "corroborated", marked secondary only and listed beside the totals, never
         counted; single source or disputed is recorded in the leads or sweep log with the reason and
         not entered; (4) every check is written down. Rows from a primary report carry
-        source_grade "primary". Cases first seen in a newsletter still follow the 1 Nov rule.
+        source_grade "primary". Cases first seen in a newsletter are entered only from their original
+        report (author, 19 Dec 2026), marked found_via newsletter so they can be shown or left out
+        separately; the newsletter channel's start date (14 Nov 2026) is reported with the counts.
 
   - id: X4
     name: Automated and AI traffic against websites (Cloudflare Radar)

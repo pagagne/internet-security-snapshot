@@ -90,3 +90,5 @@ f2cc020722479eb1
 f3cfe6ed77d466bd
 # 19 Dec 2026: X3 rules line re-keyed after the fact-check rule was added (numbers are Unit 42, Qihoo 360, list of 57; no study figures)
 f9f6a1e1470feca2
+# 19 Dec 2026: X3 rules line re-keyed again after the newsletter rule was amended (same numbers: Unit 42, Qihoo 360, list of 57, plus the 14 Nov 2026 start date; no study figures)
+dd31dff5b812f553

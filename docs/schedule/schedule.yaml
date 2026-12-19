@@ -1667,6 +1667,10 @@ items:
     (kept or excluded, with the reason) and add the kept ones to
     exploratory/ai_attack_campaigns.csv marked for the author's check. Finds incidents reported
     outside the AI-lab and vendor channels; it cannot find what nobody reports.
+    Also (author, 19 Dec 2026, "Pointers to originals"): take every AI-attack lead from all the
+    newsletter reviews collected so far (exploratory/newsletter_reviews/, ledger
+    exploratory/newsletter_reviewed.csv), find each original report, enter only from the original
+    (found_via newsletter), otherwise apply the fact-checking routine; log every lead's outcome.
     Then start the Research task cve_check: every CVE ID in the campaign and sweep logs must
     exist (added 29 Oct 2026).
 
