@@ -199,7 +199,7 @@ the pre-registered measures; "exploratory" ones are reported separately and neve
 | VulnCheck KEV (community) | Earlier exploitation dates (T1, T3); agreement checks | Asked 20 Oct 2026 | <!-- status:vulncheck -->Granted<!-- /status --> 11 Nov 2026 (attribution only); derived figures credited "VulnCheck KEV", entries not republished |
 | Censys | Internet exposure counts (T1b, T2) and the annual check | Applied 28 Oct 2026 | Declined 10 Nov 2026; revised request 29 Nov, no reply; the author plans a follow-up after his trip (about 22 Dec 2026) |
 | GreyNoise | Attack activity by CVE (exploratory) | Requested 29 Oct 2026 | Granted 17 Nov 2026 (research access, non-commercial, credited "Data provided by GreyNoise"); weekly and quarterly uses agreed 18 and 19 Nov |
-| CrowdSec | Exploitation timelines by CVE (exploratory) | Requested 29 Oct 2026 | Awaiting reply; follow-up <!-- date:permission-follow-ups-exploratory -->13 Nov<!-- /date --> |
+| CrowdSec | Exploitation timelines by CVE (exploratory) | Requested 29 Oct 2026 | Awaiting reply; follow-ups <!-- date:permission-follow-ups-exploratory -->13 Nov<!-- /date --> and 19 Dec |
 
 Each source above has an on/off switch in [`config/sources.yaml`](config/sources.yaml); nothing derived
 from one is published until its permission is granted.
