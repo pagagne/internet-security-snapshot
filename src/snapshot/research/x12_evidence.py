@@ -39,7 +39,7 @@ SECURITY = re.compile(r"cyber|cybench|ctf|security|secbench|vuln|exploit|cve", r
 
 SIZE = re.compile(r"[-_.]?(?:\d+x)?\d+(?:\.\d+)?[bmBM](?:-?a\d+(?:\.\d+)?[bB])?(?=$|[-_.])")
 VARIANT = re.compile(r"[-_.](?:instruct|chat|base|it|hf|pt|sft|dpo|rlhf|preview|thinking|reasoning|"
-                     r"turbo|flash|mini|nano|small|medium|large|xl|pro|lite|vl|vision|longctx|\d+k|"
+                     r"turbo|flash|mini|nano|small|medium|large|xl|pro|lite|vl|vision|longctx|\d+k|keras|tflite|pytorch|jax|flax|mediapipe|litert|"
                      r"\d{4}|\d{6,8}|v\d+(?:\.\d+)*)(?=$|[-_.])", re.I)
 GROUP_DAYS = 45   # versions of one model published within this many days of the first are one release
 
