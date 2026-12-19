@@ -1240,7 +1240,7 @@ items:
     docs/decisions/I5_BASELINE_NOTES.md and Claude's private summary. Decide at the 21 Dec
     session: which form of I5/T5 is scored, and how the 2026 surge in the baseline year is
     handled.
-  # 19 Dec 2026: option 3 chosen early by cards, then withdrawn by the author the same day to re-evaluate
+  done: "19 Dec 2026: read in chat; decided early by cards: option 1 (after choosing and withdrawing option 3 the same day); clarification row in prereg/DEVIATIONS.md"
 
 - id: freeze-prep
   owner: claude
@@ -1249,8 +1249,9 @@ items:
   details: >
     Deviation rows, LOCKED.yaml checksums (including the workflows locked under decision item
     22), freeze summary and the OSF update text.
-    Also wire the item 25 decision into the evaluation and report before labels.py is locked
-    (reopened 19 Dec; snapshot.labels.label_after_break is ready if option 3 is chosen).
+    Also wire item 25 (option 1, 19 Dec): the I5/T5 label from the seasonally adjusted level
+    against the registered baseline, growth rate and changepoint flag beside it, and the label
+    sentence explaining the 2026 step, before labels.py is locked.
 
 - id: freeze
   owner: author

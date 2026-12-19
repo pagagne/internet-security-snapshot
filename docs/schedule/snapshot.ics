@@ -2815,8 +2815,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 TRANSP:TRANSPARENT
-SUMMARY:[Paul] Snapshot: Read the I5/T5 decision notes and Claude's evidenc
- e (item 25)
+SUMMARY:✅ DONE [Paul] Snapshot: Read the I5/T5 decision notes and Claude'
+ s evidence (item 25)
 DESCRIPTION:Responsible: Paul (author)\n\nhttps://github.com/pagagne/intern
  et-security-snapshot/blob/main/docs/decisions/I5_BASELINE_NOTES.md and Cla
  ude's private summary. Decide at the 21 Dec session: which form of I5/T5 i
@@ -2922,11 +2922,12 @@ TRANSP:TRANSPARENT
 SUMMARY:[Claude] Snapshot: Prepare the core freeze (core-v1.2)
 DESCRIPTION:Responsible: Claude\n\nDeviation rows\, LOCKED.yaml checksums (
  including the workflows locked under decision item 22)\, freeze summary an
- d the OSF update text. Also wire the item 25 decision into the evaluation 
- and report before labels.py is locked (reopened 19 Dec\; snapshot.labels.l
- abel_after_break is ready if option 3 is chosen).\n\nSource: https://githu
- b.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.
- yaml
+ d the OSF update text. Also wire item 25 (option 1\, 19 Dec): the I5/T5 la
+ bel from the seasonally adjusted level against the registered baseline\, g
+ rowth rate and changepoint flag beside it\, and the label sentence explain
+ ing the 2026 step\, before labels.py is locked.\n\nSource: https://github.
+ com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.ya
+ ml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT

@@ -49,38 +49,6 @@ def registered_label(values: Sequence[float], better: str | None = None) -> str:
     return "Improving" if good else "Worsening"
 
 
-def direction_after_break(values: Sequence[float], t: int, start: int) -> int:
-    """+1, -1 or 0: quarter t against the median of the quarters before it, counting only
-    quarters from `start` (the first full quarter after a flagged break) and at most four.
-
-    Decision item 25, option 3 (author, 19 Dec 2026, decided early): for I5/T5 the baseline
-    starts after the February 2026 break, so the first comparisons rest on two or three
-    quarters (stated on the page); the usual four-quarter median resumes once it holds only
-    post-break quarters. Needs at least two baseline quarters.
-    """
-    lo = max(t - 4, start)
-    if t - lo < 2:
-        raise ValueError("need at least two post-break quarters before t")
-    base = median(values[lo:t])
-    d = values[t] - base
-    return (d > 0) - (d < 0)
-
-
-def label_after_break(values: Sequence[float], start: int, better: str | None = None) -> str:
-    """Label for the latest quarter with the post-break baseline (item 25, option 3).
-
-    The registered_label() result is reported beside it for four quarters (deviation of
-    19 Dec 2026)."""
-    t = len(values) - 1
-    d1, d2 = direction_after_break(values, t - 1, start), direction_after_break(values, t, start)
-    if d1 != d2 or d2 == 0:
-        return "No clear direction"
-    if better is None:
-        return "Rising" if d2 > 0 else "Falling"
-    good = (d2 > 0) == (better == "higher")
-    return "Improving" if good else "Worsening"
-
-
 def companion_check(values: Sequence[float], ses: Sequence[float], label: str) -> dict:
     """Is the label supported by a two-quarters-versus-prior-four test at the 10% level?
 
