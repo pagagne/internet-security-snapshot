@@ -1,6 +1,6 @@
 # Annual plan: every action item, by who does it
 
-Built from the schedule as of 18 Dec 2026 (the date of its last change).
+Built from the schedule as of 19 Dec 2026 (the date of its last change).
 
 Generated from `docs/schedule/schedule.yaml` by `python -m snapshot.schedule build`; do not edit by hand.
 The same items are in the calendar feeds `docs/schedule/snapshot.ics` (everything) and
@@ -200,6 +200,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Tue 22 Dec 2026 | Paul | Clear the draft landing-page sections for the flip |
 | Tue 22 Dec 2026, 10:00 ET | Paul | Core-freeze decision session |
 | Tue 22 Dec 2026, 10:00 ET | Paul | Review the workflow page and the lock list |
+| Wed 23 Dec 2026 | Claude | Run "Publish results" once on GitHub in rehearsal mode before the flip (author's yes of 19 Dec) |
 | Wed 23 Dec 2026 | Claude | Prepare the core freeze (core-v1.2) |
 | Wed 23 Dec 2026 | Claude | Update the lock-readiness list after the core-freeze session |
 | Wed 23 Dec 2026 | Claude | Draft the release checklist and the corrections policy (R23, R24) |
@@ -602,6 +603,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sat 19 Dec 2026 | Find a public security benchmark for the X12 "capable" bar; build the grouped release count | 12 Nov research review, decisions 7 and 8 (config/exploratory.yaml X12): look for a public security benchmark (capture-the-flag or vulnerability tasks) that scores enough open-weight models to set a second bar, and propose a threshold for the 21 Dec session; build the X12 collector (Hugging Face by the 25 labs, text models, near-duplicates grouped, history from January 2023) and check it against Epoch AI for quarters over six months old. |
 | Mon 21 Dec 2026 | Morning report adds a flip-readiness line until the 2 Jan flip | Added 29 Nov 2026 (author, card). From 21 Dec until the landing page is flipped, every morning report adds one plain line, for example "Flip readiness: 3 reasons left", read from the "Practice flip today" line of go-live/FLIP_PREVIEW.md after `python -m snapshot.golive --out <dir> build` in the public clone, naming the reasons when there are three or fewer. Stop once the flip is done. Carry this instruction into each next morning report's message. |
 | Mon 21 Dec 2026 | Sync review (three passes; findings to the author) | docs/SYNC_REVIEW.md: repository, sync between repository, Claude docs, calendars and scheduled tasks, and everything that runs on its own. Findings to the author as Confirmed / Fixed / Conflicts resolved / Still for you. Weekly, every Monday, until the 17 Feb 2027 document lock (author, 16 Nov 2026: the busiest stretch, dry runs to pilot), then quarterly; 28 Dec is the quarterly review. Done by the primary chat (the daily work queue leaves sync-review issues to it). While the author travels (7-19 Dec), findings wait for him; fixes Claude can make go ahead. Also glance at the risk watch list (private exploratory/docs/RISK_REVIEW.md) and report any signal that has turned red. |
+| Wed 23 Dec 2026 | Run "Publish results" once on GitHub in rehearsal mode before the flip (author's yes of 19 Dec) | Decided 19 Dec 2026 (author, card: "Yes, 23 Dec"). Start the Publish results workflow once on GitHub in rehearsal mode on the 15 Dec full dry run (the one workflow that has never run on GitHub; nothing is published while the safeguards hold). Confirm with the author in one line that morning before starting it, as runs are never started by hand without his word. Check every refusal fires as in the 17 Dec local rehearsal; record the run id and result in the private rehearsal folder and the session log; report to the author in a few sentences. |
 | Wed 23 Dec 2026 | Prepare the core freeze (core-v1.2) | Deviation rows, LOCKED.yaml checksums (including the workflows locked under decision item 22), freeze summary and the OSF update text. |
 | Wed 23 Dec 2026 | Update the lock-readiness list after the core-freeze session | docs/LOCK_READINESS.md: strike what the 21 Dec session decided, list what moved to the document lock, and check every date against the schedule. Kept current at each sync review until the 17 Feb document lock. |
 | Wed 23 Dec 2026 | Draft the release checklist and the corrections policy (R23, R24) | Checklist used before every public release from 1 Jan (privacy scan clean, permission conditions met, credits, case counts shown, wording checked for overreach); corrections policy: how a published error is fixed, dated and announced, the original kept visible. |

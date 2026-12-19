@@ -2894,6 +2894,26 @@ DESCRIPTION:Responsible: Paul (author)\n\nhttps://github.com/pagagne/intern
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
+UID:flip-rehearsal-github@2026-12-23@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Run "Publish results" once on GitHub in rehearsa
+ l mode before the flip (author's yes of 19 Dec)
+DESCRIPTION:Responsible: Claude\n\nDecided 19 Dec 2026 (author\, card: "Yes
+ \, 23 Dec"). Start the Publish results workflow once on GitHub in rehearsa
+ l mode on the 15 Dec full dry run (the one workflow that has never run on 
+ GitHub\; nothing is published while the safeguards hold). Confirm with the
+  author in one line that morning before starting it\, as runs are never st
+ arted by hand without his word. Check every refusal fires as in the 17 Dec
+  local rehearsal\; record the run id and result in the private rehearsal f
+ older and the session log\; report to the author in a few sentences.\n\nSo
+ urce: https://github.com/pagagne/internet-security-snapshot/blob/main/docs
+ /schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:freeze-prep@2026-12-23@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261223

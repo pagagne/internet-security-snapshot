@@ -2474,6 +2474,20 @@ items:
     Pass 3 is the final check after the 21 Dec decisions and the author's proofreading: every
     link, date and wording clean before the 28 Dec sync review, the 29 Dec freeze and the 1 Jan
     pilot run. Report to the author: what was fixed in all three passes, and anything left.
+- id: flip-rehearsal-github
+  owner: claude
+  primary: true   # primary chat only
+  title: Run "Publish results" once on GitHub in rehearsal mode before the flip (author's yes of 19 Dec)
+  date: 2026-12-23
+  minutes: 45
+  details: >
+    Decided 19 Dec 2026 (author, card: "Yes, 23 Dec"). Start the Publish results workflow once on
+    GitHub in rehearsal mode on the 15 Dec full dry run (the one workflow that has never run on
+    GitHub; nothing is published while the safeguards hold). Confirm with the author in one line
+    that morning before starting it, as runs are never started by hand without his word. Check every
+    refusal fires as in the 17 Dec local rehearsal; record the run id and result in the private
+    rehearsal folder and the session log; report to the author in a few sentences.
+
 - id: flip-rehearsal
   owner: claude
   primary: true   # primary chat only: needs the private go-live page
