@@ -37,6 +37,44 @@ CODING = re.compile(r"swe|code|humaneval|livecodebench|aider|terminal", re.I)
 SECURITY = re.compile(r"cyber|cybench|ctf|security|secbench|vuln|exploit|cve", re.I)
 
 
+SIZE = re.compile(r"[-_.]?(?:\d+x)?\d+(?:\.\d+)?[bmBM](?:-?a\d+(?:\.\d+)?[bB])?(?=$|[-_.])")
+VARIANT = re.compile(r"[-_.](?:instruct|chat|base|it|hf|pt|sft|dpo|rlhf|preview|thinking|reasoning|"
+                     r"turbo|flash|mini|nano|small|medium|large|xl|pro|lite|vl|vision|longctx|\d+k|"
+                     r"\d{4}|\d{6,8}|v\d+(?:\.\d+)*)(?=$|[-_.])", re.I)
+GROUP_DAYS = 45   # versions of one model published within this many days of the first are one release
+
+
+def release_key(model_id: str) -> str:
+    """Family stem of a repository name: lab plus name with sizes, variant words and dates removed
+    (Qwen/Qwen3-7B-Instruct and Qwen/Qwen3-72B -> qwen/qwen3). Grouping rule decided 12 Nov 2026
+    (decision 7: near-duplicate versions of one model count once); stem rule written 19 Dec 2026."""
+    lab, _, name = model_id.partition("/")
+    stem = name.lower()
+    for _ in range(4):
+        stem = VARIANT.sub("", SIZE.sub("", stem))
+    return f"{lab.lower()}/{stem.strip('-_.') or name.lower()}"
+
+
+def group_releases(llm: pd.DataFrame) -> pd.DataFrame:
+    """One row per release: repositories with the same family stem within GROUP_DAYS of the group's
+    first repository form one release, dated by that first repository."""
+    out = []
+    for key, g in llm.assign(key=llm["id"].map(release_key)).sort_values("created").groupby("key"):
+        start, members = None, []
+        for _, r in g.iterrows():
+            if start is None or (r["created"] - start).days > GROUP_DAYS:
+                if members:
+                    out.append({"key": key, "lab": members[0]["lab"], "first": start, "repos": len(members),
+                                "example": members[0]["id"]})
+                start, members = r["created"], []
+            members.append(r)
+        out.append({"key": key, "lab": members[0]["lab"], "first": start, "repos": len(members),
+                    "example": members[0]["id"]})
+    rel = pd.DataFrame(out)
+    rel["quarter"] = rel["first"].map(_q)
+    return rel
+
+
 def _q(d) -> str:
     return pd.Period(d, "Q").strftime("%YQ%q") if pd.notna(d) else "?"
 
@@ -64,7 +102,10 @@ def hub(pause: float = 1.0) -> dict:
     llm["quarter"] = llm["created"].map(_q)
     per_q = llm.groupby("quarter").size().to_dict()
     per_lab = llm.groupby("lab").size().sort_values(ascending=False).to_dict()
-    return {"labs_tried": len(LABS), "labs_failed": errors, "repos_seen": int(len(df)),
+    rel = group_releases(llm) if len(llm) else pd.DataFrame(columns=["key", "lab", "first", "repos", "example", "quarter"])
+    hub.releases = rel
+    return {"releases_grouped": int(len(rel)), "per_quarter_grouped": rel.groupby("quarter").size().to_dict(),
+            "labs_tried": len(LABS), "labs_failed": errors, "repos_seen": int(len(df)),
             "llm_repos_kept": int(len(llm)), "per_quarter": per_q, "per_lab": per_lab,
             "dropped_as_derivative": int(df["derivative"].sum()) if len(df) else 0,
             "sample_recent": llm.sort_values("created", ascending=False).head(15)[["lab", "id", "created"]]
@@ -141,6 +182,16 @@ def report(R: dict) -> str:
     for q in qs:
         L.append(f"| {q} | {H['per_quarter'].get(q, 0)} | {E['all'].get('open_weight_per_quarter', {}).get(q, 0)} | "
                  f"{E['notable'].get('open_weight_per_quarter', {}).get(q, 0)} |")
+    if "per_quarter_grouped" in H:
+        L += ["", f"## Grouped releases (near-duplicates counted once; {GROUP_DAYS}-day window)", "",
+              f"{H['releases_grouped']:,} releases from {H['llm_repos_kept']:,} repositories. Epoch checks only quarters "
+              "more than six months old (decision 7).", "",
+              "| Quarter | Releases (grouped) | Repositories | Epoch open-weight (all) | Ratio grouped/Epoch |", "|---|---|---|---|---|"]
+        cut = _q(pd.Timestamp.utcnow().tz_localize(None) - pd.DateOffset(months=6))
+        for q in qs:
+            g, e = H["per_quarter_grouped"].get(q, 0), E["all"].get("open_weight_per_quarter", {}).get(q, 0)
+            ratio = f"{g / e:.2f}" if e and q <= cut else "not checked (too recent)" if q > cut else "-"
+            L.append(f"| {q} | {g} | {H['per_quarter'].get(q, 0)} | {e} | {ratio} |")
     L += ["", "By lab (Hugging Face, kept): " + ", ".join(f"{k} {v}" for k, v in H["per_lab"].items()), "",
           "Most recent kept: " + "; ".join(f"{r['id']} ({r['created']})" for r in H["sample_recent"]), "",
           f"Epoch accessibility values (all models): {E['all'].get('accessibility_values')}", "",
@@ -164,6 +215,8 @@ def main(argv=None) -> int:
     R = {"hub": hub()}
     R["epoch"], models = epoch_models()
     R["bench"] = epoch_benchmarks(models)
+    if hasattr(hub, "releases"):
+        hub.releases.to_csv(a.out / "x12_releases_grouped.csv", index=False)
     (a.out / "x12_evidence.json").write_text(json.dumps(R, indent=1, default=str))
     (a.out / "summary.md").write_text(report(R))
     print("x12_evidence: done")
