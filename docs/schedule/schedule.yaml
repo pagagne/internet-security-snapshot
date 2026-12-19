@@ -2783,6 +2783,8 @@ items:
   minutes: 20
   details: >
     Read Claude's drafts; approve or change. Both are in force for the 1 Jan provisional release.
+    R23 approved early, 19 Dec 2026 ("okay I approved that release checklist for r23"); R24
+    rewritten in prose the same day at his request, still for approval here.
 
 - id: risk-r7-two-counts
   owner: claude

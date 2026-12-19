@@ -1,4 +1,4 @@
-# Standard operating procedure: running workflows by hand (updated 18 Dec 2026)
+# Standard operating procedure: running workflows by hand (updated 19 Dec 2026)
 
 **Status:** draft, written 29 Oct 2026 at the author's request. Reviewed by the author with the
 workflow lock list on <!-- date:workflows-review -->22 Dec 2026<!-- /date -->; adopted at the 8 Feb 2027 pilot session; **in force from
@@ -128,8 +128,10 @@ others may change, with every change logged. Source: `docs/diagrams/workflow_run
 - **Does:** builds the public landing, results and appendix pages, the report and its figures
   from the private evaluation, checks every guard, and (when not a rehearsal) commits them to
   main; the Website workflow then republishes the site. One process for every results update:
-  the 2 Jan 2027 switch, each provisional and final report, the annual report and the 2028
-  closing re-run (author, 1 and 5 Nov 2026).
+  the 2 Jan 2027 switch, each provisional and final report, the annual report, the 2028
+  closing re-run (author, 1 and 5 Nov 2026), and every correction to a published page
+  (`docs/CORRECTIONS.md`). Before each run Claude works through the release checklist
+  (`docs/RELEASE_CHECKLIST.md`) and records the answers; the author's own sign-off is separate.
 - **Refuses unless:** your approval for that report is in `review/approvals.yaml`; no
   release-hold issue is open; no page says SIMULATION; every draft section is cleared in
   `config/landing_layout.yaml`; the privacy scan is clean.

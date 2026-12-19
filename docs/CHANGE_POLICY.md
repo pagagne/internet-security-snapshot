@@ -1,4 +1,4 @@
-# Change policy: locked core and add-on layer (updated 1 Dec 2026)
+# Change policy: locked core and add-on layer (updated 19 Dec 2026)
 
 The study keeps a stable baseline while still learning new things by keeping two layers apart.
 
@@ -71,7 +71,9 @@ A core change is made only when it fixes an error or a measure has stopped worki
    file an update on the OSF registration, and tag the new baseline (`core-v1.2`, …).
 
 Bug fixes that change no rule (for example a parsing error) can be made at any time, but
-are still logged as deviations if they change any published number.
+are still logged as deviations if they change any published number. How such a fix is shown on
+pages already published (dated notes, the original kept visible, the privacy exception) is set out
+in the corrections policy, `docs/CORRECTIONS.md`.
 
 ## 5. Tags
 

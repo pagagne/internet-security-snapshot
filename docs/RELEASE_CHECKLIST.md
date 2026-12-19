@@ -1,7 +1,7 @@
 # Release checklist, R23 (updated 19 Dec 2026)
 
-**Status: draft by Claude, 19 Dec 2026, for the author's approval on 28 Dec 2026.** Once approved,
-it applies from the 1 Jan 2027 provisional release, together with the corrections policy (R24,
+**Status: approved by the author on 19 Dec 2026** ("okay I approved that release checklist for
+r23"); drafted by Claude the same day. It applies from the 1 Jan 2027 provisional release, together with the corrections policy (R24,
 `docs/CORRECTIONS.md`).
 
 **When it is used.** Before every public release: each quarterly provisional and final report, the
