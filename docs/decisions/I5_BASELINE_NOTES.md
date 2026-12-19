@@ -1,4 +1,4 @@
-# Decision notes: I5 / T5 and the 2026 surge in the baseline year (updated 7 Nov 2026)
+# Decision notes: I5 / T5 and the 2026 surge in the baseline year (updated 19 Dec 2026)
 
 For the core-freeze decision session, 21 December 2026 (`docs/CORE_FREEZE_DECISIONS.md`,
 item 25). Raised by the author on 1 November 2026. Written by Claude in method terms; the
@@ -76,6 +76,13 @@ quarter, a projection from the months in hand, marked as a projection. The break
 the 2026 surge comes from (by issuing CNA, severity, root cause and AI credit, each quarter from
 2024, with the registered "five largest CNAs excluded" sensitivity) is run early, from November,
 as the private research task `cve_surge`.
+
+## Decision (19 Dec 2026)
+
+Decided early by the author, by question cards: **option 3**, a new baseline for this measure
+only, starting after the February 2026 break, with the seasonally adjusted level as the scored
+form, the growth rate printed beside it, and the registered rule's label shown beside it for
+four quarters. Claude had recommended option 1. Details: `prereg/DEVIATIONS.md` (19 Dec 2026).
 
 ## After the decision
 
