@@ -1,4 +1,4 @@
-# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 17 Dec 2026)
+# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 19 Dec 2026)
 
 Written 29 Nov 2026 at the author's request, as the pilot approaches: one place that lists what
 must be finished before the study locks, what keeps changing after it, what to fix before the
@@ -60,7 +60,7 @@ describe how the study runs. After each, a change is possible only as a dated, l
 - Baseline-year hand check, parts 3-5 (race-list fix dates; dated 9, 14 and 18 Dec, inside the
   author's travel window: to be moved or done early, decided 30 Nov).
 - Validation re-run with VulnCheck dates (2 Dec); revision drift between runs (2 Dec, 16 Dec).
-- Release checklist and corrections policy (R23, R24: drafted 23 Dec, approved 28 Dec).
+- Release checklist and corrections policy (R23, R24: drafted 19 Dec, docs/RELEASE_CHECKLIST.md and docs/CORRECTIONS.md; approval 28 Dec).
 - The freeze package: deviation rows, checksums of the locked files and workflows, the freeze
   summary and the OSF update text (22 Dec).
 

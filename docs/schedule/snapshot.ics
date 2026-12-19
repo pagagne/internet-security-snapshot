@@ -2948,8 +2948,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Draft the release checklist and the corrections 
- policy (R23\, R24)
+SUMMARY:✅ DONE [Claude] Snapshot: Draft the release checklist and the cor
+ rections policy (R23\, R24)
 DESCRIPTION:Responsible: Claude\n\nChecklist used before every public relea
  se from 1 Jan (privacy scan clean\, permission conditions met\, credits\, 
  case counts shown\, wording checked for overreach)\; corrections policy: h

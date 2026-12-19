@@ -2773,6 +2773,7 @@ items:
     Checklist used before every public release from 1 Jan (privacy scan clean, permission
     conditions met, credits, case counts shown, wording checked for overreach); corrections
     policy: how a published error is fixed, dated and announced, the original kept visible.
+  done: "19 Dec 2026: drafted early, docs/RELEASE_CHECKLIST.md and docs/CORRECTIONS.md (both marked draft until the author approves on 28 Dec)"
 
 - id: risk-r23-r24-approve
   owner: author
