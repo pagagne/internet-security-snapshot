@@ -77,7 +77,9 @@ the 2026 surge comes from (by issuing CNA, severity, root cause and AI credit, e
 2024, with the registered "five largest CNAs excluded" sensitivity) is run early, from November,
 as the private research task `cve_surge`.
 
-## Decision (19 Dec 2026)
+## Decision (19 Dec 2026, withdrawn the same day)
+
+**Withdrawn by the author the same day to re-evaluate; item 25 is open again.** The earlier choice, kept for the record:
 
 Decided early by the author, by question cards: **option 3**, a new baseline for this measure
 only, starting after the February 2026 break, with the seasonally adjusted level as the scored

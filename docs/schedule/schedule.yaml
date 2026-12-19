@@ -1240,7 +1240,7 @@ items:
     docs/decisions/I5_BASELINE_NOTES.md and Claude's private summary. Decide at the 21 Dec
     session: which form of I5/T5 is scored, and how the 2026 surge in the baseline year is
     handled.
-  done: "19 Dec 2026: read in chat and decided early by cards: option 3, post-break baseline, adjusted level, registered rule beside it for four quarters (prereg/DEVIATIONS.md)"
+  # 19 Dec 2026: option 3 chosen early by cards, then withdrawn by the author the same day to re-evaluate
 
 - id: freeze-prep
   owner: claude

@@ -2815,8 +2815,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 TRANSP:TRANSPARENT
-SUMMARY:✅ DONE [Paul] Snapshot: Read the I5/T5 decision notes and Claude'
- s evidence (item 25)
+SUMMARY:[Paul] Snapshot: Read the I5/T5 decision notes and Claude's evidenc
+ e (item 25)
 DESCRIPTION:Responsible: Paul (author)\n\nhttps://github.com/pagagne/intern
  et-security-snapshot/blob/main/docs/decisions/I5_BASELINE_NOTES.md and Cla
  ude's private summary. Decide at the 21 Dec session: which form of I5/T5 i
