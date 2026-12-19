@@ -156,6 +156,25 @@ def evaluate(bundle: Path, pause: float = 0.3, nvd=None, private: Path | None = 
     # I8: AI-credited share (range)
     qc = pubd[(pubd["pub"] >= qs) & (pubd["pub"] < qe + pd.Timedelta(days=1))]
     R["I8"] = t7_range(qc)
+    # T7 seasonally adjusted share, floor and headline (author, 19 Dec 2026, "Adjust now")
+    try:
+        from .. import series
+        from ..autoaccept import auto_accept
+        allp = pubd.loc[pubd["pub"] <= qe + pd.Timedelta(days=1)].copy()
+        allp["month"] = allp["pub"].dt.to_period("M")
+        allp = allp[allp["month"] >= pd.Period(series.START, "M")]
+        cand = allp[allp["ai_credit_terms"].map(lambda x: len(x) > 0)]
+        txt = cand["credit_values"].map(lambda v: " | ".join(list(v)))
+        fl = [auto_accept(t, list(ty), tools_only=True) is not None for t, ty in zip(txt, cand["credit_types"])]
+        hd = [auto_accept(t, list(ty)) is not None for t, ty in zip(txt, cand["credit_types"])]
+        tot_m = allp.groupby("month").size()
+        tot_m = tot_m.reindex(pd.period_range(series.START, qe.to_period("M"), freq="M"), fill_value=0)
+        R["I8"]["t7_adjusted"] = {
+            name: series.t7_adjusted_share(cand.loc[mask, "month"].value_counts(), tot_m, qe, name)
+            for name, mask in (("floor", pd.Series(fl, index=cand.index, dtype=bool)),
+                               ("headline", pd.Series(hd, index=cand.index, dtype=bool)))}
+    except Exception as exc:   # reported, never silently dropped
+        R["I8"]["t7_adjusted"] = {"error": f"{type(exc).__name__}: {exc}"}
 
     # I2 and I3: CVEs first added to CISA KEV in the quarter, with pre-filled fix dates
     kq = kev[(kev["added"] >= qs) & (kev["added"] < qe + pd.Timedelta(days=1))]
@@ -208,6 +227,20 @@ def evaluate(bundle: Path, pause: float = 0.3, nvd=None, private: Path | None = 
             top = grp.groupby("value")["count"].sum().sort_values(ascending=False).head(10)
             R["I7a_ransomware_by_group"] = {g: int(c) for g, c in top.items()}
             R["I7a_ransomware_groups_active"] = int(grp["value"].nunique())
+    # T6 (a) seasonally adjusted series: the published background series (data/background/),
+    # extended each quarter, with this bundle's months on top (author, 19 Dec 2026)
+    try:
+        from .. import series
+        from ..util import _repo_root
+        hist = {}
+        for f in sorted((_repo_root() / "data" / "background").glob("ransomware_monthly_*.csv")):
+            b = pd.read_csv(f)
+            hist.update({str(m): int(c) for m, c in zip(b["month"], b["count"])})
+        hist.update({str(m)[:7]: int(c) for m, c in (R.get("I7a_ransomware_postings") or {}).items()})
+        if hist:
+            R["T6_ransomware_adjusted"] = series.t6_ransomware(pd.Series(hist), qe)
+    except Exception as exc:   # reported, never silently dropped
+        R["T6_ransomware_adjusted"] = {"error": f"{type(exc).__name__}: {exc}"}
     sec_path = bundle / "sec/sec_8k_item105.parquet"
     if sec_path.exists():
         sec = pd.read_parquet(sec_path).drop_duplicates("accession")

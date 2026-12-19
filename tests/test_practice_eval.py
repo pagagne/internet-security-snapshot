@@ -26,5 +26,8 @@ def test_practice_evaluation_runs(tmp_path, monkeypatch):
     R, ev = P.evaluate(b, pause=0, nvd=lambda s, e: None)
     assert R["kev_added_in_quarter"] == 2 and R["I5"]["published_by_year"][2026] == 2
     assert R["I8"]["ceiling"] == 1 and "not_computable" in R
+    # Section 9 series (author, 19 Dec 2026): computed, never silently dropped
+    for block in (R["I5"]["t5"], R["I8"]["t7_adjusted"], R["T6_ransomware_adjusted"]):
+        assert "error" not in block, block
     text = P.report(R)
     assert "Practice, not a result" in text and "I3." in text and len(ev) == 2

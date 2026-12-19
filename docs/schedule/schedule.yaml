@@ -1249,9 +1249,9 @@ items:
   details: >
     Deviation rows, LOCKED.yaml checksums (including the workflows locked under decision item
     22), freeze summary and the OSF update text.
-    Item 25 and the series settings (19 Dec) are wired for T5 (src/snapshot/series.py). Still
-    to build before the lock: the same STL and PELT analysis for the T6 and T7 monthly series
-    (Section 9), with the settings the author adopted on 19 Dec.
+    Item 25 and the Section 9 series (19 Dec) are wired for T5, T6 (a) and T7
+    (src/snapshot/series.py). Before the lock: add July-September 2026 from the ransomware
+    backfill run of 19 Dec to data/background/ (totals only).
 
 - id: freeze
   owner: author
@@ -1654,6 +1654,15 @@ items:
     source that holds up becomes active before the 29 Dec freeze. Also the X12 amendment of
     26 Oct (open-weight release rate): Hugging Face Hub API by lab, Epoch AI's model database,
     and candidate benchmarks for the "capable" bar.
+
+- id: ransomware-background-extend
+  owner: claude
+  title: Extend the published ransomware monthly series with the quarter just pulled
+  repeat: {months: [2, 5, 8, 11], day: 2, from: 2027-02, until: 2028-02}
+  details: >
+    After each final pull, append the quarter's three monthly totals (dimension "all" only, no
+    group or victim names) to data/background/ so the next evaluation's T6 series has its full
+    history (author, 19 Dec 2026, "Background + backfill").
 
 - id: ai-incident-sweep
   owner: claude

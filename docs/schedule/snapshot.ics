@@ -2922,12 +2922,12 @@ TRANSP:TRANSPARENT
 SUMMARY:[Claude] Snapshot: Prepare the core freeze (core-v1.2)
 DESCRIPTION:Responsible: Claude\n\nDeviation rows\, LOCKED.yaml checksums (
  including the workflows locked under decision item 22)\, freeze summary an
- d the OSF update text. Item 25 and the series settings (19 Dec) are wired 
- for T5 (https://github.com/pagagne/internet-security-snapshot/blob/main/sr
- c/snapshot/series.py). Still to build before the lock: the same STL and PE
- LT analysis for the T6 and T7 monthly series (Section 9)\, with the settin
- gs the author adopted on 19 Dec.\n\nSource: https://github.com/pagagne/int
- ernet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+ d the OSF update text. Item 25 and the Section 9 series (19 Dec) are wired
+  for T5\, T6 (a) and T7 (https://github.com/pagagne/internet-security-snap
+ shot/blob/main/src/snapshot/series.py). Before the lock: add July-Septembe
+ r 2026 from the ransomware backfill run of 19 Dec to data/background/ (tot
+ als only).\n\nSource: https://github.com/pagagne/internet-security-snapsho
+ t/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -3787,6 +3787,22 @@ DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (https://github.com/pa
  urity-snapshot/blob/main/docs/CHANGE_POLICY.md.\n\nSource: https://github.
  com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.ya
  ml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:ransomware-background-extend@2027-02-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Extend the published ransomware monthly series w
+ ith the quarter just pulled
+DESCRIPTION:Responsible: Claude\n\nAfter each final pull\, append the quart
+ er's three monthly totals (dimension "all" only\, no group or victim names
+ ) to data/background/ so the next evaluation's T6 series has its full hist
+ ory (author\, 19 Dec 2026\, "Background + backfill").\n\nSource: https://g
+ ithub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sched
+ ule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -4794,6 +4810,22 @@ DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (https://github.com/pa
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:ransomware-background-extend@2027-05-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Extend the published ransomware monthly series w
+ ith the quarter just pulled
+DESCRIPTION:Responsible: Claude\n\nAfter each final pull\, append the quart
+ er's three monthly totals (dimension "all" only\, no group or victim names
+ ) to data/background/ so the next evaluation's T6 series has its full hist
+ ory (author\, 19 Dec 2026\, "Background + backfill").\n\nSource: https://g
+ ithub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sched
+ ule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:approve-final@2027-05-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20270502T140000Z
@@ -5381,6 +5413,22 @@ DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (https://github.com/pa
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:ransomware-background-extend@2027-08-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Extend the published ransomware monthly series w
+ ith the quarter just pulled
+DESCRIPTION:Responsible: Claude\n\nAfter each final pull\, append the quart
+ er's three monthly totals (dimension "all" only\, no group or victim names
+ ) to data/background/ so the next evaluation's T6 series has its full hist
+ ory (author\, 19 Dec 2026\, "Background + backfill").\n\nSource: https://g
+ ithub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sched
+ ule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:approve-final@2027-08-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20270802T140000Z
@@ -5894,6 +5942,22 @@ DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (https://github.com/pa
  urity-snapshot/blob/main/docs/CHANGE_POLICY.md.\n\nSource: https://github.
  com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.ya
  ml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:ransomware-background-extend@2027-11-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20271102
+DTEND;VALUE=DATE:20271103
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Extend the published ransomware monthly series w
+ ith the quarter just pulled
+DESCRIPTION:Responsible: Claude\n\nAfter each final pull\, append the quart
+ er's three monthly totals (dimension "all" only\, no group or victim names
+ ) to data/background/ so the next evaluation's T6 series has its full hist
+ ory (author\, 19 Dec 2026\, "Background + backfill").\n\nSource: https://g
+ ithub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sched
+ ule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -6453,6 +6517,22 @@ DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (https://github.com/pa
  urity-snapshot/blob/main/docs/CHANGE_POLICY.md.\n\nSource: https://github.
  com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.ya
  ml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:ransomware-background-extend@2028-02-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20280202
+DTEND;VALUE=DATE:20280203
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Extend the published ransomware monthly series w
+ ith the quarter just pulled
+DESCRIPTION:Responsible: Claude\n\nAfter each final pull\, append the quart
+ er's three monthly totals (dimension "all" only\, no group or victim names
+ ) to data/background/ so the next evaluation's T6 series has its full hist
+ ory (author\, 19 Dec 2026\, "Background + backfill").\n\nSource: https://g
+ ithub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sched
+ ule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT

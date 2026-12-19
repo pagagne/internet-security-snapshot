@@ -45,6 +45,7 @@ Every workflow that GitHub starts on its own timer, read from `.github/workflows
 | Claude | Send the second coder this quarter's blinded sample | day 29, Jan, Apr, Jul, Oct, 2027-04 to 2028-01 |
 | Claude | Summarize provisional-to-final changes; prepare the release | day 1, Feb, May, Aug, Nov, 2027-02 to 2028-02 |
 | Claude | Quarterly document refresh after the final run | day 2, Feb, May, Aug, Nov, 2027-02 to 2028-02 |
+| Claude | Extend the published ransomware monthly series with the quarter just pulled | day 2, Feb, May, Aug, Nov, 2027-02 to 2028-02 |
 | Claude | Score the second coder's answer file; publish agreement | day 13, Feb, May, Aug, Nov, 2027-05 to 2028-02 |
 | Claude | Draft the annual check against reference data (previous year) | day 1, Mar, 2029-03 to 2030-03 |
 | Claude | Sync review before the provisional report (three passes; findings to the author) | day 28, Mar, Jun, Sep, Dec, 2026-12 to 2027-12 |
@@ -248,6 +249,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Mon 01 Feb 2027 | Claude | Sync review (three passes; findings to the author) |
 | Mon 01 Feb 2027, 06:00 UTC | GitHub | Quarterly pull, final run |
 | Tue 02 Feb 2027 | Claude | Quarterly document refresh after the final run |
+| Tue 02 Feb 2027 | Claude | Extend the published ransomware monthly series with the quarter just pulled |
 | Tue 02 Feb 2027, 10:00 ET | Paul | Final-run check and approve the final results |
 | Wed 03 Feb 2027 | Claude | Prepare the 8 Feb session |
 | Wed 03 Feb 2027 | Claude | Compare the pilot with what we expected (docs/PILOT_EXPECTATIONS.md) |
@@ -306,6 +308,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sat 01 May 2027 | Claude | Publish the external review beside the Q1 2027 final report |
 | Sat 01 May 2027, 06:00 UTC | GitHub | Quarterly pull, final run |
 | Sun 02 May 2027 | Claude | Quarterly document refresh after the final run |
+| Sun 02 May 2027 | Claude | Extend the published ransomware monthly series with the quarter just pulled |
 | Sun 02 May 2027, 10:00 ET | Paul | Final-run check and approve the final results |
 | Tue 04 May 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
 | Thu 06 May 2027, 10:00 ET | Paul | Review the go-live draft with Claude |
@@ -340,6 +343,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sun 01 Aug 2027 | Claude | Summarize provisional-to-final changes; prepare the release |
 | Sun 01 Aug 2027, 06:00 UTC | GitHub | Quarterly pull, final run |
 | Mon 02 Aug 2027 | Claude | Quarterly document refresh after the final run |
+| Mon 02 Aug 2027 | Claude | Extend the published ransomware monthly series with the quarter just pulled |
 | Mon 02 Aug 2027, 10:00 ET | Paul | Final-run check and approve the final results |
 | Wed 04 Aug 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
 | Fri 06 Aug 2027, 10:00 ET | Paul | Review the go-live draft with Claude |
@@ -370,6 +374,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Mon 01 Nov 2027 | Claude | Summarize provisional-to-final changes; prepare the release |
 | Mon 01 Nov 2027, 06:00 UTC | GitHub | Quarterly pull, final run |
 | Tue 02 Nov 2027 | Claude | Quarterly document refresh after the final run |
+| Tue 02 Nov 2027 | Claude | Extend the published ransomware monthly series with the quarter just pulled |
 | Tue 02 Nov 2027, 10:00 ET | Paul | Final-run check and approve the final results |
 | Thu 04 Nov 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
 | Sat 06 Nov 2027, 10:00 ET | Paul | Review the go-live draft with Claude |
@@ -403,6 +408,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Tue 01 Feb 2028 | Claude | Summarize provisional-to-final changes; prepare the release |
 | Tue 01 Feb 2028, 06:00 UTC | GitHub | Quarterly pull, final run |
 | Wed 02 Feb 2028 | Claude | Quarterly document refresh after the final run |
+| Wed 02 Feb 2028 | Claude | Extend the published ransomware monthly series with the quarter just pulled |
 | Wed 02 Feb 2028, 10:00 ET | Paul | Final-run check and approve the final results |
 | Thu 10 Feb 2028, 07:17 UTC | GitHub | Rebuild check of the latest frozen bundle |
 | Sun 13 Feb 2028 | Claude | Score the second coder's answer file; publish agreement |
@@ -604,7 +610,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Mon 21 Dec 2026 | Morning report adds a flip-readiness line until the 2 Jan flip | Added 29 Nov 2026 (author, card). From 21 Dec until the landing page is flipped, every morning report adds one plain line, for example "Flip readiness: 3 reasons left", read from the "Practice flip today" line of go-live/FLIP_PREVIEW.md after `python -m snapshot.golive --out <dir> build` in the public clone, naming the reasons when there are three or fewer. Stop once the flip is done. Carry this instruction into each next morning report's message. |
 | Mon 21 Dec 2026 | Sync review (three passes; findings to the author) | docs/SYNC_REVIEW.md: repository, sync between repository, Claude docs, calendars and scheduled tasks, and everything that runs on its own. Findings to the author as Confirmed / Fixed / Conflicts resolved / Still for you. Weekly, every Monday, until the 17 Feb 2027 document lock (author, 16 Nov 2026: the busiest stretch, dry runs to pilot), then quarterly; 28 Dec is the quarterly review. Done by the primary chat (the daily work queue leaves sync-review issues to it). While the author travels (7-19 Dec), findings wait for him; fixes Claude can make go ahead. Also glance at the risk watch list (private exploratory/docs/RISK_REVIEW.md) and report any signal that has turned red. |
 | Wed 23 Dec 2026 | Run "Publish results" once on GitHub in rehearsal mode before the flip (author's yes of 19 Dec) | Decided 19 Dec 2026 (author, card: "Yes, 23 Dec"). Start the Publish results workflow once on GitHub in rehearsal mode on the 15 Dec full dry run (the one workflow that has never run on GitHub; nothing is published while the safeguards hold). Confirm with the author in one line that morning before starting it, as runs are never started by hand without his word. Check every refusal fires as in the 17 Dec local rehearsal; record the run id and result in the private rehearsal folder and the session log; report to the author in a few sentences. |
-| Wed 23 Dec 2026 | Prepare the core freeze (core-v1.2) | Deviation rows, LOCKED.yaml checksums (including the workflows locked under decision item 22), freeze summary and the OSF update text. Item 25 and the series settings (19 Dec) are wired for T5 (src/snapshot/series.py). Still to build before the lock: the same STL and PELT analysis for the T6 and T7 monthly series (Section 9), with the settings the author adopted on 19 Dec. |
+| Wed 23 Dec 2026 | Prepare the core freeze (core-v1.2) | Deviation rows, LOCKED.yaml checksums (including the workflows locked under decision item 22), freeze summary and the OSF update text. Item 25 and the Section 9 series (19 Dec) are wired for T5, T6 (a) and T7 (src/snapshot/series.py). Before the lock: add July-September 2026 from the ransomware backfill run of 19 Dec to data/background/ (totals only). |
 | Wed 23 Dec 2026 | Update the lock-readiness list after the core-freeze session | docs/LOCK_READINESS.md: strike what the 21 Dec session decided, list what moved to the document lock, and check every date against the schedule. Kept current at each sync review until the 17 Feb document lock. |
 | Wed 23 Dec 2026 | Draft the release checklist and the corrections policy (R23, R24) | Checklist used before every public release from 1 Jan (privacy scan clean, permission conditions met, credits, case counts shown, wording checked for overreach); corrections policy: how a published error is fixed, dated and announced, the original kept visible. |
 | Thu 24 Dec 2026 | Work all the outside leads into the AI-attack log from their primary reports | Author's decisions 19 Nov 2026: all the confirmed or strong leads from the outside incidents ledger (exploratory/ai-trackers-leads-2026-11.csv) worked before the pilot; each entered only from its own primary report, never from the ledger; a report that names several groups gets one entry per named group only when it describes that group's own activity, each linked to the shared report (a new field). Roughly 10-15 hours; newest months first; progress in the session logs. Before the 29 Dec freeze. |

@@ -80,6 +80,61 @@ def quarterly_adjusted(adj: pd.DataFrame) -> pd.Series:
     return q.loc[q["count"] == 3, "sum"]
 
 
+def _scored(m: pd.Series, adj: pd.DataFrame, qa: pd.Series, form: str) -> dict:
+    """Baseline, direction, label and breaks for a quarterly adjusted series."""
+    vals = [float(v) for v in qa.values]
+    t = len(vals) - 1
+    return {"form": form,
+            "quarters": {str(k): round(float(v), 4) for k, v in qa.tail(8).items()},
+            "baseline_median": round(float(np.median(vals[t - 4:t])), 4) if t >= 4 else None,
+            "ratio_to_baseline": round(vals[t] / float(np.median(vals[t - 4:t])), 3) if t >= 4 and np.median(vals[t - 4:t]) else None,
+            "direction": labels.direction(vals, t) if t >= 4 else None,
+            "label": labels.registered_label(vals) if t >= 5 else "No clear direction",
+            "changepoints": changepoints(m),
+            "seasonal_factor_range_this_year": [round(math.exp(adj["seasonal"].iloc[-12:].min()), 3),
+                                               round(math.exp(adj["seasonal"].iloc[-12:].max()), 3)]}
+
+
+def t6_ransomware(monthly: pd.Series, quarter_end: pd.Timestamp) -> dict:
+    """T6 (a): ransomware leak-site posts per month, as for T5 (counts; quarter = sum of the
+    three adjusted months). `monthly`: counts indexed by 'YYYY-MM' (background series extended
+    each quarter with the study's own collection; author, 19 Dec 2026)."""
+    m = pd.Series(monthly, dtype=float)
+    m.index = pd.PeriodIndex(m.index, freq="M")
+    m = m.sort_index()[: pd.Timestamp(quarter_end).to_period("M")]
+    adj = seasonally_adjusted(m)
+    return _scored(m, adj, quarterly_adjusted(adj), "seasonally adjusted level of monthly posts")
+
+
+def t7_adjusted_share(ai_monthly: pd.Series, total_monthly: pd.Series, quarter_end: pd.Timestamp,
+                      name: str) -> dict:
+    """T7: the AI-credited share, seasonally adjusted (author, 19 Dec 2026, "Adjust now", against
+    Claude's recommendation; recorded as his decision). Months with no AI credits are set to half
+    the smallest positive share so the log exists; the quarter's value is the mean of its three
+    adjusted monthly shares, in percent."""
+    tot = total_monthly.astype(float)
+    share = 100 * ai_monthly.reindex(tot.index, fill_value=0).astype(float) / tot.clip(lower=1)
+    pos = share[share > 0]
+    floor = float(pos.min()) / 2 if len(pos) else 1e-4
+    sh = share.clip(lower=floor)
+    from statsmodels.tsa.seasonal import STL
+    y = np.log(sh)
+    cur = sh.index[-1].year
+    fit = y[y.index.year < cur]
+    res = STL(fit.values, period=STL_PERIOD, seasonal=STL_SEASONAL, robust=True).fit()
+    seas_fit = pd.Series(res.seasonal, index=fit.index)
+    recent = seas_fit[seas_fit.index.year >= cur - FACTOR_YEARS]
+    avg = recent.groupby(recent.index.month).mean()
+    seas = pd.concat([seas_fit, pd.Series([avg[mm.month] for mm in y.index[y.index.year == cur]],
+                                          index=y.index[y.index.year == cur])])
+    adj = pd.DataFrame({"share": share, "seasonal": seas, "adjusted": np.exp(y - seas)})
+    q = adj["adjusted"].groupby(adj.index.asfreq("Q")).agg(["mean", "count"])
+    qa = q.loc[q["count"] == 3, "mean"]
+    out = _scored(sh, adj, qa, f"seasonally adjusted share ({name}), percent")
+    out["zero_months_floored_at_pct"] = round(floor, 5)
+    return out
+
+
 def t5(published: pd.Series, quarter_end: pd.Timestamp, yoy_growth_pct: float | None = None) -> dict:
     """The T5 result for the quarter ending at `quarter_end`."""
     m = monthly_counts(published, quarter_end)

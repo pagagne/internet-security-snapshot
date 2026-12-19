@@ -56,6 +56,17 @@ GROUPS = [   # "At a glance" themes (author, 1 Nov 2026): plain heading, why it 
 ACCENT, GRAY, LIGHT = "#1D9E75", "#B4B2A9", "#D3D1C7"
 
 
+def _series_lines(t: dict | None, what: str) -> list[str]:
+    """Seasonally adjusted series line for T6 (a) and T7 (Section 9; author, 19 Dec 2026)."""
+    t = t or {}
+    if not t or t.get("error"):
+        return [f"Seasonally adjusted {what}: not computed ({t.get('error', 'no result')}).", ""]
+    q = list((t.get("quarters") or {}).items())
+    last = f"{q[-1][0]} {q[-1][1]:,.4g}" if q else "-"
+    return [f"Seasonally adjusted {what}: {last}; baseline {t.get('baseline_median')}; ratio "
+            f"{t.get('ratio_to_baseline')}; breaks flagged: {', '.join(t.get('changepoints') or []) or 'none'}.", ""]
+
+
 def _t5_lines(R: dict) -> list[str]:
     """T5 as scored (decision item 25, option 1): adjusted level, baseline, breaks, sentence."""
     t = (R.get("I5") or {}).get("t5") or {}
@@ -469,6 +480,15 @@ def report_md(key: str, R: dict, series: list[tuple[str, dict]], simulation: boo
                   f"KEV listing: {b.get('n_exploit_before_kev', '-')} flaws. Using that earlier evidence, the median is at "
                   f"most {_n(b.get('median_days_high'))} days and the zero-day share runs from "
                   f"{_n(b.get('zero_day_share_low'), True)} to {_n(b.get('zero_day_share_high'), True)}.", ""]
+        if qid == "T6":
+            L += _series_lines(R.get("T6_ransomware_adjusted"), "ransomware posts per quarter")
+        if qid == "T7":
+            ta = (R.get("I8") or {}).get("t7_adjusted") or {}
+            if ta.get("error"):
+                L += _series_lines(ta, "AI-credited share")
+            else:
+                for nm in ("floor", "headline"):
+                    L += _series_lines(ta.get(nm), f"AI-credited share, {nm} (percent)")
         if qid == "T5":
             cc = R.get("I5_count_check") or {}
             L += ["Count check against NVD (flagged above 5%): " + "; ".join(
