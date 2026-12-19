@@ -6,9 +6,8 @@ adjusted value is compared with its baseline. PELT changepoints flagged." Decisi
 against the registered baseline (median of the four preceding quarters, Section 4), with the
 changepoints flagged and the year-over-year growth rate printed beside the label.
 
-Implementation choices PROPOSED by Claude on 19 Dec 2026 for the author's decision at the
-22 Dec session (the registration names STL and PELT but no settings; not yet wired into the
-evaluation):
+Settings adopted by the author on 19 Dec 2026 ("Standard rules", by card; Claude's proposal; the
+registration names STL and PELT but no settings, so this is a clarification):
 - months from January 2017 to the end of the quarter being evaluated; rejected records excluded;
 - STL on the natural log of monthly counts, period 12, robust, with a stable seasonal smoother
   (seasonal=35), fitted only on complete calendar years before the evaluated quarter's year;

@@ -2922,12 +2922,12 @@ TRANSP:TRANSPARENT
 SUMMARY:[Claude] Snapshot: Prepare the core freeze (core-v1.2)
 DESCRIPTION:Responsible: Claude\n\nDeviation rows\, LOCKED.yaml checksums (
  including the workflows locked under decision item 22)\, freeze summary an
- d the OSF update text. Also wire item 25 (option 1\, 19 Dec): the I5/T5 la
- bel from the seasonally adjusted level against the registered baseline\, g
- rowth rate and changepoint flag beside it\, and the label sentence explain
- ing the 2026 step\, before labels.py is locked.\n\nSource: https://github.
- com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.ya
- ml
+ d the OSF update text. Item 25 and the series settings (19 Dec) are wired 
+ for T5 (https://github.com/pagagne/internet-security-snapshot/blob/main/sr
+ c/snapshot/series.py). Still to build before the lock: the same STL and PE
+ LT analysis for the T6 and T7 monthly series (Section 9)\, with the settin
+ gs the author adopted on 19 Dec.\n\nSource: https://github.com/pagagne/int
+ ernet-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT

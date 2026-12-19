@@ -138,6 +138,14 @@ def evaluate(bundle: Path, pause: float = 0.3, nvd=None, private: Path | None = 
     yrs = {y: count(y) for y in range(qs.year - 3, qs.year + 1)}
     R["I5"] = {"published_by_year": yrs,
                "yoy_growth_pct": round(100 * (yrs[qs.year] / yrs[qs.year - 1] - 1), 1) if yrs.get(qs.year - 1) else None}
+    # T5 as scored (decision item 25, option 1, and the series settings, author 19 Dec 2026):
+    # the seasonally adjusted level against the registered baseline, breaks flagged
+    from .. import series
+    try:
+        R["I5"]["t5"] = series.t5(pubd.loc[pubd["pub"] <= qe + pd.Timedelta(days=1), "pub"], qe, R["I5"]["yoy_growth_pct"])
+        R["I5"]["t5"]["sentence"] = series.label_sentence(R["I5"]["t5"])
+    except Exception as exc:   # reported, never silently dropped
+        R["I5"]["t5"] = {"error": f"{type(exc).__name__}: {exc}"}
     # Cross-checks of the count (author, 1 Nov 2026): NVD's own count for the same windows, and
     # whole calendar years, which published reviews quote (e.g. 2024 and 2025 totals)
     from .. import quality

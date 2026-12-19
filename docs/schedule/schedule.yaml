@@ -1249,9 +1249,9 @@ items:
   details: >
     Deviation rows, LOCKED.yaml checksums (including the workflows locked under decision item
     22), freeze summary and the OSF update text.
-    Also wire item 25 (option 1, 19 Dec): the I5/T5 label from the seasonally adjusted level
-    against the registered baseline, growth rate and changepoint flag beside it, and the label
-    sentence explaining the 2026 step, before labels.py is locked.
+    Item 25 and the series settings (19 Dec) are wired for T5 (src/snapshot/series.py). Still
+    to build before the lock: the same STL and PELT analysis for the T6 and T7 monthly series
+    (Section 9), with the settings the author adopted on 19 Dec.
 
 - id: freeze
   owner: author

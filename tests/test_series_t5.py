@@ -31,3 +31,14 @@ def test_current_year_cannot_shape_its_own_seasonal_factors():
     a = series.seasonally_adjusted(series.monthly_counts(_published(base), pd.Timestamp("2026-09-30")))
     b = series.seasonally_adjusted(series.monthly_counts(_published(surge), pd.Timestamp("2026-09-30")))
     assert np.allclose(a["seasonal"].iloc[-9:].values, b["seasonal"].iloc[-9:].values)
+
+
+def test_report_lines_show_the_scored_form():
+    from snapshot.reportpage import _t5_lines
+    months = pd.period_range("2017-01", "2026-09", freq="M")
+    step = {str(m): (3000 if str(m) >= "2026-03" else 1000) for m in months}
+    t = series.t5(_published(step), pd.Timestamp("2026-09-30"), 150.0)
+    t["sentence"] = series.label_sentence(t)
+    text = " ".join(_t5_lines({"I5": {"t5": t}}))
+    assert "Seasonally adjusted level" in text and "2026-03" in text and "March 2026" in text
+    assert "not computed" in " ".join(_t5_lines({"I5": {"t5": {"error": "x"}}}))

@@ -56,6 +56,21 @@ GROUPS = [   # "At a glance" themes (author, 1 Nov 2026): plain heading, why it 
 ACCENT, GRAY, LIGHT = "#1D9E75", "#B4B2A9", "#D3D1C7"
 
 
+def _t5_lines(R: dict) -> list[str]:
+    """T5 as scored (decision item 25, option 1): adjusted level, baseline, breaks, sentence."""
+    t = (R.get("I5") or {}).get("t5") or {}
+    if not t or t.get("error"):
+        return [f"Seasonally adjusted level: not computed ({t.get('error', 'no result')}).", ""]
+    q = list((t.get("quarters") or {}).items())
+    last = f"{q[-1][0]} {q[-1][1]:,.0f}" if q else "-"
+    L = [f"Seasonally adjusted level (the scored form): {last}; baseline (median of the four quarters "
+         f"before) {t.get('baseline_median') or 0:,.0f}; ratio {t.get('ratio_to_baseline')}. "
+         f"Breaks flagged (first month of each new level): {', '.join(t.get('changepoints') or []) or 'none'}.", ""]
+    if t.get("sentence"):
+        L += [t["sentence"], ""]
+    return L
+
+
 def load_results(d: Path) -> list[tuple[str, dict]]:
     """Every evaluation result under d, newest per quarter and run kept: [(key, R)] sorted."""
     best: dict[str, tuple[str, dict]] = {}
@@ -459,7 +474,7 @@ def report_md(key: str, R: dict, series: list[tuple[str, dict]], simulation: boo
             L += ["Count check against NVD (flagged above 5%): " + "; ".join(
                 f"{r['year']} {('%+.1f%%' % (100 * r['diff'])) if r.get('diff') is not None else 'no answer'}" for r in cc.get("rows", []))
                 + (". Flagged: " + ", ".join(map(str, cc["flags"])) if cc.get("flags") else ". Nothing flagged."), "",
-                  "How T5 is scored with the 2026 surge in its baseline is decided on 21 Dec 2026 (core-freeze item 25).", ""]
+                  ""] + _t5_lines(R)
     L += ["### Data and checks", "", f"- Flaws first added to CISA KEV in the quarter: {R.get('kev_added_in_quarter')}",
           f"- Fix dates ({R.get('fix_inputs', 'frozen bundle')}): " + ", ".join(
               f"{k} {v}" for k, v in (R.get("prefill_sources") or {}).items()),
