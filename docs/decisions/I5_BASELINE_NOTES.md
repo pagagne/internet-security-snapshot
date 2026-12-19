@@ -93,6 +93,18 @@ only, starting after the February 2026 break, with the seasonally adjusted level
 form, the growth rate printed beside it, and the registered rule's label shown beside it for
 four quarters. Claude had recommended option 1. Details: `prereg/DEVIATIONS.md` (19 Dec 2026).
 
+## Side note: the February 2026 break (19 Dec 2026)
+
+The break flagged beside the label falls in February 2026, the month two leading AI labs released
+models they described as markedly better at finding security flaws. The study measures timing, not
+cause, so it draws no conclusion from this. A private exploratory check with the study's own
+AI-credit matching found that credits naming AI appear in the record from that month and grow
+through 2026, but account for only a small part of the rise in volume; much of the rest comes from
+a few issuers assigning many more identifiers, and from vendors whose records do not name the tools
+they used. So the AI-credit measure (T7) remains a floor, as registered. An issuer-level view of the
+volume rise is a candidate for the 15 March 2027 review. Figures and reading: Claude's private note
+of 19 Dec 2026.
+
 ## After the decision
 
 The chosen form and any wording fix go into `prereg/DEVIATIONS.md` (clarification or
