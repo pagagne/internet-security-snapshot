@@ -2922,11 +2922,11 @@ TRANSP:TRANSPARENT
 SUMMARY:[Claude] Snapshot: Prepare the core freeze (core-v1.2)
 DESCRIPTION:Responsible: Claude\n\nDeviation rows\, LOCKED.yaml checksums (
  including the workflows locked under decision item 22)\, freeze summary an
- d the OSF update text. Also wire item 25 (19 Dec): the I5/T5 label from sn
- apshot.labels.label_after_break (start 2026Q2) into the evaluation and rep
- ort\, with the registered label beside it\, before labels.py is locked.\n\
- nSource: https://github.com/pagagne/internet-security-snapshot/blob/main/d
- ocs/schedule/schedule.yaml
+ d the OSF update text. Also wire the item 25 decision into the evaluation 
+ and report before labels.py is locked (reopened 19 Dec\; snapshot.labels.l
+ abel_after_break is ready if option 3 is chosen).\n\nSource: https://githu
+ b.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.
+ yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
