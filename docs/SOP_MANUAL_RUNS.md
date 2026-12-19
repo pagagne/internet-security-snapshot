@@ -8,6 +8,21 @@ workflow lock list on <!-- date:workflows-review -->22 Dec 2026<!-- /date -->; a
 **Applies to:** the author and Claude. **Background:** `docs/WORKFLOWS.md` (what each workflow
 does, how they depend on each other, and how critical each is).
 
+**Policies this procedure follows** (all in the manual: the change policy in Part II, the privacy
+notice in Part IV, the rest in Part V; also gathered in the reading pack of 19 Dec 2026). A run must not break any of them; if a step here seems to, the policy wins and the
+run stops until Claude has explained the conflict to the author.
+
+- `docs/RELEASE_CHECKLIST.md` (R23): worked through before every public release; the author's
+  sign-off is his own separate record.
+- `docs/CORRECTIONS.md` (R24): how an error in a published page is checked, fixed and shown.
+- `docs/CHANGE_POLICY.md`: when the scored rules may change, and how a source that changes is
+  handled.
+- `docs/TERMS_OF_USE.md`: each source's terms and request limits; runs keep within them.
+- `docs/PERMISSIONS.md`: what each source has allowed in writing; a source without a yes is not
+  collected or published.
+- `docs/CREDITS.md` and `config/credits.yaml`: the credit line every published figure carries.
+- `docs/PRIVACY.md`: the privacy notice for the Google backup app used by the Backup workflow.
+
 ## 1. Purpose
 
 The study's workflows run themselves on timers. Running one by hand is sometimes useful (to
