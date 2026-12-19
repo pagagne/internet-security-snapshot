@@ -1,7 +1,7 @@
-# Corrections policy (R24) (updated 19 Dec 2026)
+# Corrections policy, R24 (updated 19 Dec 2026)
 
-**Status: draft by Claude, 19 Dec 2026, for the author's approval on 28 Dec 2026.** Once approved it
-is in force from the 1 Jan 2027 provisional release, together with the release checklist (R23,
+**Status: draft by Claude, 19 Dec 2026, for the author's approval on 28 Dec 2026.** Once approved,
+it applies from the 1 Jan 2027 provisional release, together with the release checklist (R23,
 `docs/RELEASE_CHECKLIST.md`).
 
 ## What counts as an error
