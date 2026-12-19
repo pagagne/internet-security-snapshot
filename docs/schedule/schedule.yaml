@@ -2111,7 +2111,7 @@ items:
 - id: ai-log-leads-2026-11
   owner: claude
   title: Work all the outside leads into the AI-attack log from their primary reports
-  date: 2026-12-18
+  date: 2026-12-24  # moved from 18 Dec: November done (10 entered, 2 held) on 18-19 Dec; 64 Jul-Oct leads left, worked 19-24 Dec
   details: >
     Author's decisions 19 Nov 2026: all the confirmed or strong leads from the outside incidents
     ledger (exploratory/ai-trackers-leads-2026-11.csv) worked before the pilot; each entered only
@@ -2530,7 +2530,7 @@ items:
 - id: x12-security-bench
   owner: claude
   title: Find a public security benchmark for the X12 "capable" bar; build the grouped release count
-  date: 2026-12-18  # moved from 14 Dec (Claude, 14 Dec): bar recommendation in the Drafts doc section 4; collector build
+  date: 2026-12-19  # moved from 18 Dec
   minutes: 90
   details: >
     12 Nov research review, decisions 7 and 8 (config/exploratory.yaml X12): look for a public

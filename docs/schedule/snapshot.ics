@@ -2684,30 +2684,24 @@ DESCRIPTION:Responsible: Claude\n\nhttps://github.com/pagagne/internet-secu
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
-UID:ai-log-leads-2026-11@2026-12-18@internet-security-snapshot
+UID:baseline-hand-check-5@2026-12-18@internet-security-snapshot
 DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Work all the outside leads into the AI-attack lo
- g from their primary reports
-DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026: all the 
- confirmed or strong leads from the outside incidents ledger (https://githu
- b.com/pagagne/snapshot-manual/blob/main/exploratory/ai-trackers-leads-2026
- -11.csv) worked before the pilot\; each entered only from its own primary 
- report\, never from the ledger\; a report that names several groups gets o
- ne entry per named group only when it describes that group's own activity\
- , each linked to the shared report (a new field). Roughly 10-15 hours\; ne
- west months first\; progress in the session logs. Before the 29 Dec freeze
- .\n\nSource: https://github.com/pagagne/internet-security-snapshot/blob/ma
- in/docs/schedule/schedule.yaml
-CATEGORIES:Claude
+DTSTART:20261218T150000Z
+DTEND:20261218T161500Z
+SUMMARY:✅ DONE [Paul] Snapshot: Baseline-year hand check\, part 5 of 5 (r
+ ace-list fix dates)
+DESCRIPTION:Responsible: Paul (author)\n\nFinish the race-list fix dates\; 
+ then tell Claude\, who reads the answers from the app and records them\, s
+ o the baseline is complete before the 21 Dec session.\n\nSource: https://g
+ ithub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sched
+ ule.yaml
+CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
-UID:x12-security-bench@2026-12-18@internet-security-snapshot
+UID:x12-security-bench@2026-12-19@internet-security-snapshot
 DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
 TRANSP:TRANSPARENT
 SUMMARY:[Claude] Snapshot: Find a public security benchmark for the X12 "ca
  pable" bar\; build the grouped release count
@@ -2721,20 +2715,6 @@ DESCRIPTION:Responsible: Claude\n\n12 Nov research review\, decisions 7 and
  arters over six months old.\n\nSource: https://github.com/pagagne/internet
  -security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
-UID:baseline-hand-check-5@2026-12-18@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART:20261218T150000Z
-DTEND:20261218T161500Z
-SUMMARY:✅ DONE [Paul] Snapshot: Baseline-year hand check\, part 5 of 5 (r
- ace-list fix dates)
-DESCRIPTION:Responsible: Paul (author)\n\nFinish the race-list fix dates\; 
- then tell Claude\, who reads the answers from the app and records them\, s
- o the baseline is complete before the 21 Dec session.\n\nSource: https://g
- ithub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sched
- ule.yaml
-CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
 UID:witness-late-choice@2026-12-20@internet-security-snapshot
@@ -2956,6 +2936,26 @@ DESCRIPTION:Responsible: Claude\n\nChecklist used before every public relea
  ow a published error is fixed\, dated and announced\, the original kept vi
  sible.\n\nSource: https://github.com/pagagne/internet-security-snapshot/bl
  ob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:ai-log-leads-2026-11@2026-12-24@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Work all the outside leads into the AI-attack lo
+ g from their primary reports
+DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026: all the 
+ confirmed or strong leads from the outside incidents ledger (https://githu
+ b.com/pagagne/snapshot-manual/blob/main/exploratory/ai-trackers-leads-2026
+ -11.csv) worked before the pilot\; each entered only from its own primary 
+ report\, never from the ledger\; a report that names several groups gets o
+ ne entry per named group only when it describes that group's own activity\
+ , each linked to the shared report (a new field). Roughly 10-15 hours\; ne
+ west months first\; progress in the session logs. Before the 29 Dec freeze
+ .\n\nSource: https://github.com/pagagne/internet-security-snapshot/blob/ma
+ in/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT

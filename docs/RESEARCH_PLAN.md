@@ -222,4 +222,4 @@ X20 (APNIC Labs), X21, X22 as applied 29 Oct; web patch adoption registered as X
 X16 deps.dev retried by the <!-- date:deps-dev-retry -->7 Dec<!-- /date --> prototype. Decided: X12 releases counted from Hugging Face by 25
 labs (text models, near-duplicates grouped; Epoch checks older quarters) and a coding "capable"
 bar on Terminal-Bench at 30%, with a security bar once a public benchmark scores enough open
-models (search by <!-- date:x12-security-bench -->18 Dec<!-- /date -->; schedule item `x12-security-bench`).
+models (search by <!-- date:x12-security-bench -->19 Dec<!-- /date -->; schedule item `x12-security-bench`).
