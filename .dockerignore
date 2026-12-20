@@ -1,5 +1,6 @@
 .git
-data
+data/*
+!data/background
 build
 *.egg-info
 __pycache__

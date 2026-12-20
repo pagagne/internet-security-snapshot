@@ -237,8 +237,8 @@ def evaluate(bundle: Path, pause: float = 0.3, nvd=None, private: Path | None = 
             b = pd.read_csv(f)
             hist.update({str(m): int(c) for m, c in zip(b["month"], b["count"])})
         hist.update({str(m)[:7]: int(c) for m, c in (R.get("I7a_ransomware_postings") or {}).items()})
-        if hist:
-            R["T6_ransomware_adjusted"] = series.t6_ransomware(pd.Series(hist), qe)
+        R["T6_ransomware_adjusted"] = (series.t6_ransomware(pd.Series(hist), qe) if hist else
+                                       {"error": "no ransomware history (data/background/ missing)"})
     except Exception as exc:   # reported, never silently dropped
         R["T6_ransomware_adjusted"] = {"error": f"{type(exc).__name__}: {exc}"}
     sec_path = bundle / "sec/sec_8k_item105.parquet"
