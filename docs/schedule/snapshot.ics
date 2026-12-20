@@ -2924,10 +2924,9 @@ DESCRIPTION:Responsible: Claude\n\nDeviation rows\, LOCKED.yaml checksums (
  including the workflows locked under decision item 22)\, freeze summary an
  d the OSF update text. Item 25 and the Section 9 series (19 Dec) are wired
   for T5\, T6 (a) and T7 (https://github.com/pagagne/internet-security-snap
- shot/blob/main/src/snapshot/series.py). Before the lock: add July-Septembe
- r 2026 from the ransomware backfill run of 19 Dec to data/background/ (tot
- als only).\n\nSource: https://github.com/pagagne/internet-security-snapsho
- t/blob/main/docs/schedule/schedule.yaml
+ shot/blob/main/src/snapshot/series.py)\; July-September 2026 ransomware to
+ tals added to data/background/ on 20 Dec.\n\nSource: https://github.com/pa
+ gagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT

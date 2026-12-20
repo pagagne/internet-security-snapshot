@@ -1250,8 +1250,8 @@ items:
     Deviation rows, LOCKED.yaml checksums (including the workflows locked under decision item
     22), freeze summary and the OSF update text.
     Item 25 and the Section 9 series (19 Dec) are wired for T5, T6 (a) and T7
-    (src/snapshot/series.py). Before the lock: add July-September 2026 from the ransomware
-    backfill run of 19 Dec to data/background/ (totals only).
+    (src/snapshot/series.py); July-September 2026 ransomware totals added to data/background/
+    on 20 Dec.
 
 - id: freeze
   owner: author
