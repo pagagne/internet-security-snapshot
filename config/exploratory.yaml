@@ -150,6 +150,17 @@ measures:
         source_grade "primary". Cases first seen in a newsletter are entered only from their original
         report (author, 19 Dec 2026), marked found_via newsletter so they can be shown or left out
         separately; the newsletter channel's start date (14 Nov 2026) is reported with the counts.
+        The independent fact-check is Lenz (added at the author's request, 21 Dec 2026), a
+        fact-checking service connected to the study's Claude chat. Claude sends it short, plain
+        statements about a publicly reported attack (who, what, when, which AI tool); it searches
+        independent sources, has several AI models judge each statement, and returns a verdict
+        (such as accurate or mostly accurate), a confidence level and the sources it found. It is
+        used only in step (2) above, once per batch of leads, and every check's id and verdicts are
+        written in the session log. Only statements about public reports are sent: no study data,
+        private files or correspondence. When Lenz finds the original report that search missed,
+        that original may be used as the primary source, and the row says that it was located by
+        the fact-check and not opened by Claude. Each check uses the service's credits; if the
+        author declines a check, the lead waits for him.
 
   - id: X4
     name: Automated and AI traffic against websites (Cloudflare Radar)
