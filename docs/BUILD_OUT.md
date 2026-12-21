@@ -1,4 +1,4 @@
-# Build-out record (updated 4 Dec 2026)
+# Build-out record (updated 20 Dec 2026)
 
 The author's request of 19 Nov 2026: a record, in the manual, of every question or prompt put to
 the author while the study is being built, with Claude's answer or recommendation and the
@@ -329,3 +329,19 @@ the inquiry log (`docs/INQUIRIES.md`).
     reports hide the name part of an email address and keep the domain, which can show where a
     finder works. The older copies (run-reports history, the 1 Dec data download) are left as they
     are (author, 11:12 ET: published data, not sensitive).
+
+62. **What the AI-attack log will answer, 20 Dec 2026** (author, cards after a plain message
+    with each option's effects and risks). The X3 log stays exploratory and never feeds a label
+    (freeze item 8), but its quarterly questions are written down and locked with the core on
+    29 Dec so that none is added after the data arrives. Adopted: (1) the race case by case: for
+    each case naming a CVE, days from the flaw going public and from its fix to the first reported
+    AI use, and the age of the flaws used (old versus new, beside the I4 age mix); (2) the share of
+    cases that got in through a known flaw, each quarter (how much of AI attacking the race
+    measures can see); (3) AI-found versus AI-used: whether CVEs counted in the AI-credit measure
+    (T7) later appear in AI-run attacks; (4) autonomy and model type: the agent-run share, the
+    human-approval step and open versus closed models; (5) an estimate of unreported cases from
+    the overlap of the finding routes (new column recording every route that found a case; the
+    routes are not fully independent, so the estimate is rough); (6) the reporting lag (new
+    column for the date the attack happened, beside the date reported). Columns back-filled for
+    all cases from their reports; the analyses built and tested on 23 Dec (author: "Build
+    Wednesday"), shown in Part 2 of each report and locked in the freeze prep.

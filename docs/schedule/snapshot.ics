@@ -2845,6 +2845,24 @@ DESCRIPTION:Responsible: Paul (author)\n\nFirst read Claude's 16 Dec rehear
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
+UID:x3-analysis-columns@2026-12-22@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Back-fill the two new AI-attack log columns (fin
+ ding routes\, attack date)
+DESCRIPTION:Responsible: Claude\n\nAuthor\, 20 Dec (BUILD_OUT item 62). For
+  every case in https://github.com/pagagne/snapshot-manual/blob/main/explor
+ atory/ai_attack_campaigns.csv\, from its report: every route that found it
+  (sweep\, outside trackers\, feed screen\, newsletter original\, author)\,
+  and the date the attack happened as the report states it (month or day\; 
+ "not stated" when absent). Test the allowed values. Data work only\, so th
+ e 23 Dec build can start at once.\n\nSource: https://github.com/pagagne/in
+ ternet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:freeze-session@2026-12-22@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261222T150000Z
@@ -2968,6 +2986,25 @@ DESCRIPTION:Responsible: Claude\n\nChecklist used before every public relea
  ow a published error is fixed\, dated and announced\, the original kept vi
  sible.\n\nSource: https://github.com/pagagne/internet-security-snapshot/bl
  ob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:x3-analyses@2026-12-23@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Build the AI-attack log's locked quarterly quest
+ ions
+DESCRIPTION:Responsible: Claude\n\nAuthor\, 20 Dec (BUILD_OUT item 62\; "Bu
+ ild Wednesday"). Exploratory\, never scored or labelled: race case by case
+  and flaw age\, known-flaw share\, AI-found versus AI-used (T7 CVEs)\, aut
+ onomy and model type\, unreported-cases estimate\, reporting lag. Definiti
+ ons in the X3 entry of https://github.com/pagagne/internet-security-snapsh
+ ot/blob/main/config/exploratory.yaml\, code and tests\, shown in Part 2 of
+  each report\; locked with the sweep lists in the freeze prep and named in
+  the 29 Dec OSF update.\n\nSource: https://github.com/pagagne/internet-sec
+ urity-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
