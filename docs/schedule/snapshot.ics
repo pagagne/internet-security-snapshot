@@ -2925,8 +2925,17 @@ DESCRIPTION:Responsible: Claude\n\nDeviation rows\, LOCKED.yaml checksums (
  d the OSF update text. Item 25 and the Section 9 series (19 Dec) are wired
   for T5\, T6 (a) and T7 (https://github.com/pagagne/internet-security-snap
  shot/blob/main/src/snapshot/series.py)\; July-September 2026 ransomware to
- tals added to data/background/ on 20 Dec.\n\nSource: https://github.com/pa
- gagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+ tals added to data/background/ on 20 Dec. Lock the AI-attack log's sweep l
+ ists (author\, 20 Dec\, confirming freeze item 8 of 6 Dec): add https://gi
+ thub.com/pagagne/internet-security-snapshot/blob/main/config/sweep_queries
+ .yaml to https://github.com/pagagne/internet-security-snapshot/blob/main/p
+ rereg/LOCKED.yaml and pin the X3 sweep block of https://github.com/pagagne
+ /internet-security-snapshot/blob/main/config/exploratory.yaml (terms\, lan
+ guages\, pages) with a checksum and a test\, so any later change needs a d
+ ated deviation row. If item 24 (the "AI in attacks" panel beside I8\, neve
+ r labelled) is adopted at the 22 Dec session\, build and test it the same 
+ day and lock it here.\n\nSource: https://github.com/pagagne/internet-secur
+ ity-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
