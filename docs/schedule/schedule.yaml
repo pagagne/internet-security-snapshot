@@ -1154,12 +1154,14 @@ items:
 - id: dry-run-full-hand-check
   owner: author
   title: Hand check on the full dry run; read the findings
-  date: 2026-12-21  # moved from 19 Dec (author, 18 Dec: still travelling; session moved to Tue 22 Dec)
-  time: "10:00"
-  minutes: 60
+  date: 2026-12-22  # moved from 19 Dec (author, 18 Dec: still travelling), then from 21 Dec (author, 21 Dec: tired after the trip; "I will pick this up in the morning")
+  time: "08:00"
+  minutes: 90
   details: >
     A shorter pass than 2 Dec (only items new since then), then Claude's findings. Anything
-    to fix goes in before the 29 Dec freeze; anything to decide goes to the 21 Dec session.
+    to fix goes in before the 29 Dec freeze. The 20 SEC filings answered in chat (yes/no each);
+    the SEC count decision (freeze item 2) follows the hand check and is taken by 28 Dec at the
+    latest, not at the 22 Dec session (author, 21 Dec).
 
 - id: workflows-doc
   owner: claude

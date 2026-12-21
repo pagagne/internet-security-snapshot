@@ -1,4 +1,4 @@
-# Core freeze: decisions before scoring starts (updated 19 Dec 2026)
+# Core freeze: decisions before scoring starts (updated 21 Dec 2026)
 
 The core (rules that decide the Improving/Worsening labels) must be final before the
 Q4 2026 pilot is scored on 1-2 January 2027. After the freeze it changes only at a March
@@ -42,7 +42,7 @@ and evidence for each item, under the same number.
 |---|---|---|---|
 | 0 | How to measure the days from a fix to the first attack, when the sampled flaws are almost never attacked | Decided 23 Oct: measure it on every flaw first attacked in the quarter. To confirm | To be decided |
 | 1 | Adopt an improved map that sorts more flaws by their cause, leaving fewer as "other" | Open. New evidence 2 Dec: "other" is 28.5% of eligible flaws today, 13.7% with map v1.1, about 10% with a v1.2 proposal (`proposals/CORE_REFINE_2026-12.md`) | To be decided |
-| 2 | Count only companies' required cyber-incident filings with the SEC, or voluntary ones too | Open; the author's preference 15 Dec: count all three kinds (Items 1.05, 8.01, 7.01); hand check of 20 filings 19 Dec | To be decided 22 Dec |
+| 2 | Count only companies' required cyber-incident filings with the SEC, or voluntary ones too | Open; the author's preference 15 Dec: count all three kinds (Items 1.05, 8.01, 7.01); hand check of 20 filings moved to 22 Dec | To be decided after the hand check, by 28 Dec at the latest (author, 21 Dec) |
 | 3 | Make "speed in the tail" (the fastest attacks) a scored measure | Exploratory; open | To be decided |
 | 4 | Keep "time from fix to public attack code" exploratory for a year | Exploratory; open | To be decided |
 | 5 | Make "breadth of exploitation" a scored measure | Exploratory; open | To be decided |
