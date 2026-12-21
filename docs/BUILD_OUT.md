@@ -333,7 +333,9 @@ the inquiry log (`docs/INQUIRIES.md`).
 62. **What the AI-attack log will answer, 20 Dec 2026** (author, cards after a plain message
     with each option's effects and risks). The X3 log stays exploratory and never feeds a label
     (freeze item 8), but its quarterly questions are written down and locked with the core on
-    29 Dec so that none is added after the data arrives. Adopted: (1) the race case by case: for
+    29 Dec. The author's principle (20 Dec): "Data needs analysis to see trends, then locked in
+    for future focus": the cases so far are explored first, and the locked questions are then
+    tested on each new quarter. Adopted: (1) the race case by case: for
     each case naming a CVE, days from the flaw going public and from its fix to the first reported
     AI use, and the age of the flaws used (old versus new, beside the I4 age mix); (2) the share of
     cases that got in through a known flaw, each quarter (how much of AI attacking the race

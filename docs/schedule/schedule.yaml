@@ -1250,8 +1250,10 @@ items:
     Author, 20 Dec (BUILD_OUT item 62). For every case in exploratory/ai_attack_campaigns.csv,
     from its report: every route that found it (sweep, outside trackers, feed screen,
     newsletter original, author), and the date the attack happened as the report states it
-    (month or day; "not stated" when absent). Test the allowed values. Data work only, so the
-    23 Dec build can start at once.
+    (month or day; "not stated" when absent). Test the allowed values. Then look at the trends
+    in all cases so far (author, 20 Dec: "Data needs analysis to see trends, then locked in for
+    future focus"): a short private trend review for the author, so the 23 Dec build locks the
+    questions the data points to.
 
 - id: x3-analyses
   owner: claude
