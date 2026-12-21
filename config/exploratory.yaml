@@ -158,8 +158,10 @@ measures:
         used only in step (2) above, once per batch of leads, and every check's id and verdicts are
         written in the session log. Only statements about public reports are sent: no study data,
         private files or correspondence. When Lenz finds the original report that search missed,
-        that original may be used as the primary source, and the row says that it was located by
-        the fact-check and not opened by Claude. Each check uses the service's credits; if the
+        Claude then looks the original up by its title and opens and reads it (author, 21 Dec 2026)
+        before it is used as the primary source; the row says it was located by the fact-check and
+        read by Claude. If it cannot be opened, the row says so and the case counts only as
+        corroborated until the author decides. Each check uses the service's credits; if the
         author declines a check, the lead waits for him.
 
   - id: X4
