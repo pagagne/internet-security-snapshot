@@ -63,6 +63,7 @@ categories:
     label: AI-credited (credits name an AI tool)
     match_file: config/ai_credit_terms.yaml
     checked_last: true        # only CVEs not already selected in a-c
+    internet_facing_required: false   # 2026-12-22, freeze item 11 (author): AI finders work mostly on browsers and libraries; reported as not comparable with a-c on exposure
     hand_check_required: true
 
 root_cause_tag:

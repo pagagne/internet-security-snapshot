@@ -1,4 +1,4 @@
-# The Internet Security Snapshot: How It Works and What It Will Show (updated 18 Dec 2026)
+# The Internet Security Snapshot: How It Works and What It Will Show (updated 22 Dec 2026)
 
 23 October 2026, updated 7 November 2026 · Paul Gagne
 
@@ -40,7 +40,7 @@ The work runs on four separate tracks, each feeding its own part of the report.
 | C. Was AI involved in finding the flaw? | The credits line of every new flaw | What share of new flaws have credits involving AI (an AI tool or an AI lab)? | Reported now |
 | D. Background trends | Count of all new flaws; ransomware leak-site posts; company breach filings | Is flaw discovery rising, and is visible harm rising or falling? | Reported now (leak-site counts once permitted) |
 
-Track A is picked by a fixed random draw that anyone can repeat, so nobody chooses which flaws are studied. Track B takes no sample at all: every newly attacked flaw counts. Each track is explained step by step, with its own diagram, in [EVALUATION_FLOW.md](EVALUATION_FLOW.md).
+Track A is picked by a fixed random draw that anyone can repeat, so nobody chooses which flaws are studied. The AI-credited pick need not be reachable from the internet (author, 22 December 2026): AI tools mostly find flaws in browsers and code libraries, so this pick is not comparable with the other three on exposure, and reports say so. Since the same day, "gateway" puts a product in the firewall group only when the name also says VPN, remote access, SSL, secure or security. Track B takes no sample at all: every newly attacked flaw counts. Each track is explained step by step, with its own diagram, in [EVALUATION_FLOW.md](EVALUATION_FLOW.md).
 
 ## Why some checks are done by hand
 

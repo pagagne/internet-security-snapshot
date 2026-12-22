@@ -1,4 +1,4 @@
-# Hand-check procedure (updated 17 Dec 2026)
+# Hand-check procedure (updated 22 Dec 2026)
 
 Some items are flagged by code but need a person to confirm them before they count.
 Nothing unverified is ever estimated or filled in: an item that is not confirmed is left
@@ -8,7 +8,9 @@ out and reported as pending.
 
 1. **AI-credit matches** (T7, cohort category d): CVEs whose credits contain a term from
    `config/ai_credit_terms.yaml`.
-2. **Internet-facing status** for cohort CVEs in category (c), "any other product".
+2. **Internet-facing status** for cohort CVEs in category (c), "any other product". Not asked for
+   category (d), the AI-credited pick (author, 22 Dec 2026, freeze item 11): it may be a browser,
+   library or desktop product, and reports say it is not comparable with (a)-(c) on exposure.
 3. **Patch dates** (T_patch) for cohort CVEs, confirmed against the vendor's advisory.
    Two rules for every fix date (author, 16 Nov 2026, after the validation check):
    - **The fix date is the day the first fixed version was released** (the hotfix, release or
