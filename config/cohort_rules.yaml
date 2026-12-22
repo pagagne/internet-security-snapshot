@@ -3,7 +3,7 @@
 # (CVE record "affected" entries, falling back to NVD CPE). First match wins.
 # Which CVE in a category is picked each month is set by the seeded random draw
 # in the `selection` block below (v1.1), not by publication order.
-version: 1.1   # 1.1 (2026-10-21): seeded random draw replaces earliest-published; see prereg/DEVIATIONS.md
+version: 1.2   # 1.1 (2026-10-21): seeded random draw replaces earliest-published; 1.2 (2026-12-22): "gateway" only with a security qualifier (freeze item 10); see prereg/DEVIATIONS.md
 
 eligibility:
   min_cvss_base: 8.0          # or vendor severity "critical"
@@ -17,7 +17,6 @@ categories:
     product_keywords:
       - firewall
       - vpn
-      - gateway
       - remote access
       - ssl vpn
       - secure access
@@ -33,6 +32,10 @@ categories:
       - asa
       - firepower
       - check point
+    # v1.2 (2026-12-22, freeze item 10): "gateway" counts only when the same product text also
+    # has one of these words; other gateways (API routers, industrial, AI, telephony) fall through.
+    qualified_keywords:
+      - {word: gateway, with_any: [vpn, remote access, ssl, secure, security]}
   b_web_collab:
     label: Web applications, file-transfer and collaboration servers
     product_keywords:

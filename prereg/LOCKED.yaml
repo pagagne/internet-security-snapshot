@@ -10,9 +10,9 @@ files:
     deviation: null
     note: "Registered on OSF 2026-10-20 (DOI 10.17605/OSF.IO/3XT82). Never edited."
   config/cohort_rules.yaml:
-    sha256: 049063c7ee6dd5dd1d7d5eab725f21f5fa7781144e47ade23443b68e8ff58c74
-    deviation: 2026-10-21
-    note: "v1.1, seeded random draw"
+    sha256: 31ae0ee165578a86249573387fa47b4a451c4e14a88d0645c72f42eb524d709a
+    deviation: 2026-12-22
+    note: "v1.2 (seeded random draw; 'gateway' only with a security qualifier, freeze item 10)"
   config/ai_credit_terms.yaml:
     sha256: 319e84b1a0f55b15ed6a91c5f5843c91e85815dd1e7cc71838828ea0e36714e1
     deviation: 2026-12-22

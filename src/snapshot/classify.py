@@ -125,15 +125,22 @@ def _category_rules():
     for key in ("a_edge", "b_web_collab"):
         words = [w.lower() for w in cfg["categories"][key]["product_keywords"]]
         pats = [re.compile(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])") for w in words]
-        cats.append((key, pats))
+        quals = []
+        for q in cfg["categories"][key].get("qualified_keywords", []) or []:
+            word = re.compile(rf"(?<![a-z0-9]){re.escape(q['word'].lower())}(?![a-z0-9])")
+            withs = [re.compile(rf"(?<![a-z0-9]){re.escape(w.lower())}(?![a-z0-9])") for w in q["with_any"]]
+            quals.append((word, withs))
+        cats.append((key, pats, quals))
     return cats
 
 
 def product_category(affected: list[str]) -> str:
     """Category a, b or c for a list of 'vendor|product' strings."""
     text = " ; ".join(a.lower().replace("|", " ") for a in affected)
-    for key, pats in _category_rules():
+    for key, pats, quals in _category_rules():
         if any(p.search(text) for p in pats):
+            return key
+        if any(w.search(text) and any(x.search(text) for x in withs) for w, withs in quals):
             return key
     return "c_other"
 
