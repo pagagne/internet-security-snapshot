@@ -1,4 +1,4 @@
-# Build-out record (updated 20 Dec 2026)
+# Build-out record (updated 22 Dec 2026)
 
 The author's request of 19 Nov 2026: a record, in the manual, of every question or prompt put to
 the author while the study is being built, with Claude's answer or recommendation and the
@@ -347,3 +347,21 @@ the inquiry log (`docs/INQUIRIES.md`).
     column for the date the attack happened, beside the date reported). Columns back-filled for
     all cases from their reports; the analyses built and tested on 23 Dec (author: "Build
     Wednesday"), shown in Part 2 of each report and locked in the freeze prep.
+
+63. **Three exploratory measures added after the lock, 22 Dec 2026** (author, cards after a plain
+    message with each option's effects, at the core-freeze session; Claude's recommendations).
+    Built after the 29 Dec lock; none decides a label.
+    (a) Does frontier AI development move to countries without binding rules? A dated list of
+    binding restrictions in force (from the rule text; chip export controls listed apart) and five
+    quarterly measures: origin of capable open-weight releases (X12 bar), the capability gap of
+    the best unrestricted-country model, largest training runs by country (Epoch AI, terms to be
+    checked), lab moves citing regulation, and open-weight use by developer country (OpenRouter).
+    The restriction list and the "shifted" rule (two quarters above baseline, check agrees, at
+    least 10 releases) are fixed before the first binding restriction takes effect.
+    (b) Post-quantum encryption on the defenders' side: Cloudflare Radar (CC BY-NC 4.0, credited;
+    API token stored by the author as a GitHub secret): share of human traffic using post-quantum
+    key agreement and share of origin servers ready; Censys's count cited as a cross-check only.
+    (c) AI attack tooling deployed: four figures read by hand each quarter from Censys's public
+    dashboard of agentic offensive frameworks (consoles, hosts, frameworks seen, largest
+    framework's share), cited, never collected; dual-use and relabelling caveats printed; nothing
+    enters the attack log on a console alone. The author's Censys request may ask for history.
