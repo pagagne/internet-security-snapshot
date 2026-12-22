@@ -292,6 +292,14 @@ measures:
       or above, from Epoch AI's benchmark data (204 models scored since June 2025, 33 of them
       open-weight; 12 open models clear 30%); a security bar is added once a public security
       benchmark scores enough open-weight models (Epoch's data has none; search by 14 Dec).
+    decided_2026-12-22: >
+      Core-freeze session (author, by card; Claude's recommendation): Vals AI's CyberBench
+      (version 1.1, 3 Dec 2026; about 13 open-weight models of 50 ranked) at 70% or above is
+      added as a provisional security bar beside the Terminal-Bench coding bar (about 8 open
+      models clear it). Published scores only, cited; Vals asked for its citation terms before
+      the first report; the bar is reset and dated if Vals changes version. The UK AI Security
+      Institute's open-closed gap (4 to 7 months, late 2026) is cited beside the study's own
+      gap figure. Exploratory; never decides a label.
 
   - id: X13
     name: AI-credited versus other serious flaws, whole population
