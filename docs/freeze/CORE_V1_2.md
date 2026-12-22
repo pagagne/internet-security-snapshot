@@ -1,4 +1,4 @@
-# Core freeze core-v1.2 (29 December 2026): summary and OSF update text
+# Core freeze core-v1.2 (29 December 2026): summary and OSF update text (updated 22 Dec 2026)
 
 Draft prepared 22 December 2026 for the author's freeze on 29 December (schedule item `freeze`).
 Nothing here is final until the author approves it; the OSF update is posted by the author.

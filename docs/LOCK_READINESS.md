@@ -1,4 +1,4 @@
-# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 19 Dec 2026)
+# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 22 Dec 2026)
 
 Written 29 Nov 2026 at the author's request, as the pilot approaches: one place that lists what
 must be finished before the study locks, what keeps changing after it, what to fix before the
@@ -18,7 +18,7 @@ what the first report will contain, section by section. Every dated item here is
 | 5-6 Dec | Pilot witness getting-started call | Author |
 | 7-18 Dec | Author travelling, internet some days only | - |
 | 15-16 Dec | Full dry run with every available source; the witnesses may practise on it (optional since 5 Dec) | GitHub, Claude |
-| 21 Dec | Core-freeze decision session (`docs/CORE_FREEZE_DECISIONS.md`, items 0-29) | Author |
+| 22 Dec | Core-freeze decision session (`docs/CORE_FREEZE_DECISIONS.md`, items 0-29, N1-N4): **done** | Author |
 | 29 Dec | **Core freeze**: release core-v1.2 (scored rules and locked workflows) and the OSF update | Author |
 | 1 Jan 2027 | Pilot pull, Q4 2026 (provisional) | GitHub |
 | 2 Jan | Landing page flips live with the pilot report (Publish results) | Author |
@@ -36,33 +36,33 @@ describe how the study runs. After each, a change is possible only as a dated, l
 
 ## 2. To finish before the core freeze (29 Dec)
 
-**Research decisions**, all on the 21 Dec agenda (`docs/CORE_FREEZE_DECISIONS.md`):
+**Research decisions: done (22 Dec).** Every item in `docs/CORE_FREEZE_DECISIONS.md` has a recorded
+outcome: items 0-14, 16 and 19-29 and N1-N4 decided or confirmed (dates in the record); item 15 left
+open to the 15 March review; items 17 (reviewer, by 1 March) and 18 (open discussion) take no
+decision at the freeze. Also decided 22 Dec: the X12 security bar, three exploratory measures for
+after the lock (`docs/BUILD_OUT.md` item 63), the landing-page clearing (all sections except the
+feed screen, which comes back with the 1 Jan preview) and the lock list (`docs/WORKFLOWS.md`).
+Built the same day: term list v1.3, cohort rules v1.2 with the baseline re-drawn, root-cause map
+v1.1, the SEC filter, fix dates from releases (N4), the "AI in attacks" panel (item 24), the
+"What changed" table (item 26), the X3 quarterly questions and N3. Open methods check of 28 Nov (a
+never-fixed flaw counts as "no fix"): checked at the 30 Nov review.
 
-- Scored rules still open: the root-cause map (item 1); SEC filings for T6 (2); the AI-credit term
-  list and the Anthropic OSS program (9, 13); the slot keyword and internet-facing rules (10, 11);
-  how T7's direction is called (14, 15); T5 with the 2026 surge in its baseline (25, with
-  evidence due 14 Dec); where the race clock starts (28); the CISA active-exploitation date (23).
-- Reporting rules: the companion check beside every label (19); big provisional-to-final changes
-  (26); contingency plans if a core source fails (27); aiming the fix-date hand check (29).
-- Sources: any source without a written yes runs without it for the pilot (16). Shadowserver (granted;
-  API key issued 14 Dec, its secret follows the author's PGP key) and CrowdSec are still
-  waiting for data; VulnCheck, ransomware.live, GreyNoise and APNIC Labs are granted.
-- The workflow lock list (22): drafted with the workflow page by 14 Dec, read by the author on
-  20 Dec.
-- Exploratory measures: which stay exploratory, which are candidates for March (3-8, 24), and the
-  "way in" coding of AI-attack cases (proposed 24 Nov; if adopted, a dated OSF amendment before
-  the pilot).
-- Open methods check (28 Nov): a flaw on CISA's list that will never get a fix (CVE-2026-131914)
-  must count as "no fix", not drop out of the race measures. Checked at the 30 Nov review.
+**Still to do before 29 Dec:**
 
-**Data and checks:**
+- SEC filter: a clean live test (the first, 22 Dec, hit EDGAR server errors; a failed search is now
+  recorded as a gap). Claude, 23 Dec.
+- Attack dates back-filled for every X3 case (for the reporting-lag question). Claude, 23 Dec.
+- Publish results rehearsal on GitHub (needs the author's yes that morning). 23 Dec.
+- Feed screen: November's remaining items and December sorted before the author's 26 Dec review.
+- Release checklist and corrections policy (R23, R24): approval 28 Dec (author).
+- The freeze itself (author, 29 Dec): `python tools/freeze_lock.py` records the lock list in
+  `prereg/LOCKED.yaml` (baseline core-v1.2), tag core-v1.2, Zenodo archive, and the OSF update from
+  `docs/freeze/CORE_V1_2.md`.
 
-- Baseline-year hand check, parts 3-5 (race-list fix dates; dated 9, 14 and 18 Dec, inside the
-  author's travel window: to be moved or done early, decided 30 Nov).
-- Validation re-run with VulnCheck dates (2 Dec); revision drift between runs (2 Dec, 16 Dec).
-- Release checklist and corrections policy (R23, R24: drafted 19 Dec, docs/RELEASE_CHECKLIST.md and docs/CORRECTIONS.md; approval 28 Dec).
-- The freeze package: deviation rows, checksums of the locked files and workflows, the freeze
-  summary and the OSF update text (22 Dec).
+**Moved to the document lock (17 Feb):** the reference documents' wording for the 22 Dec decisions
+(HOW_IT_WORKS, EVALUATION_FLOW and HAND_CHECK were updated for items 10 and 11 the same day; the
+rest at the register clean-up on 10 Feb), and the baseline-year fix-date checks for the edge picks
+the re-draw replaced (January hand-check window).
 
 ## 3. To finish before the document lock (17 Feb)
 
