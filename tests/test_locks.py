@@ -52,7 +52,8 @@ def test_ai_attack_campaign_log_is_well_formed():
     vectors = {"known_cve", "zero_day", "web_app_unknown", "credentials", "misconfiguration", "supply_chain", "phishing", "unknown",
                "ai_key_leaked"}   # ai_key_leaked added 2026-11-19 (author)
     roles = {"agents_operated_intrusion", "ai_assisted_operator", "ai_generated_malware", "ai_enabled_fraud",
-             "evaluation_escape"}   # logged beside campaigns, never counted as one (amended 2026-10-26)
+             "evaluation_escape",   # logged beside campaigns, never counted as one (amended 2026-10-26)
+             "ai_system_attacked"}  # AI as the victim, marked apart (freeze item N3, 22 Dec 2026)
     for r in rows:
         assert r["entry_vector"] in vectors, r["campaign"]
         assert r["ai_role"] in roles, r["campaign"]

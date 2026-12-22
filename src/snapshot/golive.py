@@ -98,9 +98,10 @@ def feed_charts(root: Path, month: str) -> list[str]:
 
 ROLE_NAMES = {"agents_operated_intrusion": "AI agents ran the intrusion", "ai_assisted_operator": "AI helped a human attacker",
               "ai_generated_malware": "AI-written malware", "ai_enabled_fraud": "AI-enabled fraud or theft of AI use",
-              "evaluation_escape": "AI under test reached real systems"}
+              "evaluation_escape": "AI under test reached real systems",
+              "ai_system_attacked": "AI system attacked or misled (marked apart)"}
 ROLE_COLOURS = {"agents_operated_intrusion": "#b85c1e", "ai_assisted_operator": "#e0a526", "ai_generated_malware": "#6a51a3",
-                "ai_enabled_fraud": "#2a9d8f", "evaluation_escape": "#888780"}
+                "ai_enabled_fraud": "#2a9d8f", "evaluation_escape": "#888780", "ai_system_attacked": "#B4B2A9"}
 
 
 def attack_log_chart(root: Path) -> tuple[str, int, collections.Counter]:

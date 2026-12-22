@@ -14,7 +14,7 @@ with the sweep lists, so each new quarter tests the same questions:
 
 Only counted cases (primary reports) enter; corroborated-only cases are listed beside, never
 counted (author, 19 Dec 2026). Cases marked as AI systems being attacked (ai_victim, freeze item
-N3) are kept apart from the attack counts.
+N3) and evaluation escapes (logged beside since 26 Oct 2026) are kept apart from the attack counts.
 """
 from __future__ import annotations
 
@@ -37,7 +37,8 @@ def _quarter_of(day: dt.date) -> str:
 def cases(rows: list[dict], quarter: str | None = None) -> list[dict]:
     """Counted, non-victim cases, optionally only those reported in `quarter` (e.g. '2026Q4')."""
     out = [r for r in rows if r.get("source_grade", "primary") != "corroborated"
-           and str(r.get("ai_victim", "")).lower() != "yes"]
+           and str(r.get("ai_victim", "")).lower() != "yes"
+           and r.get("ai_role") != "evaluation_escape"]          # logged beside, never counted (26 Oct 2026)
     if quarter:
         out = [r for r in out if (d := _d(r.get("date_reported"))) and _quarter_of(d) == quarter]
     return out

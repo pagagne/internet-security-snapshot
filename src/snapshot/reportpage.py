@@ -530,13 +530,16 @@ def ai_attacks_panel(R: dict, explo: Path | None) -> list[str]:
     d = d[d["date_reported"].str[:7].isin(months)]
     grade = d["source_grade"] if "source_grade" in d else pd.Series("primary", index=d.index)
     victim = (d["ai_victim"].str.lower() == "yes") if "ai_victim" in d else pd.Series(False, index=d.index)
-    prim, corr, vict = d[(grade != "corroborated") & ~victim], d[grade == "corroborated"], d[victim & (grade != "corroborated")]
+    escape = d["ai_role"] == "evaluation_escape" if "ai_role" in d else pd.Series(False, index=d.index)
+    prim = d[(grade != "corroborated") & ~victim & ~escape]
+    corr, vict, esc = d[grade == "corroborated"], d[victim & (grade != "corroborated")], d[escape & (grade != "corroborated")]
     conf = int((prim["ai_evidence"].str.lower() == "confirmed").sum())
     known = int((prim["way_in"] == "known_flaw").sum())
     L += [f"- Publicly reported attacks that used AI, reported this quarter (X3): {len(prim)}; confirmed by "
           f"technical evidence: {conf}; got in through a known flaw: {known}.",
           f"- Listed beside, not counted (no primary report, confirmed by two independent outlets): {len(corr)}.",
-          f"- AI systems attacked or misled (prompt injection, AI as the victim; freeze item N3), marked apart: {len(vict)}.",
+          f"- AI systems attacked or misled (prompt injection, AI as the victim; freeze item N3), marked apart: {len(vict)}; "
+          f"AI under test that reached real systems (evaluation escapes), logged beside: {len(esc)}.",
           "- A lower bound: only attacks someone made public, from organisations' own reports.",
           "- The supply side: the AI attack-tool sweep (X25) and the curve of capable open-weight models (X12) "
           "are in Part 3 and the exploratory measures page.", ""]

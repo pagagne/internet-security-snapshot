@@ -50,7 +50,10 @@ FOUND_VIA = {
 def counted(rows: list[dict]) -> list[dict]:
     """Rows that count in the totals: from a primary report. Cases corroborated only by independent
     outlets (source_grade "corroborated") are listed beside the totals, never counted (author, 19 Dec 2026)."""
-    return [r for r in rows if r.get("source_grade", "primary") != "corroborated"]
+    # AI systems attacked or misled (ai_victim, freeze item N3, 22 Dec 2026) are logged, marked apart,
+    # and never counted as attacks that used AI.
+    return [r for r in rows if r.get("source_grade", "primary") != "corroborated"
+            and str(r.get("ai_victim", "")).lower() != "yes"]
 
 
 def load(root: Path, everything: bool = False) -> list[dict]:

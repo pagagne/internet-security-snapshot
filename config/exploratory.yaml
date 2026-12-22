@@ -70,6 +70,11 @@ measures:
       candidates are confirmed by the author in the hand-check window; counts stay a lower
       bound, and each channel's start date is reported so growth from wider looking is not
       read as growth in attacks.
+    amended_2026-12-22: >
+      Freeze item N3 (author, by cards): prompt injection is a "way in" (way_in prompt_injection);
+      cases where an AI system is itself attacked or misled are logged with ai_role
+      ai_system_attacked and ai_victim yes, marked apart and never counted as attacks that used AI
+      (first case: METR's exposed research agent, reported 31 Aug 2026).
     quarterly_questions:   # author, 20 Dec 2026 (BUILD_OUT item 62); code src/snapshot/x3questions.py; locked 29 Dec
       rule: >
         Counted cases only (primary reports); corroborated-only cases listed beside; cases marked
