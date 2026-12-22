@@ -1,5 +1,5 @@
-# PROPOSAL for decision item 1 (21 Dec 2026). Not in force: config/root_cause_map.yaml v1.0
-# stays locked until the session decides. Changes from v1.0 are marked "# new".
+# ADOPTED 22 Dec 2026 (author, freeze item 1): copied into config/root_cause_map.yaml as v1.1.
+# Kept here as the proposal record. Changes from v1.0 are marked "# new".
 # CWE source order (unchanged): CVE record, Vulnrichment, NVD.
 version: 1.1-proposed
 

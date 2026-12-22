@@ -18,9 +18,9 @@ files:
     deviation: 2026-12-22
     note: "v1.3 (watchlist AI tools promoted, freeze item 9); T7 is also reported under the registered v1.0 list"
   config/root_cause_map.yaml:
-    sha256: 12906cc90f31aef6d908128262bf876bf360c8d82dd6ab6450c97d58d1429efa
-    deviation: null
-    note: "v1.0 as registered"
+    sha256: 27e16e7eb0845c284fb3c83023b5d6c336e587fcd0d90e14b1b73123ee3b74e1
+    deviation: 2026-12-22
+    note: "v1.1 (freeze item 1; descriptive only)"
   config/ai_credit_auto_accept.yaml:
     sha256: d29c0b4d7cb5609cc4d1ce75da4f8873957882a4675c2e70df17a8f9faab8ec8
     deviation: 2026-10-23
