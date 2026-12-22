@@ -2159,6 +2159,7 @@ items:
 - id: ai-log-leads-2026-11
   owner: claude
   title: Work all the outside leads into the AI-attack log from their primary reports
+  done: "21 Dec 2026: all Jul-Oct leads worked (October, September, August and July batches); the two GTIG leads go to the 2 Jan sweep and METR is held for the author (freeze item N3); issue #145 closed"
   date: 2026-12-24  # moved from 18 Dec: November done (10 entered, 2 held) on 18-19 Dec; 64 Jul-Oct leads left, worked 19-24 Dec
   details: >
     Author's decisions 19 Nov 2026: all the confirmed or strong leads from the outside incidents
