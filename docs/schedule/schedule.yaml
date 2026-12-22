@@ -1278,6 +1278,9 @@ items:
     Item 25 and the Section 9 series (19 Dec) are wired for T5, T6 (a) and T7
     (src/snapshot/series.py); July-September 2026 ransomware totals added to data/background/
     on 20 Dec.
+    Build and test the SEC count adopted 22 Dec (freeze item 2, "All three, filtered"): Items 1.05,
+    8.01 and 7.01 from the 8-K text and EX-99 press releases only, strict reading, Item 1.05 shown
+    alone beside the total (src/snapshot/collect/sec.py, from research/sec_cyber_count.py).
     Lock the AI-attack log's sweep lists (author, 20 Dec, confirming freeze item 8 of 6 Dec):
     add config/sweep_queries.yaml to prereg/LOCKED.yaml and pin the X3 sweep block of
     config/exploratory.yaml (terms, languages, pages) with a checksum and a test, so any later
