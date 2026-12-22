@@ -1,4 +1,4 @@
-# Inquiry log (updated 19 Dec 2026)
+# Inquiry log (updated 21 Dec 2026)
 
 Questions raised about how the study would handle something seen outside it: a news story, a
 report, a new data source. Each entry records the question, how the registered plan handles
@@ -1170,3 +1170,4 @@ earlier five-column table was too wide to read).
   quarterly history would let the study track it properly). Never collected, never in the attack
   log on its own (a console is not an attack).
 - 19 Dec 2026: weekly newsletter review (private record exploratory/newsletter_reviews/2026-12-19.md). Research only. Watch items unchanged (Java4Shell and WP Rocket not yet in KEV); the Cairn watch closed, as Unit 42's own report names no flaw. Four newsletter-first AI-attack leads kept privately for the 2 Jan quarterly sweep.
+- 21 Dec 2026: the author shared an essay forecasting a prompt-injection worm (Daniel Miessler, "I'm Worried About a Prompt Injection Worm", 18 Aug 2026): hidden instructions in email or messages that AI assistants obey, leak data and forward to the victim's contacts. How the plan would see it: mostly not in the core race (often no CVE or clean fix date) or the network sensors (it travels by email); first in the X3 sweep, which already searches for prompt-injection attacks in the wild; in SEC incident filings if it hit public companies (voluntary filings likely first); X26 tracks the exposure it depends on, and the new reporting-lag column would show a quiet version. Gap found: X3 has no "prompt injection" way in and no rule for cases where an AI is the victim. Put to the 22 Dec session as freeze item N3.
