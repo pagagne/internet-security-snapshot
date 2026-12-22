@@ -96,6 +96,15 @@ def main(argv=None) -> int:
     q = s
     while q <= e:                                    # quarter by quarter
         qe = min(e, (pd.Timestamp(q) + pd.offsets.QuarterEnd(0)).date())
+        if True:                                      # 22 Dec 2026: also test the T6(b) collector itself
+            from ..collect.sec import filings_cyber
+            cy = filings_cyber(q, qe)
+            cy.to_csv(a.out / f"collector_{q}_{qe}.csv", index=False)
+            c = cy[cy["counted"]] if len(cy) else cy
+            lines += [f"## {q} to {qe} (collector filings_cyber)", "",
+                      f"- matched filings: {len(cy)}; counted: {len(c)}",
+                      "- counted by item: " + ", ".join(f"{k} {int((c['kind'] == k).sum())}" for k in ("1.05", "8.01", "7.01")) if len(c) else "- counted: 0",
+                      ""]
         df, summ = count(q, qe)
         df.to_csv(a.out / f"filings_{q}_{qe}.csv", index=False)
         kept = df[(df["form"] == "8-K") & df["strict"] & df["kind"].isin(["8.01", "7.01"])]
