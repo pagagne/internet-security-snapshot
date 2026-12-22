@@ -153,7 +153,16 @@ def filings_cyber(start: dt.date, end: dt.date) -> pd.DataFrame:
     """One row per filing: kind (1.05, 8.01, 7.01, other) and counted (True for initial-8-K Item 1.05
     filings, and for initial Item 8.01/7.01 filings with a kept document describing an incident)."""
     cols = ["accession", "form", "file_date", "items", "cik", "kind", "counted", "doc"]
-    rows = [r for q in PHRASES for form in ("8-K", "8-K/A") for r in _search_docs(q, start, end, form)]
+    rows, failed = [], []
+    for q in PHRASES:
+        for form in ("8-K", "8-K/A"):
+            try:
+                rows += _search_docs(q, start, end, form)
+            except Exception as exc:   # one failing phrase must not lose the rest; recorded
+                failed.append(f"{q} [{form}]: {type(exc).__name__}")
+    DIAG["cyber_failed_queries"] = failed
+    if failed and len(failed) == 2 * len(PHRASES):
+        raise RuntimeError("every SEC full-text query failed: " + "; ".join(failed))
     if not rows:
         return pd.DataFrame(columns=cols)
     df = pd.DataFrame(rows)

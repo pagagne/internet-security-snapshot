@@ -16,3 +16,18 @@ def test_incident_text():
 def test_item_kind():
     assert item_kind("1.05,9.01") == "1.05" and item_kind("8.01") == "8.01" and item_kind("7.01,9.01") == "7.01"
     assert item_kind("2.02") == "other"
+
+
+def test_one_failing_query_is_tolerated(monkeypatch):
+    import snapshot.collect.sec as sec
+    calls = []
+
+    def fake(q, start, end, form):
+        calls.append(q)
+        if q == '"Item 1.05"':
+            raise RuntimeError("500")
+        return []
+    monkeypatch.setattr(sec, "_search_docs", fake)
+    import datetime as dt
+    df = sec.filings_cyber(dt.date(2026, 10, 1), dt.date(2026, 12, 21))
+    assert df.empty and len(sec.DIAG["cyber_failed_queries"]) == 2
