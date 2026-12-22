@@ -55,9 +55,15 @@ def months(root: Path) -> list[str]:
     return out
 
 
+def _norm_decision(d: str) -> str:
+    """Accept underscore spellings (new_case, second_source, ...) found in the Nov 2026 file."""
+    d = (d or "").strip().replace("_", " ")
+    return "logged" if d == "new case" else d
+
+
 def feed_counts(root: Path, month: str) -> tuple[collections.Counter, collections.Counter, int]:
     cands = list(csv.DictReader((root / f"exploratory/feed-screen-{month}-candidates.csv").open(encoding="utf-8")))
-    dec = {int(r["n"]): r["decision"] for r in csv.DictReader((root / f"exploratory/feed-screen-{month}-decisions.csv").open(encoding="utf-8"))}
+    dec = {int(r["n"]): _norm_decision(r["decision"]) for r in csv.DictReader((root / f"exploratory/feed-screen-{month}-decisions.csv").open(encoding="utf-8"))}
     hosts = collections.Counter((urlparse(c["link"]).hostname or "?").removeprefix("www.") for c in cands)
     return hosts, collections.Counter(dec.get(i, "") for i in range(len(cands))), len(cands)
 
