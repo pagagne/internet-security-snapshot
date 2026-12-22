@@ -76,3 +76,17 @@ def test_ai_attack_campaign_log_is_well_formed():
             x in PROTOCOLS for x in r["protocols"].split(";")), (r["campaign"], r["protocols"])
         for cid in filter(None, r["cve_ids"].split(";")):
             assert re.fullmatch(r"CVE-\d{4}-\d{4,}", cid), (r["campaign"], cid)
+
+
+def test_locked_blocks_unchanged():
+    """Locked blocks inside free files (X3 sweep and quarterly questions; 22 Dec 2026)."""
+    import json
+    cfg = yaml.safe_load((ROOT / "config/exploratory.yaml").read_text())
+    measures = {m["id"]: m for m in cfg["measures"]}
+    for key, spec in (LOCKED.get("blocks") or {}).items():
+        path, ref = key.split("#")
+        mid, field = ref.split(".")
+        assert path == "config/exploratory.yaml"
+        got = hashlib.sha256(json.dumps(measures[mid][field], sort_keys=True, default=str).encode()).hexdigest()
+        assert got == spec["sha256"], (f"Locked block {key} changed. A change needs a dated row in "
+                                       "prereg/DEVIATIONS.md and a new checksum in prereg/LOCKED.yaml.")

@@ -29,3 +29,15 @@ files:
     sha256: 1fa86fcc05425768c3043857be341b2a83afa92075dfe8aa16b64f9fc7966984
     deviation: null
     note: "X3 sweep queries, languages and pages, locked 22 Dec 2026 (author's decision of 20 Dec; exploratory, locked so the attack-log trends stay comparable)"
+
+# Blocks of files that are otherwise free to change (exploratory layer). The checksum is of the
+# block's parsed content (JSON, sorted keys), so comments and layout may change; content may not.
+blocks:
+  config/exploratory.yaml#X3.sweep:
+    sha256: 30957c73d461ccd7f86f8fdd03e22fd6522b22c9f12ecc9ee53058bac7c7d174
+    deviation: null
+    note: "X3 sweep: queries, languages, pages, rules (author, 20 Dec 2026; locked 22 Dec)"
+  config/exploratory.yaml#X3.quarterly_questions:
+    sha256: 5f3c2bdef5983ab05e826054e73fa3135b0145d3407194ed7c6d9b63c73e0615
+    deviation: null
+    note: "X3 six quarterly questions (author, 20 Dec 2026; built and locked 22 Dec)"
