@@ -78,8 +78,14 @@ def _releases(owner: str, repo: str) -> list[dict]:
 
 def release_containing(owner: str, repo: str, sha: str, commit_date: str, max_checks: int = 8) -> tuple[str, str] | None:
     """(date, tag) of the earliest release published on or after the commit that contains it."""
+    rels = _releases(owner, repo)
+    # The API returns the newest 100 releases only. Unless the list reaches back before the commit,
+    # an older release could hold the fix (22 Dec test: Strapi's list started two years too late),
+    # so nothing is claimed and the commit date stays, flagged for the hand check.
+    if not rels or rels[0]["published_at"][:10] >= commit_date:
+        return None
     checks = 0
-    for r in _releases(owner, repo):
+    for r in rels:
         if r["published_at"][:10] < commit_date or r.get("prerelease"):
             continue
         cmp = _get(f"/repos/{owner}/{repo}/compare/{sha}...{r['tag_name']}") or {}

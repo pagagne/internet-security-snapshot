@@ -36,3 +36,13 @@ def test_advisory_uses_patched_release(monkeypatch):
     monkeypatch.setattr(fixdates, "_get", _fake(r))
     d, note = fixdates.prefill(["https://github.com/o/p/security/advisories/GHSA-aaaa-bbbb-cccc"], "2026-03-01")
     assert d == "2026-03-22" and "1.9.3" in note
+
+
+def test_release_list_must_reach_back(monkeypatch):
+    """The newest-100 list starting after the commit proves nothing: keep the commit date."""
+    r = {"/repos/o/p/commits/abc1234": {"commit": {"committer": {"date": "2023-03-15T10:00:00Z"}}},
+         "/repos/o/p/releases?per_page=100": [{"tag_name": "v5.12.7", "published_at": "2025-04-30T00:00:00Z"}],
+         "/repos/o/p/compare/abc1234...v5.12.7": {"status": "ahead"}}
+    monkeypatch.setattr(fixdates, "_get", _fake(r))
+    d, note = fixdates.prefill(["https://github.com/o/p/commit/abc1234"], "2023-03-20")
+    assert d == "2023-03-15" and note.startswith("fix commit")
