@@ -1,4 +1,4 @@
-# The study's workflows (updated 17 Dec 2026)
+# The study's workflows (updated 22 Dec 2026)
 
 Written 27 Oct 2026 at the author's request, from the explanation given that day; every workflow
 was tested the same evening (`exploratory/docs/WORKFLOW_REVIEW_2026-10-27.md`). The <!-- date:workflows-doc -->17 Dec<!-- /date --> workflow review
@@ -356,7 +356,7 @@ Only Publish results has never run: it is started by hand, and its rehearsal was
 summary in `publish-rehearsal/`). Recommendation: one rehearsal run in GitHub, with the author's
 yes, before the 2 Jan flip.
 
-## Lock list (draft for decision item 22, 17 Dec 2026; the author reviews it on 20 Dec)
+## Lock list (decision item 22; adopted 22 Dec 2026)
 
 Adopted in principle on 6 Dec 2026: data workflows, the container and the scoring code are locked
 with the core on 29 Dec; support workflows change under a dated change log.
@@ -377,9 +377,13 @@ Source watch, Source status, Feed screen, BigQuery check; and the report and pag
 (`reportpage.py`, `reportpdf.py`, `golive.py`, `publish.py`), which present results but do not
 compute them.
 
-Open questions for the author: whether Source status (the landing banner) and Feed screen (the
-monthly net for AI-run attacks, which feeds the exploratory attack log) should be locked too; my
-recommendation is no for both, as neither feeds a scored measure.
+**Adopted 22 Dec 2026 (author, by card; Claude's recommendation):** the list above, plus what the
+22 Dec core-freeze decisions made scored: the cohort rules (`config/cohort_rules.yaml`, with the
+narrowed "gateway" keyword), the AI credit term list v1.3 (`config/ai_credit_terms.yaml`), the
+root-cause map v1.1 (`config/root_cause_map.yaml`), the SEC incident filter (the strict pass moves
+from `src/snapshot/research/sec_cyber_count.py` into the collectors), the release-date fix-date
+lookup (N4), and the X3 sweep lists (`config/sweep_queries.yaml`, agreed 20 Dec). Source status
+(the landing banner) and Feed screen stay under the change log: neither feeds a scored measure.
 
 ## How they depend on each other
 
