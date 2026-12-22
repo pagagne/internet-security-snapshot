@@ -912,6 +912,7 @@ def exploratory_parts(key: str, R: dict, explo: Path, rdir: Path) -> list[str]:
     if (feed_png / "attack-log.png").exists():
         shutil.copy(feed_png / "attack-log.png", charts / f"{key}-x3-attack-log.png")
         L += [f"![AI attack log by month](charts/{key}-x3-attack-log.png)", ""]
+    L += _x3_questions(R, explo)
     for m in months:
         rows = news_rows(explo, m)
         if (feed_png / f"feed-screen-{m}.png").exists():
@@ -974,6 +975,26 @@ def exploratory_parts(key: str, R: dict, explo: Path, rdir: Path) -> list[str]:
         L += ["No Hugging Face sweep yet.", ""]
     L += crypto_section(explo)
     return L
+
+
+def _x3_questions(R: dict, explo: Path) -> list[str]:
+    """The attack log's six quarterly questions (BUILD_OUT item 62), from the private log."""
+    import csv
+    from . import x3questions
+    log = explo / "ai_attack_campaigns.csv"
+    if not log.exists():
+        return []
+    rows = list(csv.DictReader(log.open(encoding="utf-8")))
+    published = fixed = None
+    ev = Path(R.get("_dir", "")) / "events.csv"
+    if R.get("_dir") and ev.exists():
+        import pandas as pd
+        e = pd.read_csv(ev)
+        published = {c: str(t)[:10] for c, t in zip(e["cve_id"], e["t0"]) if str(t) != "nan"}
+        fixed = {c: str(t)[:10] for c, t in zip(e["cve_id"], e["fix_lo"]) if str(t) != "nan"}
+    credited = (R.get("I8") or {}).get("credited_ids")
+    return x3questions.answer_md(x3questions.answer(rows, R["quarter"], published, fixed,
+                                                    set(credited) if credited is not None else None))
 
 
 def crypto_section(explo: Path) -> list[str]:

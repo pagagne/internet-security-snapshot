@@ -31,7 +31,9 @@ def t7_range(cve: pd.DataFrame, author_yes: set[str] | None = None) -> dict:
     hand = auto | head | keys.map(lambda k: k[:300] in author_yes)
     share = lambda k: round(100 * k / n, 3) if n else None
     return {"cves": n, "floor": int(auto.sum()), "hand": int(hand.sum()), "ceiling": len(cand),
-            "floor_pct": share(int(auto.sum())), "hand_pct": share(int(hand.sum())), "ceiling_pct": share(len(cand))}
+            "floor_pct": share(int(auto.sum())), "hand_pct": share(int(hand.sum())), "ceiling_pct": share(len(cand)),
+            # private evaluation only: the headline's CVE IDs, for the attack log's question 3 (22 Dec 2026)
+            "credited_ids": sorted(cand.loc[hand, "cve_id"].astype(str)) if "cve_id" in cand else []}
 
 
 def programme_evidence(cve: pd.DataFrame, floor_mask: pd.Series | None = None) -> int:

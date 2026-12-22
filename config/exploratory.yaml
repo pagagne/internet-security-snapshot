@@ -70,6 +70,17 @@ measures:
       candidates are confirmed by the author in the hand-check window; counts stay a lower
       bound, and each channel's start date is reported so growth from wider looking is not
       read as growth in attacks.
+    quarterly_questions:   # author, 20 Dec 2026 (BUILD_OUT item 62); code src/snapshot/x3questions.py; locked 29 Dec
+      rule: >
+        Counted cases only (primary reports); corroborated-only cases listed beside; cases marked
+        ai_victim (AI systems attacked or misled, freeze item N3) kept apart. Shown in Part 2 of each
+        report; never scored or labelled.
+      q1_race: days from CVE publication and from fix to the first reported AI use (attack date, else report date, labelled), and the share of flaws over a year old
+      q2_known_flaw: share of cases with way_in known_flaw
+      q3_found_and_used: CVEs in cases that the AI-credit measure (T7 headline) counted earlier
+      q4_autonomy: agent-run share (ai_role agents_operated_*), human-approval step, model weights
+      q5_unreported: Chapman capture-recapture estimate from outside trackers versus all other routes (rough; routes not independent)
+      q6_lag: median days from attack_date to date_reported, where the attack date is known
     report_sources:
       - Threat-intelligence reports on AI misuse from AI labs (Anthropic, OpenAI, Google GTIG); Anthropic is a conflict of interest and is labeled as such
       - Security vendor and researcher disclosures (e.g. NorForge for Cairn; GreyNoise for the PaperCut agent campaign)
