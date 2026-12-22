@@ -14,9 +14,9 @@ files:
     deviation: 2026-10-21
     note: "v1.1, seeded random draw"
   config/ai_credit_terms.yaml:
-    sha256: 2fc836bf6fcf7a2e3b35fad072648c9996f1b994c2fe6930c620ebb7285206fb
-    deviation: 2026-10-20
-    note: "v1.2; T7 is also reported under the registered v1.0 list"
+    sha256: 319e84b1a0f55b15ed6a91c5f5843c91e85815dd1e7cc71838828ea0e36714e1
+    deviation: 2026-12-22
+    note: "v1.3 (watchlist AI tools promoted, freeze item 9); T7 is also reported under the registered v1.0 list"
   config/root_cause_map.yaml:
     sha256: 12906cc90f31aef6d908128262bf876bf360c8d82dd6ab6450c97d58d1429efa
     deviation: null

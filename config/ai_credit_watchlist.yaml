@@ -33,6 +33,10 @@ ordinary_word_rule:
 
 # First sweep, 2026-10-20, from Q3 2026 CVE credits (automatic scan). Awaiting review;
 # none is matched until promoted. "Human team?" = may be people at an AI-named company.
+# 2026-12-22 (freeze item 9): the tool names without "Human team?" were promoted into
+# ai_credit_terms.yaml v1.3 (MopMonk AI, ZAST.AI, Fluid Attacks AI SAST Scanner, aisafe-bot,
+# bugbunny.ai, Kolega.dev, Pwn.ai, offensive-ai, neo-ai-engineer, agent-kira, Flint, Eureka Machine,
+# Cipher, Atuin, Taskflow Agent, Apex, Orbis Security AI). The rest stay watched.
 candidates:
   - {name: MopMonk AI, lab: Tophant, country: China, first_seen: "2026Q3 CVE credits", note: "AI vulnerability hunter; credit email @tophant.com"}
   - {name: ZAST.AI, lab: ZAST.AI, country: unknown, first_seen: "2026Q3 CVE credits"}

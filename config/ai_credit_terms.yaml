@@ -2,7 +2,7 @@
 # Matching is case-insensitive on the credit "value" text in the CVE JSON 5 record.
 # Every match is checked by hand before it counts. Terms added after the
 # pre-registration freeze are logged in prereg/DEVIATIONS.md.
-version: 1.2   # 1.1: frontier-lab models and lab names; 1.2: more Chinese labs and 360's security models (both 2026-10-20); see prereg/DEVIATIONS.md
+version: 1.3   # 1.1: frontier-lab models and lab names; 1.2: more Chinese labs and 360's security models (both 2026-10-20); 1.3: watchlist AI tools promoted (2026-12-22, freeze item 9); see prereg/DEVIATIONS.md
 
 match:
   case_sensitive: false
@@ -60,6 +60,35 @@ tool_names:
   # Meta, in full
   - Purple Llama       # Meta's security tooling (also matched by "Llama")
   - CyberSecEval       # Meta's security benchmark/tooling
+  # added in 1.3 (2026-12-22, freeze item 9): watchlist names that clearly mean an AI tool or
+  # automated engine. Ordinary-word names only as qualified phrases. Kept on the watchlist, not
+  # promoted: credits that may be human teams (CodeAnt AI, WatchGuard AI Security Research,
+  # Submersion.ai, Microsoft Autonomous Code Security, Hacktron AI, striga.ai, Horizon3.ai and other
+  # AI-named affiliations), Vexera (unverified) and Anthropic OSS program (freeze item 13).
+  - MopMonk AI         # Tophant (China)
+  - ZAST.AI
+  - Fluid Attacks AI SAST Scanner
+  - aisafe-bot
+  - bugbunny.ai
+  - Kolega.dev
+  - Pwn.ai
+  - offensive-ai
+  - neo-ai-engineer
+  - agent-kira
+  - Flint model        # Recursive (ordinary-word rule)
+  - Recursive Flint
+  - Flint (Recursive)
+  - Flint by Recursive
+  - Eureka Machine     # Recursive
+  - Cipher / Causal Security
+  - Cipher (Causal Security)
+  - Atuin - Automated Vulnerability Discovery Engine   # Tencent Xuanwu Lab
+  - Atuin Automated Vulnerability Discovery Engine
+  - Taskflow Agent     # GitHub Security Lab
+  - Cantina's AppSec agent
+  - AppSec agent, Apex
+  - Orbis Security AI
+  - orbisai
 
 generic_phrases:
   - AI agent
@@ -84,6 +113,11 @@ lab_names:
   - Alibaba Qwen
   - ByteDance Seed
   - Qihoo 360          # very often credits human researchers; needs an AI-tool mention
+  # added in 1.3 (2026-12-22): labs behind promoted tools
+  - Causal Security
+  - Recursive AI
+  - Recursive Inc
+  - XlabAI             # Tencent Xuanwu Lab's AI team
 
 # Phrases that look like matches but are not AI credits (checked before counting).
 exclusions:
