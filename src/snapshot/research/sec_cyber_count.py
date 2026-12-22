@@ -41,35 +41,8 @@ def search(query: str, start: dt.date, end: dt.date, form: str) -> list[dict]:
     return rows
 
 
-import re
-
-STRONG = re.compile(r"cybersecurity incident|cyber incident|ransomware attack", re.I)
-HAPPENED = re.compile(r"\b(detected|discovered|identified|became aware|determined that|was the (?:target|victim) of|"
-                      r"experienced a|unauthorized (?:third party|actor|access to)[^.]{0,80}\b(?:on|between|in) "
-                      r"(?:January|February|March|April|May|June|July|August|September|October|November|December))", re.I)
-BOILER = re.compile(r"forward[- ]looking|safe harbor|risk factors|could adversely|may adversely|"
-                    r"no assurance|including, but not limited to|such as", re.I)
-
-
-def doc_text(cik, accession: str, doc: str) -> str:
-    """The filing's main document as plain text (SEC_USER_AGENT; one request, 0.2 s pause)."""
-    if not (cik and doc):
-        return ""
-    url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{accession.replace('-', '')}/{doc}"
-    try:
-        html = get(url, headers=_headers(), pause=0.2).text
-    except Exception:
-        return ""
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
-
-
-def describes_incident(text: str) -> bool:
-    """True when a sentence that is not boilerplate names an incident and says it happened."""
-    for sent in re.split(r"(?<=[.;])\s+", text):
-        if STRONG.search(sent) or re.search(r"unauthorized|threat actor", sent, re.I):
-            if HAPPENED.search(sent) and not BOILER.search(sent):
-                return True
-    return False
+# The incident test now lives with the collector (freeze decision 2, 22 Dec 2026).
+from ..collect.sec import describes_incident, doc_text  # noqa: E402,F401
 
 
 def classify(items: str) -> str:

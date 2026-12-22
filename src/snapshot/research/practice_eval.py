@@ -249,6 +249,15 @@ def evaluate(bundle: Path, pause: float = 0.3, nvd=None, private: Path | None = 
         reg = registrants()
         R["I7b_sec_8k_item105"] = {"filings": n8k, "registrants": reg,
                                    "per_1000": round(1000 * n8k / reg, 3) if reg else None}
+    cyber_path = bundle / "sec/sec_8k_cyber.parquet"   # T6(b) since 22 Dec 2026 (freeze decision 2)
+    if cyber_path.exists():
+        cy = pd.read_parquet(cyber_path).drop_duplicates("accession")
+        cy["fd"] = pd.to_datetime(cy["file_date"], errors="coerce")
+        cy = cy[(cy["fd"] >= qs) & (cy["fd"] <= qe) & cy["counted"]]
+        reg = registrants()
+        n = int(len(cy))
+        R["I7b_sec_cyber"] = {"filings": n, "by_item": {k: int((cy["kind"] == k).sum()) for k in ("1.05", "8.01", "7.01")},
+                              "registrants": reg, "per_1000": round(1000 * n / reg, 3) if reg else None}
     R["not_computable"] = {"I1": "exposure half-life needs Shadowserver scan data (awaiting permission)",
                            "I4": "share of attacks on old flaws needs Shadowserver honeypot data (awaiting permission)"}
     # I6 as registered needs all three lists; without Shadowserver it is "not available" (author,
@@ -377,6 +386,11 @@ def report(R: dict) -> str:
     if "I7a_ransomware_postings" in R:
         L.append("- Ransomware postings by month (ransomware.live, totals only): " + ", ".join(
             f"{m} {_fmt(c)}" for m, c in R["I7a_ransomware_postings"].items()))
+    if "I7b_sec_cyber" in R:
+        c = R["I7b_sec_cyber"]
+        b = c["by_item"]
+        L.append(f"- SEC cyber-incident 8-K filings (T6 b; Items 1.05, 8.01 and 7.01, filtered): {_fmt(c['filings'])} "
+                 f"(1.05: {b['1.05']}, 8.01: {b['8.01']}, 7.01: {b['7.01']})")
     if "I7b_sec_8k_item105" in R:
         s = R["I7b_sec_8k_item105"]
         L.append(f"- SEC 8-K Item 1.05 cyber-incident filings: {_fmt(s['filings'])}"

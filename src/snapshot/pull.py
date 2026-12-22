@@ -137,6 +137,12 @@ def pull_sec(out: Path, manifest: Manifest, work: Path) -> None:
         "per_1000_registrants": round(1000 * int((table["form"] == "8-K").sum()) / regs, 3) if regs and len(table) else 0.0,
     }, indent=2))
     manifest.add_file("sec_edgar", pq, f"EDGAR full-text search, retrieved {utcnow()}", note=f"{len(table)} filings")
+    cyber = sec.filings_cyber(start, end)          # T6(b) since 22 Dec 2026: Items 1.05, 8.01, 7.01, filtered
+    pq2 = dest / "sec_8k_cyber.parquet"
+    cyber.to_parquet(pq2, index=False)
+    n_cyber = int(cyber["counted"].sum()) if len(cyber) else 0
+    manifest.add_file("sec_edgar", pq2, f"EDGAR full-text search and filing text, retrieved {utcnow()}",
+                      note=f"{n_cyber} counted cyber-incident 8-Ks of {len(cyber)} matched")
     manifest.add_file("sec_edgar", summary, f"company_tickers.json, retrieved {utcnow()}", note=f"{regs} registrants")
 
 
