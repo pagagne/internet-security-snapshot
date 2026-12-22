@@ -14,7 +14,8 @@ ROWS = [
 ]
 
 
-def test_answers():
+def test_answers(monkeypatch):
+    monkeypatch.setattr(x, "MIN_DATED", 1)
     A = x.answer(ROWS, "2026Q4", published={"CVE-2026-1111": "2025-06-01"}, fixed={"CVE-2026-1111": "2025-06-20"},
                  ai_credited={"CVE-2026-1111"})
     assert A["cases"] == 2                                          # corroborated, victim, other quarter left out
@@ -33,3 +34,10 @@ def test_answers():
 def test_without_quarter_data():
     md = "\n".join(x.answer_md(x.answer(ROWS)))
     assert "computed with the quarterly run" in md
+
+
+def test_too_few_dated_cves_give_no_median():
+    """22 Dec 2026: the dry run had 1 of 9 CVEs dated; a median of one case said nothing."""
+    A = x.answer(ROWS, "2026Q4", published={"CVE-2026-1111": "2025-06-01"}, fixed={})
+    assert A["q1_race"]["median_days_from_publication"] is None
+    assert "under the 5 needed for a median" in "\n".join(x.answer_md(A))

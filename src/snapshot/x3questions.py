@@ -68,10 +68,15 @@ def q1_race(rows: list[dict], published: dict[str, str], fixed: dict[str, str]) 
     pub = [i["days_from_publication"] for i in items if i["days_from_publication"] is not None]
     fix = [i["days_from_fix"] for i in items if i["days_from_fix"] is not None]
     old = [i for i in items if i["over_a_year_old"] is not None]
-    return {"cves": len(items), "median_days_from_publication": median(pub) if pub else None,
-            "median_days_from_fix": median(fix) if fix else None,
-            "share_over_a_year_old": round(sum(i["over_a_year_old"] for i in old) / len(old), 3) if old else None,
+    ok = lambda xs: len(xs) >= MIN_DATED                 # too few dated CVEs say nothing (22 Dec 2026)
+    return {"cves": len(items), "dated_publication": len(pub), "dated_fix": len(fix),
+            "median_days_from_publication": median(pub) if ok(pub) else None,
+            "median_days_from_fix": median(fix) if ok(fix) else None,
+            "share_over_a_year_old": round(sum(i["over_a_year_old"] for i in old) / len(old), 3) if ok(old) else None,
             "items": items}
+
+
+MIN_DATED = 5
 
 
 def q2_known_flaw(rows: list[dict]) -> dict:
@@ -137,11 +142,17 @@ def answer_md(A: dict) -> list[str]:
     L = [f"### The attack log's six questions ({A['quarter']}; exploratory, never labelled)", "",
          f"Cases counted: {A['cases']}."]
     q1 = A.get("q1_race")
-    L.append("1. **The race, case by case:** " + (
-        f"{q1['cves']} CVEs named; median {q1['median_days_from_publication']} days from publication and "
-        f"{q1['median_days_from_fix']} days from the fix to the first reported AI use; "
-        f"{_pct(q1['share_over_a_year_old'])} of the flaws were over a year old." if q1 else
-        "needs the quarter's CVE and fix dates (computed with the quarterly run)."))
+    if not q1:
+        L.append("1. **The race, case by case:** needs the quarter's CVE and fix dates (computed with the quarterly run).")
+    elif q1["median_days_from_publication"] is None:
+        L.append(f"1. **The race, case by case:** {q1['cves']} CVEs named; publication dates found for "
+                 f"{q1['dated_publication']} and fix dates for {q1['dated_fix']}, under the {MIN_DATED} needed for a median.")
+    else:
+        fx = (f"{q1['median_days_from_fix']} days from the fix" if q1["median_days_from_fix"] is not None
+              else f"too few fix dates ({q1['dated_fix']})")
+        L.append(f"1. **The race, case by case:** {q1['cves']} CVEs named ({q1['dated_publication']} with a publication "
+                 f"date); median {q1['median_days_from_publication']} days from publication to the first reported AI use, "
+                 f"{fx}; {_pct(q1['share_over_a_year_old'])} of the dated flaws were over a year old.")
     L.append(f"2. **Known flaws:** {q2['known_flaw']} of {q2['cases']} cases got in through a known flaw ({_pct(q2['share'])}).")
     q3 = A.get("q3_found_and_used")
     L.append("3. **AI-found versus AI-used:** " + (
