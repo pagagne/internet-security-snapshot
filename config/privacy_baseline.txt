@@ -98,3 +98,5 @@ dd31dff5b812f553
 7086374882f35484
 # 21 Dec 2026: 22 Dec session line in the annual plan re-keyed after item N3 was added (no study figures)
 3dbbecbbfeb74cf7
+# 22 Dec 2026: 22 Dec session line re-keyed after item N4 was added (no study figures)
+1b56d9aca116e451
