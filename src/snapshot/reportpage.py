@@ -418,7 +418,11 @@ def summary_rows(R: dict) -> list[tuple[str, str, str]]:
             ("T5 Published CVE records, growth on the same quarter last year", f"{_n(R['I5'].get('yoy_growth_pct'))}%", "-")]
     if R.get("I7a_ransomware_postings"):
         rows.append(("T6 Ransomware postings in the quarter", _n(sum(R["I7a_ransomware_postings"].values())), "-"))
-    if (R.get("I7b_sec_8k_item105") or {}).get("per_1000") is not None:
+    if (R.get("I7b_sec_cyber") or {}).get("per_1000") is not None:      # T6(b) since 22 Dec 2026 (decision 2)
+        c = R["I7b_sec_cyber"]
+        rows.append(("T6 SEC cyber-incident filings per 1,000 companies (Items 1.05, 8.01, 7.01, filtered)",
+                     f"{c['per_1000']:.2f}", f"Item 1.05 alone: {c['by_item']['1.05']} filings"))
+    elif (R.get("I7b_sec_8k_item105") or {}).get("per_1000") is not None:
         rows.append(("T6 SEC cyber-incident filings per 1,000 companies", f"{R['I7b_sec_8k_item105']['per_1000']:.2f}", "-"))
     rows.append(("T7 Share of CVE records crediting AI (headline)", f"{i8.get('hand_pct', 0):.1f}%",
                  f"floor {i8.get('floor_pct', 0):.1f}% (AI tool named)"))   # no ceiling (author, 15 Dec 2026)
@@ -439,6 +443,8 @@ def report_md(key: str, R: dict, series: list[tuple[str, dict]], simulation: boo
         L += ["> **Provisional.** Published within two days of the quarter's end, before the hand check. "
               + (f"The final report: [{final_key}]({final_key}.md)." if final_key else
                  "The final report follows one month later; this page then stays as it is, with a link to it."), ""]
+    if R.get("_what_changed"):
+        L += R["_what_changed"]
     L += [f"PDF archive copy: [{key}.pdf]({key}.pdf)" + (" (simulation; not for citation)" if simulation else ""), "",
           "## How the three parts fit together", "",
           f"![Three separate streams](charts/{key}-flow.png)", "",
@@ -535,6 +541,60 @@ def ai_attacks_panel(R: dict, explo: Path | None) -> list[str]:
           "- The supply side: the AI attack-tool sweep (X25) and the curve of capable open-weight models (X12) "
           "are in Part 3 and the exploratory measures page.", ""]
     return L
+
+
+# --- "What changed since the provisional report" (freeze item 26, author, 22 Dec 2026) -----------
+CAUSES = ("late data", "a source revised its own data", "the hand check changed a judgment",
+          "a correction of our own error", "not yet explained")
+
+
+def _metrics(R: dict) -> list[tuple[str, float | None, list | None, int | None]]:
+    """(measure, value, 90% interval or None, case count or None) for each headline figure."""
+    i3, i2, i8 = R.get("I3") or {}, R.get("I2") or {}, R.get("I8") or {}
+    rw = R.get("I7a_ransomware_postings") or {}
+    sec = R.get("I7b_sec_cyber") or {}
+    return [("T1 median days from fix to first attack", i3.get("median_days_fix_to_exploit"), i3.get("ci90"), i3.get("n_measured")),
+            ("T3 median days from publication to first attack", i2.get("median_days_t0_to_exploit"), i2.get("ci90"), i2.get("n")),
+            ("T3 share attacked on or before publication", i2.get("share_exploited_on_or_before_t0"), i2.get("share_ci90"), i2.get("n")),
+            ("T5 growth in published CVE records (%)", (R.get("I5") or {}).get("yoy_growth_pct"), None, None),
+            ("T6 ransomware postings", float(sum(rw.values())) if rw else None, None, None),
+            ("T6 SEC cyber-incident filings", sec.get("filings"), None, sec.get("filings")),
+            ("T7 share crediting AI, headline (%)", i8.get("hand_pct"), None, i8.get("hand")),
+            ("T7 share crediting AI, floor (%)", i8.get("floor_pct"), None, i8.get("floor"))]
+
+
+def what_changed(prov: dict, final: dict, causes: dict | None = None) -> list[dict]:
+    """One row per measure. Big when a label changes, the figure moves by more than the larger of 20%
+    and half its uncertainty width, or the case count moves by more than 20% or crosses 10."""
+    causes, rows = causes or {}, []
+    pl, fl = prov.get("labels") or {}, final.get("labels") or {}
+    for (name, a, ci, na), (_, b, _ci2, nb) in zip(_metrics(prov), _metrics(final)):
+        why = []
+        q = name.split()[0]
+        if pl.get(q) != fl.get(q) and (pl.get(q) or fl.get(q)):
+            why.append("label changed")
+        if a is not None and b is not None:
+            width = abs(ci[1] - ci[0]) if ci and None not in ci[:2] else 0.0
+            if abs(b - a) > max(0.2 * abs(a), 0.5 * width) and not (a == 0 and b == 0):
+                why.append("figure moved")
+        if na is not None and nb is not None and (abs(nb - na) > 0.2 * max(na, 1) or (na < 10) != (nb < 10)):
+            why.append("case count moved")
+        big = bool(why)
+        rows.append({"measure": name, "provisional": a, "final": b, "big": big, "why": ", ".join(why),
+                     "cause": (causes.get(name) or "not yet explained") if big else "-"})
+    return rows
+
+
+def what_changed_md(rows: list[dict]) -> list[str]:
+    L = ["## What changed since the provisional report", "",
+         "One row per measure, even when nothing changed. A change is big when a label changes, a figure moves by "
+         "more than 20% (or half its uncertainty range, whichever is larger), or the number of cases moves by more "
+         "than 20% or crosses the minimum of 10. Causes: " + "; ".join(CAUSES) + ". The provisional report stays "
+         "published as it was.", "",
+         "| Measure | Provisional | Final | Big change? | Cause |", "|---|---|---|---|---|"]
+    L += [f"| {r['measure']} | {_n(r['provisional'])} | {_n(r['final'])} | "
+          f"{('yes: ' + r['why']) if r['big'] else 'no'} | {r['cause']} |" for r in rows]
+    return L + [""]
 
 
 # --- The race over time (author, 15 Dec 2026: "This is good and becomes standard in all reports") --
@@ -956,6 +1016,7 @@ def build(results_dir: Path, out: Path, simulation: bool = True, today: dt.date 
     if not res:
         return info
     finals = {k.rsplit("-", 1)[0]: k for k, _ in res if k.endswith("-final")}
+    provs = {k.rsplit("-", 1)[0]: r for k, r in res if k.endswith("-provisional")}
     for i, (key, R) in enumerate(res):
         series = [(k, r) for k, r in res[: i + 1] if k.endswith(R.get("run", "final"))]
         for qid, *_ in QUESTIONS:
@@ -971,6 +1032,11 @@ def build(results_dir: Path, out: Path, simulation: bool = True, today: dt.date 
                 R = R | {"_race_curve": D}
         R = R | {"_detail": detail_parts(key, R, res[: i + 1], out / "reports" / "charts", simulation)}
         final_key = finals.get(R["quarter"]) if R.get("run") == "provisional" else None
+        if R.get("run") == "final" and R["quarter"] in provs:
+            import yaml
+            cf = (explo / "what_changed" / f"{R['quarter']}.yaml") if explo else None
+            causes = (yaml.safe_load(cf.read_text()) or {}) if cf and cf.exists() else {}
+            R = R | {"_what_changed": what_changed_md(what_changed(provs[R["quarter"]], R, causes))}
         md = out / "reports" / f"{key}.md"
         flow_diagram(out / "reports" / "charts" / f"{key}-flow.png")
         R = R | {"_ai_panel": ai_attacks_panel(R, explo)}
