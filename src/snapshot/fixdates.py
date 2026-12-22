@@ -3,7 +3,8 @@
 Tried in order, using the CVE record's own links:
 1. GitHub release tag link  -> the release's publish date
 2. GitHub security advisory -> the advisory's publish date
-3. GitHub commit link       -> the commit date
+3. GitHub commit link       -> the date of the first GitHub release containing the commit
+                               (freeze item N4, 22 Dec 2026); the commit date if none is found
 4. Otherwise                -> the CVE publication date, marked as an assumption
    (vendors usually publish the fix and the CVE together under coordinated disclosure)
 
@@ -47,13 +48,64 @@ def prefill(links: list[str], cve_published: str) -> tuple[str, str]:
         if m := ADVISORY.search(url):
             d = _get(f"/repos/{m[1]}/{m[2]}/security-advisories/{m[3]}")
             if d and d.get("published_at"):
+                rel = release_for_versions(m[1], m[2], _patched_versions(d))
+                if rel:
+                    return rel[0], (f"GitHub release {rel[1]} (first patched version; advisory {m[3]} "
+                                    f"published {d['published_at'][:10]})")
                 return d["published_at"][:10], f"GitHub advisory {m[3]}"
         if m := COMMIT.search(url):
             d = _get(f"/repos/{m[1]}/{m[2]}/commits/{m[3]}")
             date = ((d or {}).get("commit") or {}).get("committer", {}).get("date")
             if date:
+                rel = release_containing(m[1], m[2], m[3], date[:10])
+                if rel:
+                    return rel[0], f"GitHub release {rel[1]} (first release containing fix commit {m[3][:10]} of {date[:10]})"
                 return date[:10], f"fix commit {m[3][:10]} (fix may ship later in a release)"
     return cve_published[:10], "ASSUMED same day as CVE publication; check the advisory link"
+
+
+# --- Release of the fix (freeze item N4, author, 22 Dec 2026) --------------------------------
+# A commit or advisory can run weeks ahead of the release users can install (the author's 22 Dec
+# hand check: Grav three weeks, TYPO3 four). Where the project publishes GitHub releases, the date
+# of the first release containing the fix is used; the commit or advisory date stays in the note.
+
+def _releases(owner: str, repo: str) -> list[dict]:
+    """Published, non-draft releases, oldest first (up to 100, newest the API returns)."""
+    rel = _get(f"/repos/{owner}/{repo}/releases?per_page=100") or []
+    rel = [r for r in rel if isinstance(r, dict) and r.get("published_at") and not r.get("draft")]
+    return sorted(rel, key=lambda r: r["published_at"])
+
+
+def release_containing(owner: str, repo: str, sha: str, commit_date: str, max_checks: int = 8) -> tuple[str, str] | None:
+    """(date, tag) of the earliest release published on or after the commit that contains it."""
+    checks = 0
+    for r in _releases(owner, repo):
+        if r["published_at"][:10] < commit_date or r.get("prerelease"):
+            continue
+        cmp = _get(f"/repos/{owner}/{repo}/compare/{sha}...{r['tag_name']}") or {}
+        checks += 1
+        if cmp.get("status") in ("ahead", "identical"):
+            return r["published_at"][:10], r["tag_name"]
+        if checks >= max_checks:
+            break
+    return None
+
+
+def _patched_versions(adv: dict) -> list[str]:
+    out = []
+    for v in adv.get("vulnerabilities") or []:
+        pv = v.get("patched_versions") or v.get("first_patched_version") or ""
+        pv = pv.get("identifier", "") if isinstance(pv, dict) else pv
+        out += [x.strip().lstrip(">=").strip() for x in str(pv).split(",") if x.strip()]
+    return out
+
+
+def release_for_versions(owner: str, repo: str, versions: list[str]) -> tuple[str, str] | None:
+    """(date, tag) of the earliest GitHub release whose tag names one of the patched versions."""
+    want = {v.lower().lstrip("v") for v in versions if v}
+    hits = [(r["published_at"][:10], r["tag_name"]) for r in _releases(owner, repo)
+            if r["tag_name"].lower().lstrip("v") in want]
+    return min(hits) if hits else None
 
 
 # --- Vendor sources for exploited flaws (research item 1, 2026-10-23) ----------------------
@@ -192,6 +244,9 @@ def prefill_exploited_core(cve_id: str, refs: list[str], vendor: str, published:
             later = fix_later_signal(hist)
             return cna["datePublic"][:10], "Palo Alto advisory" + (" (fix timeline changed later)" if later else ""), later
     # Added 1 Nov 2026 after the fix-date sources test (author's decision): small real gains
+    rel = osv_fix_release(cve_id)           # N4: release containing the fix, where one exists
+    if rel:
+        return rel[0], rel[1], False
     d2 = osv_fix_commit(cve_id)
     if d2:
         return d2, "OSV: fixing commit named for this CVE (fix may ship later in a release)", True
@@ -224,6 +279,23 @@ ADVISORY_HOST = re.compile(r"source\.android\.com|security|advisor|psirt|support
 
 def osv_fix_commit(cve_id: str) -> str:
     """Earliest GitHub commit OSV names as fixing this CVE, or ''."""
+    found = _osv_fix_commits(cve_id)
+    return min(found)[0] if found else ""
+
+
+def osv_fix_release(cve_id: str) -> tuple[str, str] | None:
+    """(date, note) of the first GitHub release containing OSV's earliest fixing commit (N4)."""
+    found = _osv_fix_commits(cve_id)
+    if not found:
+        return None
+    date, owner, repo, sha = min(found)
+    rel = release_containing(owner, repo, sha, date)
+    if rel:
+        return rel[0], f"GitHub release {rel[1]} (first release containing OSV fixing commit {sha[:10]} of {date})"
+    return None
+
+
+def _osv_fix_commits(cve_id: str) -> list[tuple[str, str, str, str]]:
     from urllib.parse import quote
     rec = _vendor_json(OSV_VULN.format(id=quote(cve_id))) or {}
     dates = []
@@ -235,8 +307,8 @@ def osv_fix_commit(cve_id: str) -> str:
                     c = ((_get(f"/repos/{m.group(1)}/{m.group(2)}/commits/{ev['fixed']}") or {}).get("commit") or {})
                     when = (c.get("committer") or c.get("author") or {}).get("date")
                     if when:
-                        dates.append(when[:10])
-    return min(dates) if dates else ""
+                        dates.append((when[:10], m.group(1), m.group(2), ev["fixed"]))
+    return dates
 
 
 def depsdev_patched_release(cve_id: str) -> tuple[str, str]:
