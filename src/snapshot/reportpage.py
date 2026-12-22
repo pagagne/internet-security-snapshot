@@ -489,6 +489,7 @@ def report_md(key: str, R: dict, series: list[tuple[str, dict]], simulation: boo
             else:
                 for nm in ("floor", "headline"):
                     L += _series_lines(ta.get(nm), f"AI-credited share, {nm} (percent)")
+            L += R.get("_ai_panel") or []
         if qid == "T5":
             cc = R.get("I5_count_check") or {}
             L += ["Count check against NVD (flagged above 5%): " + "; ".join(
@@ -507,6 +508,33 @@ def report_md(key: str, R: dict, series: list[tuple[str, dict]], simulation: boo
           f"Run: {q}, {run}. Source: {R.get('_source')}. Method: the pre-registration (OSF DOI 10.17605/OSF.IO/3XT82) "
           "and docs/EVALUATION_FLOW.md. This page is frozen once published; corrections are added as dated notes.", ""]
     return "\n".join(L)
+
+
+# --- "AI in attacks" panel beside T7 (freeze item 24, author, 22 Dec 2026) -----------------------
+def ai_attacks_panel(R: dict, explo: Path | None) -> list[str]:
+    """Context beside I8, never labelled: the quarter's X3 cases (all; confirmed only), how many got
+    in through a known flaw, corroborated cases listed beside (never counted), links to X25 and X12."""
+    import pandas as pd
+    L = ["#### AI in attacks this quarter (context, never labelled)", ""]
+    log = (explo / "ai_attack_campaigns.csv") if explo else None
+    if not log or not log.exists():
+        return L + ["The AI attack log (X3) is not available to this build.", ""]
+    d = pd.read_csv(log, dtype=str).fillna("")
+    months = set(_quarter_months(R["quarter"]))
+    d = d[d["date_reported"].str[:7].isin(months)]
+    grade = d["source_grade"] if "source_grade" in d else pd.Series("primary", index=d.index)
+    victim = (d["ai_victim"].str.lower() == "yes") if "ai_victim" in d else pd.Series(False, index=d.index)
+    prim, corr, vict = d[(grade != "corroborated") & ~victim], d[grade == "corroborated"], d[victim & (grade != "corroborated")]
+    conf = int((prim["ai_evidence"].str.lower() == "confirmed").sum())
+    known = int((prim["way_in"] == "known_flaw").sum())
+    L += [f"- Publicly reported attacks that used AI, reported this quarter (X3): {len(prim)}; confirmed by "
+          f"technical evidence: {conf}; got in through a known flaw: {known}.",
+          f"- Listed beside, not counted (no primary report, confirmed by two independent outlets): {len(corr)}.",
+          f"- AI systems attacked or misled (prompt injection, AI as the victim; freeze item N3), marked apart: {len(vict)}.",
+          "- A lower bound: only attacks someone made public, from organisations' own reports.",
+          "- The supply side: the AI attack-tool sweep (X25) and the curve of capable open-weight models (X12) "
+          "are in Part 3 and the exploratory measures page.", ""]
+    return L
 
 
 # --- The race over time (author, 15 Dec 2026: "This is good and becomes standard in all reports") --
@@ -945,6 +973,7 @@ def build(results_dir: Path, out: Path, simulation: bool = True, today: dt.date 
         final_key = finals.get(R["quarter"]) if R.get("run") == "provisional" else None
         md = out / "reports" / f"{key}.md"
         flow_diagram(out / "reports" / "charts" / f"{key}-flow.png")
+        R = R | {"_ai_panel": ai_attacks_panel(R, explo)}
         extra = exploratory_parts(key, R, explo, out / "reports") if explo else []
         md.write_text(report_md(key, R, series, simulation, final_key, extra))
         if pdf:                                  # archive copy beside the page (author, 1 Nov 2026)
