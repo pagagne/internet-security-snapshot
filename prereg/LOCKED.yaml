@@ -25,3 +25,7 @@ files:
     sha256: d29c0b4d7cb5609cc4d1ce75da4f8873957882a4675c2e70df17a8f9faab8ec8
     deviation: 2026-10-23
     note: "v1.3 (any mention of an AI tool or frontier AI lab counts; narrow tool-named count kept as the low end)"
+  config/sweep_queries.yaml:
+    sha256: 1fa86fcc05425768c3043857be341b2a83afa92075dfe8aa16b64f9fc7966984
+    deviation: null
+    note: "X3 sweep queries, languages and pages, locked 22 Dec 2026 (author's decision of 20 Dec; exploratory, locked so the attack-log trends stay comparable)"
