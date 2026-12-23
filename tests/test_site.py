@@ -28,7 +28,7 @@ def test_health_page_from_run_reports(tmp_path):
     assert "actions/runs/123" in h
     assert ">done<" in h                        # the 1 Dec practice run is recorded as run
     assert "Draft layout" not in h              # mock-up approved by the author, 30 Nov 2026
-    assert "Public evidence" in h and "decision record, once held" in h
+    assert "Public evidence" in h and "decision record" in h   # the 22 Dec session is done: a link, not "once held"
 
 
 def test_pilot_step_states():
