@@ -408,7 +408,35 @@ def draft_section(root: Path, name: str) -> list[str]:
                 L += [f"![Feed screen {m}](../{FEED_CHARTS}/feed-screen-{m}.png)", "",
                       f"*{m}: {n} items from {len(hosts)} sites; " + ", ".join(
                           f"{DEC_NAMES[d]} {decs.get(d, 0)}" for d in DECISIONS) + ".*", ""]
+            L += [feed_list_note(), ""]
     return L
+
+
+def feed_list_note() -> str:
+    """The 'About the feed list' note under the feed-screen charts (author, 23 Dec 2026).
+
+    Counts come from config/feeds.yaml itself (feeds without a skip reason, plus the AI-lab pages
+    checked by hand), so the note stays right when a feed is added or retired."""
+    import yaml
+    cfg = yaml.safe_load((Path(__file__).resolve().parents[2] / "config" / "feeds.yaml").read_text())
+    feeds = [f for f in cfg.get("feeds", []) if not f.get("skip")]
+    pages = cfg.get("hand_pages", []) or []
+    n = lambda t: sum(1 for f in feeds if f.get("trust") == t)
+    labs = n("ai_lab") + len(pages)
+    words = lambda k, one, many: f"{k} {one if k == 1 else many}"
+    return ("**About the feed list.** The screen reads " + str(len(feeds) + len(pages)) + " sources: "
+            + words(n("primary_research"), "security-company research blog", "security-company research blogs") + ", "
+            + words(n("government"), "government agency or national response team", "government agencies and national response teams") + ", "
+            + words(labs, "frontier AI lab", "frontier AI labs")
+            + (f" ({len(pages)} of them through threat-report pages checked by hand, as they publish no feed)" if pages else "") + ", "
+            + words(n("database_leads_only"), "AI-incident database", "AI-incident databases") + ", and "
+            + words(n("news_leads_only"), "news site", "news sites") + " used only as leads to the original report. "
+            "Some are in other languages, including Russian and Japanese. The full list, with how each source was checked, "
+            "is in [the feed settings](https://github.com/pagagne/internet-security-snapshot/blob/main/config/feeds.yaml). "
+            "The feeds are one of several routes into the attack log, alongside a fixed web search in nine languages, "
+            "outside trackers and newsletters. Suggestions for new sources are welcome, through a GitHub issue or the "
+            "project email; they are judged once a year, at the March review. Any source added is dated, and each "
+            "route's start date is shown with the counts, so that growth from looking wider is not mistaken for more attacks.")
 
 
 PAGES = {"landing": "README.md", "results": "results.md", "appendix": "appendix.md"}

@@ -69,6 +69,7 @@ feeds:
   - {name: "BSI (Germany)", url: "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_Presse_Veranstaltungen.xml?nn=910128", domain: bsi.bund.de, trust: government, verified: "yes", verified_on: 2026-10-31, added: 2026-10-29, note: "old feed 404; press and short-news feed listed on BSI's RSS page, 31 Oct"}
   - {name: "Singapore CSA", url: "https://www.csa.gov.sg/rss", domain: csa.gov.sg, trust: government, verified: pending, added: 2026-10-29, skip: "no RSS feed found on csa.gov.sg (old address 404); covered by the quarterly sweep page list, 31 Oct"}
   - {name: "OpenAI News", url: "https://openai.com/news/rss.xml", domain: openai.com, trust: ai_lab, verified: "yes", verified_on: 2026-10-31, added: 2026-10-29}
+  - {name: "Google DeepMind", url: "https://deepmind.google/blog/rss.xml", domain: deepmind.google, trust: ai_lab, verified: pending, added: 2026-12-23}   # frontier labs (author, 23 Dec 2026, card); address from a feed directory, to be checked by feed_verify before the January read
   - {name: "AI Incident Database", url: "https://incidentdatabase.ai/rss.xml", domain: incidentdatabase.ai, trust: database_leads_only, verified: "yes", verified_on: 2026-10-31, added: 2026-10-29}
   - {name: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/", domain: bleepingcomputer.com, trust: news_leads_only, verified: "yes", verified_on: 2026-10-31, added: 2026-10-29}
   - {name: "The Hacker News", url: "https://feeds.feedburner.com/TheHackersNews", domain: thehackernews.com, trust: news_leads_only, verified: "yes", verified_on: 2026-10-31, added: 2026-10-29, alt_host: feeds.feedburner.com, alt_host_reason: "Google FeedBurner serves this publisher's official feed"}
@@ -102,3 +103,11 @@ feeds:
   - {name: "CertiK blog", url: "https://www.certik.com/resources/blog/rss.xml", domain: certik.com, trust: primary_research, verified: pending, skip: "no feed at this address (HTTP 404) and none advertised by certik.com; not worked around (1 Nov 2026)", added: 2026-11-01}
   - {name: "Rekt News", url: "https://rekt.news/rss/feed.xml", domain: rekt.news, trust: news_leads_only, verified: "yes", verified_on: 2026-11-01, added: 2026-11-01}
 
+# Threat-report pages of frontier AI labs that publish no feed (author, 23 Dec 2026, card "DeepMind
+# feed + Anthropic and Meta pages"). Not read by the script: Claude checks each page by hand in
+# every monthly sort (the sort issue lists them) and treats a new report like any feed item. Dated
+# like feeds, so the counts show when each started. xAI publishes no threat reports (checked 23 Dec
+# 2026); added if it starts.
+hand_pages:
+  - {name: "Anthropic Threat Intelligence", url: "https://www.anthropic.com/threat-intelligence", domain: anthropic.com, trust: ai_lab, added: 2026-12-23}
+  - {name: "Meta threat disruptions", url: "https://transparency.meta.com/metasecurity/threat-reporting/", domain: meta.com, trust: ai_lab, added: 2026-12-23}
