@@ -1,4 +1,4 @@
-# Data permissions log (updated 19 Dec 2026)
+# Data permissions log (updated 22 Dec 2026)
 
 Requests to data providers to confirm that this free, non-commercial project may publish
 derived results from their data. Any source that declines is dropped and the change is
@@ -155,7 +155,8 @@ text not kept; no copy in the author's mail. What was asked is in the table abov
 | deps.dev | Generated data under CC-BY 4.0 | Aggregates; credited |
 | OSV and GitHub advisories | Public; OSV data CC-BY 4.0 | Version lists only; credited |
 | WordPress.org plugin statistics | Public API | Version shares only |
-| inthewild.io | Apache 2.0 | Dropped 25 Oct: no exploitation reports after Dec 2024 |
+| inthewild.io | Apache 2.0 | Dropped 25 Oct: no exploitation reports after Dec 2024; re-checked 22 Dec for the wide-net T1(a) test (build-out item 64) |
+| Microsoft Security Update Guide (CVRF API) | Public, no key or sign-in since 2021; Microsoft's website terms | Release dates and the "Exploited" flag per CVE, for the wide-net T1(a) line (build-out item 64, 22 Dec 2026); facts only, credited |
 
 ## Terms read for the global sources (28 Oct 2026)
 - **CERT-FR (ANSSI):** site content under the Licence ouverte / open licence (Etalab), unless
