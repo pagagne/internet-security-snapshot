@@ -2620,6 +2620,7 @@ items:
   owner: claude
   title: Find a public security benchmark for the X12 "capable" bar; build the grouped release count
   date: 2026-12-19  # moved from 18 Dec
+  done: "19 Dec 2026: CyberBench proposed (adopted 22 Dec); grouping built (3cbea65, 35449ab) and run once on GitHub (x12_evidence run 50512845741, private results). Left open: the Epoch check window and running the count each quarter"
   minutes: 90
   details: >
     12 Nov research review, decisions 7 and 8 (config/exploratory.yaml X12): look for a public

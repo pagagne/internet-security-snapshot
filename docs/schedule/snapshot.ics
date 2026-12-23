@@ -2703,8 +2703,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Find a public security benchmark for the X12 "ca
- pable" bar\; build the grouped release count
+SUMMARY:✅ DONE [Claude] Snapshot: Find a public security benchmark for th
+ e X12 "capable" bar\; build the grouped release count
 DESCRIPTION:Responsible: Claude\n\n12 Nov research review\, decisions 7 and
   8 (https://github.com/pagagne/internet-security-snapshot/blob/main/config
  /exploratory.yaml X12): look for a public security benchmark (capture-the-
