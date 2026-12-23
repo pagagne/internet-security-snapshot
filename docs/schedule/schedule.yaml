@@ -2577,7 +2577,7 @@ items:
 - id: landing-clear-sections
   owner: author
   title: Clear the draft landing-page sections for the flip
-  date: 2027-01-01  # moved from 22 Dec: five of six sections cleared 22 Dec; the feed screen comes back with the 1 Jan preview, after its sorting (author, 22 Dec; #149 open)
+  date: 2026-12-30  # moved again 23 Dec: the feed screen is cleared at the flip session, before the flip (flip moved to 30 Dec by the author, 23 Dec); five of six cleared 22 Dec (#149 open)
   minutes: 30
   details: >
     First read Claude's 16 Dec rehearsal summary (schedule item flip-rehearsal). Then, in the

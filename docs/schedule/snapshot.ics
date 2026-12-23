@@ -3111,6 +3111,25 @@ DESCRIPTION:Responsible: Paul (author)\n\nPublish release core-v1.2 on GitH
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
+UID:landing-clear-sections@2026-12-30@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+TRANSP:TRANSPARENT
+SUMMARY:[Paul] Snapshot: Clear the draft landing-page sections for the flip
+DESCRIPTION:Responsible: Paul (author)\n\nFirst read Claude's 16 Dec rehear
+ sal summary (schedule item flip-rehearsal). Then\, in the private mirror (
+ go-live/README.md)\, decide section by section which draft sections go liv
+ e on 1 Jan 2027 (results\, AI tools\, AI attack cases\, news feeds)\; Clau
+ de sets cleared: true in https://github.com/pagagne/internet-security-snap
+ shot/blob/main/config/landing_layout.yaml for those you approve. Cleared e
+ arly on 5 Dec 2026 (author): timeline\, news and intro (no study results i
+ n them). Left for 20 Dec: results\, results_page\, x25\, hf\, attack_log\,
+  feed_screen.\n\nSource: https://github.com/pagagne/internet-security-snap
+ shot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
 UID:risk-r16-min-hand-check@2026-12-30@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261230
@@ -3182,25 +3201,6 @@ DESCRIPTION:Responsible: Paul (author)\n\nAdded 18 Nov 2026 (author's key c
  his token even though the workflows use it every day (seen 18 Nov 2026)\; 
  ignore that.\n\nSource: https://github.com/pagagne/internet-security-snaps
  hot/blob/main/docs/schedule/schedule.yaml
-CATEGORIES:Author
-END:VEVENT
-BEGIN:VEVENT
-UID:landing-clear-sections@2027-01-01@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-TRANSP:TRANSPARENT
-SUMMARY:[Paul] Snapshot: Clear the draft landing-page sections for the flip
-DESCRIPTION:Responsible: Paul (author)\n\nFirst read Claude's 16 Dec rehear
- sal summary (schedule item flip-rehearsal). Then\, in the private mirror (
- go-live/README.md)\, decide section by section which draft sections go liv
- e on 1 Jan 2027 (results\, AI tools\, AI attack cases\, news feeds)\; Clau
- de sets cleared: true in https://github.com/pagagne/internet-security-snap
- shot/blob/main/config/landing_layout.yaml for those you approve. Cleared e
- arly on 5 Dec 2026 (author): timeline\, news and intro (no study results i
- n them). Left for 20 Dec: results\, results_page\, x25\, hf\, attack_log\,
-  feed_screen.\n\nSource: https://github.com/pagagne/internet-security-snap
- shot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
