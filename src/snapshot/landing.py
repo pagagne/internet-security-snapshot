@@ -126,10 +126,35 @@ def ring_svg(all_pieces: list[dict], theme: str, ring: str = "core") -> str:
             + "".join(out) + "</svg>\n")
 
 
+def gaps_text(pieces: list[dict], ring: str) -> str:
+    """What is still gray in one ring and why (author, 23 Dec 2026: "under each ring on the landing
+    page there should be a short description of the missing fields and why the data is not being
+    filled yet"). Built from the `why` of each uncollected slice in config/coverage.yaml."""
+    missing = [p for p in ring_pieces(pieces, ring) if not p.get("collected")]
+    if not missing:
+        return "Every slice of this ring is collected."
+    L = ["Still gray, and why:", ""]
+    L += [f"- **{p['name']}**: {p.get('why', 'not collected yet.')}" for p in missing]
+    return "\n".join(L)
+
+
+def readme_with_gaps(text: str, pieces: list[dict]) -> str:
+    for ring in RINGS:
+        start, end = f"<!-- gaps:{ring}:start -->", f"<!-- gaps:{ring}:end -->"
+        if start in text and end in text:
+            a, b = text.index(start) + len(start), text.index(end)
+            text = text[:a] + "\n" + gaps_text(pieces, ring) + "\n" + text[b:]
+    return text
+
+
 def build(root: Path | None = None) -> dict[str, str]:
     root = root or _repo_root()
     pieces = load(root)["pieces"]
-    return {f"{OUT_DIR}/coverage-{ring}-{t}.svg": ring_svg(pieces, t, ring) for ring in RINGS for t in THEMES}
+    files = {f"{OUT_DIR}/coverage-{ring}-{t}.svg": ring_svg(pieces, t, ring) for ring in RINGS for t in THEMES}
+    readme = root / "README.md"
+    if readme.exists() and "<!-- gaps:" in readme.read_text():
+        files["README.md"] = readme_with_gaps(readme.read_text(), pieces)
+    return files
 
 
 # ---- daily status -------------------------------------------------------------------------
@@ -363,7 +388,7 @@ def main(argv=None) -> int:
             (root / f).parent.mkdir(parents=True, exist_ok=True)
             (root / f).write_text(text)
         ps = load(root)["pieces"]
-        print(f"rings: core {collected_share(ps, 'core')}%, exploratory {collected_share(ps, 'exploratory')}% collected; {len(files)} files")
+        print(f"rings: core {collected_share(ps, 'core')}%, exploratory {collected_share(ps, 'exploratory')}% collected; {len(files)} files (README gap lists included)")
         return 0
     stale = [f for f, text in files.items() if not (root / f).exists() or (root / f).read_text() != text]
     if stale:

@@ -117,9 +117,14 @@ in the middle is the share of the ring that is collected.
 
 **Reading the core ring.** The core is the data behind the eight pre-registered indicators that
 the study is scored on: flaw records, the exploited-flaw lists, exploit likelihood, fix dates, ransomware postings,
-company breach filings and AI credits. Gray slices are sources not yet collected: Shadowserver (permission granted 29 November 2026;
-its dashboard does not accept connections from GitHub's servers, so its exposure figures are read by hand, and its honeypot
-figures wait for the encrypted key it is sending). VulnCheck has been collected since the 1 December 2026 dry run.
+company breach filings and AI credits. VulnCheck has been collected since the 1 December 2026 dry run.
+
+<!-- gaps:core:start -->
+Still gray, and why:
+
+- **Exposure scans (Shadowserver)**: Shadowserver gave permission, but its dashboard refuses connections from GitHub's servers, where the study runs. Its exposure figures are read by hand each quarter instead, so this slice stays gray.
+- **Honeypot CVE hits (Shadowserver)**: Shadowserver issued an API key on 14 December and is sending its secret encrypted. Once it arrives and is stored, the collector is switched on.
+<!-- gaps:core:end -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/landing/coverage-exploratory-dark.svg">
@@ -129,8 +134,20 @@ figures wait for the encrypted key it is sending). VulnCheck has been collected 
 **Reading the exploratory ring.** The exploratory work is the companion measures (X1-X31) that
 add context but never decide a label: AI attack campaigns, AI tools on GitHub and Hugging Face,
 bot traffic, honeypot activity, views from other countries and more. Data used by both rings,
-such as flaw records, appears in both. Gray slices are collectors not yet built or sources not yet
-in use.
+such as flaw records, appears in both.
+
+<!-- gaps:exploratory:start -->
+Still gray, and why:
+
+- **Public exploit code**: No collector built yet.
+- **Autonomy handed to AI**: The quarterly reading was built in December; the slice turns coloured when its first reading runs with the 1 January 2027 pilot.
+- **Web patch adoption (HTTP Archive)**: HTTP Archive records the needed software versions (tested in October), but reading it needs a Google BigQuery setup the study does not have yet.
+- **National alerts**: JPCERT/CC gave permission in November, but no automatic collector is built yet.
+- **Breaches outside the US, HHS**: The US health-breach list offers no file a script can download, so it is saved by hand at each final run; the breach lists of other countries have no collector yet.
+- **Patch adoption (deps.dev)**: Two trial runs worked, but they cover only the few exploited flaws in open-source packages, too few for a quarterly series so far.
+- **Zero-day list**: No collector built yet.
+- **Exposed AI servers**: Depends on exposure data the study cannot collect yet (Shadowserver by hand only; Censys has not granted access).
+<!-- gaps:exploratory:end -->
 
 **How the rings change.** The rings are redrawn whenever `config/coverage.yaml` changes. A slice turns
 from gray to colour when its data starts arriving (for example, when Shadowserver or VulnCheck
