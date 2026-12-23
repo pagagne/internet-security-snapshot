@@ -377,3 +377,6 @@ the inquiry log (`docs/INQUIRIES.md`).
     advisories; second wave after the lock: national agencies and Linux distribution trackers;
     CrowdSec and Shadowserver when ready. Sensor dates are labelled attempts, not attacks. Each
     source is listed in docs/PERMISSIONS.md before use.
+    **First test, 22 Dec (research run 51207847117, 133 KEV flaws from 1 Oct):** inthewild.io had no
+    dated reports (dropped again, as on 25 Oct); Microsoft gave 12 fix dates and 3 attack dates, each
+    one day earlier than CISA's listing; the gain must come from sensor data and CSAF fix dates.
