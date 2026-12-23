@@ -4,12 +4,12 @@
   "kind": "data",
   "url": "https://api.github.com/repos/CVEProject/cvelistV5",
   "used_by": "core cve",
-  "status": 403,
+  "status": 200,
   "final": "api.github.com/repos/CVEProject/cvelistV5",
   "ctype": "application/json",
-  "bytes": 278,
-  "shape": "json keys: documentation_url,message",
-  "checked": "2026-12-16"
+  "bytes": 6318,
+  "shape": "json keys: allow_forking,archive_url,archived,assignees_url,blobs_url,branches_url,clone_url,collaborators_url,comments_url,commits_url,compare_url,contents_url,contributors_url,created_at,custom_properties,default_branch,deployments_url,description,disabled,downloads_url,events_url,fork,forks,forks_count,fork",
+  "checked": "2026-12-23"
  },
  "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json": {
   "name": "CISA KEV catalogue (CISA feed)",
@@ -19,21 +19,21 @@
   "status": 200,
   "final": "www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
   "ctype": "application/json",
-  "bytes": 1980560,
+  "bytes": 2012516,
   "shape": "json keys: catalogVersion,count,dateReleased,title,vulnerabilities",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://api.github.com/repos/cisagov/kev-data": {
   "name": "CISA KEV repository (kev-data)",
   "kind": "data",
   "url": "https://api.github.com/repos/cisagov/kev-data",
   "used_by": "core kev",
-  "status": 403,
+  "status": 200,
   "final": "api.github.com/repos/cisagov/kev-data",
   "ctype": "application/json",
-  "bytes": 278,
-  "shape": "json keys: documentation_url,message",
-  "checked": "2026-12-16"
+  "bytes": 6134,
+  "shape": "json keys: allow_forking,archive_url,archived,assignees_url,blobs_url,branches_url,clone_url,collaborators_url,comments_url,commits_url,compare_url,contents_url,contributors_url,created_at,custom_properties,default_branch,deployments_url,description,disabled,downloads_url,events_url,fork,forks,forks_count,fork",
+  "checked": "2026-12-23"
  },
  "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=1": {
   "name": "NVD API",
@@ -45,7 +45,7 @@
   "ctype": "application/json",
   "bytes": 2517,
   "shape": "json keys: format,resultsPerPage,startIndex,timestamp,totalResults,version,vulnerabilities",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-modified.meta": {
   "name": "NVD feed files",
@@ -57,19 +57,19 @@
   "ctype": "text/plain",
   "bytes": 165,
   "shape": "fields: lastModifiedDate,size,zipSize,gzSize,sha256",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://api.github.com/repos/fkie-cad/nvd-json-data-feeds": {
   "name": "NVD mirror (fkie-cad)",
   "kind": "data",
   "url": "https://api.github.com/repos/fkie-cad/nvd-json-data-feeds",
   "used_by": "core nvd fallback",
-  "status": 403,
+  "status": 200,
   "final": "api.github.com/repos/fkie-cad/nvd-json-data-feeds",
   "ctype": "application/json",
-  "bytes": 278,
-  "shape": "json keys: documentation_url,message",
-  "checked": "2026-12-16"
+  "bytes": 6728,
+  "shape": "json keys: allow_forking,archive_url,archived,assignees_url,blobs_url,branches_url,clone_url,collaborators_url,comments_url,commits_url,compare_url,contents_url,contributors_url,created_at,custom_properties,default_branch,deployments_url,description,disabled,downloads_url,events_url,fork,forks,forks_count,fork",
+  "checked": "2026-12-23"
  },
  "https://api.first.org/data/v1/epss?limit=1": {
   "name": "EPSS API",
@@ -81,7 +81,7 @@
   "ctype": "application/json",
   "bytes": 206,
   "shape": "json keys: access,data,limit,offset,status,status-code,total,version",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://epss.cyentia.com/epss_scores-current.csv.gz": {
   "name": "EPSS daily file",
@@ -89,11 +89,11 @@
   "url": "https://epss.cyentia.com/epss_scores-current.csv.gz",
   "used_by": "core epss",
   "status": 200,
-  "final": "epss.empiricalsecurity.com/epss_scores-2026-12-16.csv.gz",
+  "final": "epss.empiricalsecurity.com/epss_scores-2026-12-23.csv.gz",
   "ctype": "binary/octet-stream",
-  "bytes": 2999799,
+  "bytes": 3033651,
   "shape": "text: first data line has 3 fields",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://www.sec.gov/files/company_tickers.json": {
   "name": "SEC company list",
@@ -103,9 +103,9 @@
   "status": 200,
   "final": "www.sec.gov/files/company_tickers.json",
   "ctype": "application/json",
-  "bytes": 791587,
+  "bytes": 789368,
   "shape": "json numbered entries of: cik_str,ticker,title",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://security.access.redhat.com/data/csaf/v2/vex/2021/cve-2021-44228.json": {
   "name": "Red Hat VEX (fix dates)",
@@ -117,7 +117,7 @@
   "ctype": "application/json",
   "bytes": 3737380,
   "shape": "json keys: document,product_tree,vulnerabilities",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://security.paloaltonetworks.com/json/CVE-2024-3400": {
   "name": "Palo Alto advisories (fix dates)",
@@ -129,7 +129,7 @@
   "ctype": "application/json",
   "bytes": 18486,
   "shape": "json keys: containers,cveMetadata,dataType,dataVersion",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://isc.sans.edu/feeds/urlsummary.txt": {
   "name": "SANS ISC honeypot URL summary",
@@ -139,9 +139,9 @@
   "status": 200,
   "final": "isc.sans.edu/feeds/urlsummary.txt",
   "ctype": "text/plain",
-  "bytes": 20021248,
+  "bytes": 20054016,
   "shape": "text: first data line has 4 fields",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://isc.sans.edu/feeds/urlcategories.txt": {
   "name": "SANS ISC honeypot URL categories",
@@ -151,9 +151,9 @@
   "status": 200,
   "final": "isc.sans.edu/feeds/urlcategories.txt",
   "ctype": "text/plain",
-  "bytes": 20004864,
+  "bytes": 20001126,
   "shape": "text: first data line has 3 fields",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://nvd.nist.gov/developers/terms-of-use": {
   "name": "NVD terms of use",
@@ -168,7 +168,7 @@
   "words_sha256": "292ad2c13ba05e942353c1e709d5bdb3b51433f3a551ee6cb7926c6ed25f0ad6",
   "words": 3,
   "archive_url": "https://web.archive.org/web/20261030121244/https://nvd.nist.gov/developers/terms-of-use",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://www.cve.org/Legal/TermsOfUse": {
   "name": "CVE Program terms of use",
@@ -183,7 +183,7 @@
   "words_sha256": "7834fedb6efff6635986d274c5dc8ee3ade56b9580f60da889ddabdebf2db72f",
   "words": 5,
   "archive_url": "https://web.archive.org/web/20261030121420/https://www.cve.org/Legal/TermsOfUse",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://github.com/cisagov/kev-data": {
   "name": "CISA kev-data repository (licence)",
@@ -193,12 +193,12 @@
   "status": 200,
   "final": "github.com/cisagov/kev-data",
   "ctype": "text/html",
-  "bytes": 234686,
-  "text_sha256": "a2bdfd4a90565468cbd1164f0d4affbb6373d7e67968fe61ab5ae47daeb3ef6e",
-  "words_sha256": "9f7dc0ce8104dacaff7e12885c5093622ff3dcfec97c3be8a244c7935782daff",
-  "words": 879,
-  "archive_url": "https://web.archive.org/web/20261203155725/https://github.com/cisagov/kev-data",
-  "checked": "2026-12-16"
+  "bytes": 234660,
+  "text_sha256": "d16a40f3cb3ee75973c6e796774b227e0c8f48e14fb8eaa6252df3a6716bfd7f",
+  "words_sha256": "c2c5bde734829e92e935607e47ceb56be4f4eee34e76b3f1177cff773a63a325",
+  "words": 883,
+  "archive_url": "save requested (HTTP 520)",
+  "checked": "2026-12-23"
  },
  "https://www.first.org/epss/": {
   "name": "FIRST EPSS page",
@@ -213,7 +213,7 @@
   "words_sha256": "f4d8139d49bb45c412edc67b5c5ca2de71b6d88bda5e62683067ed14d01a8ef7",
   "words": 1197,
   "archive_url": "https://web.archive.org/web/20261210041818/https://www.first.org/epss/",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data": {
   "name": "SEC accessing EDGAR data",
@@ -223,12 +223,12 @@
   "status": 200,
   "final": "www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
   "ctype": "text/html",
-  "bytes": 80101,
+  "bytes": 80090,
   "text_sha256": "7be939c885a8d5888c68a23e7816da97c6fb8f42bc7816c47af5898b0e729b1a",
   "words_sha256": "c346dae006b172b54267dfb95d7b09e534001056916f1cd30c8dd63c8eef7d36",
   "words": 2042,
   "archive_url": "https://web.archive.org/web/20261210041836/https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://access.redhat.com/security/data": {
   "name": "Red Hat security data",
@@ -243,7 +243,7 @@
   "words_sha256": "1b6d18f3eeac7cac8adfd522ee4bd5d849c4c55b2b486fbf9e00982156ffc6e8",
   "words": 1024,
   "archive_url": "error ReadTimeout",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://isc.sans.edu/feeds_doc.html": {
   "name": "SANS ISC data feeds",
@@ -253,12 +253,12 @@
   "status": 200,
   "final": "isc.sans.edu/feeds_doc.html",
   "ctype": "text/html",
-  "bytes": 33350,
-  "text_sha256": "85537c0b0ad89256221b0cbcc32e79a02885f4e9b6202352f45b1c2255ad8290",
-  "words_sha256": "ef5ea0b777fd0844ed6e0b294fccf6b9dfce9032c697d538b6c69f2bfd461c70",
-  "words": 477,
-  "archive_url": "https://web.archive.org/web/20261216215103/https://isc.sans.edu/feeds_doc.html",
-  "checked": "2026-12-16"
+  "bytes": 33390,
+  "text_sha256": "1c28060050bc7a8b48ff80ae212591b0017aa227e34339f14cef5f9c8a33bbc4",
+  "words_sha256": "4d18235d689b36b5451e98cc8a6b9149cf344bb27103353f61a29163c6d7fa71",
+  "words": 479,
+  "archive_url": "https://web.archive.org/web/20261223193924/https://isc.sans.edu/feeds_doc.html",
+  "checked": "2026-12-23"
  },
  "https://www.ransomware.live/t&c": {
   "name": "ransomware.live terms",
@@ -268,12 +268,12 @@
   "status": 200,
   "final": "www.ransomware.live/t&c",
   "ctype": "text/html",
-  "bytes": 37086,
-  "text_sha256": "3dc6d7ebe54e76f41b51089c29fc753f2da66c033fa0849fc79de625fb50d080",
-  "words_sha256": "c5450189418da3c86a39f552402e385827bf43d23937b73e684ff770c1d4d7d4",
-  "words": 1220,
-  "archive_url": "https://web.archive.org/web/20261216215125/https://www.ransomware.live/t&c",
-  "checked": "2026-12-16"
+  "bytes": 37399,
+  "text_sha256": "0497fd3764093999e794ff4c0c98755fe58e502e524920cd74884dc75439e546",
+  "words_sha256": "6c702e3b2eae7593a50af6109655a618fe229fe44373a0f9dbc7594e966feb5a",
+  "words": 1263,
+  "archive_url": "https://web.archive.org/web/20261223194005/https://www.ransomware.live/t&c",
+  "checked": "2026-12-23"
  },
  "https://developers.cloudflare.com/radar/": {
   "name": "Cloudflare Radar documentation",
@@ -283,12 +283,12 @@
   "status": 200,
   "final": "developers.cloudflare.com/radar/",
   "ctype": "text/html",
-  "bytes": 121409,
+  "bytes": 125264,
   "text_sha256": "b2c43b585488ca5727a71045f7d0aa317d55e74bfd234f43d5da2631a5625bbd",
   "words_sha256": "823b92c75c852243a8fe10f82bb1926c76abcd401f59d32691c3c4916efeb09b",
   "words": 566,
   "archive_url": "https://web.archive.org/web/20261118213242/https://developers.cloudflare.com/radar/",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://www.jpcert.or.jp/guide.html": {
   "name": "JPCERT/CC site terms",
@@ -298,12 +298,12 @@
   "status": 200,
   "final": "www.jpcert.or.jp/guide.html",
   "ctype": "text/html",
-  "bytes": 24127,
-  "text_sha256": "6ed580e73b3e20d938c3c501342a236993d4d2042be3bc25bcad1ac1c481d9a6",
-  "words_sha256": "912f433ac21e0e72f815ec5b2dc00a5556df6cbaf0b4cbf739f72d1e86bdbcdf",
-  "words": 221,
-  "archive_url": "https://web.archive.org/web/20261216215147/https://www.jpcert.or.jp/guide.html",
-  "checked": "2026-12-16"
+  "bytes": 24175,
+  "text_sha256": "8da8cbdd55ae0adda8f1a3c614e30aab03fc63a89ab7edf4600f22d3921b04ab",
+  "words_sha256": "1814c837b1798b0469cd682baff77ff7b5ee389b2e5e150646754645b49842aa",
+  "words": 225,
+  "archive_url": "https://web.archive.org/web/20261223194028/https://www.jpcert.or.jp/guide.html",
+  "checked": "2026-12-23"
  },
  "https://www.cert.ssi.gouv.fr/mentions-legales/": {
   "name": "CERT-FR legal notice",
@@ -318,7 +318,7 @@
   "words_sha256": "a64de2bee5b135ecce5c3ef37a9aa437d61261f1f1bef44c857c5461c8701e25",
   "words": 707,
   "archive_url": "https://web.archive.org/web/20261111201708/https://cert.cyber.gouv.fr/mentions-legales/",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies": {
   "name": "GitHub Acceptable Use Policies",
@@ -333,7 +333,7 @@
   "words_sha256": "126a6e1500ae3971072e70a760c40650bfa9b6ec262798bb79f7bc15362af28c",
   "words": 1949,
   "archive_url": "https://web.archive.org/web/20261216215210/https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service": {
   "name": "GitHub Terms of Service",
@@ -348,7 +348,7 @@
   "words_sha256": "bcc80cfe1c43aaa365ad3b91c558fe403ae91c95096e26a9ff89a6cc02b34040",
   "words": 7917,
   "archive_url": "https://web.archive.org/web/20261216215230/https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://huggingface.co/terms-of-service": {
   "name": "Hugging Face terms of service",
@@ -358,12 +358,12 @@
   "status": 200,
   "final": "huggingface.co/terms-of-service",
   "ctype": "text/html",
-  "bytes": 121873,
-  "text_sha256": "940db1138d88da913bda05f20e1ca4abf80e4f7a28c2763f053ac544e8c0ec5d",
-  "words_sha256": "ad07b9e30c4a4d38ec6b4a422ebc935644fd00707d6874463eebe36007498111",
-  "words": 4832,
-  "archive_url": "https://web.archive.org/web/20261216213407/https://huggingface.co/terms-of-service",
-  "checked": "2026-12-16"
+  "bytes": 122076,
+  "text_sha256": "4029ec744e3cbadf270eba8a6fbc14ac21c576358c2715274c278d8144fe8e35",
+  "words_sha256": "4793b2ba7922b281ce5dcda512bdd30a479cce266d088b2773cd36c2d0ed85b8",
+  "words": 4834,
+  "archive_url": "https://web.archive.org/web/20261223133452/https://huggingface.co/terms-of-service",
+  "checked": "2026-12-23"
  },
  "https://huggingface.co/content-policy": {
   "name": "Hugging Face content policy",
@@ -373,12 +373,12 @@
   "status": 200,
   "final": "huggingface.co/content-policy",
   "ctype": "text/html",
-  "bytes": 92431,
-  "text_sha256": "a694a5c3896ff1311511325d251726730bce77105d128f3b5479473288a01da4",
-  "words_sha256": "12eb3dc8e31032b37949155131a08adb23f21d5c4f0680f81151183e18af7c8d",
-  "words": 2160,
-  "archive_url": "https://web.archive.org/web/20261216215300/https://huggingface.co/content-policy",
-  "checked": "2026-12-16"
+  "bytes": 92634,
+  "text_sha256": "2577b8ef273c002473c936b8cf1830491b9c8056e0cb75a908e0d6fd6a7f0b89",
+  "words_sha256": "30c95e90ab25290a134592ab90a75833a9563afb1d3be20626d3148056eac5df",
+  "words": 2162,
+  "archive_url": "https://web.archive.org/web/20261223194103/https://huggingface.co/content-policy",
+  "checked": "2026-12-23"
  },
  "https://huggingface.co/docs/hub/rate-limits": {
   "name": "Hugging Face rate limits",
@@ -393,7 +393,7 @@
   "words_sha256": "0d32a46383e074ea79cb0b34902ae40f418aa1b61cf07dfedc77720f120488b5",
   "words": 1462,
   "archive_url": "https://web.archive.org/web/20261216215320/https://huggingface.co/docs/hub/rate-limits",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://gitee.com/terms": {
   "name": "Gitee terms",
@@ -408,7 +408,7 @@
   "words_sha256": "6d449bcb816a32912c572089769adc496145a5a38cc18e7b4b722b717ac1153b",
   "words": 161,
   "archive_url": "https://web.archive.org/web/20261031014832/https://gitee.com/terms",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://docs.deps.dev/api/v3/index.html": {
   "name": "deps.dev API terms and data licence",
@@ -423,7 +423,7 @@
   "words_sha256": "4dff5513a8b89f528e6fbcb010e3d5c9a85fae7c609ab869adc29184c490f846",
   "words": 7545,
   "archive_url": "https://web.archive.org/web/20261216215344/https://docs.deps.dev/api/v3/index.html",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://www.sans.org/legal/terms-conditions": {
   "name": "SANS terms and conditions (NewsBites)",
@@ -433,12 +433,12 @@
   "status": 200,
   "final": "www.sans.org/legal/terms-conditions",
   "ctype": "text/html",
-  "bytes": 217602,
-  "text_sha256": "4b621ba1b2959aa7037938b4b34d03b151e9e4296e55317f1987bbc3c143979f",
-  "words_sha256": "9f38f724fa8cdf342ca0e0ec5506ca8db53fa4c1a815a356c7d92ca37454e4a3",
+  "bytes": 214609,
+  "text_sha256": "030b5e857d3d3ba994dcc876e78ee7e32591e1e313e039ec8a143cb2cb6ebaac",
+  "words_sha256": "779df4626dc2197404920579644079763977f26aacdc2f98b976a0ff74b4473d",
   "words": 2632,
   "archive_url": "error ConnectTimeout",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://www.recordedfuture.com/legal/terms-of-use": {
   "name": "Recorded Future terms of use (The Record)",
@@ -453,7 +453,7 @@
   "words_sha256": "54fe04278cee6b975614b427ea0ff834529ad421660fd415abc560618b4e0844",
   "words": 8456,
   "archive_url": "https://web.archive.org/web/20261104202955/https://www.recordedfuture.com/legal/terms-of-use",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://tldr.tech/terms": {
   "name": "TLDR terms of service",
@@ -463,12 +463,12 @@
   "status": 200,
   "final": "tldr.tech/terms",
   "ctype": "text/html",
-  "bytes": 41603,
+  "bytes": 41781,
   "text_sha256": "7b4b38dc0ababb8ced6259cc77d0c5de0f2f9b317b296a246e54cca3134a0eb0",
   "words_sha256": "c1f75c2cfd96eafd6530b23f9c23cc343b24d1f6dbea1f2703456256459c7a4f",
   "words": 609,
   "archive_url": "https://web.archive.org/web/20261216215411/https://tldr.tech/terms",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://www.beehiiv.com/tou": {
   "name": "beehiiv terms of use (tl;dr sec",
@@ -478,12 +478,12 @@
   "status": 200,
   "final": "www.beehiiv.com/tou",
   "ctype": "text/html",
-  "bytes": 250364,
+  "bytes": 249764,
   "text_sha256": "9f489e9a02226d231e211843b2c5315b43b39cd3731f8fa0a4fae4e984203ce1",
   "words_sha256": "0dd307136ad227d3886dd4af1c3f116eafb9c303642ac500dfed6ea44f6875ea",
   "words": 8763,
   "archive_url": "https://web.archive.org/web/20261216215431/https://www.beehiiv.com/tou",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://greynoise.io/terms": {
   "name": "GreyNoise terms",
@@ -498,7 +498,7 @@
   "words_sha256": "de3cf0b6f71e1047b6ce1a4fc0edfa676a24d217c03666d902b647ec467685bd",
   "words": 5690,
   "archive_url": "https://web.archive.org/web/20261210042432/https://www.greynoise.io/terms",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://google.github.io/osv.dev/data": {
   "name": "OSV data page",
@@ -513,21 +513,22 @@
   "words_sha256": "80f3ce8732eaf40b4d7039672fe6b530166be0f7be7f4e6194c87b290e329520",
   "words": 922,
   "archive_url": "https://web.archive.org/web/20261216215453/https://google.github.io/osv.dev/data/",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://www.microsoft.com/legal/terms-of-use": {
   "name": "Microsoft terms of use (advisories)",
   "kind": "terms",
   "url": "https://www.microsoft.com/legal/terms-of-use",
   "used_by": "core fix dates",
-  "status": 403,
-  "final": "www.microsoft.com/legal/terms-of-use",
+  "status": 200,
+  "final": "www.microsoft.com/en-us/legal/terms-of-use",
   "ctype": "text/html",
-  "bytes": 1484,
-  "text_sha256": "a6df11fc83891aa23e94b357d5e74a4e82273b6fd96ce15208f7b79436f7fa6c",
-  "words_sha256": "c4f5e8d8645c7282a5cae87f75421eded301f943c672e99bf18a6da9e6fa5b10",
-  "words": 7,
-  "checked": "2026-12-16"
+  "bytes": 158631,
+  "text_sha256": "bd176fa60c970606c2abea0013bccfc8648ae5cc8724519e8746e0e9ebe9ccef",
+  "words_sha256": "1d96331ff130ec971ccfdccb8b017aaf5b236fdd9317b8f3a9e2b4cb7cd31fa8",
+  "words": 3662,
+  "archive_url": "https://web.archive.org/web/20261223194349/https://www.microsoft.com/en-us/legal/terms-of-use",
+  "checked": "2026-12-23"
  },
  "https://www.cisco.com/c/en/us/about/legal/terms-conditions.html": {
   "name": "Cisco terms and conditions (advisories)",
@@ -537,12 +538,12 @@
   "status": 200,
   "final": "www.cisco.com/c/en/us/about/legal/terms-conditions.html",
   "ctype": "text/html",
-  "bytes": 34728,
+  "bytes": 34727,
   "text_sha256": "c637448b9a5247e505a9050838078af0b1842ac3d9f0913e837e7bc45d6824aa",
   "words_sha256": "4b2ce8da82eb0f9c1fc114e556de048a8e3fc1d3803ca396a073fb78950f9f4a",
   "words": 2390,
   "archive_url": "https://web.archive.org/web/20261125224219/https://www.cisco.com/c/en/us/about/legal/terms-conditions.html",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  },
  "https://www.paloaltonetworks.com/legal/terms-of-use.html": {
   "name": "Palo Alto Networks terms of use (advisories)",
@@ -552,12 +553,12 @@
   "status": 200,
   "final": "www.paloaltonetworks.com/legal-notices/terms-of-use",
   "ctype": "text/html",
-  "bytes": 369263,
-  "text_sha256": "b28d043135c7d546481654db5fabe58489a32df3aaa6c69284c18b7995c5e48e",
-  "words_sha256": "d2b54bcae33d038bf6502b4f4b59856a3514b4e4255586afe6cc6394cd5b76d2",
-  "words": 3119,
-  "archive_url": "https://web.archive.org/web/20261216215520/https://www.paloaltonetworks.com/legal-notices/terms-of-use?blaid=5900351",
-  "checked": "2026-12-16"
+  "bytes": 369719,
+  "text_sha256": "c2d805ac3c35c09ead6d44447de11e9b05e2189806de5f2388b06b3c5bfdb2d6",
+  "words_sha256": "0d9ce66b089e1de8ebf37aa5fd30760d9ff451f36aeb9684d5f013cc9700c63c",
+  "words": 3130,
+  "archive_url": "https://web.archive.org/web/20261223194532/https://www.paloaltonetworks.com/legal-notices/terms-of-use",
+  "checked": "2026-12-23"
  },
  "https://www.siemens.com/productcert/terms-of-use": {
   "name": "Siemens ProductCERT terms of use",
@@ -572,6 +573,6 @@
   "words_sha256": "01e6b2ccd5aa5eabc9533e40da441ed5ea95149b34748fcf7e8f1265d2e92a08",
   "words": 443,
   "archive_url": "https://web.archive.org/web/20261125224329/https://productcert.siemens.com/terms-of-use/",
-  "checked": "2026-12-16"
+  "checked": "2026-12-23"
  }
 }
