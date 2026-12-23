@@ -3439,8 +3439,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Draft the reviewer-posting emails for the author
-  (coordinators\; Yonghan)
+SUMMARY:✅ DONE [Claude] Snapshot: Draft the reviewer-posting emails for t
+ he author (coordinators\; Yonghan)
 DESCRIPTION:Responsible: Claude\n\nAdded 4 Dec 2026 (author). In the mornin
  g\, before the author posts the reviewer ad: give him the posting text (pr
  ivate https://github.com/pagagne/snapshot-manual/blob/main/exploratory/doc
