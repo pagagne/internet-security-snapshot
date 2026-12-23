@@ -1,4 +1,4 @@
-# Build-out record (updated 22 Dec 2026)
+# Build-out record (updated 23 Dec 2026)
 
 The author's request of 19 Nov 2026: a record, in the manual, of every question or prompt put to
 the author while the study is being built, with Claude's answer or recommendation and the
@@ -380,3 +380,9 @@ the inquiry log (`docs/INQUIRIES.md`).
     **First test, 22 Dec (research run 51207847117, 133 KEV flaws from 1 Oct):** inthewild.io had no
     dated reports (dropped again, as on 25 Oct); Microsoft gave 12 fix dates and 3 attack dates, each
     one day earlier than CISA's listing; the gain must come from sensor data and CSAF fix dates.
+    **GreyNoise's date field defined, 23 Dec (GreyNoise's answer to the author):** its CVE timeline
+    date first_known_published_date is when public evidence of exploitation became available, as
+    recorded by third-party sources, not a GreyNoise sighting, an exploit publication date or
+    necessarily the start of attacks; GreyNoise has no per-CVE first-observed date. So the field is
+    at most a corroborating first-report date, labelled as such, never a first-attack date; GreyNoise
+    stays a partial sensor signal (tags, 90-day activity, the study's own weekly first-seen history).

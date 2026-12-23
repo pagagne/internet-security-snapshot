@@ -7,8 +7,11 @@ better-sourced dates from sources that need no new permission:
   "Exploited: Yes" at release, which puts the first attack on or before that date.
 - inthewild.io (Apache 2.0): the earliest dated report of exploitation for each CVE.
 
-(GreyNoise and vendors' CSAF advisories follow; GreyNoise's timeline field is not used until
-GreyNoise defines it, 22 Dec 2026.)
+(GreyNoise and vendors' CSAF advisories follow. GreyNoise defined its timeline field on 23 Dec 2026:
+first_known_published_date is when public evidence of exploitation became available, as recorded
+by third-party sources; not a GreyNoise sighting, not an exploit publication date, not necessarily
+when exploitation began. So it is at most a corroborating first-report date, never a first-attack
+date; GreyNoise has no per-CVE first-observed date.)
 
 Per flaw it records the KEV date, each source's date with its basis, and the wide-net attack date
 (the earliest); the summary says how many flaws get an earlier date and by how many days, and how

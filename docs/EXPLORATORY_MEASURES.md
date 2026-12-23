@@ -1,4 +1,4 @@
-# Exploratory measures X1 to X31
+# Exploratory measures X1 to X31 (updated 23 Dec 2026)
 
 Built from `config/exploratory.yaml` by `python -m snapshot.explodoc build`; do not edit by hand. Exploratory measures are reported beside the registered core and never decide a label (docs/RESEARCH_PLAN.md). Each section gives the question, its status with the dated note beside it, the sources and the method as decided; no figures appear here.
 
