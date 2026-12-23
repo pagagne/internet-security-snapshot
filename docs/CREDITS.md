@@ -1,4 +1,4 @@
-# Data sources and credits (updated 4 Dec 2026)
+# Data sources and credits (updated 20 Dec 2026)
 
 Built from `config/credits.yaml` by `python -m snapshot.credits build`; do not edit by hand. The same block is printed on every report page and its PDF, on the landing page and on the website. Terms and permissions behind each line: `docs/TERMS_OF_USE.md`, `docs/PERMISSIONS.md`.
 

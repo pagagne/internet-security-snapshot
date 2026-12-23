@@ -1,4 +1,4 @@
-# Change policy: locked core and add-on layer (updated 19 Dec 2026)
+# Change policy: locked core and add-on layer (updated 20 Dec 2026)
 
 The study keeps a stable baseline while still learning new things by keeping two layers apart.
 

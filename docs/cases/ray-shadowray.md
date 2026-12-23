@@ -1,4 +1,4 @@
-# Case note: Ray "ShadowRay" (CVE-2023-48022) (updated 19 Nov 2026)
+# Case note: Ray "ShadowRay" (CVE-2023-48022) (updated 20 Dec 2026)
 
 Reference case, added 19 Nov 2026 at the author's request. It does **not** meet the watch-case
 rule (`docs/RESEARCH_PLAN.md`, "Pilot watch cases": published in the quarter, CVSS 9.0 or more,

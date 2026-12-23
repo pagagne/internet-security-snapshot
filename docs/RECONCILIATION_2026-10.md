@@ -1,4 +1,4 @@
-# Reconciliation with the October 2026 assessment "Is AI Cleaning Up the Internet?" (updated 23 Nov 2026)
+# Reconciliation with the October 2026 assessment "Is AI Cleaning Up the Internet?" (updated 20 Dec 2026)
 
 > **Historical snapshot (marked 23 Nov 2026).** Accurate as of its date; not a current rule. Later decisions are in `prereg/DEVIATIONS.md`, `docs/CORE_FREEZE_DECISIONS.md` and the schedule.
 

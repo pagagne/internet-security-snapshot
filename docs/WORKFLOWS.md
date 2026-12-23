@@ -24,7 +24,7 @@ be run by hand after the pilot: `docs/SOP_MANUAL_RUNS.md`.
 
 | Workflow (section) | File | Starts | Can change | Secrets | Tested |
 |---|---|---|---|---|---|
-| 1. Quarterly pull | `quarterly-pull.yml` | 06:00 on 1 Jan/Apr/Jul/Oct (provisional) and 1 Feb/May/Aug/Nov (final); Schedule (dry runs); no button. Collects and scores inside the pinned container (`tools/in-container.sh`), from the 15 Dec 2026 full dry run | repository (tags, run-reports) | NVD, Cloudflare, SEC user agent, ransomware.live, VulnCheck, Shadowserver key and secret (from its issue), Drive | 27 Oct, run 40583009106 |
+| 1. Quarterly pull | `quarterly-pull.yml` | 06:00 on 1 Jan/Apr/Jul/Oct (provisional) and 1 Feb/May/Aug/Nov (final); Schedule (dry runs); no button. Collects and scores inside the pinned container (`tools/in-container.sh`), from the 15 Dec 2026 full dry run; after a provisional run it starts the X12 release count (research task x12_evidence; 23 Dec 2026) | repository (tags, run-reports) | NVD, Cloudflare, SEC user agent, ransomware.live, VulnCheck, Shadowserver key and secret (from its issue), Drive | 27 Oct, run 40583009106 |
 | 2. Rebuild check | `rebuild-check.yml` | 07:17 on the 10th of each month; Run button | run-reports | none | 27 Oct, run 40584529355 |
 | 3. Schedule | `schedule.yml` | 15:37, 20:07, 21:23, 22:37 and 23:43 daily (evening trial from 5 Nov); Run button | issues, run-reports, starts other workflows | none | 27 Oct, run 40583012321 |
 | 4. Checks | `checks.yml` | every push and pull request; Run button | nothing (read only) | none | 27 Oct, test push |

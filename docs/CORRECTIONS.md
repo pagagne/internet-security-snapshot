@@ -1,4 +1,4 @@
-# Corrections policy, R24 (updated 19 Dec 2026)
+# Corrections policy, R24 (updated 20 Dec 2026)
 
 **Status: draft by Claude, 19 Dec 2026, rewritten the same day at the author's request, for his
 approval on 28 Dec 2026.** Once approved, it applies from the 1 Jan 2027 provisional release,

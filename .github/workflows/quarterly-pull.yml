@@ -164,6 +164,21 @@ jobs:
           tools/private.sh save /tmp/private "Evaluation from quarterly pull ${GITHUB_RUN_ID}"
           gh api "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=manual-publish >/dev/null || true
 
+      # X12 (exploratory; author, 23 Dec 2026): after each provisional pull, the grouped Hugging
+      # Face release count runs once as the x12_evidence research task (results private).
+      - name: Start the X12 release count (provisional runs only)
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IN_RUN: ${{ github.event_name == 'repository_dispatch' && (github.event.client_payload.run || 'dry-run') || '' }}
+        run: |
+          if [ "$IN_RUN" = "provisional" ] || { [ -z "$IN_RUN" ] && [[ "$(date -u +%m)" =~ ^(01|04|07|10)$ ]]; }; then
+            gh api "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=research -F 'client_payload[task]=x12_evidence' >/dev/null || echo "::warning::X12 count not started"
+            echo "X12 release count started (x12_evidence)"
+          else
+            echo "Not a provisional run: X12 count not started"
+          fi
+
       - name: Summary
         if: always()
         run: |

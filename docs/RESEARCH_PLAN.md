@@ -1,4 +1,4 @@
-# Research window, 23 Oct - 15 Nov 2026: improving the project under two plans (updated 18 Dec 2026)
+# Research window, 23 Oct - 15 Nov 2026: improving the project under two plans (updated 20 Dec 2026)
 
 Review with the author: Thu 12 Nov, 10:00 (calendar). Next fixed date: 16 Nov validation.
 Permission follow-ups: GreyNoise and CrowdSec <!-- date:permission-follow-ups-exploratory -->13 Nov<!-- /date -->, Shadowserver (second follow-up sent 28 Nov 2026; Shadowserver said yes on 29 Nov 2026, so Plan 1 applies to it). Without a reply by then, Plan 2 is the default for the

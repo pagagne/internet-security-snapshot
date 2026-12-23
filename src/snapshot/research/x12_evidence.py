@@ -41,6 +41,7 @@ SIZE = re.compile(r"[-_.]?(?:\d+x)?\d+(?:\.\d+)?[bmBM](?:-?a\d+(?:\.\d+)?[bB])?(
 VARIANT = re.compile(r"[-_.](?:instruct|chat|base|it|hf|pt|sft|dpo|rlhf|preview|thinking|reasoning|"
                      r"turbo|flash|mini|nano|small|medium|large|xl|pro|lite|vl|vision|longctx|\d+k|keras|tflite|pytorch|jax|flax|mediapipe|litert|"
                      r"\d{4}|\d{6,8}|v\d+(?:\.\d+)*)(?=$|[-_.])", re.I)
+EPOCH_CHECK_MONTHS = 12   # Epoch AI runs about a year behind (19 Dec run); author, 23 Dec 2026 (was 6)
 GROUP_DAYS = 45   # versions of one model published within this many days of the first are one release
 
 
@@ -185,9 +186,9 @@ def report(R: dict) -> str:
     if "per_quarter_grouped" in H:
         L += ["", f"## Grouped releases (near-duplicates counted once; {GROUP_DAYS}-day window)", "",
               f"{H['releases_grouped']:,} releases from {H['llm_repos_kept']:,} repositories. Epoch checks only quarters "
-              "more than six months old (decision 7).", "",
+              f"more than {EPOCH_CHECK_MONTHS} months old (decision 7, window widened 23 Dec 2026).", "",
               "| Quarter | Releases (grouped) | Repositories | Epoch open-weight (all) | Ratio grouped/Epoch |", "|---|---|---|---|---|"]
-        cut = _q(pd.Timestamp.utcnow().tz_localize(None) - pd.DateOffset(months=6))
+        cut = _q(pd.Timestamp.utcnow().tz_localize(None) - pd.DateOffset(months=EPOCH_CHECK_MONTHS))
         for q in qs:
             g, e = H["per_quarter_grouped"].get(q, 0), E["all"].get("open_weight_per_quarter", {}).get(q, 0)
             ratio = f"{g / e:.2f}" if e and q <= cut else "not checked (too recent)" if q > cut else "-"
