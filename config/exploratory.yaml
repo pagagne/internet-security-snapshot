@@ -85,7 +85,18 @@ measures:
       q3_found_and_used: CVEs in cases that the AI-credit measure (T7 headline) counted earlier
       q4_autonomy: agent-run share (ai_role agents_operated_*), human-approval step, model weights
       q5_unreported: Chapman capture-recapture estimate from outside trackers versus all other routes (rough; routes not independent)
-      q6_lag: median days from attack_date to date_reported, where the attack date is known
+      q6_lag: median days from attack_date to date_reported, where the attack date is known (a month-only date counts as the 15th; added 2026-12-23)
+      r7_two_counts: cases found by routes in use before the quarter (route_starts) and by all routes; flag when fewer than half are from the older routes (risk R7, watch-list W14; added 2026-12-23)
+    route_starts:   # R7 (risk review, watch-list W14), added 2026-12-23: the day each finding route began.
+      # Each quarter reports two counts: cases found by routes already in use before the quarter
+      # began (same sources as last quarter) and cases from all routes, so growth from wider
+      # looking is not read as growth in attacks. A new route is added here with its start date.
+      author: 2026-10-21            # the log's start
+      claude_research: 2026-10-21   # the log's start
+      sweep: 2026-10-26             # trial sweep; quarterly sweeps from 2 Jan 2027
+      newsletter: 2026-10-29        # author's decision to read newsletters (pointers to originals from 19 Dec)
+      feed_screen: 2026-10-30       # first Feed screen run
+      trackers: 2026-11-18          # outside AI-hacking trackers (one-time check 18-19 Nov, then each quarter)
     report_sources:
       - Threat-intelligence reports on AI misuse from AI labs (Anthropic, OpenAI, Google GTIG); Anthropic is a conflict of interest and is labeled as such
       - Security vendor and researcher disclosures (e.g. NorForge for Cairn; GreyNoise for the PaperCut agent campaign)

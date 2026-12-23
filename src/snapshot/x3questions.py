@@ -10,7 +10,11 @@ with the sweep lists, so each new quarter tests the same questions:
 4. Autonomy and model type: the agent-run share, the human-approval step, open versus closed models.
 5. A rough estimate of unreported cases from the overlap of two finding routes (Chapman's
    capture-recapture estimator; the routes are not fully independent, so it is a rough guide).
-6. The reporting lag: days from the attack to its public report, where the attack date is known.
+6. The reporting lag: days from the attack to its public report, where the attack date is known
+   (a month-only date counts as the 15th; 23 Dec 2026).
+
+Beside them, the two counts of risk R7 (23 Dec 2026): cases found by routes already in use before the
+quarter, and by all routes, so a wider search is not read as more attacks.
 
 Only counted cases (primary reports) enter; corroborated-only cases are listed beside, never
 counted (author, 19 Dec 2026). Cases marked as AI systems being attacked (ai_victim, freeze item
@@ -48,9 +52,27 @@ def _cves(r: dict) -> list[str]:
     return re.findall(r"CVE-\d{4}-\d{4,}", r.get("cve_ids", "") or "")
 
 
+ATTACK_DATE_WORDS = {"not stated", "not read", "to check"}
+
+
+def attack_date_ok(s) -> bool:
+    """Allowed attack_date values: YYYY-MM-DD, YYYY-MM, or one of ATTACK_DATE_WORDS (23 Dec 2026)."""
+    s = str(s or "").strip()
+    return s in ATTACK_DATE_WORDS or bool(re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?", s))
+
+
+def _attack_d(s) -> dt.date | None:
+    """An attack date; a month-only date ("2026-07") counts as the 15th (23 Dec 2026: about half
+    the reports give only a month; the 15th keeps the error within about two weeks either way)."""
+    s = str(s or "").strip()
+    if re.fullmatch(r"\d{4}-\d{2}", s):
+        s += "-15"
+    return _d(s)
+
+
 def _use_date(r: dict) -> tuple[dt.date | None, str]:
     """The attack date where known, else the report date (labelled)."""
-    a = _d(r.get("attack_date"))
+    a = _attack_d(r.get("attack_date"))
     return (a, "attack date") if a else (_d(r.get("date_reported")), "report date")
 
 
@@ -113,13 +135,51 @@ def q5_unreported(rows: list[dict], route_a: str = "trackers") -> dict:
 
 
 def q6_lag(rows: list[dict]) -> dict:
-    lags = []
+    lags, month_only = [], 0
     for r in rows:
-        a, rep = _d(r.get("attack_date")), _d(r.get("date_reported"))
+        a, rep = _attack_d(r.get("attack_date")), _d(r.get("date_reported"))
         if a and rep and rep >= a:
             lags.append((rep - a).days)
+            month_only += len(str(r.get("attack_date", "")).strip()) == 7
     return {"cases_with_attack_date": len(lags), "of_cases": len(rows),
-            "median_days": median(lags) if lags else None}
+            "month_only": month_only, "median_days": median(lags) if lags else None}
+
+
+def _route_starts() -> dict[str, dt.date]:
+    import yaml
+    from pathlib import Path
+    cfg = yaml.safe_load((Path(__file__).resolve().parents[2] / "config" / "exploratory.yaml").read_text())
+    found = {}
+    def walk(o):
+        if isinstance(o, dict):
+            if "route_starts" in o and isinstance(o["route_starts"], dict):
+                found.update(o["route_starts"])
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(cfg)
+    return {k: _d(v) for k, v in found.items() if _d(v)}
+
+
+def two_counts(rows: list[dict], quarter: str | None, starts: dict[str, dt.date] | None = None) -> dict | None:
+    """R7 / W14: cases found by routes already in use before the quarter began, and by all routes.
+
+    The flag is raised when fewer than half the quarter's cases come from the older routes."""
+    if not quarter:
+        return None
+    starts = _route_starts() if starts is None else starts
+    y, q = int(quarter[:4]), int(quarter[5])
+    begin = dt.date(y, 3 * q - 2, 1)
+    same, unknown = 0, set()
+    for r in rows:
+        routes = [x for x in str(r.get("found_routes", "")).split(";") if x]
+        unknown |= {x for x in routes if x not in starts}
+        same += any(x in starts and starts[x] < begin for x in routes)
+    n = len(rows)
+    return {"all_sources": n, "same_sources": same, "routes_in_use_before": sorted(k for k, v in starts.items() if v < begin),
+            "unknown_routes": sorted(unknown), "w14_flag": bool(n) and same * 2 < n}
 
 
 def answer(rows: list[dict], quarter: str | None = None, published: dict | None = None,
@@ -128,6 +188,7 @@ def answer(rows: list[dict], quarter: str | None = None, published: dict | None 
     out = {"quarter": quarter or "all", "cases": len(cs),
            "q2_known_flaw": q2_known_flaw(cs), "q4_autonomy": q4_autonomy(cs),
            "q5_unreported": q5_unreported(cs), "q6_lag": q6_lag(cs)}
+    out["counts"] = two_counts(cs, quarter)
     out["q1_race"] = q1_race(cs, published, fixed or {}) if published else None
     out["q3_found_and_used"] = q3_found_and_used(cs, ai_credited) if ai_credited is not None else None
     return out
@@ -166,6 +227,16 @@ def answer_md(A: dict) -> list[str]:
              f"both {q5['found_by_both']}; estimated total about {q5['estimated_total']} against {q5['cases_seen']} seen. "
              f"Rough, because the routes read many of the same reports.")
     L.append(f"6. **Reporting lag:** " + (f"median {q6['median_days']} days from attack to report, over "
-             f"{q6['cases_with_attack_date']} of {q6['of_cases']} cases with a known attack date."
+             f"{q6['cases_with_attack_date']} of {q6['of_cases']} cases with a known attack date "
+             f"({q6.get('month_only', 0)} known only to the month, counted as the 15th)."
              if q6["median_days"] is not None else "no attack dates recorded yet (back-fill in progress)."))
+    c = A.get("counts")
+    if c and not c["routes_in_use_before"]:
+        L.append(f"Two counts (risk R7): {c['all_sources']} cases from all routes; the log began this quarter, "
+                 "so there is no earlier set of routes to compare with yet.")
+    elif c:
+        L.append(f"Two counts (risk R7): {c['same_sources']} cases found by routes already in use before the quarter "
+                 f"({', '.join(c['routes_in_use_before']) or 'none'}), {c['all_sources']} from all routes."
+                 + (" More than half come from routes added this quarter, so growth here is partly wider looking, not more attacks."
+                    if c["w14_flag"] else ""))
     return L + [""]

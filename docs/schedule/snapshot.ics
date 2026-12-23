@@ -2888,8 +2888,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Run "Publish results" once on GitHub in rehearsa
- l mode before the flip (author's yes of 19 Dec)
+SUMMARY:✅ DONE [Claude] Snapshot: Run "Publish results" once on GitHub in
+  rehearsal mode before the flip (author's yes of 19 Dec)
 DESCRIPTION:Responsible: Claude\n\nDecided 19 Dec 2026 (author\, card: "Yes
  \, 23 Dec"). Start the Publish results workflow once on GitHub in rehearsa
  l mode on the 15 Dec full dry run (the one workflow that has never run on 
@@ -2989,8 +2989,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Back-fill the two new AI-attack log columns (fin
- ding routes\, attack date)
+SUMMARY:✅ DONE [Claude] Snapshot: Back-fill the two new AI-attack log col
+ umns (finding routes\, attack date)
 DESCRIPTION:Responsible: Claude\n\nAuthor\, 20 Dec (BUILD_OUT item 62). For
   every case in https://github.com/pagagne/snapshot-manual/blob/main/explor
  atory/ai_attack_campaigns.csv\, from its report: every route that found it
@@ -3150,8 +3150,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Add the two AI-attack counts to the X3 log (R7) 
- before the 2 Jan sweep
+SUMMARY:✅ DONE [Claude] Snapshot: Add the two AI-attack counts to the X3 
+ log (R7) before the 2 Jan sweep
 DESCRIPTION:Responsible: Claude\n\nEach quarter report the count from the s
  ame sources as the previous quarter and the count from all sources (watch-
  list W14)\, so a wider search is not read as more attacks.\n\nSource: http

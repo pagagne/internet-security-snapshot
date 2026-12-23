@@ -1252,6 +1252,7 @@ items:
   owner: claude
   title: Back-fill the two new AI-attack log columns (finding routes, attack date)
   date: 2026-12-23  # moved from 22 Dec: finding routes filled 22 Dec; attack dates read from every report on 23 Dec (author: "Lets schedule this for tomorrow morning")
+  done: "23 Dec 2026: finding routes (22 Dec) and attack dates for all 109 rows; allowed values tested; private trend review exploratory/x3-trend-review-2026-12-23.md"
   details: >
     Author, 20 Dec (BUILD_OUT item 62). For every case in exploratory/ai_attack_campaigns.csv,
     from its report: every route that found it (sweep, outside trackers, feed screen,
@@ -2537,6 +2538,7 @@ items:
   primary: true   # primary chat only
   title: Run "Publish results" once on GitHub in rehearsal mode before the flip (author's yes of 19 Dec)
   date: 2026-12-23
+  done: "23 Dec 2026: run 51339738533 (switch, rehearsal), success, nothing published; would refuse for the two expected reasons (no approval yet, feed_screen not cleared)"
   minutes: 45
   details: >
     Decided 19 Dec 2026 (author, card: "Yes, 23 Dec"). Start the Publish results workflow once on
@@ -2863,6 +2865,7 @@ items:
   owner: claude
   title: Add the two AI-attack counts to the X3 log (R7) before the 2 Jan sweep
   date: 2026-12-30
+  done: "23 Dec 2026 (moved up, author): route_starts in config/exploratory.yaml and two_counts in src/snapshot/x3questions.py, shown under the six questions"
   details: >
     Each quarter report the count from the same sources as the previous quarter and the count
     from all sources (watch-list W14), so a wider search is not read as more attacks.
