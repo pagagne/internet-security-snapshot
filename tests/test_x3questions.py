@@ -73,3 +73,9 @@ def test_two_counts_same_and_all_sources():
 def test_route_starts_read_from_config():
     s = x._route_starts()
     assert {"author", "sweep", "feed_screen", "trackers", "newsletter", "claude_research"} <= set(s)
+
+
+def test_later_tracker_counts_on_the_trackers_side():
+    rows = [{"found_routes": "trackers_greynoise;sweep"}, {"found_routes": "trackers"}]
+    q5 = x.q5_unreported(rows)
+    assert (q5["found_by_a"], q5["found_by_b"], q5["found_by_both"]) == (2, 1, 1)

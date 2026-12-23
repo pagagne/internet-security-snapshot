@@ -97,6 +97,7 @@ measures:
       newsletter: 2026-10-29        # author's decision to read newsletters (pointers to originals from 19 Dec)
       feed_screen: 2026-10-30       # first Feed screen run
       trackers: 2026-11-18          # outside AI-hacking trackers (one-time check 18-19 Nov, then each quarter)
+      trackers_greynoise: 2026-12-04   # GreyNoise AI Threats Tracker (author, 23 Dec 2026); a tracker, so on the trackers side of q5
     report_sources:
       - Threat-intelligence reports on AI misuse from AI labs (Anthropic, OpenAI, Google GTIG); Anthropic is a conflict of interest and is labeled as such
       - Security vendor and researcher disclosures (e.g. NorForge for Cairn; GreyNoise for the PaperCut agent campaign)

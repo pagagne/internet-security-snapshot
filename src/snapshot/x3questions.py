@@ -124,7 +124,10 @@ def q4_autonomy(rows: list[dict]) -> dict:
 
 def q5_unreported(rows: list[dict], route_a: str = "trackers") -> dict:
     """Chapman estimate of all cases from two routes: `route_a` and every other route together."""
-    routes = [set(filter(None, str(r.get("found_routes", "")).split(";"))) for r in rows]
+    # Each outside tracker added later is its own route named trackers_<name> (dated in route_starts,
+    # so the R7 counts see it as new) and still sits on the trackers side here (23 Dec 2026).
+    routes = [{route_a if x.startswith(route_a + "_") else x for x in filter(None, str(r.get("found_routes", "")).split(";"))}
+              for r in rows]
     a = sum(route_a in s for s in routes)
     b = sum(bool(s - {route_a}) for s in routes)
     m = sum(route_a in s and bool(s - {route_a}) for s in routes)
