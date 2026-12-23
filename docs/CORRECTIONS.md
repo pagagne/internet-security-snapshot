@@ -1,7 +1,6 @@
-# Corrections policy, R24 (updated 20 Dec 2026)
+# Corrections policy, R24 (updated 23 Dec 2026)
 
-**Status: draft by Claude, 19 Dec 2026, rewritten the same day at the author's request, for his
-approval on 28 Dec 2026.** Once approved, it applies from the 1 Jan 2027 provisional release,
+**Status: approved by the author on 23 Dec 2026** (drafted by Claude 19 Dec 2026 and rewritten the same day at his request; approved early, ahead of the 28 Dec 2026 slot). It applies from the 1 Jan 2027 provisional release,
 together with the release checklist (R23, `docs/RELEASE_CHECKLIST.md`, approved by the author on
 19 Dec 2026). It was checked against the study's other policies, which it follows rather than
 repeats: the change policy (`docs/CHANGE_POLICY.md`), the terms of use and permissions registers

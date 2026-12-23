@@ -1,4 +1,4 @@
-# Hand-check procedure (updated 22 Dec 2026)
+# Hand-check procedure (updated 23 Dec 2026)
 
 Some items are flagged by code but need a person to confirm them before they count.
 Nothing unverified is ever estimated or filled in: an item that is not confirmed is left
@@ -100,6 +100,33 @@ out and reported as pending.
 7. If the pull opened a **Release hold** issue (a source with zero or unusually few rows), the
    hand check still goes ahead on the list as delivered; the hold only stops publishing until
    the author closes the issue (docs/WORKFLOWS.md, section 1).
+
+## The minimum in a heavy quarter (R16)
+
+Approved by the author on 23 Dec 2026 (risk review, watch-list W12; drafted by Claude the same day).
+It applies only when W12 fires: the hand check is not finished 5 days before the window closes, or
+has run past 3 hours. Claude tells the author that day and lists what is left in each group.
+
+**Must be done every quarter (the core), in this order:** (1) approve the provisional draft;
+(2) the AI-credit matches with credit texts not decided before (T7), because unreviewed rows are
+left out and shown as pending, so a skipped row would lower the headline count; (3) the cohort fix
+dates and the slot (c) internet-facing checks, with backups when a pick is a "no"; (4) the race's
+close calls (decision item 29): every flagged fix date for a flaw first attacked before its fix or
+within 7 days after it. About 45 to 60 minutes in a normal quarter. These are never deferred: if
+they are not finished, the report waits.
+
+**May wait in a heavy quarter:** (5) the sample of the other flagged race dates, moved to the
+final-run check on the 2nd of the following month (if still not done then, the report says the
+sample was not checked); (6) the 20 re-shown items for consistency, which may be skipped (the report
+says consistency was not measured that quarter); (7) the HHS breach-list download (X17,
+exploratory), moved to the final run; (8) confirming new attack-log candidates (X3, exploratory),
+moved to the next quarter's window, with unconfirmed cases left out of the counts.
+
+**How a deferral is recorded:** a dated line in `review/<quarter>-deferrals.yaml` for each deferred
+group (what, how many items, why, and when it will be done); one plain sentence in Part 1 of the
+report ("Hand check: all core items done; deferred: ..."); and the item is carried to the final run
+or the next window. A deferred item is never dropped silently, and never decided by the code in the
+author's place.
 
 ## The Hand Check app
 
