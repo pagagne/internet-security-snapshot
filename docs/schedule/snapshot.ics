@@ -2480,9 +2480,8 @@ DESCRIPTION:Responsible: Claude\n\nDecided early on 6 Dec 2026 (author\; no
  estricted countries\, from X12\; O2 the capability gap in months\; O3 wher
  e the largest training runs happen\, Epoch AI\; O4 lab moves)\, with the s
  hift rule fixed before the first restriction takes effect. Draft in the Cl
- aude Doc "Drafts for review while travelling".\n\nSource: https://github.c
- om/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yam
- l
+ aude Doc "Drafts for review".\n\nSource: https://github.com/pagagne/intern
+ et-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -3116,7 +3115,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 TRANSP:TRANSPARENT
-SUMMARY:[Paul] Snapshot: Clear the draft landing-page sections for the flip
+SUMMARY:✅ DONE [Paul] Snapshot: Clear the draft landing-page sections for
+  the flip
 DESCRIPTION:Responsible: Paul (author)\n\nFirst read Claude's 16 Dec rehear
  sal summary (schedule item flip-rehearsal). Then\, in the private mirror (
  go-live/README.md)\, decide section by section which draft sections go liv

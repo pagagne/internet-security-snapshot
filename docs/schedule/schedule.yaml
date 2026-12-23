@@ -2582,6 +2582,7 @@ items:
   title: Clear the draft landing-page sections for the flip
   date: 2026-12-30  # moved again 23 Dec: the feed screen is cleared at the flip session, before the flip (flip moved to 30 Dec by the author, 23 Dec); five of six cleared 22 Dec (#149 open)
   minutes: 30
+  done: "23 Dec 2026 (author, card, clear as is): feed_screen cleared, the last draft section; all draft sections now cleared for the 30 Dec flip"
   details: >
     First read Claude's 16 Dec rehearsal summary (schedule item flip-rehearsal). Then, in the
     private mirror (go-live/README.md), decide section by section which draft sections go
@@ -2861,7 +2862,7 @@ items:
     binding limits (a dated trigger list of binding restrictions; O1 share of capable open-weight
     releases from unrestricted countries, from X12; O2 the capability gap in months; O3 where the
     largest training runs happen, Epoch AI; O4 lab moves), with the shift rule fixed before the
-    first restriction takes effect. Draft in the Claude Doc "Drafts for review while travelling".
+    first restriction takes effect. Draft in the Claude Doc "Drafts for review".
 
 - id: risk-r23-r24-draft
   owner: claude

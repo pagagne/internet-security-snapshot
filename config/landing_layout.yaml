@@ -45,7 +45,7 @@ sections:
   - {draft: x25,                       status: draft, cleared: true, page: results, wording_approved: 2026-11-06}   # cleared by the author 22 Dec 2026
   - {draft: hf,                        status: draft, cleared: true, page: results, wording_approved: 2026-11-06}   # added 1 Nov 2026 (author); cleared by the author 22 Dec 2026
   - {draft: attack_log,                status: draft, cleared: true, page: results, wording_approved: 2026-11-06}   # cleared by the author 22 Dec 2026; final version shown to him 1 Jan before the flip
-  - {draft: feed_screen,               status: draft, cleared: false, page: results, wording_approved: 2026-11-06}
+  - {draft: feed_screen,               status: draft, cleared: true, page: results, wording_approved: 2026-11-06}   # cleared by the author 23 Dec 2026 (card: clear as is)
   - {readme: Key documents,            status: live, page: appendix}
   - {readme: Data sources,             status: live, page: appendix}
   - {readme: Workflow schedule,        status: live, page: appendix}
