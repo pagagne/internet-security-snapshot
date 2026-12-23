@@ -365,3 +365,15 @@ the inquiry log (`docs/INQUIRIES.md`).
     dashboard of agentic offensive frameworks (consoles, hosts, frameworks seen, largest
     framework's share), cited, never collected; dual-use and relabelling caveats printed; nothing
     enters the attack log on a console alone. The author's Censys request may ask for history.
+
+64. **A wider net for T1(a), exploratory, 22 Dec 2026** (author, cards after a plain message;
+    Claude's recommendations; proposal in the drafts doc, section 11). From the Q4 2026 pilot an
+    exploratory line beside the registered T1(a): the earliest attack signal from every source and
+    the best-sourced fix date, each date keeping its source; reported with how many flaws it adds,
+    how many days earlier its dates come and the share of fix dates still assumed. Never decides a
+    label; proposed for promotion at the 15 March 2027 review if steady and confirmed by the hand
+    check. First wave (no new permission): GreyNoise (if its test passes), Microsoft's Security
+    Update Guide (exploited flag and release dates), inthewild.io (Apache 2.0) and vendors' CSAF
+    advisories; second wave after the lock: national agencies and Linux distribution trackers;
+    CrowdSec and Shadowserver when ready. Sensor dates are labelled attempts, not attacks. Each
+    source is listed in docs/PERMISSIONS.md before use.
