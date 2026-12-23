@@ -3135,8 +3135,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Draft the minimum hand check for a heavy quarter
-  (R16)
+SUMMARY:✅ DONE [Claude] Snapshot: Draft the minimum hand check for a heav
+ y quarter (R16)
 DESCRIPTION:Responsible: Claude\n\nWhich hand-check items must be done ever
  y quarter and which may be deferred\, and how a deferral is recorded (watc
  h-list W12). For the author's approval on 3 Jan.\n\nSource: https://github

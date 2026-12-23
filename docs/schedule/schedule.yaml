@@ -2874,6 +2874,7 @@ items:
   owner: claude
   title: Draft the minimum hand check for a heavy quarter (R16)
   date: 2026-12-30
+  done: "23 Dec 2026 (moved up, author): drafted as section 13 of the Drafts doc, for approval on 3 Jan"
   details: >
     Which hand-check items must be done every quarter and which may be deferred, and how a
     deferral is recorded (watch-list W12). For the author's approval on 3 Jan.
