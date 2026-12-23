@@ -2755,7 +2755,7 @@ items:
     manual, the backups, the private sweeps and the GreyNoise collection stop. On GitHub:
     Settings, Developer settings, Personal access tokens, Fine-grained tokens, open "snapshot-manual
     publish", Regenerate token (same settings: Contents read and write on pagagne/snapshot-manual
-    only; choose a one-year expiry), paste the new value straight into the public repository's
+    only; for the expiry choose "Custom" and pick 29 Jan 2028, or the latest date the picker allows if it stops sooner (author, 23 Dec 2026: custom date so renewing early loses no time); note the new expiry date for Claude), paste the new value straight into the public repository's
     secret MANUAL_REPO_TOKEN, then press Run on Manual publish once (SOP section 4) and tell Claude.
     Note: GitHub shows "Never used" for this token even though the workflows use it every day
     (seen 18 Nov 2026); ignore that.
