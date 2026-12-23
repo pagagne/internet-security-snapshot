@@ -118,8 +118,8 @@ in the middle is the share of the ring that is collected.
 **Reading the core ring.** The core is the data behind the eight pre-registered indicators that
 the study is scored on: flaw records, the exploited-flaw lists, exploit likelihood, fix dates, ransomware postings,
 company breach filings and AI credits. Gray slices are sources not yet collected: Shadowserver (permission granted 29 November 2026;
-its dashboard does not accept connections from GitHub's servers, so collection waits for the route asked for on 3 December, and
-the pilot reads its figures by hand if none works by the 22 December session). VulnCheck has been collected since the 1 December 2026 dry run.
+its dashboard does not accept connections from GitHub's servers, so its exposure figures are read by hand, and its honeypot
+figures wait for the encrypted key it is sending). VulnCheck has been collected since the 1 December 2026 dry run.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/landing/coverage-exploratory-dark.svg">
