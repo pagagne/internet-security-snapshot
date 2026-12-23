@@ -240,7 +240,7 @@ measures:
     sources: [poc_in_github]   # new free source: nomi-sec/PoC-in-GitHub (git), to be added
     added: 2026-10-22
     feeds_labels: false
-    status: planned
+    status: active   # first collected 23 Dec 2026 by its research task (author, card)
     method: For cohort CVEs and KEV additions, days from the vendor fix to the first public proof-of-concept repository indexed by PoC-in-GitHub. Indexed repositories are not all working exploits; reported as an upper-bound timing signal.
 
   - id: X8
@@ -383,7 +383,7 @@ measures:
     sources: [kev, p0_itw]
     added: 2026-10-25
     feeds_labels: false
-    status: planned
+    status: active   # first collected 23 Dec 2026 by its research task (author, card)
     method: >
       Each quarter: KEV additions that appear in Project Zero's public "0day In the Wild" sheet
       (24 of 246 in Jan-Sep 2026), and the share of them that X10 classes as exploited on or
@@ -580,7 +580,7 @@ measures:
     sources: [github_search, cloudflare_radar, openrouter, anthropic_econ_index, curated]
     added: 2026-11-06
     feeds_labels: false
-    status: planned   # author's decision 6 Nov 2026: for the final 2027 report, even if partly from news reports; probe 19 Nov
+    status: active   # first collected 23 Dec 2026 by its research task (author, card)   # author's decision 6 Nov 2026: for the final 2027 report, even if partly from news reports; probe 19 Nov
     method: >
       No single public measure exists, so several free signals are read side by side, quarter by
       quarter through 2027, and reported together in the final 2027 report (never scored).

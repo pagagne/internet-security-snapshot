@@ -37,10 +37,10 @@ def test_snapshots_roll_up_changes(tmp_path):
     L.capture("baseline", banner, "2026-10-31", store)
     d = L.capture("pilot", None, "2027-01-01", store)
     cfg = (d / "coverage.yaml").read_text().replace(
-        '"Public exploit code",              tier: companion, collected: false', '"Public exploit code",              tier: companion, collected: true')
+        '"Patch adoption (deps.dev)",        tier: companion, collected: false', '"Patch adoption (deps.dev)",        tier: companion, collected: true')
     (d / "coverage.yaml").write_text(cfg)
     text = L.rollup_text(store)
-    assert "Now collected: Public exploit code" in text and "## Whole study so far" in text
+    assert "Now collected: Patch adoption (deps.dev)" in text and "## Whole study so far" in text
     assert (store / "snapshots" / "2026-10-31-baseline" / "summary.md").exists()
 
 

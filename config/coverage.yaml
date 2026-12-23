@@ -28,17 +28,17 @@ pieces:
   - {name: "Second exploited list (VulnCheck)", tier: core,     collected: true,  measures: [I2, I3, I6]}   # permission 11 Nov 2026; first collected in the 1 Dec 2026 dry run (run 46587829476, 6,193 entries)
   - {name: "Exposure scans (Shadowserver)",    tier: core,      collected: false, measures: [I1], why: "Shadowserver gave permission, but its dashboard refuses connections from GitHub's servers, where the study runs. Its exposure figures are read by hand each quarter instead, so this slice stays gray."}
   - {name: "Honeypot CVE hits (Shadowserver)", tier: core,      collected: false, measures: [I4, I6], why: "Shadowserver issued an API key on 14 December and is sending its secret encrypted. Once it arrives and is stored, the collector is switched on."}
-  - {name: "Public exploit code",              tier: companion, collected: false, measures: [X7], why: "No collector built yet."}
+  - {name: "Public exploit code",              tier: companion, collected: true , measures: [X7]}   # research task x7_exploit_code, first run 23 Dec 2026 (PoC-in-GitHub, CC0) (author, 23 Dec 2026: fill the gray slices)
   - {name: "AI attack campaigns",              tier: companion, collected: true,  measures: [X3]}
   - {name: "AI tool supply",                   tier: companion, collected: true,  measures: [X25]}
-  - {name: "Autonomy handed to AI",            tier: companion, collected: false, measures: [X26], why: "The quarterly reading was built in December; the slice turns coloured when its first reading runs with the 1 January 2027 pilot."}   # planned 6 Nov 2026 (author)
+  - {name: "Autonomy handed to AI",            tier: companion, collected: true , measures: [X26]}   # research task x26_reading, first full run 23 Dec 2026 (author, 23 Dec 2026: fill the gray slices)
   - {name: "Web patch adoption (HTTP Archive)", tier: companion, collected: false, measures: [X27], why: "HTTP Archive records the needed software versions (tested in October), but reading it needs a Google BigQuery setup the study does not have yet."}   # planned 12 Nov 2026 (research review, decision 10)
   - {name: "Bot and AI traffic",               tier: companion, collected: true,  measures: [X4, X21]}
-  - {name: "National alerts",                  tier: companion, collected: false, measures: [X19], why: "JPCERT/CC gave permission in November, but no automatic collector is built yet."}   # no collector yet (checked 31 Oct 2026)
+  - {name: "National alerts",                  tier: companion, collected: true , measures: [X19]}   # research task x19_national_alerts (CERT-FR, JPCERT/CC), first run 23 Dec 2026 (author, 23 Dec 2026: fill the gray slices)
   - {name: "Breaches outside the US, HHS",     tier: companion, collected: false, measures: [X17, X22], why: "The US health-breach list offers no file a script can download, so it is saved by hand at each final run; the breach lists of other countries have no collector yet."}   # no collector yet (checked 31 Oct 2026)
   - {name: "Honeypot activity (SANS)",         tier: companion, collected: true,  measures: [X14, X23]}
   - {name: "Patch adoption (deps.dev)",        tier: companion, collected: false, measures: [X16], why: "Two trial runs worked, but they cover only the few exploited flaws in open-source packages, too few for a quarterly series so far."}
-  - {name: "Zero-day list",                    tier: companion, collected: false, measures: [X15], why: "No collector built yet."}
+  - {name: "Zero-day list",                    tier: companion, collected: true , measures: [X15]}   # research task x15_zero_days (Project Zero sheet), first run 23 Dec 2026 (author, 23 Dec 2026: fill the gray slices)
   - {name: "Exposed AI servers",               tier: companion, collected: false, measures: [X11], why: "Depends on exposure data the study cannot collect yet (Shadowserver by hand only; Censys has not granted access)."}
   - {name: "Routing hygiene",                  tier: companion, collected: true,  measures: [X20]}   # APNIC Labs collector on since 19 Nov 2026 (sources.yaml collect: true); fixed 23 Dec 2026
   - {name: "Attack sightings (GreyNoise)",     tier: companion, collected: true,  measures: [X28]}   # access granted 17 Nov 2026; weekly and quarterly collection running (last 20 Dec 2026); fixed 23 Dec 2026

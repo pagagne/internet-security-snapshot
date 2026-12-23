@@ -1,4 +1,4 @@
-# Exploratory measures X1 to X31 (updated 23 Dec 2026)
+# Exploratory measures X1 to X31
 
 Built from `config/exploratory.yaml` by `python -m snapshot.explodoc build`; do not edit by hand. Exploratory measures are reported beside the registered core and never decide a label (docs/RESEARCH_PLAN.md). Each section gives the question, its status with the dated note beside it, the sources and the method as decided; no figures appear here.
 
@@ -10,7 +10,7 @@ Built from `config/exploratory.yaml` by `python -m snapshot.explodoc build`; do 
 | [X4](#x4) | Automated and AI traffic against websites (Cloudflare Radar) | active |
 | [X5](#x5) | Flaws in AI software | active |
 | [X6](#x6) | Speed in the tail | planned |
-| [X7](#x7) | Patch to public exploit code | planned |
+| [X7](#x7) | Patch to public exploit code | active |
 | [X8](#x8) | Breadth of exploitation | planned |
 | [X9](#x9) | Bug types being exploited | planned |
 | [X10](#x10) | Exploited before a fix existed | planned |
@@ -18,7 +18,7 @@ Built from `config/exploratory.yaml` by `python -m snapshot.explodoc build`; do 
 | [X12](#x12) | Open-weight model release log | active |
 | [X13](#x13) | AI-credited versus other serious flaws, whole population | planned |
 | [X14](#x14) | Honeypot attack activity by category (SANS ISC), context only | active |
-| [X15](#x15) | Zero-day check against Project Zero's list | planned |
+| [X15](#x15) | Zero-day check against Project Zero's list | active |
 | [X16](#x16) | Patch adoption for open-source flaws (deps.dev) | planned |
 | [X17](#x17) | Health-sector hacking breaches (HHS OCR) | active |
 | [X18](#x18) | Outside AI-found lists against the AI-credit counts | planned |
@@ -29,7 +29,7 @@ Built from `config/exploratory.yaml` by `python -m snapshot.explodoc build`; do 
 | [X23](#x23) | Age of attacked flaws seen by the SANS ISC honeypots (companion to I4) | planned |
 | [X24](#x24) | Agreement between free exploitation signals (companion to I6) | planned |
 | [X25](#x25) | Supply of AI security tools on GitHub (how they use AI; offensive, defensive and dual-use) | active |
-| [X26](#x26) | How much people hand over to AI (autonomy given to AI models and apps) | planned |
+| [X26](#x26) | How much people hand over to AI (autonomy given to AI models and apps) | active |
 | [X27](#x27) | Web patch adoption (HTTP Archive server versions) | planned |
 | [X28](#x28) | Age of attacked flaws seen by GreyNoise sensors (companion to I4) | planned |
 | [X29](#x29) | AI infrastructure as a target (merged into X5, X11 and X3 the same day) | merged |
@@ -120,7 +120,7 @@ Built from `config/exploratory.yaml` by `python -m snapshot.explodoc build`; do 
 
 *Question.* How quickly does public exploit code appear on GitHub after a fix?
 
-*Status.* planned.
+*Status.* active: first collected 23 Dec 2026 by its research task (author, card).
 
 *Added* 2026-10-22. *Sources:* poc_in_github. *Decides a label:* no.
 
@@ -228,7 +228,7 @@ Built from `config/exploratory.yaml` by `python -m snapshot.explodoc build`; do 
 
 *Question.* Of the zero-days Google Project Zero lists, how many does the study's free data also class as zero-days?
 
-*Status.* planned.
+*Status.* active: first collected 23 Dec 2026 by its research task (author, card).
 
 *Added* 2026-10-25. *Sources:* kev, p0_itw. *Decides a label:* no.
 
@@ -368,7 +368,7 @@ Built from `config/exploratory.yaml` by `python -m snapshot.explodoc build`; do 
 
 *Question.* How many everyday internet tasks are people handing from themselves to AI, in which kinds of task, and how much control do they keep; does handing over more control, or holding some back, go with better or worse security? (Author, 6 Nov 2026; no view taken on whether handing over is good or bad.)
 
-*Status.* planned: author's decision 6 Nov 2026: for the final 2027 report, even if partly from news reports; probe 19 Nov.
+*Status.* active: first collected 23 Dec 2026 by its research task (author, card)   # author's decision 6 Nov 2026: for the final 2027 report, even if partly from news reports; probe 19 Nov.
 
 *Added* 2026-11-06. *Sources:* github_search, cloudflare_radar, openrouter, anthropic_econ_index, curated. *Decides a label:* no.
 

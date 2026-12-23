@@ -3493,6 +3493,27 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026. Start th
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:gap-collectors-reading@2027-01-05@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly readings for exploit code\, zero-days 
+ and national alerts (X7\, X15\, X19)
+DESCRIPTION:Responsible: Claude\n\nAuthor's decision 23 Dec 2026 (card: fil
+ l the gray ring slices with research tasks outside the quarterly pull\, so
+  a fault never touches the pull). Start the Research workflow with tasks x
+ 7_exploit_code\, x15_zero_days and x19_national_alerts\, one after another
+ \; private output in runs/research/. Exploratory\, never scored. Check eac
+ h summary\; if a source fails twice\, set its slice back to gray in https:
+ //github.com/pagagne/internet-security-snapshot/blob/main/config/coverage.
+ yaml with a why line and tell the author. Never on a pull day. Credits: Po
+ C-in-GitHub (CC0)\, Project Zero's public sheet\, CERT-FR (Licence ouverte
+ )\, JPCERT/CC (source and URL).\n\nSource: https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:github-tool-sweep@2027-01-06@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20270106
@@ -4708,6 +4729,27 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026. Start th
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:gap-collectors-reading@2027-04-05@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly readings for exploit code\, zero-days 
+ and national alerts (X7\, X15\, X19)
+DESCRIPTION:Responsible: Claude\n\nAuthor's decision 23 Dec 2026 (card: fil
+ l the gray ring slices with research tasks outside the quarterly pull\, so
+  a fault never touches the pull). Start the Research workflow with tasks x
+ 7_exploit_code\, x15_zero_days and x19_national_alerts\, one after another
+ \; private output in runs/research/. Exploratory\, never scored. Check eac
+ h summary\; if a source fails twice\, set its slice back to gray in https:
+ //github.com/pagagne/internet-security-snapshot/blob/main/config/coverage.
+ yaml with a why line and tell the author. Never on a pull day. Credits: Po
+ C-in-GitHub (CC0)\, Project Zero's public sheet\, CERT-FR (Licence ouverte
+ )\, JPCERT/CC (source and URL).\n\nSource: https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:watch-case-pick@2027-04-06@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20270406
@@ -5253,6 +5295,27 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026. Start th
  are CC BY-NC\, OpenRouter CC BY\; Economic Index only beside the others\, 
  conflict of interest). Never on a pull day.\n\nSource: https://github.com/
  pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:gap-collectors-reading@2027-07-05@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly readings for exploit code\, zero-days 
+ and national alerts (X7\, X15\, X19)
+DESCRIPTION:Responsible: Claude\n\nAuthor's decision 23 Dec 2026 (card: fil
+ l the gray ring slices with research tasks outside the quarterly pull\, so
+  a fault never touches the pull). Start the Research workflow with tasks x
+ 7_exploit_code\, x15_zero_days and x19_national_alerts\, one after another
+ \; private output in runs/research/. Exploratory\, never scored. Check eac
+ h summary\; if a source fails twice\, set its slice back to gray in https:
+ //github.com/pagagne/internet-security-snapshot/blob/main/config/coverage.
+ yaml with a why line and tell the author. Never on a pull day. Credits: Po
+ C-in-GitHub (CC0)\, Project Zero's public sheet\, CERT-FR (Licence ouverte
+ )\, JPCERT/CC (source and URL).\n\nSource: https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -5904,6 +5967,27 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026. Start th
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:gap-collectors-reading@2027-10-05@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271006
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly readings for exploit code\, zero-days 
+ and national alerts (X7\, X15\, X19)
+DESCRIPTION:Responsible: Claude\n\nAuthor's decision 23 Dec 2026 (card: fil
+ l the gray ring slices with research tasks outside the quarterly pull\, so
+  a fault never touches the pull). Start the Research workflow with tasks x
+ 7_exploit_code\, x15_zero_days and x19_national_alerts\, one after another
+ \; private output in runs/research/. Exploratory\, never scored. Check eac
+ h summary\; if a source fails twice\, set its slice back to gray in https:
+ //github.com/pagagne/internet-security-snapshot/blob/main/config/coverage.
+ yaml with a why line and tell the author. Never on a pull day. Credits: Po
+ C-in-GitHub (CC0)\, Project Zero's public sheet\, CERT-FR (Licence ouverte
+ )\, JPCERT/CC (source and URL).\n\nSource: https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:watch-case-pick@2027-10-06@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20271006
@@ -6434,6 +6518,27 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026. Start th
  are CC BY-NC\, OpenRouter CC BY\; Economic Index only beside the others\, 
  conflict of interest). Never on a pull day.\n\nSource: https://github.com/
  pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:gap-collectors-reading@2028-01-05@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20280105
+DTEND;VALUE=DATE:20280106
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly readings for exploit code\, zero-days 
+ and national alerts (X7\, X15\, X19)
+DESCRIPTION:Responsible: Claude\n\nAuthor's decision 23 Dec 2026 (card: fil
+ l the gray ring slices with research tasks outside the quarterly pull\, so
+  a fault never touches the pull). Start the Research workflow with tasks x
+ 7_exploit_code\, x15_zero_days and x19_national_alerts\, one after another
+ \; private output in runs/research/. Exploratory\, never scored. Check eac
+ h summary\; if a source fails twice\, set its slice back to gray in https:
+ //github.com/pagagne/internet-security-snapshot/blob/main/config/coverage.
+ yaml with a why line and tell the author. Never on a pull day. Credits: Po
+ C-in-GitHub (CC0)\, Project Zero's public sheet\, CERT-FR (Licence ouverte
+ )\, JPCERT/CC (source and URL).\n\nSource: https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT

@@ -395,6 +395,18 @@ items:
     scored; reported together in the final 2027 report with its credits (Cloudflare CC BY-NC,
     OpenRouter CC BY; Economic Index only beside the others, conflict of interest). Never on a pull
     day.
+- id: gap-collectors-reading
+  owner: claude
+  title: Quarterly readings for exploit code, zero-days and national alerts (X7, X15, X19)
+  repeat: {months: [1, 4, 7, 10], day: 5, from: 2027-01, until: 2028-01}
+  details: >
+    Author's decision 23 Dec 2026 (card: fill the gray ring slices with research tasks outside the
+    quarterly pull, so a fault never touches the pull). Start the Research workflow with tasks
+    x7_exploit_code, x15_zero_days and x19_national_alerts, one after another; private output in
+    runs/research/. Exploratory, never scored. Check each summary; if a source fails twice, set its
+    slice back to gray in config/coverage.yaml with a why line and tell the author. Never on a pull
+    day. Credits: PoC-in-GitHub (CC0), Project Zero's public sheet, CERT-FR (Licence ouverte),
+    JPCERT/CC (source and URL).
 - id: censys-reapply
   owner: author
   title: Write the revised Censys research-access request (narrow ask)
