@@ -2813,51 +2813,12 @@ DESCRIPTION:Responsible: Paul (author)\n\nhttps://github.com/pagagne/intern
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
-UID:landing-clear-sections@2026-12-22@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-TRANSP:TRANSPARENT
-SUMMARY:[Paul] Snapshot: Clear the draft landing-page sections for the flip
-DESCRIPTION:Responsible: Paul (author)\n\nFirst read Claude's 16 Dec rehear
- sal summary (schedule item flip-rehearsal). Then\, in the private mirror (
- go-live/README.md)\, decide section by section which draft sections go liv
- e on 1 Jan 2027 (results\, AI tools\, AI attack cases\, news feeds)\; Clau
- de sets cleared: true in https://github.com/pagagne/internet-security-snap
- shot/blob/main/config/landing_layout.yaml for those you approve. Cleared e
- arly on 5 Dec 2026 (author): timeline\, news and intro (no study results i
- n them). Left for 20 Dec: results\, results_page\, x25\, hf\, attack_log\,
-  feed_screen.\n\nSource: https://github.com/pagagne/internet-security-snap
- shot/blob/main/docs/schedule/schedule.yaml
-CATEGORIES:Author
-END:VEVENT
-BEGIN:VEVENT
-UID:x3-analysis-columns@2026-12-22@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Back-fill the two new AI-attack log columns (fin
- ding routes\, attack date)
-DESCRIPTION:Responsible: Claude\n\nAuthor\, 20 Dec (BUILD_OUT item 62). For
-  every case in https://github.com/pagagne/snapshot-manual/blob/main/explor
- atory/ai_attack_campaigns.csv\, from its report: every route that found it
-  (sweep\, outside trackers\, feed screen\, newsletter original\, author)\,
-  and the date the attack happened as the report states it (month or day\; 
- "not stated" when absent). Test the allowed values. Then look at the trend
- s in all cases so far (author\, 20 Dec: "Data needs analysis to see trends
- \, then locked in for future focus"): a short private trend review for the
-  author\, so the 23 Dec build locks the questions the data points to.\n\nS
- ource: https://github.com/pagagne/internet-security-snapshot/blob/main/doc
- s/schedule/schedule.yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
 UID:dry-run-full-hand-check@2026-12-22@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261222T130000Z
 DTEND:20261222T143000Z
-SUMMARY:[Paul] Snapshot: Hand check on the full dry run\; read the findings
+SUMMARY:✅ DONE [Paul] Snapshot: Hand check on the full dry run\; read the
+  findings
 DESCRIPTION:Responsible: Paul (author)\n\nA shorter pass than 2 Dec (only i
  tems new since then)\, then Claude's findings. Anything to fix goes in bef
  ore the 29 Dec freeze. The 20 SEC filings answered in chat (yes/no each)\;
@@ -2872,7 +2833,7 @@ UID:freeze-session@2026-12-22@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261222T150000Z
 DTEND:20261222T163000Z
-SUMMARY:[Paul] Snapshot: Core-freeze decision session
+SUMMARY:✅ DONE [Paul] Snapshot: Core-freeze decision session
 DESCRIPTION:Responsible: Paul (author)\n\nhttps://github.com/pagagne/intern
  et-security-snapshot/blob/main/docs/CORE_FREEZE_DECISIONS.md items 0-29 (2
  6 and 27 and the additions to 19 and 20 from the 12 Nov risk review\; 28 f
@@ -2911,7 +2872,8 @@ UID:workflows-review@2026-12-22@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261222T150000Z
 DTEND:20261222T153000Z
-SUMMARY:[Paul] Snapshot: Review the workflow page and the lock list
+SUMMARY:✅ DONE [Paul] Snapshot: Review the workflow page and the lock lis
+ t
 DESCRIPTION:Responsible: Paul (author)\n\nhttps://github.com/pagagne/intern
  et-security-snapshot/blob/main/docs/WORKFLOWS.md and the draft lock list (
  decision item 22)\, for the 21 Dec session\; also the draft SOP for manual
@@ -2946,7 +2908,7 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Prepare the core freeze (core-v1.2)
+SUMMARY:✅ DONE [Claude] Snapshot: Prepare the core freeze (core-v1.2)
 DESCRIPTION:Responsible: Claude\n\nDeviation rows\, LOCKED.yaml checksums (
  including the workflows locked under decision item 22)\, freeze summary an
  d the OSF update text. Item 25 and the Section 9 series (19 Dec) are wired
@@ -2976,8 +2938,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Update the lock-readiness list after the core-fr
- eeze session
+SUMMARY:✅ DONE [Claude] Snapshot: Update the lock-readiness list after th
+ e core-freeze session
 DESCRIPTION:Responsible: Claude\n\nhttps://github.com/pagagne/internet-secu
  rity-snapshot/blob/main/docs/LOCK_READINESS.md: strike what the 21 Dec ses
  sion decided\, list what moved to the document lock\, and check every date
@@ -3008,8 +2970,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Build the AI-attack log's locked quarterly quest
- ions
+SUMMARY:✅ DONE [Claude] Snapshot: Build the AI-attack log's locked quarte
+ rly questions
 DESCRIPTION:Responsible: Claude\n\nAuthor\, 20 Dec (BUILD_OUT item 62\; "Bu
  ild Wednesday"). Exploratory\, never scored or labelled: race case by case
   and flaw age\, known-flaw share\, AI-found versus AI-used (T7 CVEs)\, aut
@@ -3019,6 +2981,27 @@ DESCRIPTION:Responsible: Claude\n\nAuthor\, 20 Dec (BUILD_OUT item 62\; "Bu
   each report\; locked with the sweep lists in the freeze prep and named in
   the 29 Dec OSF update.\n\nSource: https://github.com/pagagne/internet-sec
  urity-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:x3-analysis-columns@2026-12-23@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Back-fill the two new AI-attack log columns (fin
+ ding routes\, attack date)
+DESCRIPTION:Responsible: Claude\n\nAuthor\, 20 Dec (BUILD_OUT item 62). For
+  every case in https://github.com/pagagne/snapshot-manual/blob/main/explor
+ atory/ai_attack_campaigns.csv\, from its report: every route that found it
+  (sweep\, outside trackers\, feed screen\, newsletter original\, author)\,
+  and the date the attack happened as the report states it (month or day\; 
+ "not stated" when absent). Test the allowed values. Then look at the trend
+ s in all cases so far (author\, 20 Dec: "Data needs analysis to see trends
+ \, then locked in for future focus"): a short private trend review for the
+  author\, so the 23 Dec build locks the questions the data points to.\n\nS
+ ource: https://github.com/pagagne/internet-security-snapshot/blob/main/doc
+ s/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -3177,6 +3160,25 @@ DESCRIPTION:Responsible: Paul (author)\n\nAdded 18 Nov 2026 (author's key c
  his token even though the workflows use it every day (seen 18 Nov 2026)\; 
  ignore that.\n\nSource: https://github.com/pagagne/internet-security-snaps
  hot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
+UID:landing-clear-sections@2027-01-01@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:[Paul] Snapshot: Clear the draft landing-page sections for the flip
+DESCRIPTION:Responsible: Paul (author)\n\nFirst read Claude's 16 Dec rehear
+ sal summary (schedule item flip-rehearsal). Then\, in the private mirror (
+ go-live/README.md)\, decide section by section which draft sections go liv
+ e on 1 Jan 2027 (results\, AI tools\, AI attack cases\, news feeds)\; Clau
+ de sets cleared: true in https://github.com/pagagne/internet-security-snap
+ shot/blob/main/config/landing_layout.yaml for those you approve. Cleared e
+ arly on 5 Dec 2026 (author): timeline\, news and intro (no study results i
+ n them). Left for 20 Dec: results\, results_page\, x25\, hf\, attack_log\,
+  feed_screen.\n\nSource: https://github.com/pagagne/internet-security-snap
+ shot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT

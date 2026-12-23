@@ -620,6 +620,7 @@ items:
   owner: claude
   primary: true
   title: Update the lock-readiness list after the core-freeze session
+  done: "22 Dec 2026: done (#163 closed)"
   date: 2026-12-23  # moved from 22 Dec (author, 18 Dec: still travelling; session moved to Tue 22 Dec)
   details: >
     docs/LOCK_READINESS.md: strike what the 21 Dec session decided, list what moved to the
@@ -1154,6 +1155,7 @@ items:
 - id: dry-run-full-hand-check
   owner: author
   title: Hand check on the full dry run; read the findings
+  done: "22 Dec 2026: done by the author 21-22 Dec (14 fix dates: 11 confirmed, 3 corrected; AI credits 11 of 11; SEC sample of 20 answered, 19 of 20 agreeing with the filter)"
   date: 2026-12-22  # moved from 19 Dec (author, 18 Dec: still travelling), then from 21 Dec (author, 21 Dec: tired after the trip; "I will pick this up in the morning")
   time: "08:00"
   minutes: 90
@@ -1184,6 +1186,7 @@ items:
 - id: workflows-review
   owner: author
   title: Review the workflow page and the lock list
+  done: "22 Dec 2026: lock list adopted with the day's additions (author, card; #150 closed)"
   date: 2026-12-22  # moved from 20 Dec (author, 18 Dec: still travelling; session moved to Tue 22 Dec)
   time: "10:00"
   minutes: 30
@@ -1194,6 +1197,7 @@ items:
 - id: freeze-session
   owner: author
   title: Core-freeze decision session
+  done: "22 Dec 2026: every item decided or confirmed, 15 left open to March, 17 and 18 no decision as planned (#157 closed)"
   date: 2026-12-22  # moved from 21 Dec (author, 18 Dec: still travelling; session moved to Tue 22 Dec)
   time: "10:00"
   minutes: 90
@@ -1247,7 +1251,7 @@ items:
 - id: x3-analysis-columns
   owner: claude
   title: Back-fill the two new AI-attack log columns (finding routes, attack date)
-  date: 2026-12-22
+  date: 2026-12-23  # moved from 22 Dec: finding routes filled 22 Dec; attack dates read from every report on 23 Dec (author: "Lets schedule this for tomorrow morning")
   details: >
     Author, 20 Dec (BUILD_OUT item 62). For every case in exploratory/ai_attack_campaigns.csv,
     from its report: every route that found it (sweep, outside trackers, feed screen,
@@ -1260,6 +1264,7 @@ items:
 - id: x3-analyses
   owner: claude
   title: Build the AI-attack log's locked quarterly questions
+  done: "22 Dec 2026: built a day early (src/snapshot/x3questions.py; #164 closed); question 6 fills after the attack-date back-fill"
   date: 2026-12-23
   details: >
     Author, 20 Dec (BUILD_OUT item 62; "Build Wednesday"). Exploratory, never scored or
@@ -1271,6 +1276,7 @@ items:
 - id: freeze-prep
   owner: claude
   title: Prepare the core freeze (core-v1.2)
+  done: "22 Dec 2026: done a day early (tools/freeze_lock.py, X3 blocks pinned, docs/freeze/CORE_V1_2.md; #162 closed)"
   date: 2026-12-23  # moved from 22 Dec (author, 18 Dec: still travelling; session moved to Tue 22 Dec)
   details: >
     Deviation rows, LOCKED.yaml checksums (including the workflows locked under decision item
@@ -2571,7 +2577,7 @@ items:
 - id: landing-clear-sections
   owner: author
   title: Clear the draft landing-page sections for the flip
-  date: 2026-12-22  # moved from 20 Dec (author, 18 Dec: still travelling; session moved to Tue 22 Dec)
+  date: 2027-01-01  # moved from 22 Dec: five of six sections cleared 22 Dec; the feed screen comes back with the 1 Jan preview, after its sorting (author, 22 Dec; #149 open)
   minutes: 30
   details: >
     First read Claude's 16 Dec rehearsal summary (schedule item flip-rehearsal). Then, in the
