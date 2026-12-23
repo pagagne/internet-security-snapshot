@@ -2752,11 +2752,32 @@ items:
   details: >
     Added 18 Nov 2026 (author's key check: the fine-grained token "snapshot-manual publish" expires
     Fri 29 Jan 2027), 30 days ahead as the key register rule says. If it lapses, the private
-    manual, the backups, the private sweeps and the GreyNoise collection stop. On GitHub:
-    Settings, Developer settings, Personal access tokens, Fine-grained tokens, open "snapshot-manual
-    publish", Regenerate token (same settings: Contents read and write on pagagne/snapshot-manual
-    only; for the expiry choose "Custom" and pick 29 Jan 2028, or the latest date the picker allows if it stops sooner (author, 23 Dec 2026: custom date so renewing early loses no time); note the new expiry date for Claude), paste the new value straight into the public repository's
-    secret MANUAL_REPO_TOKEN, then press Run on Manual publish once (SOP section 4) and tell Claude.
+    manual, the backups, the private sweeps and the GreyNoise collection stop. Renewing early loses
+    no time because the expiry is set by a custom date (author, 23 Dec 2026).
+    Steps (written 23 Dec 2026 at the author's request):
+    (1) On github.com, signed in as pagagne, click your picture at the top right, then Settings.
+    (2) In the left menu, at the bottom, click Developer settings.
+    (3) Click Personal access tokens, then Fine-grained tokens.
+    (4) Click the token named "snapshot-manual publish".
+    (5) Click Regenerate token.
+    (6) For the expiration, choose Custom and pick 29 January 2028. If the date picker will not go
+    that far, pick the latest date it allows. Write the date down for Claude.
+    (7) Leave every other setting as it is: repository access only pagagne/snapshot-manual, and
+    Contents permission read and write. Click Regenerate token to confirm.
+    (8) GitHub shows the new token once. Click the copy button next to it. Do not paste it anywhere
+    except the next step, and never into chat or email.
+    (9) Go to the public repository pagagne/internet-security-snapshot, then Settings, then
+    Secrets and variables, then Actions.
+    (10) Find the secret MANUAL_REPO_TOKEN, click the pencil (Update), paste the new value into the
+    Value box and click Update secret.
+    (11) In the same repository, open the Actions tab, click Manual publish in the left list, then
+    Run workflow, and Run workflow again (SOP section 4).
+    (12) Wait for it to finish (a few minutes) and check it shows a green tick.
+    (13) Tell Claude it is done and the new expiry date. Claude records the date in the key
+    register and schedules the next reminder 30 days before it.
+    Do steps 5 to 10 in one sitting: regenerating stops the old token at once, so the private
+    workflows fail until the new value is in MANUAL_REPO_TOKEN. If step 12 shows a red cross, tell
+    Claude before trying again.
     Note: GitHub shows "Never used" for this token even though the workflows use it every day
     (seen 18 Nov 2026); ignore that.
 
