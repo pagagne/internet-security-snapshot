@@ -18,12 +18,12 @@ def test_compose_mirror_and_flip(tmp_path, monkeypatch):
                            {"readme": "Mission", "status": "live"}, {"readme": "Licence", "status": "live"}]}
     page, probs = G.compose(tmp_path, README, layout)
     assert not probs and page.index("banner") < page.index("Latest results") < page.index("## Mission")
-    assert "DRAFT section" in page and "SIMULATION" in page and "results.md" in page and "results.md" in page
+    assert "DRAFT section" in page and "PRACTICE RUN" in page and "results.md" in page and "results.md" in page
     results = G.results_page(tmp_path)                                     # the results page (author, 5 Nov 2026)
     assert "| 15 |" in results and "How to read this page" in results and "T7 AI's share" in results
     text, flip = G.flip_check(tmp_path, README, layout)
     assert "DRAFT section" not in text
-    assert any("not cleared" in p for p in flip) and any("simulation" in p for p in flip)
+    assert any("not cleared" in p for p in flip) and any("practice run" in p for p in flip)
     layout["sections"].append({"readme": "Gone", "status": "live"})
     assert G.compose(tmp_path, README, layout)[1] == ["README section missing: Gone"]
     layout["sections"] = [x for x in layout["sections"] if x.get("readme") != "Licence"]   # a public section left out
@@ -49,3 +49,14 @@ def test_three_pages_real_layout():
     assert order[0] == "Schedule"                                  # schedule at the top of page 2
     assert {s["readme"] for s in layout["sections"] if s.get("page") == "appendix"} == {
         "Key documents", "Data sources", "Workflow schedule"}
+
+
+def test_handcheck_progress_line(tmp_path):
+    """Author, 23 Dec 2026: the landing page shows hand-check progress (counts only) under a provisional report."""
+    from snapshot import golive as G
+    (tmp_path / "exploratory/handcheck").mkdir(parents=True)
+    (tmp_path / "exploratory/handcheck/progress.yaml").write_text(
+        "report: 2026Q4-provisional\ndone: 12\ntotal: 40\nupdated: 2027-01-06\nfinal_due: the final report on 1 Feb 2027\n")
+    line = "\n".join(G.handcheck_progress(tmp_path, "2026Q4-provisional"))
+    assert "12 of 40 items done" in line and "1 Feb 2027" in line
+    assert G.handcheck_progress(tmp_path, "2026Q4-final") == []

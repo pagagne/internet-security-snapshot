@@ -1,7 +1,7 @@
 """PDF archive copy of each report page (author's decision, 1 Nov 2026).
 
 Every run that makes a report page also makes a PDF of it beside the page (reports/<key>.pdf),
-with a cover line saying SIMULATION, provisional or final and when it was built. Test runs
+with a cover line saying PRACTICE RUN, provisional or final and when it was built. Test runs
 make one too, so the whole flow is tested. A permanent citation link (OSF or Zenodo) is added
 for real reports only, from the pilot on; simulations never get one.
 
@@ -106,12 +106,12 @@ def chrome() -> str | None:
 
 def make(md_path: Path, now: dt.datetime | None = None, label: str | None = None) -> Path | None:
     text = md_path.read_text()
-    status = label or ("SIMULATION" if "SIMULATION" in text.split("\n", 1)[0] else
+    status = label or ("PRACTICE RUN" if "PRACTICE RUN" in text.split("\n", 1)[0] else
                        "Provisional" if "(provisional)" in text.split("\n", 1)[0] else "Final")
     now = now or dt.datetime.now(dt.timezone.utc)
-    cover = (f'<div class="cover"><span class="{"sim" if status == "SIMULATION" else ""}">{status}</span> · '
+    cover = (f'<div class="cover"><span class="{"sim" if status == "PRACTICE RUN" else ""}">{status}</span> · '
              f"Internet Security Snapshot · archive copy of {md_path.name} · built {now:%d %b %Y %H:%M} UTC"
-             + (" · not for citation" if status == "SIMULATION" else "") + "</div>")
+             + (" · not for citation" if status == "PRACTICE RUN" else "") + "</div>")
     doc = (f"<!doctype html><html><head><meta charset='utf-8'><title>{md_path.stem}</title><style>{CSS}</style></head>"
            f"<body>{cover}{md_to_html(text, md_path.parent)}</body></html>")
     exe = chrome()

@@ -16,7 +16,10 @@
 #           refuses any draft section that is not cleared
 # Structure only: no figures live in this file.
 
-flip_date: 2027-01-02   # the day after the pilot report (schedule item landing-flip)
+flip_date: 2026-12-30   # moved from 2 Jan 2027 (author, 23 Dec 2026): flip before the pilot run (schedule item landing-flip)
+# Author, 23 Dec 2026: "I'm not concerned if the public sees pilot data or even test run data as long as it's
+# labeled correctly": the switch shows the full practice run, labelled PRACTICE RUN, until the pilot report.
+practice_results_at_switch: 2026-12-23
 sections:
   # Three pages (author's go-live review, 6 Nov 2026). Landing: banner, timeline, news, intro,
   # mission, data coverage, the results line, working rules, about the author, AI involvement,

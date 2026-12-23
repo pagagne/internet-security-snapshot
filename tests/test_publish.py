@@ -15,11 +15,11 @@ def test_refuses_without_approval_and_with_holds(tmp_path):
     assert any("no approval" in w for w in why) and any("release-hold" in w for w in why)
 
 
-def test_refuses_simulation_and_uncleared_sections(tmp_path):
+def test_refuses_practice_run_and_uncleared_sections(tmp_path):
     root = _root(tmp_path, "approvals:\n  - {report: switch, approved: 2027-01-02, by: author}\n")
-    why = publish.reasons(root, "switch", {"results.md": "> **SIMULATION, not a result.**"},
+    why = publish.reasons(root, "switch", {"results.md": "> **PRACTICE RUN, not a result.**"},
                           ["draft section not cleared by the author: x25"], 0, False)
-    assert any("SIMULATION" in w for w in why) and any("not cleared" in w for w in why)
+    assert any("PRACTICE RUN" in w for w in why) and any("not cleared" in w for w in why)
 
 
 def test_passes_when_every_guard_holds(tmp_path):
@@ -34,7 +34,7 @@ def test_only_the_author_approves(tmp_path):
 
 
 def test_rehearsal_marks_reasons(tmp_path):
-    why = publish.reasons(_root(tmp_path), "switch", {"r.md": "SIMULATION"}, [], 0, True)
+    why = publish.reasons(_root(tmp_path), "switch", {"r.md": "PRACTICE RUN"}, [], 0, True)
     assert why and all(w.startswith("(rehearsal)") for w in why)
 
 
@@ -44,3 +44,15 @@ def test_private_pictures_are_copied_and_relinked(tmp_path):
     out = publish._bring_figures(root, "![a](../exploratory/feed_charts/attack-log.png)", tmp_path / "stage")
     assert out == "![a](figures/feed_charts-attack-log.png)"
     assert (tmp_path / "stage/figures/feed_charts-attack-log.png").exists()
+
+
+def test_switch_may_show_the_labelled_practice_run(tmp_path):
+    """Author, 23 Dec 2026: the flip moves before the pilot and shows the labelled practice run."""
+    root = _root(tmp_path, "approvals:\n  - {report: switch, approved: 2026-12-30, by: author}\n")
+    (root / "config").mkdir()
+    (root / "config/landing_layout.yaml").write_text("practice_results_at_switch: 2026-12-23\nsections: []\n")
+    assert publish.reasons(root, "switch", {"results.md": "> **PRACTICE RUN, not a result.**"}, [], 0, False) == []
+    golive.REPORTS.clear(); golive.REPORTS["latest"] = "2026Q4-provisional"
+    why = publish.reasons(root, "2026Q4-provisional", {"results.md": "PRACTICE RUN"}, [], 0, False)
+    assert any("PRACTICE RUN" in w for w in why)          # only the switch may carry it
+    golive.REPORTS.clear()

@@ -9,7 +9,7 @@ a timeline strip shows where the study stands.
 
 Every test run goes through the whole chain (author, 1 Nov 2026): evaluation result -> charts
 and tables -> report page -> landing mirror. Until the pilot the input is the private practice
-evaluation and every page is marked SIMULATION. Drafts are built in the private repository
+evaluation and every page is marked PRACTICE RUN (SIMULATION until 23 Dec 2026). Drafts are built in the private repository
 (go-live/) and never published before the flip.
 
     python -m snapshot.reportpage build --results DIR --out DIR
@@ -183,7 +183,7 @@ def _draw(qid: str, series: list[tuple[str, dict]], plt, ax) -> bool:
 
 def _finish(plt, fig, path: Path, simulation: bool) -> None:
     if simulation:
-        fig.text(0.99, 0.02, "SIMULATION", ha="right", fontsize=8, color="#BA7517", weight="bold")
+        fig.text(0.99, 0.02, "PRACTICE RUN", ha="right", fontsize=8, color="#BA7517", weight="bold")
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path)
@@ -256,7 +256,7 @@ def scorecard(series: list[tuple[str, dict]], path: Path, simulation: bool,
     ax.text(0.15, 0.18, "Scored quarters: green Improving, coral Worsening, amber Rising, blue Falling, "
             "light gray No clear direction.", fontsize=7.5, color="#5F5E5A")
     if simulation:
-        ax.text(W - 0.1, H - 0.2, "SIMULATION", fontsize=8, color="#BA7517", ha="right", weight="bold")
+        ax.text(W - 0.1, H - 0.2, "PRACTICE RUN", fontsize=8, color="#BA7517", ha="right", weight="bold")
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path)
     plt.close(fig)
@@ -432,13 +432,13 @@ def summary_rows(R: dict) -> list[tuple[str, str, str]]:
 def report_md(key: str, R: dict, series: list[tuple[str, dict]], simulation: bool, final_key: str | None,
               extra: list[str] | None = None) -> str:
     q, run = R["quarter"], R.get("run", "final")
-    title = f"# Internet Security Snapshot: {q} report ({run})" + (" — SIMULATION" if simulation else "")
+    title = f"# Internet Security Snapshot: {q} report ({run})" + (" — PRACTICE RUN" if simulation else "")
     L = [title, ""]
     if simulation:
-        L += ["> **SIMULATION, not a result.** Built end to end from the private evaluation "
-              f"({R.get('_source')}) of a quarter outside the registered study, with fix dates before the "
-              "author's hand check, to test the whole flow and the report's design. Real reports start with "
-              "the pilot (1 Jan 2027) and the first scored quarter (1 Apr 2027).", ""]
+        L += ["> **PRACTICE RUN, not a result.** Built end to end from the study's full practice run "
+              f"({R.get('_source')}) of a quarter outside the registered study, collected before the quarter "
+              "ended and with fix dates before the author's hand check, to test the whole flow and the report's "
+              "design. Real reports start with the pilot (1 Jan 2027) and the first scored quarter (1 Apr 2027).", ""]
     if run == "provisional":
         L += ["> **Provisional.** Published within two days of the quarter's end, before the hand check. "
               + (f"The final report: [{final_key}]({final_key}.md)." if final_key else

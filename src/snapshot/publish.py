@@ -9,7 +9,8 @@ repository, then refuses unless:
   1. the author's approval for that report is recorded in review/approvals.yaml (Claude asks him
      with an option card once the private draft has rebuilt, and records the dated answer);
   2. no release-hold issue is open (R9, W1; author, 19 Nov 2026);
-  3. no page still says SIMULATION;
+  3. no page still says PRACTICE RUN, except at the switch when the author chose to show the
+     labelled practice run (practice_results_at_switch in config/landing_layout.yaml; 23 Dec 2026);
   4. every draft section on the pages is cleared by the author (config/landing_layout.yaml);
   5. the privacy scan finds nothing in any page.
 
@@ -60,9 +61,12 @@ def reasons(root: Path, report: str, pages: dict[str, str], problems: list[str],
     latest = __import__("snapshot.golive", fromlist=["REPORTS"]).REPORTS.get("latest")
     if not rehearsal and report != "switch" and latest != report:
         out.append(f"the latest scored evaluation is '{latest}', not '{report}'")
-    if any("SIMULATION" in t for t in pages.values()):
-        out.append("a page still shows the practice SIMULATION")
-    out += [p for p in problems if "simulation" not in p]
+    from .golive import LAYOUT, MARK, load_layout
+    allowed = (report == "switch" and (root / LAYOUT).exists()
+               and bool((load_layout(root) or {}).get("practice_results_at_switch")))
+    if any(MARK in t for t in pages.values()) and not allowed:
+        out.append("a page still shows the PRACTICE RUN")
+    out += [p for p in problems if "practice run" not in p]
     for name, text in pages.items():
         out += [f"{name} line {line}: {kind}" for _, line, kind in privacy.scan_text(name, text)]
     if rehearsal:

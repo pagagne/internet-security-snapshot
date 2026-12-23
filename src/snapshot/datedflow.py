@@ -37,7 +37,7 @@ EVENTS = [
     ("Hand check", "hand-check-window@2027-01-04", "window", "above", "bar", 0),
     ("Hand check", "hand-check-window@2027-04-04", "window", "above", "bar", 0),
     ("Publish", "landing-page", "site live", "above", "dot", 6),
-    ("Publish", "landing-flip", "pilot report", "below", "dot", 0),
+    ("Publish", "landing-flip", "page goes live", "below", "dot", 0),   # the flip moved to 30 Dec, before the pilot (author, 23 Dec 2026)
     ("Publish", "pull-final@2027-02-01+1", "final report", "above", "dot", 0),
     ("Publish", "pull-provisional@2027-04-01+1", "Q1 report", "above", "dot", 52),
     ("Locks", "freeze-session", "decisions", "above", "dot", -11),

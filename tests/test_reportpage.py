@@ -27,7 +27,7 @@ def test_build_end_to_end(tmp_path, monkeypatch):
     assert (out / "timeline.png").exists() and len(list((out / "reports/charts").glob("*.png"))) == 25   # 7 questions + flow + fix-date sources + ransomware months, twice; scorecard and 4 theme panels for the latest
     assert (out / "reports/charts/2026Q3-final-scorecard.png").exists() and info["themes"][0] == "2026Q3-final-theme-1.png"
     prov = (out / "reports/2026Q3-provisional.md").read_text()
-    assert "SIMULATION" in prov and "[2026Q3-final](2026Q3-final.md)" in prov      # provisional links to its final
+    assert "PRACTICE RUN" in prov and "[2026Q3-final](2026Q3-final.md)" in prov      # provisional links to its final
     final = (out / "reports/2026Q3-final.md").read_text()
     assert "## T1. The race" in final and "charts/2026Q3-final-T7.png" in final and "Nothing flagged" in final
 

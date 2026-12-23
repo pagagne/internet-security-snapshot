@@ -1,4 +1,4 @@
-# The project website (updated 4 Dec 2026)
+# The project website (updated 23 Dec 2026)
 
 Built on 19 Nov 2026 (schedule item `pages-build`), published by the Website workflow
 (`.github/workflows/pages.yml`) from the `site/` folder, and switched on by the author on 4 Dec
@@ -63,7 +63,7 @@ Settings > Pages choose **Unpublish site** to take it down.
 1. Claude asks you to approve the report (option card) once the private draft has rebuilt.
 2. You press **Publish results** on the Actions tab.
 3. It refuses unless your approval is recorded, the privacy scan is clean, nothing says
-   SIMULATION, every draft section is cleared and no release-hold issue is open.
+   PRACTICE RUN (except at the switch, author, 23 Dec 2026), every draft section is cleared and no release-hold issue is open.
 4. It copies the report and its PDF to the public repository and updates the README page.
 5. Its completion starts the Website workflow, which republishes the site with the report.
 6. Claude checks both front doors and tells you they match.

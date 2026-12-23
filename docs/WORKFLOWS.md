@@ -1,4 +1,4 @@
-# The study's workflows (updated 22 Dec 2026)
+# The study's workflows (updated 23 Dec 2026)
 
 Written 27 Oct 2026 at the author's request, from the explanation given that day; every workflow
 was tested the same evening (`exploratory/docs/WORKFLOW_REVIEW_2026-10-27.md`). The <!-- date:workflows-doc -->17 Dec<!-- /date --> workflow review
@@ -318,7 +318,7 @@ step in `docs/WEBSITE.md`).
 by default. **What it does:** builds README.md, results.md, appendix.md, reports/ and figures/
 from `config/landing_layout.yaml` and the private evaluations (`snapshot.publish`). It refuses to
 publish unless the author's approval for that report is recorded, no release-hold issue is open,
-no page says SIMULATION, every draft section has been cleared and the privacy scan is clean. A
+no page says PRACTICE RUN (except at the switch, author, 23 Dec 2026), every draft section has been cleared and the privacy scan is clean. A
 rehearsal builds the same pages from the simulated practice results, lists every reason it would
 refuse, saves the pages in the private repository (`publish-rehearsal/`) and publishes nothing.
 The Website workflow runs after it. **When it is used:** the first rehearsal on 16 Dec 2026, the

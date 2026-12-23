@@ -213,10 +213,11 @@ def _latest(root: Path, simulate: bool = True):
     return key, R
 
 
-SIM_NOTE = ("> **SIMULATION, not a result.** Built end to end from the private evaluation of {q} ({src}), a "
-            "quarter outside the registered study, with fix dates before the author's hand check. The real "
-            "results start with the pilot report (1 Jan 2027) and the first scored quarter (Q1 2027, reported "
-            "1 Apr 2027).")
+MARK = "PRACTICE RUN"   # label of practice pages (author, 23 Dec 2026: public if labelled correctly)
+SIM_NOTE = ("> **PRACTICE RUN, not a result.** Built end to end from the study's full practice run of {q} ({src}), "
+            "a quarter outside the registered study, collected before the quarter ended and with fix dates "
+            "before the author's hand check. The real results start with the pilot report (Q4 2026, from "
+            "1 Jan 2027) and the first scored quarter (Q1 2027, reported 1 Apr 2027).")
 
 
 def results_section(root: Path, simulate: bool = True) -> list[str]:
@@ -228,9 +229,29 @@ def results_section(root: Path, simulate: bool = True) -> list[str]:
         return L + ["The first results appear with the Q4 2026 pilot report on 1 January 2027.", ""]
     run = R.get("run", "final").replace("-", " ")
     L += [f"**Latest results: {R['quarter'][:4]} {R['quarter'][4:]} {run}**"
-          + (" (SIMULATION until the pilot report). " if simulate else ". ") +
+          + (" (PRACTICE RUN until the pilot report, 1 Jan 2027). " if simulate else ". ") +
           "Every question, explained, with the scorecard and charts, on the [results page](results.md).", ""]
+    L += handcheck_progress(root, key)
     return L                      # the scorecard stays on the results page only (author, 6 Nov 2026)
+
+
+PROGRESS = Path("exploratory/handcheck/progress.yaml")
+
+
+def handcheck_progress(root: Path, key: str) -> list[str]:
+    """'Hand check in progress: X of Y items done' under a provisional report (author, 23 Dec 2026:
+    counts only, never the answers; updated daily from 4 Jan by the morning report)."""
+    import yaml
+    f = root / PROGRESS
+    if not key.endswith("-provisional") or not f.exists():
+        return []
+    p = yaml.safe_load(f.read_text()) or {}
+    if str(p.get("report")) != key or not p.get("total"):
+        return []
+    final = p.get("final_due", "the final report")
+    return [f"**Hand check in progress:** {int(p.get('done', 0))} of {int(p['total'])} items done "
+            f"(updated {p.get('updated', '')}). The results above are provisional; they are updated with "
+            f"{final}, which opens with what changed.", ""]
 
 
 PRINCIPLES_DRAFT = [
@@ -451,8 +472,9 @@ def flip_check(root: Path, readme: str, layout: dict, page: str = "landing") -> 
         t, pr = compose(root, readme, layout, mirror=False, page=pg)
         problems += [p for p in pr if p not in problems]
         problems += [f"{fname} line {line}: {kind}" for _, line, kind in privacy.scan_text(fname, t)]
-        if "SIMULATION" in t and not any("simulation" in p for p in problems):
-            problems.append("results still show the practice simulation (needs the pilot report)")
+        if MARK in t and not layout.get("practice_results_at_switch") and not any("practice run" in p for p in problems):
+            problems.append("results still show the practice run (needs the pilot report, or the author's "
+                            "practice_results_at_switch in config/landing_layout.yaml)")
         if pg == page:
             text = t
     return text, problems
