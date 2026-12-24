@@ -3024,6 +3024,28 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026: all the
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:landing-flip@2026-12-24@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20261224T150000Z
+DTEND:20261224T153000Z
+SUMMARY:[Paul] Snapshot: Flip the landing page live (before the pilot run)\
+ , with the labelled practice run
+DESCRIPTION:Responsible: Paul (author)\n\nAuthor\, 23 Dec 2026: "move the f
+ lip up before the pilot run so all the elements of the landing page are di
+ splayed"\, after the 29 Dec freeze. The first run of the Publish results w
+ orkflow (report key "switch"): the results area shows the 15 Dec practice 
+ run\, labelled PRACTICE RUN\, not a result. Claude prompts for the approva
+ l of the switch\; read the practice flip (go-live/FLIP_PREVIEW.md) with Cl
+ aude\, then press Publish results. Claude confirms the checks and the publ
+ ic page. From 1-2 Jan the pilot's provisional report replaces the practice
+  run (its own approval\, 2 Jan)\, with "hand check in progress: X of Y ite
+ ms done" (counts only\, updated daily from 4 Jan)\; the final report repla
+ ces it on 1 Feb with the "What changed" table.\n\nSource: https://github.c
+ om/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yam
+ l
+CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
 UID:deep-dive-3@2026-12-27@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261227
@@ -3158,28 +3180,6 @@ DESCRIPTION:Responsible: Claude\n\nEach quarter report the count from the s
  s://github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/
  schedule.yaml
 CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
-UID:landing-flip@2026-12-30@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART:20261230T150000Z
-DTEND:20261230T153000Z
-SUMMARY:[Paul] Snapshot: Flip the landing page live (before the pilot run)\
- , with the labelled practice run
-DESCRIPTION:Responsible: Paul (author)\n\nAuthor\, 23 Dec 2026: "move the f
- lip up before the pilot run so all the elements of the landing page are di
- splayed"\, after the 29 Dec freeze. The first run of the Publish results w
- orkflow (report key "switch"): the results area shows the 15 Dec practice 
- run\, labelled PRACTICE RUN\, not a result. Claude prompts for the approva
- l of the switch\; read the practice flip (go-live/FLIP_PREVIEW.md) with Cl
- aude\, then press Publish results. Claude confirms the checks and the publ
- ic page. From 1-2 Jan the pilot's provisional report replaces the practice
-  run (its own approval\, 2 Jan)\, with "hand check in progress: X of Y ite
- ms done" (counts only\, updated daily from 4 Jan)\; the final report repla
- ces it on 1 Feb with the "What changed" table.\n\nSource: https://github.c
- om/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yam
- l
-CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-repo-token-renewal@2026-12-30@internet-security-snapshot

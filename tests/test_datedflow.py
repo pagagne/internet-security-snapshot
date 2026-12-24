@@ -5,7 +5,7 @@ from snapshot import datedflow
 def test_every_mark_comes_from_the_schedule():
     svg = datedflow.build()
     for label in ("1 Dec dry run", "29 Dec core freeze", "17 Feb document lock", "1 Apr Q1",
-                  "30 Dec page goes live", "15 Mar plan review"):
+                  "24 Dec page goes live", "15 Mar plan review"):
         assert label in svg
     assert "<svg" in svg and svg.rstrip().endswith("</svg>")
 

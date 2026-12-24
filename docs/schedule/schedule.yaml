@@ -2617,7 +2617,7 @@ items:
 - id: landing-flip
   owner: author
   title: Flip the landing page live (before the pilot run), with the labelled practice run
-  date: 2026-12-30   # moved from 2 Jan 2027 (author, 23 Dec 2026, by card)
+  date: 2026-12-24   # moved from 2 Jan 2027 (author, 23 Dec 2026, by card), then to 24 Dec (author, 24 Dec: "let's flip today")
   time: "10:00"
   minutes: 30
   details: >
