@@ -65,8 +65,14 @@ def table(root: Path) -> str:
     return "\n".join(L)
 
 
+def _page(root: Path) -> Path:
+    """README.md before the flip, appendix.md after it (24 Dec 2026; snapshot.pages)."""
+    from .pages import page_with
+    return page_with(root, BEGIN)
+
+
 def build_readme(root: Path) -> str:
-    text = (root / "README.md").read_text()
+    text = _page(root).read_text()
     a, b = text.index(BEGIN), text.index(END) + len(END)
     return text[:a] + table(root) + text[b:]
 
@@ -78,10 +84,10 @@ def main(argv=None) -> int:
     root = _repo_root()
     new = build_readme(root)
     if a.cmd == "build":
-        (root / "README.md").write_text(new)
+        _page(root).write_text(new)
         print("README workflow table written")
         return 0
-    if (root / "README.md").read_text() != new:
+    if _page(root).read_text() != new:
         print("README workflow table out of date: run python -m snapshot.workflows build")
         return 1
     print("README workflow table current")

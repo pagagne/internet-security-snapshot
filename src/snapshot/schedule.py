@@ -493,8 +493,14 @@ def build_reviewer_json() -> str:
     return json.dumps({"source": "docs/schedule/schedule.yaml", "tasks": rows}, indent=1) + "\n"
 
 
+def readme_path() -> Path:
+    """README.md before the flip, results.md after it (24 Dec 2026; snapshot.pages)."""
+    from .pages import page_with
+    return page_with(REPO_ROOT, BEGIN)
+
+
 def build_readme() -> str:
-    return readme(README.read_text(), readme_table(expand(load()), load_milestones()))
+    return readme(readme_path().read_text(), readme_table(expand(load()), load_milestones()))
 
 
 def whats_due(occ: list[dict], today: dt.date, days: int = 14) -> str:
@@ -618,7 +624,7 @@ def main(argv=None) -> int:
         REVIEWER_ICS.write_bytes(build_reviewer_ics().encode())
         REVIEWER_JSON.parent.mkdir(parents=True, exist_ok=True)
         REVIEWER_JSON.write_text(build_reviewer_json())
-        README.write_text(build_readme())
+        readme_path().write_text(build_readme())
         from .datedflow import OUT as FLOW, build as build_flow   # dated data-flow diagram (29 Nov 2026)
         FLOW.write_text(build_flow())
         from .refs import run as stamp_refs   # every marked date in the documents follows (snapshot.refs)
@@ -629,7 +635,7 @@ def main(argv=None) -> int:
     if not STAMP.exists() or STAMP.read_text().split(" ")[0] != schedule_hash():
         print("out of date: docs/schedule/schedule.stamp (run: python -m snapshot.schedule build)")
         return 1
-    stale = [p for p, want in ((PLAN, (md + "\n").encode()), (ICS, cal.encode()), (REVIEWER_ICS, build_reviewer_ics().encode()), (REVIEWER_JSON, build_reviewer_json().encode()), (README, build_readme().encode()), (_flow_out(), _flow_svg()))
+    stale = [p for p, want in ((PLAN, (md + "\n").encode()), (ICS, cal.encode()), (REVIEWER_ICS, build_reviewer_ics().encode()), (REVIEWER_JSON, build_reviewer_json().encode()), (readme_path(), build_readme().encode()), (_flow_out(), _flow_svg()))
              if not p.exists() or p.read_bytes() != want]
     if stale:
         print("out of date: " + ", ".join(str(p.relative_to(REPO_ROOT)) for p in stale) + " (run: python -m snapshot.schedule build)")

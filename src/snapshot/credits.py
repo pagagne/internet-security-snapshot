@@ -111,13 +111,20 @@ def problems(items: list[dict] | None = None) -> list[str]:
             out.append(f"{name}: no credit line ({key}) in config/credits.yaml")
     if not DOC.exists() or _plain(DOC.read_text()) != doc_md(items):
         out.append("docs/CREDITS.md is out of date (run: python -m snapshot.credits build)")
-    if README.exists():
-        t = README.read_text()
+    page = _page()
+    if page.exists():
+        t = page.read_text()
         if START not in t:
-            out.append("README.md has no credits block markers")
+            out.append(f"{page.name} has no credits block markers")
         elif readme_with_block(t, items) != t:
-            out.append("README.md credits block is out of date (run: python -m snapshot.credits build)")
+            out.append(f"{page.name} credits block is out of date (run: python -m snapshot.credits build)")
     return out
+
+
+def _page() -> Path:
+    """README.md before the flip, appendix.md after it (24 Dec 2026; snapshot.pages)."""
+    from .pages import page_with
+    return page_with(ROOT, START)
 
 
 def main(argv=None) -> int:
@@ -127,8 +134,9 @@ def main(argv=None) -> int:
     items = load()
     if a.cmd == "build":
         write_doc(items)
-        if README.exists():
-            README.write_text(readme_with_block(README.read_text(), items))
+        page = _page()
+        if page.exists():
+            page.write_text(readme_with_block(page.read_text(), items))
         print(f"credits: {len(items)} sources written")
         return 0
     bad = problems(items)
