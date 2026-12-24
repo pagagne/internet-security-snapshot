@@ -222,46 +222,98 @@ LABEL_COLOURS = {"Improving": "#C0DD97", "Worsening": "#F5C4B3", "Rising": "#FAC
                  "No clear direction": "#F1EFE8", "simulation": "#F1EFE8", "": "#FFFFFF"}
 
 
+# Plain words for the scorecard (author, 24 Dec 2026: the first version was "too abstract").
+# Key: the start of a summary_rows label. Value: (plain question, what the number is, which way is
+# good news), from the registered plan's "Better means" column (prereg/PREREGISTRATION.md, Section 2):
+# T1, T2, T3 and T6 are directional (Improving/Worsening); T4, T5 and T7 descriptive (Rising/Falling).
+SCORE_TEXT = {
+    "T1 The race": ("Are fixes beating attacks?",
+                    "Median days from a flaw's fix to the first attack on it", "Higher is better for defenders"),
+    "T2 Exposure": ("How fast do vulnerable systems disappear?",
+                    "Days until half the exposed systems are fixed (needs Shadowserver scans)", "Lower is better for defenders"),
+    "T3 Median days": ("How fast are new flaws attacked?",
+                       "Median days from a flaw's publication to the first attack", "Higher is better for defenders"),
+    "T3 Share": ("How many are attacked before anyone can patch?",
+                 "Share of attacked flaws hit on or before the day they were published", "Lower is better for defenders"),
+    "T4 Share": ("Do attackers keep using old flaws?",
+                 "Share of attacks aimed at flaws over a year old (needs Shadowserver honeypots)", "A trend only: Rising or Falling"),
+    "T5 Published": ("Are more flaws being found?",
+                     "Change in published CVE records against the same quarter a year earlier", "A trend only: Rising or Falling"),
+    "T6 Ransomware": ("Is ransomware rising?",
+                      "Victim postings on ransomware leak sites in the quarter (totals only)", "Lower is better"),
+    "T6 SEC": ("Are companies reporting more cyber incidents?",
+               "Cyber-incident filings to the SEC per 1,000 listed companies", "Lower is better"),
+    "T7 Share": ("How often is AI credited with finding flaws?",
+                 "Share of new CVE records whose credits name an AI tool or AI lab", "A trend only: Rising or Falling"),
+}
+
+
+def score_text(row: str) -> tuple[str, str, str]:
+    for k, v in SCORE_TEXT.items():
+        if row.startswith(k):
+            return v
+    return (row[3:], "", "")
+
+
 def scorecard(series: list[tuple[str, dict]], path: Path, simulation: bool,
               labels: dict | None = None) -> None:
-    """Every question at a glance: one row per measure, one column per quarter, each cell the
-    quarter's value, coloured by its label (author, 5 Nov 2026). In a practice quarter every cell
-    is gray: no labels are given."""
+    """Every question at a glance: one row per measure with the question in plain words, what the
+    number measures and which way is good news; one column per quarter, each cell the quarter's
+    value, coloured by its label (author, 5 Nov 2026; plain words 24 Dec 2026). In a practice
+    quarter every cell is gray: no labels are given."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.patches import Rectangle
     cols = [k.split("-")[0] for k, _ in series]
+    colname = lambda c: f"{c[4:]} {c[:4]}" if len(c) == 6 else c          # 2026Q4 -> Q4 2026
     rows = [r[0] for r in summary_rows(series[-1][1])]
     vals = {k: {a: b for a, b, _ in summary_rows(R)} for k, R in series}
-    w_label, w_col, h = 5.2, 1.3, 0.42
-    fig = plt.figure(figsize=(w_label + w_col * len(cols) + 0.4, h * (len(rows) + 1) + 1.1), dpi=130)
+    w_id, w_text, w_dir, w_col, h = 0.55, 6.3, 2.35, 1.35, 0.78
+    W = w_id + w_text + w_dir + w_col * len(cols) + 0.3
+    H = h * len(rows) + 1.75
+    fig = plt.figure(figsize=(W, H), dpi=130)
     ax = fig.add_axes([0, 0, 1, 1]); ax.axis("off")
-    W, H = w_label + w_col * len(cols) + 0.4, h * (len(rows) + 1) + 1.1
     ax.set_xlim(0, W); ax.set_ylim(0, H)
-    y0 = H - 0.6
-    ax.text(0.15, y0 + 0.12, "Question and measure", fontsize=9, color="#5F5E5A", weight="bold")
+    ink, mute, rule = "#2C2C2A", "#5F5E5A", "#D3D1C7"
+    y0 = H - 0.75
+    ax.text(0.15, H - 0.32, "Every question at a glance", fontsize=12, color=ink, weight="bold")
+    ax.text(w_id, y0, "The question, and what the number measures", fontsize=8.5, color=mute, weight="bold")
+    ax.text(w_id + w_text, y0, "Which way is good news", fontsize=8.5, color=mute, weight="bold")
     for j, c in enumerate(cols):
-        ax.text(w_label + w_col * j + w_col / 2, y0 + 0.12, c, fontsize=9, color="#5F5E5A", ha="center", weight="bold")
+        ax.text(w_id + w_text + w_dir + w_col * j + w_col / 2, y0, colname(c), fontsize=8.5, color=mute,
+                ha="center", weight="bold")
+    prev = None
     for i, r in enumerate(rows):
-        y = y0 - h * (i + 1)
-        ax.text(0.15, y + h / 2, r if len(r) <= 62 else r[:60] + "…", fontsize=8.5, va="center", color="#2C2C2A")
+        y = y0 - 0.12 - h * (i + 1)
+        q, what, way = score_text(r)
+        qid = r[:2]
+        if qid != prev:
+            ax.plot([0.1, W - 0.1], [y + h, y + h], color=rule, lw=0.6)
+            ax.text(0.15, y + h - 0.2, qid, fontsize=9, color=mute, weight="bold", va="top")
+        prev = qid
+        ax.text(w_id, y + h - 0.2, q, fontsize=9.5, color=ink, weight="bold", va="top")
+        ax.text(w_id, y + h - 0.47, what, fontsize=8, color=mute, va="top")
+        good = way.startswith(("Higher", "Lower"))
+        ax.text(w_id + w_text, y + h - 0.2, way, fontsize=8, va="top", color="#3B6D11" if good else mute)
         for j, (k, _) in enumerate(series):
             lab = (labels or {}).get((k, r), "simulation" if simulation else "")
-            ax.add_patch(Rectangle((w_label + w_col * j + 0.05, y + 0.04), w_col - 0.1, h - 0.08,
-                                   facecolor=LABEL_COLOURS.get(lab, "#FFFFFF"), edgecolor="#D3D1C7", lw=0.6))
-            ax.text(w_label + w_col * j + w_col / 2, y + h / 2, vals[k].get(r, "-"), fontsize=8.5,
-                    ha="center", va="center", color="#2C2C2A")
-    ax.text(0.15, 0.42, "Gray: practice quarter, no labels.", fontsize=7.5, color="#5F5E5A")
-    ax.text(0.15, 0.18, "Scored quarters: green Improving, coral Worsening, amber Rising, blue Falling, "
-            "light gray No clear direction.", fontsize=7.5, color="#5F5E5A")
+            x = w_id + w_text + w_dir + w_col * j
+            ax.add_patch(Rectangle((x + 0.06, y + 0.12), w_col - 0.12, h - 0.24,
+                                   facecolor=LABEL_COLOURS.get(lab, "#FFFFFF"), edgecolor=rule, lw=0.6))
+            v = vals[k].get(r, "-")
+            ax.text(x + w_col / 2, y + h / 2, v, fontsize=7.5 if v == "not available" else 9.5,
+                    ha="center", va="center", color=mute if v == "not available" else ink)
+    ax.plot([0.1, W - 0.1], [y0 - 0.12 - h * len(rows), y0 - 0.12 - h * len(rows)], color=rule, lw=0.6)
+    ax.text(0.15, 0.55, "Gray cells: practice quarter, no labels given." if simulation else
+            "Cell colour is the quarter's label under the registered rules.", fontsize=7.5, color=mute)
+    ax.text(0.15, 0.27, "Labels once scoring starts: green Improving, coral Worsening (T1, T2, T3, T6); "
+            "amber Rising, blue Falling (T4, T5, T7); light gray No clear direction.", fontsize=7.5, color=mute)
     if simulation:
-        ax.text(W - 0.1, H - 0.2, "PRACTICE RUN", fontsize=8, color="#BA7517", ha="right", weight="bold")
+        ax.text(W - 0.15, H - 0.32, "PRACTICE RUN", fontsize=9, color="#BA7517", ha="right", weight="bold")
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path)
     plt.close(fig)
-
-
 
 
 def timeline(milestones: list[tuple[dt.date, str]], today: dt.date, path: Path) -> None:

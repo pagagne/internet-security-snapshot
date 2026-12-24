@@ -323,8 +323,8 @@ def results_page(root: Path, simulate: bool = True) -> str:
         if (root / "reports" / "charts" / f).exists():
             L += ["", f"## {title}", "", text, "", f"![{title}](reports/charts/{f})"]
     L += ["", "## Every question at a glance", "",
-          "One row per measure and one column per quarter; each cell is coloured by its label once labels "
-          "begin.", "", f"![Scorecard](reports/charts/{key}-scorecard.png)", "",
+          "Each question in plain words, what its number measures and which way is good news, with one "
+          "column per quarter; each cell is coloured by its label once labels begin.", "", f"![Scorecard](reports/charts/{key}-scorecard.png)", "",
           "## The questions by theme", ""]
     for n, (title, qids, why) in enumerate(RP.GROUPS, 1):
         L += [f"### {title} ({', '.join(qids)})", "", why, "",

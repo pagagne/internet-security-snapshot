@@ -37,7 +37,7 @@ Each quarter the study answers seven questions, numbered T1 to T7, that were reg
 
 ## Every question at a glance
 
-One row per measure and one column per quarter; each cell is coloured by its label once labels begin.
+Each question in plain words, what its number measures and which way is good news, with one column per quarter; each cell is coloured by its label once labels begin.
 
 ![Scorecard](reports/charts/2026Q4-dry-run-scorecard.png)
 
