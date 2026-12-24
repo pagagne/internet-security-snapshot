@@ -123,15 +123,20 @@ def home_html() -> str:
 <nav><a href="health/">Run health</a><a href="reviewer/">Reviewer's Desk</a><a href="witness/">Pilot witness guide</a>
 <a href="{REPO}/blob/main/prereg/PREREGISTRATION.md">The plan</a>
 <a href="https://doi.org/10.17605/OSF.IO/3XT82">OSF registration</a>
-<a href="#reports">Reports</a><a href="{REPO}">Code and documents</a></nav>
+<a href="{REPO}/blob/main/results.md">Latest results</a><a href="{REPO}">Code and documents</a></nav>
 <picture><source media="(prefers-color-scheme: dark)" srcset="{RAW}landing/countdown-dark.svg">
 <img alt="Days until the next study run" src="{RAW}landing/countdown-light.svg"></picture>
+<h2>Where the study stands</h2>
+<img alt="Study timeline: ticks are done, the dashed line is today" src="{RAW}landing/timeline.png" style="width:100%">
+<p class="muted">Drawn daily from the study calendar: ticks are done, the dashed line is today.</p>
 <h2>Mission</h2>
 {_md(mission)}
-<h2 id="reports">Reports</h2>
-<p>The first report, for the Q4 2026 pilot, is due in early January 2027; each quarter then has a
-provisional report and a final report one month later. Until then this site shows the study's
-run health only.</p>
+<h2 id="reports">Latest results</h2>
+<p>The <a href="{REPO}/blob/main/results.md">results page</a> explains every question, with the
+scorecard and charts. Until the pilot report arrives in early January 2027 it shows the study's
+practice run, clearly labelled PRACTICE RUN, not a result. Each quarter then has a provisional
+report on the 1st of January, April, July and October and a final report one month later. The
+study's working rules are on the <a href="{REPO}#how-the-study-keeps-itself-honest-its-working-rules">landing page</a>.</p>
 <h2>Data sources and credits</h2>
 {_md(credits)}
 """
