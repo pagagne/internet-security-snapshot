@@ -923,7 +923,7 @@ def exploratory_parts(key: str, R: dict, explo: Path, rdir: Path, simulation: bo
             L += [f"![Feed screen {m}](charts/{key}-x3-feeds-{m}.png)", ""]
         page = f"{key}-news-{m}.md"
         (rdir / page).write_text("\n".join(
-            [f"# News feed screen, {m}{note}" + (" — PRACTICE RUN" if simulation else ""), "",
+            [f"# News feed screen, {m}{note} (exploratory, never scored)" + (" — PRACTICE RUN" if simulation else ""), "",
              f"Back to the report: [{key}]({key}.md#part-2-news-feeds-attacks-that-used-ai-exploratory)", ""]
             + (["> **PRACTICE RUN, not a result.** Part of a practice report built before the study's first "
                 "real report; exploratory, never scored (author, 24 Dec 2026).", ""] if simulation else [])

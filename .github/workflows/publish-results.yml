@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       report:
-        description: "Which report: switch, 2026Q4-pilot, 2027Q1-provisional, 2027Q1-final, ... (must match review/approvals.yaml)"
+        description: "Which report: switch, 2026Q4-provisional, 2027Q1-provisional, 2027Q1-final, ... (must match review/approvals.yaml)"
         required: true
         type: string
       rehearsal:

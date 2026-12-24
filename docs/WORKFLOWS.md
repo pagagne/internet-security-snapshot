@@ -313,7 +313,7 @@ step in `docs/WEBSITE.md`).
 ## 18. Publish results: the one button for every results update
 
 **When:** started by hand only, by the author, from its Run button (author's decisions of 1 and
-5 Nov 2026). It has two inputs: which report (for example `switch`, `2026Q4-pilot`,
+5 Nov 2026). It has two inputs: which report (for example `switch`, `2026Q4-provisional`,
 `2027Q1-provisional`; it must match `review/approvals.yaml`) and a "rehearsal only" box, ticked
 by default. **What it does:** builds README.md, results.md, appendix.md, reports/ and figures/
 from `config/landing_layout.yaml` and the private evaluations (`snapshot.publish`). It refuses to

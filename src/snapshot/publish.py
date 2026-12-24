@@ -145,7 +145,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="build the pages and check every guard")
-    r.add_argument("--report", required=True, help="e.g. switch, 2026Q4-pilot, 2027Q1-provisional")
+    r.add_argument("--report", required=True, help="e.g. switch, 2026Q4-provisional, 2027Q1-provisional")
     r.add_argument("--stage", required=True, type=Path)
     r.add_argument("--rehearsal", action="store_true", help="simulated results; never publishes")
     r.add_argument("--open-holds", type=int, default=0, help="open release-hold issues (the workflow counts them)")
