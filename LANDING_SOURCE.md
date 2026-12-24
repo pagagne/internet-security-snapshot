@@ -344,7 +344,7 @@ Details for each workflow: [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md). Dates for s
 
 ## Volunteer roles: help keep the study honest
 
-Three unpaid, fully remote roles check that the work is sound. None needs programming. Apply by
+Two unpaid, fully remote roles check that the work is sound. None needs programming. Apply by
 email to [internetsecuritysnapshot@gmail.com](mailto:internetsecuritysnapshot@gmail.com) with the
 role's name in the subject line and a few lines about yourself.
 
@@ -359,9 +359,6 @@ role's name in the subject line and a few lines about yourself.
   check: in April 2027, recompute three headline figures with guided worksheets and write a two-
   to five-page review, published as written. About 15 to 19 hours over 14 months. Details:
   [`docs/reviewer/INVITATION.md`](docs/reviewer/INVITATION.md).
-- **Second checker** (2027, four short rounds). A blind double-check of the hand decisions:
-  about 45 minutes a quarter, answering 20 sample questions without seeing the author's answers.
-  Details: [`docs/reviewer/SECOND_CODER.md`](docs/reviewer/SECOND_CODER.md).
 
 The pilot witnesses and the independent reviewer are always different people, so the reviewer
 starts fresh.
