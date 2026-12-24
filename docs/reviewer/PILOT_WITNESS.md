@@ -1,4 +1,4 @@
-# Pilot witness: role summary (updated 8 Dec 2026)
+# Pilot witness: role summary (updated 24 Dec 2026)
 
 **Internet Security Snapshot** - an independent, self-funded, non-commercial study that asks
 every quarter through 2027 whether defenders are fixing exploitable software flaws faster than
@@ -71,7 +71,8 @@ routes are treated the same. Applications closed **2 December 2026** (end of day
 window opens only if a witness has to step down.
 
 The witnesses and the independent reviewer ([`INVITATION.md`](INVITATION.md)) are always
-different people, and they never work together, so the reviewer starts fresh. The third role,
-the second checker, is described in [`SECOND_CODER.md`](SECOND_CODER.md).
+different people, and they never work together, so the reviewer starts fresh. A third role,
+the second checker, is paused (author, 24 Dec 2026); its task is described in
+[`SECOND_CODER.md`](SECOND_CODER.md).
 
 Start here: [How it works](../HOW_IT_WORKS.md) (the plain-language overview).

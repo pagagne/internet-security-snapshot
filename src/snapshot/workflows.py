@@ -61,7 +61,7 @@ def table(root: Path) -> str:
          "| Workflow | Timer | Also runs |", "|---|---|---|"]
     L += [f"| {n} | {w} | {a} |" for n, w, a in rows(root)]
     L += ["", "Details for each workflow: [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md). Dates for scheduled runs "
-          "without a timer (dry runs, sweeps, landing snapshots) are in the schedule above.", END]
+          "without a timer (dry runs, sweeps, landing snapshots) are in the study calendar ([`docs/ANNUAL_PLAN.md`](docs/ANNUAL_PLAN.md)).", END]
     return "\n".join(L)
 
 

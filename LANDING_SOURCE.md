@@ -327,7 +327,7 @@ The study runs on GitHub workflows: automatic jobs that collect, check, back up 
 | Source status | daily at 21:47 UTC | started by the Schedule workflow or Claude |
 | Source watch | Wednesdays at 13:17 UTC | started by the Schedule workflow or Claude |
 
-Details for each workflow: [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md). Dates for scheduled runs without a timer (dry runs, sweeps, landing snapshots) are in the schedule above.
+Details for each workflow: [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md). Dates for scheduled runs without a timer (dry runs, sweeps, landing snapshots) are in the study calendar ([`docs/ANNUAL_PLAN.md`](docs/ANNUAL_PLAN.md)).
 <!-- workflows:end -->
 
 ## Principles

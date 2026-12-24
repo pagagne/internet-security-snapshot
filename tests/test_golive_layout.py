@@ -47,8 +47,8 @@ def test_three_pages_real_layout():
     readme, layout = source_path(root).read_text(), G.load_layout(root)
     pages = {s.get("page", "landing") for s in layout["sections"]}
     assert pages <= {"landing", "results", "appendix", "none"}
-    order = [s.get("readme") for s in layout["sections"] if s.get("page") == "results"]
-    assert order[0] == "Schedule"                                  # schedule at the top of page 2
+    sched = [s for s in layout["sections"] if s.get("readme") == "Schedule"]
+    assert sched and sched[0].get("page") == "none"   # off the results page (author, 24 Dec 2026); the timeline shows the dates
     assert {s["readme"] for s in layout["sections"] if s.get("page") == "appendix"} == {
         "Key documents", "Data sources", "Workflow schedule"}
 

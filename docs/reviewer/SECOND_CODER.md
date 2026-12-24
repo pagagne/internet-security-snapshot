@@ -1,4 +1,10 @@
-# Second coder: one-page role summary (updated 26 Oct 2026)
+# Second coder: one-page role summary (updated 24 Dec 2026)
+
+> **Paused (author, 24 Dec 2026: "I don't think we will need one for a while if at all").** This
+> role is not being recruited. The blind second check of 20 hand decisions a quarter still runs as
+> planned in `docs/HAND_CHECK.md` ("Second coder"): by the independent reviewer if they take it
+> on, otherwise by a blind check labelled "AI backup check", never presented as a second person.
+> This page is kept as the description of the task.
 
 **Internet Security Snapshot** - an open, unfunded study that measures each quarter whether
 defenders fix exploitable software flaws faster than attackers use them, and how AI is changing

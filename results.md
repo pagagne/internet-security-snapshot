@@ -2,40 +2,6 @@
 
 [Back to the landing page](README.md)
 
-## Schedule
-
-<!-- schedule:begin -->
-<!-- Generated from docs/schedule/schedule.yaml (milestones); edit there, then run python -m snapshot.schedule build. -->
-| Date | Milestone |
-|---|---|
-| 20 Oct 2026 | Pre-registration registered on OSF (DOI 10.17605/OSF.IO/3XT82) |
-| 28 Oct 2026 | Censys research-access application sent (written by the author) |
-| 1 Nov 2026 | APNIC Labs permission to publish country figures (X20; docs/PERMISSIONS.md) |
-| 10 Nov 2026 | Censys declined research access; exposure figures from other sources (docs/PERMISSIONS.md) |
-| 11 Nov 2026 | VulnCheck permission for derived statistics from VulnCheck KEV (attribution only) |
-| 17 Nov 2026 | GreyNoise Research Community Access granted (X28; credit "Data provided by GreyNoise") |
-| 17 Nov 2026 | Validation passed, 4 of 5 reference cases (review/VALIDATION_RESULT.md) |
-| 18 Nov 2026 | GreyNoise agrees to a weekly collection and a private six-month history of daily counts |
-| 18 Nov 2026 | Backup sign-in narrowed to its own Drive folder (risk safeguard R27); weekly backup with rebuild test (R26) |
-| 19 Nov 2026 | Attacks on AI infrastructure folded into X5, X11 and X3; new exploratory measures X30 (AI software supply chain) and X31 (AI-generated reports) (author's decisions) |
-| 23 Nov 2026 | Cutover - the repository's schedule runs the study (docs/OPERATIONS.md) |
-| 29 Nov 2026 | Shadowserver permission to download its public dashboard series by script for the study, non-commercial, citing Shadowserver (docs/PERMISSIONS.md) |
-| 1 Dec 2026 | Dry run on Oct-Nov 2026 data (unscored; started by the Schedule workflow) |
-| 4 Dec 2026 | Public landing page (GitHub Pages) and Discussions opened; project links shared from here on |
-| 15 Dec 2026 | Full dry run with all available sources (1 Oct-14 Dec data; unscored) |
-| 22 Dec 2026 | Core-freeze decision session (docs/CORE_FREEZE_DECISIONS.md) |
-| 29 Dec 2026 | Final core freeze: tag core-v1.2, OSF update |
-| 1 Jan / 1 Feb 2027 | Q4 2026 pilot: provisional / final |
-| 1 Mar 2027 | External reviewer confirmed (decision item 17) |
-| 15 Mar 2027, then yearly | Annual review and change window; annual check of free numbers from March 2028 |
-| 1 Apr / 1 May 2027 | Q1 2027, first scored (confirmatory) quarter: provisional / final, with the external review published beside the final |
-| 3-28 Apr 2027 | Independent external review of the Q1 2027 provisional report |
-| 1 Feb 2028 | Q4 2027 final: last quarter of the first year |
-| 1 Apr 2028 | 2027 closing re-run with full follow-up |
-<!-- schedule:end -->
-
-> **PRACTICE RUN, not a result.** Built end to end from the study's full practice run of 2026Q4 (2026-12-22T2018Z-practice_eval), a quarter outside the registered study, collected before the quarter ended and with fix dates before the author's hand check. The real results start with the pilot report (Q4 2026, from 1 Jan 2027) and the first scored quarter (Q1 2027, reported 1 Apr 2027).
-
 ## How to read this page
 
 Each quarter the study answers seven questions, numbered T1 to T7, that were registered in advance. Each question is measured by one or two numbers; the table has one row per number.

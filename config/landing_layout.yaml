@@ -40,7 +40,7 @@ sections:
   - {readme: About the author,         status: live}
   - {readme: AI involvement and conflict of interest, status: live}
   - {readme: Licence,                  status: live}
-  - {readme: Schedule,                 status: live, page: results}
+  - {readme: Schedule,                 status: live, page: none}   # off the results page (author, 24 Dec 2026: "Since we have a timeline chart, lets keep the schedual private"); the timeline chart shows the dates
   - {draft: results_page,              status: draft, cleared: true, page: results, wording_approved: 2026-11-06}   # cleared by the author 22 Dec 2026
   - {draft: x25,                       status: draft, cleared: true, page: results, wording_approved: 2026-11-06}   # cleared by the author 22 Dec 2026
   - {draft: hf,                        status: draft, cleared: true, page: results, wording_approved: 2026-11-06}   # added 1 Nov 2026 (author); cleared by the author 22 Dec 2026
