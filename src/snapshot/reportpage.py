@@ -317,40 +317,44 @@ def scorecard(series: list[tuple[str, dict]], path: Path, simulation: bool,
 
 
 def timeline(milestones: list[tuple[dt.date, str]], today: dt.date, path: Path) -> None:
-    """The study's running timeline with a 'you are here' marker (from docs/schedule/schedule.yaml)."""
+    """The study's running timeline with a 'you are here' marker (from docs/schedule/schedule.yaml).
+    Drawn narrow with large type so it reads on a phone (author, 24 Dec 2026: "more mobile
+    friendly. it's hard to see"): 6.4 by 3.4 inches, labels on two rows, alternating above and
+    below the line."""
     import matplotlib.dates as md
-    plt, fig, ax = _ax((11, 3.0))
-    start, end = dt.date(2026, 10, 1), dt.date(2028, 4, 30)
-    ax.plot([start, end], [0, 0], color=LIGHT, lw=6, solid_capstyle="round")
-    ax.plot([start, min(today, end)], [0, 0], color=ACCENT, lw=6, solid_capstyle="round")
+    plt, fig, ax = _ax((6.4, 3.4))
+    start, end = dt.date(2026, 11, 15), dt.date(2028, 4, 20)
+    ax.plot([start, end], [0, 0], color=LIGHT, lw=9, solid_capstyle="round")
+    ax.plot([start, min(today, end)], [0, 0], color=ACCENT, lw=9, solid_capstyle="round")
+    ax.axvline(today, color="#D85A30", lw=1.6, ls="--", zorder=2)
     for i, (d, text) in enumerate(m for m in milestones if start <= m[0] <= end):
         past = d <= today
-        ax.plot([d], [0], "o", ms=7, color=ACCENT if past else "white", mec=ACCENT if past else GRAY, mew=1.5, zorder=3)
-        y = (0.45, -0.45, 0.85, -0.85)[i % 4]     # four label rows so close milestones do not collide
-        ax.annotate(("✓ " if past else "") + text, (d, 0), xytext=(d, y), fontsize=7, ha="center",
-                    va="bottom" if y > 0 else "top", color="#2C2C2A" if past else "#5F5E5A",
-                    arrowprops=dict(arrowstyle="-", color=LIGHT, lw=.8), zorder=4,
-                    bbox=dict(facecolor="white", edgecolor="none", pad=1.5))   # labels over the today line (24 Dec 2026)
-    ax.axvline(today, color="#D85A30", lw=1.2, ls="--", zorder=2)
-    ax.text(today, 1.42, f"you are here, {today:%d %b %Y}", color="#D85A30", fontsize=8, ha="center")
-    ax.set_ylim(-1.6, 1.6); ax.set_yticks([])
+        ax.plot([d], [0], "o", ms=10, color=ACCENT if past else "white", mec=ACCENT if past else GRAY, mew=2, zorder=3)
+        y = 0.55 if i % 2 else -0.55                # two rows, alternating, so neighbours never collide
+        ax.annotate(("✓ " if past else "") + text, (d, 0), xytext=(d, y), fontsize=10.5, ha="center",
+                    va="bottom" if y > 0 else "top", color="#2C2C2A" if past else "#444441", linespacing=1.1,
+                    arrowprops=dict(arrowstyle="-", color=LIGHT, lw=1), zorder=4,
+                    bbox=dict(facecolor="white", edgecolor="none", pad=1.5))   # labels over the today line
+    ax.text(today, 1.55, f"you are here, {today:%d %b %Y}", color="#D85A30", fontsize=11, ha="left",
+            weight="bold")
+    ax.set_xlim(start - dt.timedelta(days=12), end + dt.timedelta(days=12))
+    ax.set_ylim(-1.75, 1.85); ax.set_yticks([])
     ax.spines["left"].set_visible(False); ax.spines["bottom"].set_visible(False)
-    ax.xaxis.set_major_locator(md.MonthLocator(bymonth=[1, 4, 7, 10]))
-    ax.xaxis.set_major_formatter(md.DateFormatter("%b %Y")); ax.tick_params(axis="x", labelsize=8, length=0)
-    ax.set_title("Where the study stands", loc="left", fontsize=10)
+    ax.xaxis.set_major_locator(md.MonthLocator(bymonth=[1, 7]))
+    ax.xaxis.set_major_formatter(md.DateFormatter("%b %Y")); ax.tick_params(axis="x", labelsize=10, length=0)
+    ax.set_title("Where the study stands", loc="left", fontsize=13, weight="bold")
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path)
+    fig.savefig(path, dpi=200)
     plt.close(fig)
 
 
-TIMELINE_POINTS = [   # short labels for the strip; dates come from the schedule
-    ("dry-run-full", "Full dry run"), ("freeze", "Core freeze"),   # 24 Dec 2026: "Cutover" was jargon; the news line names the 24 Dec flip
-    ("pull-provisional@2027-01-01", "Pilot report"), ("pull-provisional@2027-04-01", "First scored quarter"),
-    ("pull-provisional@2027-07-01", "Q2 2027"), ("pull-provisional@2027-10-01", "Q3 2027"),
-    ("pull-provisional@2028-01-01", "Q4 2027"), ("annual-review@2028-03-15", "Annual report"),
-    ("closing-rerun", "Closing re-run"),
-]
+TIMELINE_POINTS = [   # short labels for the strip; dates come from the schedule (two lines each, for phones; 24 Dec 2026)
+    ("dry-run-full", "Full\ndry run"), ("pull-provisional@2027-01-01", "Pilot\nreport"),
+    ("pull-provisional@2027-04-01", "Q1 2027\nfirst scored"), ("pull-provisional@2027-07-01", "Q2\n2027"),
+    ("pull-provisional@2027-10-01", "Q3\n2027"), ("pull-provisional@2028-01-01", "Q4\n2027"),
+    ("annual-review@2028-03-15", "Annual\nreport"), ("closing-rerun", "Closing\nre-run"),
+]   # the core freeze (29 Dec) sits too close to the pilot to label; the news line names it
 
 
 def schedule_points() -> list[tuple[dt.date, str]]:
