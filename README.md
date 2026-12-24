@@ -14,7 +14,7 @@
 
 ## Where the study stands
 
-![Study timeline](https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/landing/timeline.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/landing/timeline-dark.png"><img alt="Study timeline" src="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/landing/timeline.png"></picture>
 
 *Drawn daily from the study calendar (docs/schedule/schedule.yaml): ticks are done, the dashed line is today.*
 
@@ -31,12 +31,16 @@ The Internet Security Snapshot measures, every quarter through 2027, whether def
 
 ## Timeline: from the first test runs to the first scored quarter
 
-<img src="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/main/docs/diagrams/dated_flow.svg" width="680" alt="Dated data flow: collect, hand check, publish and the two locks, December 2026 to May 2027">
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/main/docs/diagrams/dated_flow-dark.svg"><img src="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/main/docs/diagrams/dated_flow.svg" width="680" alt="Dated data flow: collect, hand check, publish and the two locks, December 2026 to May 2027"></picture>
 
-Four lanes run across the months: when the data is collected, when the author checks it by hand,
-when results are published, and the two locks (the core freeze on 29 December, after which the
-scored rules cannot change, and the document lock on 17 February). Every date is drawn from the
-study's schedule and moves with it; solid marks are done, open marks are still to come. More: [`docs/LOCK_READINESS.md`](https://github.com/pagagne/internet-security-snapshot/blob/main/docs/LOCK_READINESS.md).
+The chart has four lanes, running across the months:
+
+- **Collect:** when the data is collected.
+- **Hand check:** when the author checks it by hand.
+- **Publish:** when results are published.
+- **Locks:** the core freeze on 29 December, after which the scored rules cannot change, and the document lock on 17 February.
+
+Every date is drawn from the study's schedule and moves with it; solid marks are done, open marks are still to come. More: [`docs/LOCK_READINESS.md`](https://github.com/pagagne/internet-security-snapshot/blob/main/docs/LOCK_READINESS.md).
 
 ## Mission
 

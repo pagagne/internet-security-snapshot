@@ -316,36 +316,45 @@ def scorecard(series: list[tuple[str, dict]], path: Path, simulation: bool,
     plt.close(fig)
 
 
-def timeline(milestones: list[tuple[dt.date, str]], today: dt.date, path: Path) -> None:
+def timeline(milestones: list[tuple[dt.date, str]], today: dt.date, path: Path, dark: bool = False) -> None:
     """The study's running timeline with a 'you are here' marker (from docs/schedule/schedule.yaml).
     Drawn narrow with large type so it reads on a phone (author, 24 Dec 2026: "more mobile
     friendly. it's hard to see"): 6.4 by 3.4 inches, labels on two rows, alternating above and
     below the line."""
     import matplotlib.dates as md
     plt, fig, ax = _ax((6.4, 3.4))
+    # dark theme (author, 24 Dec 2026): bold near-white text, bright mint and coral, hollow rings
+    bg, ink, ink2, track, acc, today_c, ring = (
+        ("#0D1117", "#FFFFFF", "#E6EDF3", "#3D444D", "#4ADEAA", "#FF9A7A", "#E6EDF3") if dark else
+        ("white", "#2C2C2A", "#444441", LIGHT, ACCENT, "#D85A30", GRAY))
+    if dark:
+        fig.patch.set_facecolor(bg); ax.set_facecolor(bg)
+    weight = "bold" if dark else "normal"
     start, end = dt.date(2026, 11, 15), dt.date(2028, 4, 20)
-    ax.plot([start, end], [0, 0], color=LIGHT, lw=9, solid_capstyle="round")
-    ax.plot([start, min(today, end)], [0, 0], color=ACCENT, lw=9, solid_capstyle="round")
-    ax.axvline(today, color="#D85A30", lw=1.6, ls="--", zorder=2)
+    ax.plot([start, end], [0, 0], color=track, lw=9, solid_capstyle="round")
+    ax.plot([start, min(today, end)], [0, 0], color=acc, lw=9, solid_capstyle="round")
+    ax.axvline(today, color=today_c, lw=1.6, ls="--", zorder=2)
     for i, (d, text) in enumerate(m for m in milestones if start <= m[0] <= end):
         past = d <= today
-        ax.plot([d], [0], "o", ms=10, color=ACCENT if past else "white", mec=ACCENT if past else GRAY, mew=2, zorder=3)
+        ax.plot([d], [0], "o", ms=10, color=acc if past else bg, mec=acc if past else ring, mew=2, zorder=3)
         y = 0.55 if i % 2 else -0.55                # two rows, alternating, so neighbours never collide
         ax.annotate(("✓ " if past else "") + text, (d, 0), xytext=(d, y), fontsize=10.5, ha="center",
-                    va="bottom" if y > 0 else "top", color="#2C2C2A" if past else "#444441", linespacing=1.1,
-                    arrowprops=dict(arrowstyle="-", color=LIGHT, lw=1), zorder=4,
-                    bbox=dict(facecolor="white", edgecolor="none", pad=1.5))   # labels over the today line
-    ax.text(today, 1.55, f"you are here, {today:%d %b %Y}", color="#D85A30", fontsize=11, ha="left",
+                    va="bottom" if y > 0 else "top", color=ink if past else ink2, linespacing=1.1, weight=weight,
+                    arrowprops=dict(arrowstyle="-", color=track, lw=1), zorder=4,
+                    bbox=dict(facecolor=bg, edgecolor="none", pad=1.5))   # labels over the today line
+    ax.text(today, 1.55, f"you are here, {today:%d %b %Y}", color=today_c, fontsize=11, ha="left",
             weight="bold")
     ax.set_xlim(start - dt.timedelta(days=12), end + dt.timedelta(days=12))
     ax.set_ylim(-1.75, 1.85); ax.set_yticks([])
     ax.spines["left"].set_visible(False); ax.spines["bottom"].set_visible(False)
     ax.xaxis.set_major_locator(md.MonthLocator(bymonth=[1, 7]))
-    ax.xaxis.set_major_formatter(md.DateFormatter("%b %Y")); ax.tick_params(axis="x", labelsize=10, length=0)
-    ax.set_title("Where the study stands", loc="left", fontsize=13, weight="bold")
+    ax.xaxis.set_major_formatter(md.DateFormatter("%b %Y")); ax.tick_params(axis="x", labelsize=10, length=0, labelcolor=ink2)
+    for lab in ax.get_xticklabels():
+        lab.set_fontweight(weight)
+    ax.set_title("Where the study stands", loc="left", fontsize=13, weight="bold", color=ink)
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=200)
+    fig.savefig(path, dpi=200, facecolor=fig.get_facecolor())
     plt.close(fig)
 
 
@@ -453,6 +462,7 @@ def daily(out: Path, today: dt.date | None = None) -> None:
     countdown to the next study run."""
     today = today or dt.date.today()
     timeline(schedule_points(), today, out / "timeline.png")
+    timeline(schedule_points(), today, out / "timeline-dark.png", dark=True)   # dark theme (24 Dec 2026)
     for theme in NEWS_THEMES:
         (out / f"news-{theme}.svg").write_text(news_svg(today, theme))
         (out / f"countdown-{theme}.svg").write_text(countdown_svg(today, theme))

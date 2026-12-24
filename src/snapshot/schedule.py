@@ -465,6 +465,16 @@ def _flow_out():
     return OUT
 
 
+def _flow_out_dark():
+    from .datedflow import OUT_DARK
+    return OUT_DARK
+
+
+def _flow_svg_dark() -> bytes:
+    from .datedflow import build_dark
+    return build_dark().encode()
+
+
 def _flow_svg() -> bytes:
     from .datedflow import build as build_flow
     return build_flow().encode()
@@ -632,8 +642,8 @@ def main(argv=None) -> int:
             p.write_text(build_readme(p))
         from .pages import sync_blocks             # results.md after the flip (24 Dec 2026)
         sync_blocks(REPO_ROOT, BEGIN, END)
-        from .datedflow import OUT as FLOW, build as build_flow   # dated data-flow diagram (29 Nov 2026)
-        FLOW.write_text(build_flow())
+        from .datedflow import write as write_flow   # dated data-flow diagram (29 Nov 2026), light and dark (24 Dec 2026)
+        write_flow()
         from .refs import run as stamp_refs   # every marked date in the documents follows (snapshot.refs)
         moved = stamp_refs(REPO_ROOT, write=True)
         print(f"wrote {PLAN.relative_to(REPO_ROOT)}, {ICS.relative_to(REPO_ROOT)} and the reviewer feed and the README schedule table"
@@ -642,7 +652,7 @@ def main(argv=None) -> int:
     if not STAMP.exists() or STAMP.read_text().split(" ")[0] != schedule_hash():
         print("out of date: docs/schedule/schedule.stamp (run: python -m snapshot.schedule build)")
         return 1
-    stale = [p for p, want in ((PLAN, (md + "\n").encode()), (ICS, cal.encode()), (REVIEWER_ICS, build_reviewer_ics().encode()), (REVIEWER_JSON, build_reviewer_json().encode()), (_flow_out(), _flow_svg())) + tuple((p, build_readme(p).encode()) for p in readme_paths())
+    stale = [p for p, want in ((PLAN, (md + "\n").encode()), (ICS, cal.encode()), (REVIEWER_ICS, build_reviewer_ics().encode()), (REVIEWER_JSON, build_reviewer_json().encode()), (_flow_out(), _flow_svg()), (_flow_out_dark(), _flow_svg_dark())) + tuple((p, build_readme(p).encode()) for p in readme_paths())
              if not p.exists() or p.read_bytes() != want]
     from .pages import stale_blocks
     stale += [REPO_ROOT / n for n in stale_blocks(REPO_ROOT, BEGIN, END)]

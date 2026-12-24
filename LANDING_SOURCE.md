@@ -14,12 +14,16 @@
 
 ## Timeline: from the first test runs to the first scored quarter
 
-<img src="docs/diagrams/dated_flow.svg" width="680" alt="Dated data flow: collect, hand check, publish and the two locks, December 2026 to May 2027">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/dated_flow-dark.svg"><img src="docs/diagrams/dated_flow.svg" width="680" alt="Dated data flow: collect, hand check, publish and the two locks, December 2026 to May 2027"></picture>
 
-Four lanes run across the months: when the data is collected, when the author checks it by hand,
-when results are published, and the two locks (the core freeze on 29 December, after which the
-scored rules cannot change, and the document lock on 17 February). Every date is drawn from the
-study's schedule and moves with it; solid marks are done, open marks are still to come. More: [`docs/LOCK_READINESS.md`](docs/LOCK_READINESS.md).
+The chart has four lanes, running across the months:
+
+- **Collect:** when the data is collected.
+- **Hand check:** when the author checks it by hand.
+- **Publish:** when results are published.
+- **Locks:** the core freeze on 29 December, after which the scored rules cannot change, and the document lock on 17 February.
+
+Every date is drawn from the study's schedule and moves with it; solid marks are done, open marks are still to come. More: [`docs/LOCK_READINESS.md`](docs/LOCK_READINESS.md).
 
 ## Mission
 

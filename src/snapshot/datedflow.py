@@ -16,6 +16,13 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs/diagrams/dated_flow.svg"
+OUT_DARK = ROOT / "docs/diagrams/dated_flow-dark.svg"   # dark-theme copy (author, 24 Dec 2026)
+
+# Dark theme (author, 24 Dec 2026: bold, bright text; no dark-green fills, so marks still to come
+# are hollow rings with a bright outline and done marks are solid bright mint or coral).
+DARK = {"#FFFFFF": "#0D1117", "#5F5E5A": "#E6EDF3", "#2C2C2A": "#FFFFFF", "#B4B2A9": "#3D444D",
+        "#E1F5EE": "#0D1117", "#0F6E56": "#4ADEAA", "#1D9E75": "#4ADEAA", "#FAECE7": "#0D1117",
+        "#993C1D": "#FF9A7A", "#D85A30": "#FF9A7A", "#F1EFE8": "#1C2128"}
 START, END = dt.date(2026, 12, 1), dt.date(2027, 5, 1)
 X0, X1 = 160, 640                      # x of START and END
 TEAL, CORAL, GRAY = "#1D9E75", "#D85A30", "#5F5E5A"
@@ -147,7 +154,20 @@ def build() -> str:
     return "\n".join(S) + "\n"
 
 
-if __name__ == "__main__":
+def build_dark() -> str:
+    """The same drawing in the dark palette, with bold text and thicker outlines."""
+    import re
+    svg = build()
+    svg = re.sub("|".join(DARK), lambda m: DARK[m.group(0)], svg)
+    return re.sub(r"(<svg[^>]*>)", r"\1<style>text{font-weight:600} circle,rect[rx]{stroke-width:2}</style>", svg, count=1)
+
+
+def write() -> None:
     OUT.write_text(build())
+    OUT_DARK.write_text(build_dark())
+
+
+if __name__ == "__main__":
+    write()
     print(f"wrote {OUT.relative_to(ROOT)}")
     sys.exit(0)

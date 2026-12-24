@@ -342,7 +342,9 @@ def draft_section(root: Path, name: str) -> list[str]:
     if name == "principles":
         return list(PRINCIPLES_DRAFT)
     if name == "timeline":
-        return ["## Where the study stands", "", f"![Study timeline]({RUN_REPORTS}landing/timeline.png)", "",
+        return ["## Where the study stands", "",
+                f'<picture><source media="(prefers-color-scheme: dark)" srcset="{RUN_REPORTS}landing/timeline-dark.png">'
+                f'<img alt="Study timeline" src="{RUN_REPORTS}landing/timeline.png"></picture>', "",   # dark theme, 24 Dec 2026
                 "*Drawn daily from the study calendar (docs/schedule/schedule.yaml): ticks are done, the dashed "
                 "line is today.*", ""]
     if name == "news":
