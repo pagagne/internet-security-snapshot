@@ -85,7 +85,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # add each page that exists: one missing path (reports/ before the first quarterly report)
           # made a single "git add" stage nothing, and the 24 Dec 2026 switch run published nothing
-          for p in README.md results.md appendix.md reports figures; do [ -e "$p" ] && git add -- "$p"; done
+          for p in README.md results.md appendix.md reports figures config/landing_source.md; do [ -e "$p" ] && git add -- "$p"; done
           git diff --cached --quiet && { echo "::warning::nothing changed: the pages are already as built"; exit 0; }
           git commit -m "Publish results: ${{ inputs.report }} (approved by the author; review/approvals.yaml)"
           # main accepts a commit only once the required checks "test" and "container" have passed

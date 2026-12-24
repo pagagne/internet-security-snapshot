@@ -537,7 +537,8 @@ def main(argv=None) -> int:
     for m in months(root):
         feed_charts(root, m)
     a.out.mkdir(parents=True, exist_ok=True)
-    readme = (root / "README.md").read_text()
+    from .pages import source_path
+    readme = source_path(root).read_text()        # the landing source after the flip (24 Dec 2026)
     from . import reportpage
     REPORTS.clear()
     if (root / "exploratory/ai_attack_campaigns.csv").exists():

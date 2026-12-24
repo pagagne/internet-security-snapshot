@@ -151,9 +151,10 @@ def build(root: Path | None = None) -> dict[str, str]:
     root = root or _repo_root()
     pieces = load(root)["pieces"]
     files = {f"{OUT_DIR}/coverage-{ring}-{t}.svg": ring_svg(pieces, t, ring) for ring in RINGS for t in THEMES}
-    readme = root / "README.md"
-    if readme.exists() and "<!-- gaps:" in readme.read_text():
-        files["README.md"] = readme_with_gaps(readme.read_text(), pieces)
+    from .pages import pages_with                # landing source and README after the flip (24 Dec 2026)
+    for readme in pages_with(root, "<!-- gaps:"):
+        if readme.exists() and "<!-- gaps:" in readme.read_text():
+            files[str(readme.relative_to(root))] = readme_with_gaps(readme.read_text(), pieces)
     return files
 
 

@@ -34,7 +34,7 @@ import yaml
 from .util import _repo_root
 
 APPROVALS = Path("review/approvals.yaml")
-PUBLISHED = ("README.md", "results.md", "appendix.md", "reports", "figures")
+PUBLISHED = ("README.md", "results.md", "appendix.md", "reports", "figures", "config/landing_source.md")
 PRIVATE_LINK = re.compile(r"\(\.\./exploratory/([^)\s]+)\)")
 
 
@@ -93,7 +93,12 @@ def build(root: Path, stage: Path, simulate: bool) -> tuple[dict[str, str], list
         golive.attack_log_chart(root)
     golive.REPORTS.update(reportpage.build(golive._practice_dir(root), stage, simulation=simulate,
                                            explo=explo.resolve() if explo.exists() else None))
-    layout, readme = golive.load_layout(root), (root / "README.md").read_text()
+    from .pages import SOURCE, source_path
+    layout, readme = golive.load_layout(root), source_path(root).read_text()
+    # keep the full landing text as the source for every later publish (created at the switch;
+    # README.md becomes the shorter landing page; snapshot.pages, 24 Dec 2026)
+    (stage / SOURCE).parent.mkdir(parents=True, exist_ok=True)
+    (stage / SOURCE).write_text(readme)
     pages, problems = {}, []
     for pg, fname in golive.PAGES.items():
         text, pr = golive.compose(root, readme, layout, mirror=False, page=pg)
@@ -127,6 +132,7 @@ def apply(stage: Path, to: Path) -> list[str]:
         if not src.exists():
             continue
         dst = to / name
+        dst.parent.mkdir(parents=True, exist_ok=True)
         if src.is_dir():
             shutil.copytree(src, dst, dirs_exist_ok=True)
         else:

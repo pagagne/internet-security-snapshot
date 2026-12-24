@@ -65,6 +65,8 @@ BASELINE = Path(__file__).resolve().parents[2] / "config" / "privacy_baseline.tx
 def _line_key(name: str, line: str) -> str:
     import hashlib
     line = re.sub(r"<!-- (?:/?(?:date|status))(?::[\w.@-]+)? -->", "", line)   # snapshot.refs marks
+    if name == "config/landing_source.md":   # the README text kept at the flip (24 Dec 2026): same lines, same baseline
+        name = "README.md"
     return hashlib.sha1(f"{name}\t{line.strip()}".encode()).hexdigest()[:16]
 
 

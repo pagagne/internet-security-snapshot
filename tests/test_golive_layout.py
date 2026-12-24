@@ -35,14 +35,16 @@ def test_real_readme_and_layout_match(tmp_path, monkeypatch):
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
     monkeypatch.setattr(G, "PRACTICE", str(tmp_path))
-    _, probs = G.compose(tmp_path, (root / "README.md").read_text(), G.load_layout(root))
+    from snapshot.pages import source_path
+    _, probs = G.compose(tmp_path, source_path(root).read_text(), G.load_layout(root))
     assert not [p for p in probs if "README section" in p], probs
 
 
 def test_three_pages_real_layout():
     """Landing, results and appendix pages (author, 6 Nov 2026): each README section on one page."""
     root = Path(__file__).resolve().parents[1]
-    readme, layout = (root / "README.md").read_text(), G.load_layout(root)
+    from snapshot.pages import source_path
+    readme, layout = source_path(root).read_text(), G.load_layout(root)
     pages = {s.get("page", "landing") for s in layout["sections"]}
     assert pages <= {"landing", "results", "appendix", "none"}
     order = [s.get("readme") for s in layout["sections"] if s.get("page") == "results"]

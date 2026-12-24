@@ -111,8 +111,9 @@ def problems(items: list[dict] | None = None) -> list[str]:
             out.append(f"{name}: no credit line ({key}) in config/credits.yaml")
     if not DOC.exists() or _plain(DOC.read_text()) != doc_md(items):
         out.append("docs/CREDITS.md is out of date (run: python -m snapshot.credits build)")
-    page = _page()
-    if page.exists():
+    for page in _pages():
+        if not page.exists():
+            continue
         t = page.read_text()
         if START not in t:
             out.append(f"{page.name} has no credits block markers")
@@ -121,10 +122,10 @@ def problems(items: list[dict] | None = None) -> list[str]:
     return out
 
 
-def _page() -> Path:
-    """README.md before the flip, appendix.md after it (24 Dec 2026; snapshot.pages)."""
-    from .pages import page_with
-    return page_with(ROOT, START)
+def _pages() -> list[Path]:
+    """README.md before the flip; the landing source and appendix.md after it (24 Dec 2026; snapshot.pages)."""
+    from .pages import pages_with
+    return pages_with(ROOT, START)
 
 
 def main(argv=None) -> int:
@@ -134,9 +135,9 @@ def main(argv=None) -> int:
     items = load()
     if a.cmd == "build":
         write_doc(items)
-        page = _page()
-        if page.exists():
-            page.write_text(readme_with_block(page.read_text(), items))
+        for page in _pages():
+            if page.exists():
+                page.write_text(readme_with_block(page.read_text(), items))
         print(f"credits: {len(items)} sources written")
         return 0
     bad = problems(items)

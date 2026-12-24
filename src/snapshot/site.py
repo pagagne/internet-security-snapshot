@@ -107,7 +107,8 @@ def _md(text: str) -> str:
 
 
 def readme_section(name: str, readme: Path | None = None) -> str:
-    text = (readme or ROOT / "README.md").read_text()
+    from .pages import source_path                # the landing source after the flip (24 Dec 2026)
+    text = (readme or source_path(ROOT)).read_text()
     m = re.search(rf"^## {re.escape(name)}\n(.*?)(?=^## |\Z)", text, re.S | re.M)
     return m.group(1).strip() if m else ""
 
