@@ -3028,8 +3028,8 @@ UID:landing-flip@2026-12-24@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261224T150000Z
 DTEND:20261224T153000Z
-SUMMARY:[Paul] Snapshot: Flip the landing page live (before the pilot run)\
- , with the labelled practice run
+SUMMARY:✅ DONE [Paul] Snapshot: Flip the landing page live (before the pi
+ lot run)\, with the labelled practice run
 DESCRIPTION:Responsible: Paul (author)\n\nAuthor\, 23 Dec 2026: "move the f
  lip up before the pilot run so all the elements of the landing page are di
  splayed"\, after the 29 Dec freeze. The first run of the Publish results w

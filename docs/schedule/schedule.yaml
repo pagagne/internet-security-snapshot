@@ -2618,6 +2618,7 @@ items:
   owner: author
   title: Flip the landing page live (before the pilot run), with the labelled practice run
   date: 2026-12-24   # moved from 2 Jan 2027 (author, 23 Dec 2026, by card), then to 24 Dec (author, 24 Dec: "let's flip today")
+  done: "24 Dec 2026, 12:20 ET: published by the author (Publish results run 51632021976; checks passed on the publish branch, main moved forward; the labelled practice run shows until the pilot report)"
   time: "10:00"
   minutes: 30
   details: >
