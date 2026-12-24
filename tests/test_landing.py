@@ -76,3 +76,19 @@ def test_datasets_list_follows_coverage():
     assert "1. **Alpha:** first." in t and "2. **Beta:** second." in t and "not collected automatically" in t
     pieces[1]["collected"] = True
     assert "All two are collected now" in L.datasets_text(pieces)
+
+
+def test_changes_has_a_daily_today_section(tmp_path):
+    """Author, 24 Dec 2026: CHANGES.md must not go stale between snapshots."""
+    import datetime as dt, json
+    store = tmp_path / "landing"
+    banner = tmp_path / "b"; banner.mkdir()
+    for f in ("banner-light.svg", "banner-dark.svg"):
+        (banner / f).write_text("<svg/>")
+    (banner / "status.json").write_text(json.dumps({"checked": "x", "results": {"NVD": {"state": "ok"}}}))
+    L.capture("cutover", banner, "2026-11-23", store)
+    cfg = L.load()
+    text = L.rollup_text(store, (cfg, {"results": {}}, dt.date(2026, 12, 24)))
+    assert "## Today (24 Dec 2026) compared with the last snapshot" in text and "Next scheduled snapshot" in text
+    late = L.rollup_text(store, (cfg, {"results": {}}, dt.date(2027, 1, 3)))
+    assert "**Overdue snapshot:** pilot" in late

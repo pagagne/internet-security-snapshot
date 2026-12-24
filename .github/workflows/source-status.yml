@@ -44,11 +44,14 @@ jobs:
           git fetch -q origin run-reports
           git worktree add -q --detach /tmp/ls FETCH_HEAD
           mkdir -p /tmp/ls/landing && cp landing-out/* /tmp/ls/landing/
+          # CHANGES.md gets a daily "today against the last snapshot" section, and the run turns red
+          # if a scheduled landing snapshot was missed (author, 24 Dec 2026: no more stale CHANGES.md)
+          set +e; python -m snapshot.landing rollup --store /tmp/ls/landing --current; rc=$?; set -e
           cd /tmp/ls
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && { git diff --cached --quiet && exit 0; git commit -qm "Source status $(date -u +%Y-%m-%dT%H%MZ)"; }
-          for i in 1 2 3 4 5; do git push -q origin HEAD:run-reports && exit 0; sleep $((i * 4)); git pull -q --rebase origin run-reports; done; exit 1
+          git add -A && { git diff --cached --quiet && exit $rc; git commit -qm "Source status $(date -u +%Y-%m-%dT%H%MZ)"; }
+          for i in 1 2 3 4 5; do git push -q origin HEAD:run-reports && exit $rc; sleep $((i * 4)); git pull -q --rebase origin run-reports; done; exit 1
       - name: Keep the VulnCheck token alive (1st-2nd and 15th-16th of each month)
         # Author's decision, 17 Nov 2026: VulnCheck expires a token unused for 30 days, and the study
         # uses it only at the quarterly pull. One listing request on those days, nothing kept; on
