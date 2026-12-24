@@ -436,7 +436,10 @@ def feed_list_note() -> str:
             "The feeds are one of several routes into the attack log, alongside a fixed web search in nine languages, "
             "outside trackers and newsletters. Suggestions for new sources are welcome, through a GitHub issue or the "
             "project email; they are judged once a year, at the March review. Any source added is dated, and each "
-            "route's start date is shown with the counts, so that growth from looking wider is not mistaken for more attacks.")
+            "route's start date is shown with the counts, so that growth from looking wider is not mistaken for more attacks."
+            # source counts, not results: cleared with the feed-screen section (author, 23 Dec 2026;
+            # flip approved with this note, 24 Dec 2026)
+            " <!-- public-figure -->")
 
 
 PAGES = {"landing": "README.md", "results": "results.md", "appendix": "appendix.md"}
