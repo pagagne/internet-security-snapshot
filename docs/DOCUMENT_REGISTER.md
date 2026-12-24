@@ -1,4 +1,4 @@
-# Critical documents register (updated 20 Dec 2026)
+# Critical documents register (updated 14 Dec 2026)
 
 The documents the study depends on: what each is for, who keeps it, where every copy lives,
 whether it is a **reference** document (rules and procedures, changed rarely and deliberately) or

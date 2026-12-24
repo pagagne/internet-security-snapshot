@@ -1,4 +1,4 @@
-# Independent adversarial review in a new chat (updated 20 Dec 2026)
+# Independent adversarial review in a new chat (updated 4 Dec 2026)
 
 The author's decisions of 19 Nov 2026: after the pilot's final report, a different, stronger Claude
 model reviews the whole study as a critic who has never seen it being built. It reads only what

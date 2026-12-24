@@ -1,4 +1,4 @@
-# Release checklist, R23 (updated 20 Dec 2026)
+# Release checklist, R23 (updated 19 Dec 2026)
 
 **Status: approved by the author on 19 Dec 2026** ("okay I approved that release checklist for
 r23"); drafted by Claude the same day. It applies from the 1 Jan 2027 provisional release, together with the corrections policy (R24,

@@ -1,4 +1,4 @@
-# Handover: session 1 to the continuing session (24 Oct 2026) (updated 20 Dec 2026)
+# Handover: session 1 to the continuing session (24 Oct 2026) (updated 18 Dec 2026)
 
 > **NEW CHAT? This is not the starting point.** A new Claude chat taking over the study starts
 > with **START HERE: NEW CHAT**, the file `START_HERE_NEW_CHAT.md` (private repository

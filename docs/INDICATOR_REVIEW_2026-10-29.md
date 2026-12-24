@@ -1,4 +1,4 @@
-# Indicator review, I1 to I8 (29 Oct 2026) (updated 20 Dec 2026)
+# Indicator review, I1 to I8 (29 Oct 2026) (updated 23 Nov 2026)
 
 > **Historical snapshot (marked 23 Nov 2026).** Accurate as of its date; not a current rule. Later decisions are in `prereg/DEVIATIONS.md`, `docs/CORE_FREEZE_DECISIONS.md` and the schedule.
 

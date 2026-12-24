@@ -1,4 +1,4 @@
-# Pilot witness: role summary (updated 20 Dec 2026)
+# Pilot witness: role summary (updated 8 Dec 2026)
 
 **Internet Security Snapshot** - an independent, self-funded, non-commercial study that asks
 every quarter through 2027 whether defenders are fixing exploitable software flaws faster than
