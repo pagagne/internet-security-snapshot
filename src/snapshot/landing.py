@@ -151,11 +151,31 @@ def build(root: Path | None = None) -> dict[str, str]:
     root = root or _repo_root()
     pieces = load(root)["pieces"]
     files = {f"{OUT_DIR}/coverage-{ring}-{t}.svg": ring_svg(pieces, t, ring) for ring in RINGS for t in THEMES}
-    from .pages import pages_with                # landing source and README after the flip (24 Dec 2026)
-    for readme in pages_with(root, "<!-- gaps:"):
-        if readme.exists() and "<!-- gaps:" in readme.read_text():
-            files[str(readme.relative_to(root))] = readme_with_gaps(readme.read_text(), pieces)
+    from .pages import PAGES, SOURCE, source_path, synced   # the landing source after the flip (24 Dec 2026)
+    readme = source_path(root)
+    if readme.exists() and "<!-- gaps:" in readme.read_text():
+        src = readme_with_gaps(readme.read_text(), pieces)
+        files[str(readme.relative_to(root))] = src
+        if (root / SOURCE).exists():                # copy the lists onto the public README too
+            for n in PAGES:
+                page = root / n
+                if page.exists() and "<!-- gaps:" in page.read_text():
+                    text = page.read_text()
+                    for ring in RINGS:
+                        new = synced(root, page, f"<!-- gaps:{ring}:start -->", f"<!-- gaps:{ring}:end -->", src)
+                        text = _splice(text, new, ring)
+                    files[n] = text
     return files
+
+
+def _splice(text: str, other: str, ring: str) -> str:
+    """text with the gap block of `ring` taken from `other`."""
+    a, b = f"<!-- gaps:{ring}:start -->", f"<!-- gaps:{ring}:end -->"
+    if a not in text or a not in other:
+        return text
+    i, j = text.index(a), text.index(b) + len(b)
+    k, l = other.index(a), other.index(b) + len(b)
+    return text[:i] + other[k:l] + text[j:]
 
 
 # ---- daily status -------------------------------------------------------------------------

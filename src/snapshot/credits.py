@@ -119,6 +119,9 @@ def problems(items: list[dict] | None = None) -> list[str]:
             out.append(f"{page.name} has no credits block markers")
         elif readme_with_block(t, items) != t:
             out.append(f"{page.name} credits block is out of date (run: python -m snapshot.credits build)")
+    from .pages import stale_blocks
+    out += [f"{n} credits block differs from the landing source (run: python -m snapshot.credits build)"
+            for n in stale_blocks(ROOT, START, END)]
     return out
 
 
@@ -138,6 +141,8 @@ def main(argv=None) -> int:
         for page in _pages():
             if page.exists():
                 page.write_text(readme_with_block(page.read_text(), items))
+        from .pages import sync_blocks             # appendix.md after the flip (24 Dec 2026)
+        sync_blocks(ROOT, START, END)
         print(f"credits: {len(items)} sources written")
         return 0
     bad = problems(items)

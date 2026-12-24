@@ -34,7 +34,7 @@ import yaml
 from .util import _repo_root
 
 APPROVALS = Path("review/approvals.yaml")
-PUBLISHED = ("README.md", "results.md", "appendix.md", "reports", "figures", "config/landing_source.md")
+PUBLISHED = ("README.md", "results.md", "appendix.md", "reports", "figures", "LANDING_SOURCE.md")
 PRIVATE_LINK = re.compile(r"\(\.\./exploratory/([^)\s]+)\)")
 
 

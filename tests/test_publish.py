@@ -74,7 +74,7 @@ def test_publish_step_adds_each_existing_page_separately():
     from pathlib import Path
     wf = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "publish-results.yml").read_text()
     assert "git add README.md results.md appendix.md reports figures" not in wf
-    assert 'do [ -e "$p" ] && git add -- "$p"; done' in wf and "config/landing_source.md" in wf
+    assert 'do [ -e "$p" ] && git add -- "$p"; done' in wf and "LANDING_SOURCE.md" in wf
 
 
 def test_publish_step_waits_for_the_required_checks_before_main():

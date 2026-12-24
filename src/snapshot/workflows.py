@@ -85,9 +85,12 @@ def main(argv=None) -> int:
     if a.cmd == "build":
         for p in _pages(root):
             p.write_text(build_readme(root, p))
+        from .pages import sync_blocks             # appendix.md after the flip (24 Dec 2026)
+        sync_blocks(root, BEGIN, END)
         print("README workflow table written")
         return 0
-    if any(p.read_text() != build_readme(root, p) for p in _pages(root)):
+    from .pages import stale_blocks
+    if any(p.read_text() != build_readme(root, p) for p in _pages(root)) or stale_blocks(root, BEGIN, END):
         print("README workflow table out of date: run python -m snapshot.workflows build")
         return 1
     print("README workflow table current")

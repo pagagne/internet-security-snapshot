@@ -630,6 +630,8 @@ def main(argv=None) -> int:
         REVIEWER_JSON.write_text(build_reviewer_json())
         for p in readme_paths():
             p.write_text(build_readme(p))
+        from .pages import sync_blocks             # results.md after the flip (24 Dec 2026)
+        sync_blocks(REPO_ROOT, BEGIN, END)
         from .datedflow import OUT as FLOW, build as build_flow   # dated data-flow diagram (29 Nov 2026)
         FLOW.write_text(build_flow())
         from .refs import run as stamp_refs   # every marked date in the documents follows (snapshot.refs)
@@ -642,6 +644,8 @@ def main(argv=None) -> int:
         return 1
     stale = [p for p, want in ((PLAN, (md + "\n").encode()), (ICS, cal.encode()), (REVIEWER_ICS, build_reviewer_ics().encode()), (REVIEWER_JSON, build_reviewer_json().encode()), (_flow_out(), _flow_svg())) + tuple((p, build_readme(p).encode()) for p in readme_paths())
              if not p.exists() or p.read_bytes() != want]
+    from .pages import stale_blocks
+    stale += [REPO_ROOT / n for n in stale_blocks(REPO_ROOT, BEGIN, END)]
     if stale:
         print("out of date: " + ", ".join(str(p.relative_to(REPO_ROOT)) for p in stale) + " (run: python -m snapshot.schedule build)")
         return 1
