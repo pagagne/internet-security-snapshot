@@ -2966,6 +2966,9 @@ milestones:
 - at: [freeze-session]
   text: Core-freeze decision session (docs/CORE_FREEZE_DECISIONS.md)
   news: "Final decisions on the study's core methods"
+- at: [landing-flip]
+  text: "Landing page and results page live, showing the labelled practice run (Publish results)"
+  news: "Results page opens, showing the practice run (labelled, not a result)"
 - at: [freeze]
   text: "Final core freeze: tag core-v1.2, OSF update"
   news: "Core methods locked; the registration on OSF updated"

@@ -329,8 +329,9 @@ def timeline(milestones: list[tuple[dt.date, str]], today: dt.date, path: Path) 
         y = (0.45, -0.45, 0.85, -0.85)[i % 4]     # four label rows so close milestones do not collide
         ax.annotate(("✓ " if past else "") + text, (d, 0), xytext=(d, y), fontsize=7, ha="center",
                     va="bottom" if y > 0 else "top", color="#2C2C2A" if past else "#5F5E5A",
-                    arrowprops=dict(arrowstyle="-", color=LIGHT, lw=.8))
-    ax.axvline(today, color="#D85A30", lw=1.2, ls="--")
+                    arrowprops=dict(arrowstyle="-", color=LIGHT, lw=.8), zorder=4,
+                    bbox=dict(facecolor="white", edgecolor="none", pad=1.5))   # labels over the today line (24 Dec 2026)
+    ax.axvline(today, color="#D85A30", lw=1.2, ls="--", zorder=2)
     ax.text(today, 1.42, f"you are here, {today:%d %b %Y}", color="#D85A30", fontsize=8, ha="center")
     ax.set_ylim(-1.6, 1.6); ax.set_yticks([])
     ax.spines["left"].set_visible(False); ax.spines["bottom"].set_visible(False)
@@ -344,7 +345,7 @@ def timeline(milestones: list[tuple[dt.date, str]], today: dt.date, path: Path) 
 
 
 TIMELINE_POINTS = [   # short labels for the strip; dates come from the schedule
-    ("cutover", "Cutover"), ("dry-run", "Dry run"), ("freeze", "Core freeze"),
+    ("dry-run-full", "Full dry run"), ("freeze", "Core freeze"),   # 24 Dec 2026: "Cutover" was jargon; the news line names the 24 Dec flip
     ("pull-provisional@2027-01-01", "Pilot report"), ("pull-provisional@2027-04-01", "First scored quarter"),
     ("pull-provisional@2027-07-01", "Q2 2027"), ("pull-provisional@2027-10-01", "Q3 2027"),
     ("pull-provisional@2028-01-01", "Q4 2027"), ("annual-review@2028-03-15", "Annual report"),

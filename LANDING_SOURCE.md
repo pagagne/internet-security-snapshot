@@ -285,6 +285,7 @@ The study uses public and permissioned data. Every source whose data it uses is 
 | 4 Dec 2026 | Public landing page (GitHub Pages) and Discussions opened; project links shared from here on |
 | 15 Dec 2026 | Full dry run with all available sources (1 Oct-14 Dec data; unscored) |
 | 22 Dec 2026 | Core-freeze decision session (docs/CORE_FREEZE_DECISIONS.md) |
+| 24 Dec 2026 | Landing page and results page live, showing the labelled practice run (Publish results) |
 | 29 Dec 2026 | Final core freeze: tag core-v1.2, OSF update |
 | 1 Jan / 1 Feb 2027 | Q4 2026 pilot: provisional / final |
 | 1 Mar 2027 | External reviewer confirmed (decision item 17) |
