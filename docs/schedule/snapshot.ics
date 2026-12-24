@@ -1825,7 +1825,8 @@ UID:dry-run@2026-12-01@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261201T110000Z
 DTEND:20261201T114000Z
-SUMMARY:[GitHub] Snapshot: Dry run of the quarterly pull (Oct-Nov data)
+SUMMARY:✅ DONE [GitHub] Snapshot: Dry run of the quarterly pull (Oct-Nov 
+ data)
 DESCRIPTION:Responsible: GitHub\n\nStarted by the Schedule workflow (Decemb
  er has no cron). Unscored.\n\nSource: https://github.com/pagagne/internet-
  security-snapshot/blob/main/docs/schedule/schedule.yaml
@@ -1891,7 +1892,7 @@ UID:dry-run-hand-check@2026-12-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261202T150000Z
 DTEND:20261202T160000Z
-SUMMARY:[Paul] Snapshot: Hand check on the dry run
+SUMMARY:✅ DONE [Paul] Snapshot: Hand check on the dry run
 DESCRIPTION:Responsible: Paul (author)\n\nAI-credit spot checks\, slot (c) 
  checks\, fix dates (cohort and race list). First real test of the race lis
  t: note anything awkward. Approve or hold the dry-run page.\n\nSource: htt
@@ -2541,8 +2542,8 @@ UID:dry-run-full@2026-12-15@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261215T110000Z
 DTEND:20261215T120000Z
-SUMMARY:[GitHub] Snapshot: Full dry run with all available sources (1 Oct-1
- 4 Dec data)
+SUMMARY:✅ DONE [GitHub] Snapshot: Full dry run with all available sources
+  (1 Oct-14 Dec data)
 DESCRIPTION:Responsible: GitHub\n\nStarted by the Schedule workflow. Second
   dry run\, the closest test of the 1 Jan pilot: every source switched on i
  n https://github.com/pagagne/internet-security-snapshot/blob/main/config/s

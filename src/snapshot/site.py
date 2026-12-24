@@ -64,6 +64,7 @@ def page(title: str, body: str, note: str = "") -> str:
 
 def _md(text: str) -> str:
     """The README's small Markdown subset (paragraphs, links, bold, lists)."""
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)   # block markers (e.g. datasets, 24 Dec 2026)
     out, para, items = [], [], []
     num = re.compile(r"^(\d+)\.\s+")
 

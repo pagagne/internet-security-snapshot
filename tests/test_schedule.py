@@ -53,7 +53,7 @@ def test_act_is_idempotent():
             return "https://github.com/x/y/issues/1\n"
         return ""
 
-    day = dt.date(2026, 12, 1)
+    day = dt.date(2027, 1, 1)   # the 1 Dec dry run is marked done since 24 Dec 2026; the pilot pull is not
     first = S.act(day, gh=gh)
     assert first and any(l.startswith("run ") for l in first)
     n = len(calls)

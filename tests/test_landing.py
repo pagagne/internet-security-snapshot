@@ -64,3 +64,15 @@ def test_rollup_shows_when_each_snapshot_was_taken(tmp_path):
     old.mkdir()
     (old / "status.json").write_text(json.dumps({"checked": "2026-10-31 19:35 UTC", "results": {}}))
     assert landing.captured_at(old) == "2026-10-31 19:35 UTC (banner check)"
+
+
+def test_datasets_list_follows_coverage():
+    """Author, 24 Dec 2026: the Mission's dataset list "must be dynamic if the study changes"."""
+    pieces = [{"name": "A", "tier": "core", "collected": True, "blurb": "Alpha: first."},
+              {"name": "B", "tier": "core", "collected": False, "blurb": "Beta: second."},
+              {"name": "C", "tier": "companion", "collected": True}]
+    t = L.datasets_text(pieces)
+    assert t.startswith("The study tracks two core datasets. One is collected now:")
+    assert "1. **Alpha:** first." in t and "2. **Beta:** second." in t and "not collected automatically" in t
+    pieces[1]["collected"] = True
+    assert "All two are collected now" in L.datasets_text(pieces)

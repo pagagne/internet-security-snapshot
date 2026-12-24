@@ -1002,6 +1002,7 @@ items:
   owner: github
   title: Dry run of the quarterly pull (Oct-Nov data)
   date: 2026-12-01
+  done: "1 Dec 2026: ran on schedule (Quarterly pull run 46587829476); VulnCheck first collected"
   time: "11:00"
   utc: true
   minutes: 40
@@ -1037,6 +1038,7 @@ items:
   owner: author
   title: Hand check on the dry run
   date: 2026-12-02
+  done: "Superseded: moved after the trip and merged into the full dry-run hand check (author, 6 Dec; done 22 Dec; issue 101 closed)"
   time: "10:00"
   minutes: 60
   details: >
@@ -1143,6 +1145,7 @@ items:
   owner: github
   title: Full dry run with all available sources (1 Oct-14 Dec data)
   date: 2026-12-15
+  done: "15 Dec 2026: passed (run 49535299683, every switched-on source collected, no gaps)"
   time: "11:00"
   utc: true
   minutes: 60

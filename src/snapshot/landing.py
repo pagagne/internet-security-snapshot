@@ -138,12 +138,45 @@ def gaps_text(pieces: list[dict], ring: str) -> str:
     return "\n".join(L)
 
 
+WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
+         "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
+
+
+def datasets_text(pieces: list[dict]) -> str:
+    """The Mission's list of core datasets, from config/coverage.yaml (author, 24 Dec 2026: "This is a
+    very important section and must be dynamic if the study changes"): collected first, then the
+    rest, each with its `blurb`; the counts follow the file."""
+    core = [p for p in pieces if p.get("tier") == "core"]
+    have = [p for p in core if p.get("collected")]
+    rest = [p for p in core if not p.get("collected")]
+    w = lambda n: WORDS[n] if n < len(WORDS) else str(n)
+    def item(n, p):
+        b = p.get("blurb") or p["name"]
+        label, _, text = b.partition(": ")
+        return f"{n}. **{label}:** {text}" if text else f"{n}. {b}"
+    L = [f"The study tracks {w(len(core))} core datasets. "
+         + (f"All {w(len(core))} are collected now:" if not rest else
+            f"{w(len(have)).capitalize()} {'is' if len(have) == 1 else 'are'} collected now:"), ""]
+    L += [item(i, p) for i, p in enumerate(have, 1)]
+    if rest:
+        L += ["", f"{w(len(rest)).capitalize()} {'is' if len(rest) == 1 else 'are'} not collected automatically yet "
+              "(why is listed under the rings below):", ""]
+        L += [item(i, p) for i, p in enumerate(rest, len(have) + 1)]
+    return "\n".join(L)
+
+
+def _blocks(pieces: list[dict]) -> list[tuple[str, str, str]]:
+    """Every generated block in the landing text: (start marker, end marker, text)."""
+    out = [(f"<!-- gaps:{r}:start -->", f"<!-- gaps:{r}:end -->", gaps_text(pieces, r)) for r in RINGS]
+    out.append(("<!-- datasets:start -->", "<!-- datasets:end -->", datasets_text(pieces)))
+    return out
+
+
 def readme_with_gaps(text: str, pieces: list[dict]) -> str:
-    for ring in RINGS:
-        start, end = f"<!-- gaps:{ring}:start -->", f"<!-- gaps:{ring}:end -->"
+    for start, end, body in _blocks(pieces):
         if start in text and end in text:
             a, b = text.index(start) + len(start), text.index(end)
-            text = text[:a] + "\n" + gaps_text(pieces, ring) + "\n" + text[b:]
+            text = text[:a] + "\n" + body + "\n" + text[b:]
     return text
 
 
@@ -153,24 +186,24 @@ def build(root: Path | None = None) -> dict[str, str]:
     files = {f"{OUT_DIR}/coverage-{ring}-{t}.svg": ring_svg(pieces, t, ring) for ring in RINGS for t in THEMES}
     from .pages import PAGES, SOURCE, source_path, synced   # the landing source after the flip (24 Dec 2026)
     readme = source_path(root)
-    if readme.exists() and "<!-- gaps:" in readme.read_text():
+    if readme.exists() and ("<!-- gaps:" in readme.read_text() or "<!-- datasets:" in readme.read_text()):
         src = readme_with_gaps(readme.read_text(), pieces)
         files[str(readme.relative_to(root))] = src
         if (root / SOURCE).exists():                # copy the lists onto the public README too
             for n in PAGES:
                 page = root / n
-                if page.exists() and "<!-- gaps:" in page.read_text():
+                if page.exists() and ("<!-- gaps:" in page.read_text() or "<!-- datasets:" in page.read_text()):
                     text = page.read_text()
-                    for ring in RINGS:
-                        new = synced(root, page, f"<!-- gaps:{ring}:start -->", f"<!-- gaps:{ring}:end -->", src)
-                        text = _splice(text, new, ring)
-                    files[n] = text
+                    for start, end, _ in _blocks(pieces):
+                        new = synced(root, page, start, end, src)
+                        text = _splice(text, new, start, end)
+                    if text != page.read_text():
+                        files[n] = text
     return files
 
 
-def _splice(text: str, other: str, ring: str) -> str:
-    """text with the gap block of `ring` taken from `other`."""
-    a, b = f"<!-- gaps:{ring}:start -->", f"<!-- gaps:{ring}:end -->"
+def _splice(text: str, other: str, a: str, b: str) -> str:
+    """text with the block between markers a and b taken from `other`."""
     if a not in text or a not in other:
         return text
     i, j = text.index(a), text.index(b) + len(b)

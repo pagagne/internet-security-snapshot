@@ -10,18 +10,18 @@ what the first report will contain, section by section. Every dated item here is
 
 | Date | What happens | Who |
 |---|---|---|
-| 1 Dec 2026 | Dry run of the quarterly pull (October and November data) | GitHub |
-| 2 Dec | Pilot-witness applications close; dry-run hand check | Author |
-| 3 Dec | Pilot witnesses chosen; quarterly pull moves into the container before the 15 Dec full dry run, which tests it (author, 3 Dec) | Author |
-| 30 Nov | Zenodo archiving switched on (first archive: core-v1.2, 29 Dec) | Author, done |
-| 4 Dec | Project website and Discussions switched on; project links may be shared | Author |
-| 5-6 Dec | Pilot witness getting-started call | Author |
-| 7-18 Dec | Author travelling, internet some days only | - |
-| 15-16 Dec | Full dry run with every available source; the witnesses may practise on it (optional since 5 Dec) | GitHub, Claude |
+| 30 Nov 2026 | Zenodo archiving switched on (first archive: core-v1.2, 29 Dec): **done** | Author |
+| 1 Dec | Dry run of the quarterly pull (October and November data): **done** | GitHub |
+| 2 Dec | Pilot-witness applications close: **done** (the dry-run hand check moved to 22 Dec) | Author |
+| 3 Dec | Pilot witnesses chosen; quarterly pull moves into the container before the 15 Dec full dry run, which tests it (author, 3 Dec): **done** | Author |
+| 4 Dec | Project website and Discussions switched on; project links may be shared: **done** | Author |
+| 5 Dec | Pilot witness getting-started call: **done** | Author |
+| 15 Dec | Full dry run with every available source: **passed** (every switched-on source collected, no gaps); the witnesses may practise on it | GitHub, Claude |
 | 22 Dec | Core-freeze decision session (`docs/CORE_FREEZE_DECISIONS.md`, items 0-29, N1-N4): **done** | Author |
+| 24 Dec | Landing page flipped live, with the labelled practice run (Publish results; moved up from 2 Jan by the author on 23 and 24 Dec): **done** | Author |
 | 29 Dec | **Core freeze**: release core-v1.2 (scored rules and locked workflows) and the OSF update | Author |
 | 1 Jan 2027 | Pilot pull, Q4 2026 (provisional) | GitHub |
-| 24 Dec | Landing page flips live before the pilot run, with the labelled practice run (Publish results; moved from 2 Jan to 30 Dec by the author on 23 Dec, then to 24 Dec on 24 Dec) | Author |
+| 2 Jan | Pilot provisional report published with Publish results (report `2026Q4-provisional`) after the author's approval | Author |
 | 1 Feb | Pilot final run | GitHub |
 | 5 Feb | Pilot witness notes due (one from each witness) | Witnesses |
 | 8 Feb | SOP for running workflows by hand adopted | Author |
@@ -47,17 +47,18 @@ v1.1, the SEC filter, fix dates from releases (N4), the "AI in attacks" panel (i
 "What changed" table (item 26), the X3 quarterly questions and N3. Open methods check of 28 Nov (a
 never-fixed flaw counts as "no fix"): checked at the 30 Nov review.
 
+**Done ahead of the freeze (22-24 Dec):** the SEC filter's clean live test (22 Dec, second run, no
+server errors); attack dates back-filled for every X3 case (23 Dec); the Publish results rehearsal on
+GitHub (23 Dec) and the flip itself (24 Dec); November's and December's feed screens sorted
+(23 Dec); the release checklist R23 (19 Dec) and the corrections policy R24 (23 Dec), both approved
+by the author.
+
 **Still to do before 29 Dec:**
 
-- SEC filter: a clean live test (the first, 22 Dec, hit EDGAR server errors; a failed search is now
-  recorded as a gap). Claude, 23 Dec.
-- Attack dates back-filled for every X3 case (for the reporting-lag question). Claude, 23 Dec.
-- Publish results rehearsal on GitHub (needs the author's yes that morning). 23 Dec.
-- Feed screen: November's remaining items and December sorted before the author's 26 Dec review.
-- Release checklist and corrections policy (R23, R24): approval 28 Dec (author).
 - The freeze itself (author, 29 Dec): `python tools/freeze_lock.py` records the lock list in
   `prereg/LOCKED.yaml` (baseline core-v1.2), tag core-v1.2, Zenodo archive, and the OSF update from
-  `docs/freeze/CORE_V1_2.md`.
+  `docs/freeze/CORE_V1_2.md`. The Publish results workflow changed on 24 Dec (it saves through the
+  required checks with the author's PUBLISH_TOKEN); the lock list takes it as it stands then.
 
 **Moved to the document lock (17 Feb):** the reference documents' wording for the 22 Dec decisions
 (HOW_IT_WORKS, EVALUATION_FLOW and HAND_CHECK were updated for items 10 and 11 the same day; the
@@ -68,7 +69,7 @@ the re-draw replaced (January hand-check window).
 
 These are the **reference documents** (`docs/DOCUMENT_REGISTER.md`): `OPERATIONS`,
 `SOP_MANUAL_RUNS`, `WORKFLOWS`, `SYNC_REVIEW`, `HANDOVER`, `HAND_CHECK`, `PRIVACY`,
-`HOW_IT_WORKS`, `EVALUATION_FLOW`, `INDEPENDENT_REVIEW`, the reviewer and second-checker roles,
+`HOW_IT_WORKS`, `EVALUATION_FLOW`, `INDEPENDENT_REVIEW`, the reviewer role and the paused second-checker role,
 the project instructions and the fixed sections of the new-chat guide, and this register last.
 
 Before they lock, each must reflect what the pilot taught:
@@ -95,7 +96,7 @@ These never lock; each has its own rhythm. Section 7 says how each stays current
 | Session logs, correspondence, newsletter reviews, the risk review (private) | Daily, weekly, or with each exchange |
 | The manual, "The Snapshot" | Rebuilt from its documents on every change (Checks fails if stale) |
 
-## 5. To fix before the website goes live (4 Dec) and the results go public (2 Jan)
+## 5. To fix before the website went live (4 Dec) and the landing page flipped (24 Dec)
 
 Found on 29 Nov:
 
@@ -113,9 +114,12 @@ Found on 29 Nov:
 4. **Travel window.** Four author items fell in 7-18 Dec (hand check parts 3-5, the full dry-run
    hand check on 16 Dec). Decided at the 30 Nov review; the full dry-run hand check moved to
    19 Dec, after the trip (author, 6 Dec).
-5. **Before the flip (24 Dec; moved from 2 Jan to 30 Dec, author, 23 Dec, then to 24 Dec, author, 24 Dec):** the Publish results workflow (built early, 2 Dec; rehearsed locally
-   17 Dec, every safeguard refused as it should; one GitHub rehearsal run with the author's yes), clearing the draft landing sections (three cleared 5 Dec, six left for 20 Dec), the release checklist (28 Dec), and the "not measured" wording for T2 and T4
-   if the Shadowserver collector (permission granted 29 Nov 2026) brings no usable data by then.
+5. **Before the flip.** **Done 24 Dec:** the Publish results workflow (built 2 Dec; rehearsed
+   locally 17 Dec and on GitHub 23 Dec) published the flip on 24 Dec after five safe stops, each
+   fixed the same morning (a missing privacy marker, a typing slip, a page-staging bug, and the
+   main-branch rule twice, now met with the author's publishing token). Every draft section was
+   cleared (the last, the feed screen, on 23 Dec), the release checklist approved (19 Dec), and T2
+   and T4 show "not available" until Shadowserver data arrives.
 
 ## 6. Keeping copies in step
 
@@ -163,7 +167,7 @@ start with Q1 2027. Its sections:
 3. **Part 1. Core data: the seven scored questions.**
    - At a glance, in four themes: the race and the speed of attack (T1, T3); how long flaws stay
      exposed (T2, T4); how many flaws and breaches (T5, T6); AI's role (T7). Every figure with
-     its 90% interval, and one table of them all.
+     its 90% interval, and one table of them all (the scorecard: each question in plain words, what its number measures and which way is good news, 24 Dec).
    - One section per question, each with its chart: T1 the race (flaws counted, the zero-day
      share, fix dates known only as a range); T2 exposure half-life and T4 old flaws (both need
      Shadowserver; "not measured" if no data by 21 Dec); T3 speed of attack; T5 discovery
@@ -193,8 +197,9 @@ companion check beside each.
 
 ![Dated data flow: collect, hand check, publish and the two locks, December 2026 to May 2027](diagrams/dated_flow.svg)
 
-Four lanes run across the months: collect, hand check, publish and the two locks; the shaded band
-is the author's travel (7-18 Dec). Approved by the author on 29 Nov 2026. Every mark is read from
+Four lanes run across the months: collect, hand check, publish and the two locks. Solid marks are
+done, read from the schedule's done field (24 Dec 2026); the author's travel band (7-18 Dec) is
+shaded only while it is still ahead. Approved by the author on 29 Nov 2026. Every mark is read from
 `docs/schedule/schedule.yaml` (`src/snapshot/datedflow.py`), and `python -m snapshot.schedule
 build` redraws it with the annual plan and the calendar feed, so when a date moves the drawing
 moves with it; Checks fails if the drawing is out of date.

@@ -20,7 +20,8 @@ START, END = dt.date(2026, 12, 1), dt.date(2027, 5, 1)
 X0, X1 = 160, 640                      # x of START and END
 TEAL, CORAL, GRAY = "#1D9E75", "#D85A30", "#5F5E5A"
 FILL = {"teal": ("#E1F5EE", "#0F6E56"), "coral": ("#FAECE7", "#993C1D")}
-# The author's travel with patchy internet (author, 28 Nov 2026); not a schedule item.
+# The author's travel with patchy internet (author, 28 Nov 2026); not a schedule item. Shaded only
+# while it is still ahead or under way (24 Dec 2026: the past band made the drawing look stale).
 AWAY = (dt.date(2026, 12, 7), dt.date(2026, 12, 18))
 
 # lane, schedule id (or "id@YYYY-MM-DD" for one date of a repeating item), label, side, shape,
@@ -32,13 +33,14 @@ EVENTS = [
     ("Collect", "pull-final@2027-02-01", "final", "above", "dot", 0),
     ("Collect", "pull-provisional@2027-04-01", "Q1", "above", "dot", 0),
     ("Collect", "pull-final@2027-05-01", "final", "below", "dot", -38),
-    ("Hand check", "dry-run-hand-check", "", "above", "dot", 0),
+    # ("Hand check", "dry-run-hand-check", ...): superseded, merged into the 22 Dec hand check (author, 6 Dec)
     ("Hand check", "dry-run-full-hand-check", "", "below", "dot", 0),
     ("Hand check", "hand-check-window@2027-01-04", "window", "above", "bar", 0),
     ("Hand check", "hand-check-window@2027-04-04", "window", "above", "bar", 0),
     ("Publish", "landing-page", "site live", "above", "dot", 6),
     ("Publish", "landing-flip", "page goes live", "below", "dot", 0),   # the flip moved to 30 Dec (author, 23 Dec 2026), then to 24 Dec (author, 24 Dec 2026)
-    ("Publish", "pull-final@2027-02-01+1", "final report", "above", "dot", 0),
+    ("Publish", "pull-provisional@2027-01-01+1", "pilot", "above", "dot", 0),   # added 24 Dec 2026
+    ("Publish", "pull-final@2027-02-01+1", "final report", "above", "dot", 22),
     ("Publish", "pull-provisional@2027-04-01+1", "Q1 report", "above", "dot", 52),
     ("Locks", "freeze-session", "decisions", "above", "dot", -11),
     ("Locks", "freeze", "core freeze", "below", "square", 21),
@@ -97,8 +99,13 @@ def build() -> str:
     S = ['<svg xmlns="http://www.w3.org/2000/svg" width="680" height="410" viewBox="0 0 680 410" role="img">',
          "<title>Dated data flow, December 2026 to May 2027</title>",
          "<desc>Collect, hand check, publish and the two locks, with every date from the study schedule.</desc>",
-         '<rect width="680" height="410" fill="#FFFFFF"/>',
-         f'<rect x="{x(AWAY[0])}" y="50" width="{round(x(AWAY[1]) - x(AWAY[0]), 1)}" height="300" fill="#F1EFE8"/>']
+         '<rect width="680" height="410" fill="#FFFFFF"/>']
+    # done marks are solid (author, 24 Dec 2026: the drawing "looks stale"): read from the schedule's
+    # done field, so the drawing stays deterministic (no "today" line) and moves only with the schedule
+    done = lambda ref: "@" not in ref and "+" not in ref and bool((items.get(ref) or {}).get("done"))
+    away_ahead = any(not done(r) and resolve(r, dates, items) <= AWAY[1] for _, r, *_ in EVENTS)
+    if away_ahead:
+        S.append(f'<rect x="{x(AWAY[0])}" y="50" width="{round(x(AWAY[1]) - x(AWAY[0]), 1)}" height="300" fill="#F1EFE8"/>')
     m = START
     while m <= END:
         S.append(f'<line x1="{x(m)}" y1="50" x2="{x(m)}" y2="350" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>')
@@ -112,6 +119,8 @@ def build() -> str:
         d = resolve(ref, dates, items)
         cx, y = x(d), LANES[lane]
         fill, stroke = FILL["coral" if lane == "Locks" else "teal"]
+        if done(ref):
+            fill = stroke
         if shape == "dot":
             S.append(f'<circle cx="{cx}" cy="{y}" r="6" fill="{fill}" stroke="{stroke}" stroke-width="0.5"/>')
         elif shape == "square":
@@ -127,9 +136,12 @@ def build() -> str:
     for ref in ("pull-provisional@2027-01-01", "pull-provisional@2027-04-01"):
         cx, _ = pos[ref]
         S.append(f'<line x1="{cx}" y1="101" x2="{cx}" y2="246" stroke="{TEAL}" stroke-width="1" stroke-dasharray="3 3"/>')
-    S.append(t(round((x(AWAY[0]) + x(AWAY[1])) / 2, 1), 384,
-               f"Shaded: the author away, {AWAY[0].day}-{AWAY[1].day} {AWAY[1]:%b}"))
-    S.append(t(500, 384, "Squares: the two locks"))
+    if away_ahead:
+        S.append(t(round((x(AWAY[0]) + x(AWAY[1])) / 2, 1), 384,
+                   f"Shaded: the author away, {AWAY[0].day}-{AWAY[1].day} {AWAY[1]:%b}"))
+        S.append(t(500, 384, "Squares: the two locks"))
+    else:
+        S.append(t(340, 384, "Solid marks: done. Open marks: still to come. Squares: the two locks."))
     S.append(t(340, 402, "Every date drawn from docs/schedule/schedule.yaml"))
     S.append("</svg>")
     return "\n".join(S) + "\n"

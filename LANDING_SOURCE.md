@@ -19,7 +19,7 @@
 Four lanes run across the months: when the data is collected, when the author checks it by hand,
 when results are published, and the two locks (the core freeze on 29 December, after which the
 scored rules cannot change, and the document lock on 17 February). Every date is drawn from the
-study's schedule and moves with it. More: [`docs/LOCK_READINESS.md`](docs/LOCK_READINESS.md).
+study's schedule and moves with it; solid marks are done, open marks are still to come. More: [`docs/LOCK_READINESS.md`](docs/LOCK_READINESS.md).
 
 ## Mission
 
@@ -40,28 +40,23 @@ At its core, it answers using only free, public data, under a plan pre-registere
 Science Framework (OSF, DOI [10.17605/OSF.IO/3XT82](https://doi.org/10.17605/OSF.IO/3XT82),
 20 October 2026), so the findings cannot be shaped to fit a conclusion.
 
+<!-- datasets:start -->
 The study tracks ten core datasets. Eight are collected now:
 
-1. **Flaw records:** public records of software flaws, from CVE.org and NVD, plus CISA's
-   Vulnrichment analysis.
-2. **Known-exploited flaws:** flaws confirmed as attacked in the wild, from CISA's Known
-   Exploited Vulnerabilities (KEV) catalog.
+1. **Flaw records:** public records of software flaws, from CVE.org and NVD, plus CISA's Vulnrichment analysis.
+2. **Known-exploited flaws:** flaws confirmed as attacked in the wild, from CISA's Known Exploited Vulnerabilities (KEV) catalog.
 3. **Exploit likelihood:** daily exploitation-probability scores, from EPSS.
 4. **Fix dates:** when vendors released fixes, from vendor advisories.
-5. **Ransomware postings:** victim claims on leak sites, counted only (no victim names), from
-   ransomware.live (with written permission, 27 October 2026).
-6. **Breach filings:** material cybersecurity incidents disclosed by companies, from SEC
-   filings.
+5. **Ransomware postings:** victim claims on leak sites, counted only (no victim names), from ransomware.live (with written permission, 27 October 2026).
+6. **Breach filings:** material cybersecurity incidents disclosed by companies, from SEC filings.
 7. **AI credits:** AI tools credited in flaw records.
+8. **Exploited flaws, second source:** independent exploitation evidence, from VulnCheck (with written permission, 11 November 2026).
 
-8. **Exploited flaws, second source:** independent exploitation evidence, from VulnCheck (with
-   written permission, 11 November 2026).
-
-Two are waiting for access (Shadowserver gave written permission on 29 November 2026 and issued
-an API key on 14 December; collection starts once the key's secret arrives):
+Two are not collected automatically yet (why is listed under the rings below):
 
 9. **Exposure scans:** how many internet systems are still exposed to a flaw, from Shadowserver.
 10. **Honeypot hits:** real-world attack observations, from Shadowserver's honeypots.
+<!-- datasets:end -->
 
 **Yearly cross-check:** internet scan data for the exposure reference. Censys declined research access on 10 Nov 2026; the author decides at the 15 March 2027 review whether to reapply, license it, or drop it.
 
