@@ -27,6 +27,8 @@ on:
 permissions:
   contents: write
   issues: read
+  actions: write   # to start Checks on the publish branch (24 Dec 2026; see the Publish step)
+  checks: read
 
 concurrency:
   group: publish-results
@@ -35,7 +37,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-24.04   # pinned; upgrades are deliberate and logged
-    timeout-minutes: 20
+    timeout-minutes: 45   # 20 until 24 Dec 2026; the Publish step now waits for the checks (up to 30 min)
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
         with:
@@ -72,6 +74,9 @@ jobs:
           tools/private.sh save /tmp/private "Publish results rehearsal (${{ inputs.report }}) from internet-security-snapshot@${GITHUB_SHA::7}"
       - name: Publish
         if: ${{ !inputs.rehearsal }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ inputs.report }}
         run: |
           set -euo pipefail
           python -m snapshot.publish apply --stage /tmp/stage --to .
@@ -83,4 +88,30 @@ jobs:
           for p in README.md results.md appendix.md reports figures; do [ -e "$p" ] && git add -- "$p"; done
           git diff --cached --quiet && { echo "::warning::nothing changed: the pages are already as built"; exit 0; }
           git commit -m "Publish results: ${{ inputs.report }} (approved by the author; review/approvals.yaml)"
-          git push
+          # main accepts a commit only once the required checks "test" and "container" have passed
+          # on it (ruleset "require checks on main", 27 Oct 2026; only admins skip it). This robot
+          # account is not an admin, and its own pushes start no workflows, so (24 Dec 2026, after
+          # the switch push was refused): push the commit to a short-lived branch, start Checks on
+          # it, wait for both checks to pass, then move main forward to that same commit.
+          sha=$(git rev-parse HEAD)
+          branch="publish/${REPORT}-${GITHUB_RUN_ID}"
+          git push origin "HEAD:refs/heads/${branch}"
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/checks.yml/dispatches" -f ref="${branch}"
+          ok=""; failed=""
+          for i in $(seq 1 90); do
+            sleep 20
+            runs=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${sha}/check-runs?per_page=100" \
+              --jq '[.check_runs[] | select(.name=="test" or .name=="container")] | map("\(.name)=\(.status)/\(.conclusion)") | join(" ")')
+            echo "checks: ${runs:-none yet}"
+            if [[ "$runs" == *"=completed/failure"* || "$runs" == *"=completed/cancelled"* || "$runs" == *"=completed/timed_out"* ]]; then
+              echo "::error::the checks failed on the publish commit; main is unchanged"; failed=1; break
+            fi
+            if [[ "$runs" == *"test=completed/success"* && "$runs" == *"container=completed/success"* ]]; then ok=1; break; fi
+          done
+          if [ -n "$ok" ]; then
+            git push origin "${sha}:refs/heads/main" || echo "::error::main moved or refused the commit; main is unchanged, run again"
+          else
+            [ -n "$failed" ] || echo "::error::the checks did not finish in time; main is unchanged"
+          fi
+          git push origin --delete "${branch}" || true
+          [ -n "$ok" ] && [ "$(git ls-remote origin refs/heads/main | cut -f1)" = "$sha" ]
