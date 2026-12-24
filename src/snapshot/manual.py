@@ -321,8 +321,11 @@ def unlisted(root: Path | None = None) -> list[str]:
         files = sorted(p.relative_to(root).as_posix() for p in root.rglob("*.md")
                        if not skip & set(p.relative_to(root).parts) and ".egg-info" not in str(p)
                        and not any(x.startswith(".") for x in p.relative_to(root).parts))
+    import fnmatch
     known = set(all_docs(root, cfg)) | set(cfg.get("excluded", {}))
-    return [f for f in files if f not in known and not f.startswith(("tests/", "docs/manual/"))]
+    patterns = [k for k in cfg.get("excluded", {}) if "*" in k]   # e.g. reports/*.md (24 Dec 2026)
+    return [f for f in files if f not in known and not f.startswith(("tests/", "docs/manual/"))
+            and not any(fnmatch.fnmatch(f, pat) for pat in patterns)]
 
 
 def main(argv=None) -> int:
