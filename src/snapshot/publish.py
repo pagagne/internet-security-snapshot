@@ -159,7 +159,11 @@ def main(argv=None) -> int:
     root = _repo_root()
     if not (root / "exploratory").exists():
         print("exploratory/ not linked: publishing needs the private evaluations"); return 1
-    pages, problems = build(root, a.stage, simulate=a.rehearsal)
+    # the switch shows the labelled practice run when the author chose so (practice_results_at_switch,
+    # 23 Dec 2026); the 24 Dec switch run built the pages without it, so the real build follows it too
+    from .golive import load_layout
+    practice = a.report == "switch" and bool((load_layout(root) or {}).get("practice_results_at_switch"))
+    pages, problems = build(root, a.stage, simulate=a.rehearsal or practice)
     why = reasons(root, a.report, pages, problems, a.open_holds, a.rehearsal)
     ok = approval(root, a.report)
     lines = [f"# Publish results: {a.report} ({'rehearsal' if a.rehearsal else 'publish'}), "
