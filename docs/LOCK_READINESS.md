@@ -1,4 +1,4 @@
-# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 23 Dec 2026)
+# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 24 Dec 2026)
 
 Written 29 Nov 2026 at the author's request, as the pilot approaches: one place that lists what
 must be finished before the study locks, what keeps changing after it, what to fix before the
@@ -21,7 +21,7 @@ what the first report will contain, section by section. Every dated item here is
 | 22 Dec | Core-freeze decision session (`docs/CORE_FREEZE_DECISIONS.md`, items 0-29, N1-N4): **done** | Author |
 | 29 Dec | **Core freeze**: release core-v1.2 (scored rules and locked workflows) and the OSF update | Author |
 | 1 Jan 2027 | Pilot pull, Q4 2026 (provisional) | GitHub |
-| 30 Dec | Landing page flips live before the pilot run, with the labelled practice run (Publish results; moved from 2 Jan by the author, 23 Dec) | Author |
+| 24 Dec | Landing page flips live before the pilot run, with the labelled practice run (Publish results; moved from 2 Jan to 30 Dec by the author on 23 Dec, then to 24 Dec on 24 Dec) | Author |
 | 1 Feb | Pilot final run | GitHub |
 | 5 Feb | Pilot witness notes due (one from each witness) | Witnesses |
 | 8 Feb | SOP for running workflows by hand adopted | Author |
@@ -113,7 +113,7 @@ Found on 29 Nov:
 4. **Travel window.** Four author items fell in 7-18 Dec (hand check parts 3-5, the full dry-run
    hand check on 16 Dec). Decided at the 30 Nov review; the full dry-run hand check moved to
    19 Dec, after the trip (author, 6 Dec).
-5. **Before the flip (30 Dec; moved from 2 Jan, author, 23 Dec):** the Publish results workflow (built early, 2 Dec; rehearsed locally
+5. **Before the flip (24 Dec; moved from 2 Jan to 30 Dec, author, 23 Dec, then to 24 Dec, author, 24 Dec):** the Publish results workflow (built early, 2 Dec; rehearsed locally
    17 Dec, every safeguard refused as it should; one GitHub rehearsal run with the author's yes), clearing the draft landing sections (three cleared 5 Dec, six left for 20 Dec), the release checklist (28 Dec), and the "not measured" wording for T2 and T4
    if the Shadowserver collector (permission granted 29 Nov 2026) brings no usable data by then.
 

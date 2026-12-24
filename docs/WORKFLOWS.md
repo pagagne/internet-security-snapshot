@@ -1,4 +1,4 @@
-# The study's workflows (updated 23 Dec 2026)
+# The study's workflows (updated 24 Dec 2026)
 
 Written 27 Oct 2026 at the author's request, from the explanation given that day; every workflow
 was tested the same evening (`exploratory/docs/WORKFLOW_REVIEW_2026-10-27.md`). The <!-- date:workflows-doc -->17 Dec<!-- /date --> workflow review
@@ -41,7 +41,7 @@ be run by hand after the pilot: `docs/SOP_MANUAL_RUNS.md`.
 | 9. Diagrams | `diagrams.yml` | when a diagram source changes; Run button | nothing (read only) | none | 27 Oct |
 | 10. BigQuery check | `bigquery-check.yml` | started by Claude through the API; no button | nothing (read only); signs in to Google Cloud without a key | none (keyless sign-in) | 29 Oct |
 | 17. Website | `pages.yml` | changes to the site; after Quarterly pull, Source status, Privacy scan, Rebuild check, Schedule and Publish results; Run button. Runs only while the variable `PAGES_ON` is `on` (switched on by the author 4 Dec 2026) | publishes the site/ folder to GitHub Pages (nothing in the repository) | none | built 19 Nov 2026; live 4 Dec 2026, run 47344604489 |
-| 18. Publish results | `publish-results.yml` | Run button only, by the author; rehearsal by default (publishes nothing); first real use 2 Jan 2027 (the flip), then each quarterly report | README.md, results.md, appendix.md, reports/ and figures/ on main; the private repository (rehearsals) | `MANUAL_REPO_TOKEN` | built 25 Nov 2026; first rehearsal 16 Dec 2026 |
+| 18. Publish results | `publish-results.yml` | Run button only, by the author; rehearsal by default (publishes nothing); first real use 24 Dec 2026 (the flip, moved up by the author), then each quarterly report | README.md, results.md, appendix.md, reports/, figures/ and LANDING_SOURCE.md on main (through a short-lived publish/ branch that must pass the checks first); the private repository (rehearsals) | `MANUAL_REPO_TOKEN` | built 25 Nov 2026; first rehearsal 16 Dec 2026 |
 
 ## 1. Quarterly pull: the heart of the study
 
@@ -321,9 +321,16 @@ publish unless the author's approval for that report is recorded, no release-hol
 no page says PRACTICE RUN (except at the switch, author, 23 Dec 2026), every draft section has been cleared and the privacy scan is clean. A
 rehearsal builds the same pages from the simulated practice results, lists every reason it would
 refuse, saves the pages in the private repository (`publish-rehearsal/`) and publishes nothing.
-The Website workflow runs after it. **When it is used:** the first rehearsal on 16 Dec 2026, the
-flip on 2 Jan 2027 (pilot report), then each provisional and final quarterly report, the annual
-report and the 2028 closing re-run. Checklist: `docs/SOP_MANUAL_RUNS.md`, "Publish results";
+The Website workflow runs after it. **How it saves (24 Dec 2026):** main accepts a commit only
+after the required checks "test" and "container" have passed on it (rule set of 27 Oct 2026, which
+only admins skip), so the workflow pushes the new pages to a short-lived `publish/` branch, starts
+Checks there, waits for both to pass and only then moves main forward to that commit; if a check
+fails, main is unchanged. At the switch it also keeps the full landing text as
+`LANDING_SOURCE.md`, which every later publish composes from and the block builders keep current
+(`snapshot.pages`). **When it is used:** the first rehearsal on 16 Dec 2026, the flip on
+24 Dec 2026 (moved up from 30 Dec by the author; the first three presses stopped safely on a
+missing privacy marker, a typing slip and the main-branch rule, each fixed the same morning), then
+each provisional and final quarterly report, the annual report and the 2028 closing re-run. Checklist: `docs/SOP_MANUAL_RUNS.md`, "Publish results";
 the flip step by step: `docs/WEBSITE.md`.
 
 ## Reference: triggers, permissions, secrets and last success (checked 17 Dec 2026)
@@ -353,8 +360,8 @@ workflows-doc). A workflow marked "no success since last change" needs a run bef
 
 Only Publish results has never run: it is started by hand, and its rehearsal was run locally on
 17 Dec 2026 with the same code on the 15 Dec dry run (every guard refused as it should; private
-summary in `publish-rehearsal/`). Recommendation: one rehearsal run in GitHub, with the author's
-yes, before the 2 Jan flip.
+summary in `publish-rehearsal/`). One rehearsal run in GitHub followed on 23 Dec 2026; the first real
+run was the flip on 24 Dec 2026.
 
 ## Lock list (decision item 22; adopted 22 Dec 2026)
 

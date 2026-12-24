@@ -1,4 +1,4 @@
-# Standard operating procedure: running workflows by hand (updated 23 Dec 2026)
+# Standard operating procedure: running workflows by hand (updated 24 Dec 2026)
 
 **Status:** draft, written 29 Oct 2026 at the author's request. Reviewed by the author with the
 workflow lock list on <!-- date:workflows-review -->22 Dec 2026<!-- /date -->; adopted at the 8 Feb 2027 pilot session; **in force from
@@ -143,7 +143,7 @@ others may change, with every change logged. Source: `docs/diagrams/workflow_run
 - **Does:** builds the public landing, results and appendix pages, the report and its figures
   from the private evaluation, checks every guard, and (when not a rehearsal) commits them to
   main; the Website workflow then republishes the site. One process for every results update:
-  the 2 Jan 2027 switch, each provisional and final report, the annual report, the 2028
+  the switch (24 Dec 2026), each provisional and final report, the annual report, the 2028
   closing re-run (author, 1 and 5 Nov 2026), and every correction to a published page
   (`docs/CORRECTIONS.md`). Before each run Claude works through the release checklist
   (`docs/RELEASE_CHECKLIST.md`) and records the answers; the author's own sign-off is separate.
@@ -156,10 +156,13 @@ others may change, with every change logged. Source: `docs/diagrams/workflow_run
   2. Claude records your dated answer in `review/approvals.yaml` (and clears the sections you
      cleared in the layout) and pushes it.
   3. You open Actions, Publish results, Run workflow; type the report name exactly as in the
-     approvals file; leave "Rehearsal only" ticked the first time. Read the run's summary: it
-     lists anything that would stop it.
+     approvals file, letters, digits and dashes only, with no space after it (on the phone, check
+     the box shows the name alone); leave "Rehearsal only" ticked the first time. Read the run's
+     summary: it lists anything that would stop it.
   4. If the rehearsal shows no reasons, run it again with "Rehearsal only" unticked.
-  5. Check the landing page and the website; tell Claude. If anything is wrong, Claude fixes it
+  5. The real run takes a few minutes longer than a rehearsal: it saves the pages to a short
+     publish/ branch, waits for the checks to pass there, then moves main forward (24 Dec 2026).
+     Check the landing page and the website; tell Claude. If anything is wrong, Claude fixes it
      and you run it again (a new approval is needed only if the figures change).
 - **Allowed:** only after step 2; never during a quiet period or while a pull is running.
 - **Do not:** untick "Rehearsal only" for a report you have not approved, or type a report
