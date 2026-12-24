@@ -67,3 +67,11 @@ def test_guard_flags_exploratory_figures_like_the_full_scan(tmp_path):
     ok = page.replace("this month.", "this month. <!-- public-figure -->")
     r2 = publish.reasons(tmp_path, "switch", {"results.md": ok}, [], 0, True)
     assert not any("exploratory figure" in x for x in r2)
+
+
+def test_publish_step_adds_each_existing_page_separately():
+    """24 Dec 2026: one 'git add' with a missing path staged nothing, so the switch published nothing."""
+    from pathlib import Path
+    wf = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "publish-results.yml").read_text()
+    assert "git add README.md results.md appendix.md reports figures" not in wf
+    assert 'do [ -e "$p" ] && git add -- "$p"; done' in wf
