@@ -56,3 +56,14 @@ def test_switch_may_show_the_labelled_practice_run(tmp_path):
     why = publish.reasons(root, "2026Q4-provisional", {"results.md": "PRACTICE RUN"}, [], 0, False)
     assert any("PRACTICE RUN" in w for w in why)          # only the switch may carry it
     golive.REPORTS.clear()
+
+
+def test_guard_flags_exploratory_figures_like_the_full_scan(tmp_path):
+    """24 Dec 2026: the build-time guard checks exploratory figures too, as the Publish step does."""
+    from snapshot import publish
+    page = "## Monthly news feed screen (X3)\n\nThe feed screen found 12 new cases this month.\n"
+    r = publish.reasons(tmp_path, "switch", {"results.md": page}, [], 0, True)
+    assert any("exploratory figure" in x for x in r)
+    ok = page.replace("this month.", "this month. <!-- public-figure -->")
+    r2 = publish.reasons(tmp_path, "switch", {"results.md": ok}, [], 0, True)
+    assert not any("exploratory figure" in x for x in r2)

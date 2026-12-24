@@ -69,6 +69,12 @@ def reasons(root: Path, report: str, pages: dict[str, str], problems: list[str],
     out += [p for p in problems if "practice run" not in p]
     for name, text in pages.items():
         out += [f"{name} line {line}: {kind}" for _, line, kind in privacy.scan_text(name, text)]
+        # the same exploratory-figure check the Publish step's full scan makes, so a rehearsal
+        # catches it too (the 24 Dec 2026 switch run stopped at the Publish step on a line the
+        # build-time guard did not check)
+        base = privacy._baseline()
+        out += [f"{name} line {i}: exploratory figure (private until the report)"
+                for i, line in privacy.exploratory_lines(name, text) if privacy._line_key(name, line) not in base]
     if rehearsal:
         out = [f"(rehearsal) {r}" for r in out]
     return out
