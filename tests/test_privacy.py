@@ -59,3 +59,13 @@ def test_scan_sees_new_files_not_yet_added(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     names = [n for n, _ in privacy._files(None)]
     assert "new.md" in names
+
+
+def test_labelled_report_pages_may_show_exploratory_figures():
+    """Author, 24 Dec 2026: exploratory figures are fine in report pages as long as they are labelled."""
+    from snapshot import privacy
+    line = "The feed screen found 12 new cases this month."
+    assert privacy.exploratory_lines("results.md", "# Latest\n\n" + line + "\n")
+    assert privacy.exploratory_lines("reports/2026Q4.md", "# Report\n\n" + line + "\n")
+    assert not privacy.exploratory_lines("reports/2026Q4-dry-run.md", "# Report — PRACTICE RUN\n\n" + line + "\n")
+    assert not privacy.exploratory_lines("reports/2027Q1.md", "# Report\n\n## Part 2: attacks that used AI (exploratory)\n\n" + line + "\n")

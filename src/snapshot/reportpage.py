@@ -895,7 +895,7 @@ def _cell(s: str) -> str:
     return " ".join(str(s).split()).replace("|", "/")
 
 
-def exploratory_parts(key: str, R: dict, explo: Path, rdir: Path) -> list[str]:
+def exploratory_parts(key: str, R: dict, explo: Path, rdir: Path, simulation: bool = False) -> list[str]:
     """Part 2 (news feeds, X3) and Part 3 (GitHub sweep, X25) of a report, from the private data."""
     import shutil
     charts = rdir / "charts"
@@ -923,8 +923,11 @@ def exploratory_parts(key: str, R: dict, explo: Path, rdir: Path) -> list[str]:
             L += [f"![Feed screen {m}](charts/{key}-x3-feeds-{m}.png)", ""]
         page = f"{key}-news-{m}.md"
         (rdir / page).write_text("\n".join(
-            [f"# News feed screen, {m}{note}", "",
-             f"Back to the report: [{key}]({key}.md#part-2-news-feeds-attacks-that-used-ai-exploratory)", "",
+            [f"# News feed screen, {m}{note}" + (" — PRACTICE RUN" if simulation else ""), "",
+             f"Back to the report: [{key}]({key}.md#part-2-news-feeds-attacks-that-used-ai-exploratory)", ""]
+            + (["> **PRACTICE RUN, not a result.** Part of a practice report built before the study's first "
+                "real report; exploratory, never scored (author, 24 Dec 2026).", ""] if simulation else [])
+            + [
              "Every item the screen found, newest first: the article's title and link, the site, what we did with it "
              "and our own one-line note. The articles belong to their publishers; follow the link to read them.", "",
              "| Date | Article | Site | What we did | Our note |", "|---|---|---|---|---|"]
@@ -1064,7 +1067,7 @@ def build(results_dir: Path, out: Path, simulation: bool = True, today: dt.date 
         md = out / "reports" / f"{key}.md"
         flow_diagram(out / "reports" / "charts" / f"{key}-flow.png")
         R = R | {"_ai_panel": ai_attacks_panel(R, explo)}
-        extra = exploratory_parts(key, R, explo, out / "reports") if explo else []
+        extra = exploratory_parts(key, R, explo, out / "reports", simulation) if explo else []
         md.write_text(report_md(key, R, series, simulation, final_key, extra))
         if pdf:                                  # archive copy beside the page (author, 1 Nov 2026)
             from . import reportpdf

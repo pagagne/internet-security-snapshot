@@ -82,7 +82,7 @@ def test_publish_step_waits_for_the_required_checks_before_main():
     starts Checks there, waits for both, then moves main to that commit."""
     from pathlib import Path
     wf = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "publish-results.yml").read_text()
-    assert "actions/workflows/checks.yml/dispatches" in wf and "actions: write" in wf
+    assert "secrets.PUBLISH_TOKEN" in wf and "PUBLISH_TOKEN secret missing" in wf
     assert 'test=completed/success' in wf and 'container=completed/success' in wf
     assert 'git push origin "${sha}:refs/heads/main"' in wf
     assert "\n          git push\n" not in wf

@@ -161,7 +161,10 @@ others may change, with every change logged. Source: `docs/diagrams/workflow_run
      summary: it lists anything that would stop it.
   4. If the rehearsal shows no reasons, run it again with "Rehearsal only" unticked.
   5. The real run takes a few minutes longer than a rehearsal: it saves the pages to a short
-     publish/ branch, waits for the checks to pass there, then moves main forward (24 Dec 2026).
+     publish/ branch with your publishing token (GitHub secret PUBLISH_TOKEN: a fine-grained
+     token for this repository only, Contents read and write; its pushes start the checks, which
+     the robot's own token cannot), waits for the checks to pass there, then moves main forward
+     (24 Dec 2026). Without the secret the real run stops before saving anything.
      Check the landing page and the website; tell Claude. If anything is wrong, Claude fixes it
      and you run it again (a new approval is needed only if the figures change).
 - **Allowed:** only after step 2; never during a quiet period or while a pull is running.

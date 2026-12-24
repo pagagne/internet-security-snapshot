@@ -27,8 +27,7 @@ on:
 permissions:
   contents: write
   issues: read
-  actions: write   # to start Checks on the publish branch (24 Dec 2026; see the Publish step)
-  checks: read
+  checks: read     # to wait for the checks on the publish branch (24 Dec 2026; see the Publish step)
 
 concurrency:
   group: publish-results
@@ -42,6 +41,9 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
         with:
           fetch-depth: 0
+          # the author's publishing token (public repository, Contents read and write; 24 Dec 2026):
+          # its pushes start the Checks workflow, which the robot's own token cannot (see Publish)
+          token: ${{ secrets.PUBLISH_TOKEN || github.token }}
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
         with:
           python-version: "3.12.15"   # pinned; upgrades are deliberate and logged
@@ -77,8 +79,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPORT: ${{ inputs.report }}
+          HAS_PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN != '' && 'yes' || '' }}
         run: |
           set -euo pipefail
+          [ -n "$HAS_PUBLISH_TOKEN" ] || { echo "::error::PUBLISH_TOKEN secret missing: main accepts the pages only through checks started by the author's token (docs/SOP_MANUAL_RUNS.md, Publish results)"; exit 1; }
           python -m snapshot.publish apply --stage /tmp/stage --to .
           python -m snapshot.privacy
           git config user.name "github-actions[bot]"
@@ -89,14 +93,14 @@ jobs:
           git diff --cached --quiet && { echo "::warning::nothing changed: the pages are already as built"; exit 0; }
           git commit -m "Publish results: ${{ inputs.report }} (approved by the author; review/approvals.yaml)"
           # main accepts a commit only once the required checks "test" and "container" have passed
-          # on it (ruleset "require checks on main", 27 Oct 2026; only admins skip it). This robot
-          # account is not an admin, and its own pushes start no workflows, so (24 Dec 2026, after
-          # the switch push was refused): push the commit to a short-lived branch, start Checks on
-          # it, wait for both checks to pass, then move main forward to that same commit.
+          # on it from a push or pull request (ruleset "require checks on main", 27 Oct 2026). The
+          # robot's own pushes start no workflows, and checks started by hand do not count (24 Dec
+          # 2026, three refused runs), so the push uses the author's PUBLISH_TOKEN (checkout above):
+          # the commit goes to a short-lived branch, Checks runs there on the push, and main moves
+          # forward to that same commit only when both checks pass.
           sha=$(git rev-parse HEAD)
           branch="publish/${REPORT}-${GITHUB_RUN_ID}"
           git push origin "HEAD:refs/heads/${branch}"
-          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/checks.yml/dispatches" -f ref="${branch}"
           ok=""; failed=""
           for i in $(seq 1 90); do
             sleep 20

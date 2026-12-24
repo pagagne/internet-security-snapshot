@@ -323,9 +323,11 @@ rehearsal builds the same pages from the simulated practice results, lists every
 refuse, saves the pages in the private repository (`publish-rehearsal/`) and publishes nothing.
 The Website workflow runs after it. **How it saves (24 Dec 2026):** main accepts a commit only
 after the required checks "test" and "container" have passed on it (rule set of 27 Oct 2026, which
-only admins skip), so the workflow pushes the new pages to a short-lived `publish/` branch, starts
-Checks there, waits for both to pass and only then moves main forward to that commit; if a check
-fails, main is unchanged. At the switch it also keeps the full landing text as
+only admins skip), so the workflow pushes the new pages to a short-lived `publish/` branch with the author's
+publishing token (secret `PUBLISH_TOKEN`; checks started by the robot's own token or by hand do
+not count), waits for both checks to pass there and only then moves main forward to that commit;
+if a check fails, main is unchanged. Report pages may show exploratory figures when labelled
+(PRACTICE RUN, or an exploratory part of an approved report; author, 24 Dec 2026). At the switch it also keeps the full landing text as
 `LANDING_SOURCE.md`, which every later publish composes from and the block builders keep current
 (`snapshot.pages`). **When it is used:** the first rehearsal on 16 Dec 2026, the flip on
 24 Dec 2026 (moved up from 30 Dec by the author; the first three presses stopped safely on a

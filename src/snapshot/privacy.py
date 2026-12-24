@@ -73,6 +73,12 @@ def _line_key(name: str, line: str) -> str:
 def exploratory_lines(name: str, text: str) -> list[tuple[int, str]]:
     if not name.endswith(".md") or name.startswith(("exploratory/", "docs/manual/")):
         return []
+    # report pages published by Publish results may show exploratory figures when the page is
+    # labelled: an approved quarterly report, or a practice report marked PRACTICE RUN (author,
+    # 24 Dec 2026: "if it's just the exploratory rule as long as it's labeled I think that's fine")
+    if name.startswith("reports/") and ("PRACTICE RUN" in text or any(
+            ln.startswith("#") and "exploratory" in ln.lower() for ln in text.split("\n"))):
+        return []
     out = []
     for i, line in enumerate(text.split("\n"), 1):
         if MARK in line or not EXPLORATORY.search(line):
