@@ -12,14 +12,31 @@
   <img alt="Days until the next study run (dry runs, the pilot run and the quarterly pulls), redrawn daily from the study calendar" src="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/landing/countdown-light.svg">
 </picture>
 
+## Where the study stands
+
+![Study timeline](https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/landing/timeline.png)
+
+*Drawn daily from the study calendar (docs/schedule/schedule.yaml): ticks are done, the dashed line is today.*
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/landing/news-dark.svg">
+  <img alt="Latest and next milestone of the study, from its calendar" src="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/landing/news-light.svg">
+</picture>
+
+## What this project is about
+
+The Internet Security Snapshot measures, every quarter through 2027, whether defenders are fixing internet-facing software flaws faster than attackers start exploiting them, and how AI is changing that race. It uses free public data only, on a plan registered in advance, so the results cannot be bent to fit a story.
+
+**How to read it.** The banner at the top shows whether each core data source answered today. The timeline under it shows where the study stands, and the line under that what happened last and what comes next. After this introduction, a dated timeline lays out each step from the first test runs to the first scored quarter. The mission follows, then the rings, which show how much of the data the study needs is already collected. The latest results have their own page, linked here, with every question explained and a scorecard; each quarter's provisional and final report is kept as its own page and PDF. A result is labelled Improving, Worsening, Rising or Falling only when the registered rule says so; a label is never proof of a cause, including AI.
+
 ## Timeline: from the first test runs to the first scored quarter
 
-<img src="docs/diagrams/dated_flow.svg" width="680" alt="Dated data flow: collect, hand check, publish and the two locks, December 2026 to May 2027">
+<img src="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/main/docs/diagrams/dated_flow.svg" width="680" alt="Dated data flow: collect, hand check, publish and the two locks, December 2026 to May 2027">
 
 Four lanes run across the months: when the data is collected, when the author checks it by hand,
 when results are published, and the two locks (the core freeze on 29 December, after which the
 scored rules cannot change, and the document lock on 17 February). Every date is drawn from the
-study's schedule and moves with it. More: [`docs/LOCK_READINESS.md`](docs/LOCK_READINESS.md).
+study's schedule and moves with it. More: [`docs/LOCK_READINESS.md`](https://github.com/pagagne/internet-security-snapshot/blob/main/docs/LOCK_READINESS.md).
 
 ## Mission
 
@@ -101,7 +118,7 @@ question.
 
 Alongside the tracks, exploratory measures follow AI's wider role, such as AI tools and models in
 open code repositories and internet security by country. They are reported as exploratory, never
-scored. Details, with diagrams and each track's current status: [How it works](docs/HOW_IT_WORKS.md).
+scored. Details, with diagrams and each track's current status: [How it works](https://github.com/pagagne/internet-security-snapshot/blob/main/docs/HOW_IT_WORKS.md).
 
 ## Data coverage: what the study collects so far
 
@@ -111,8 +128,8 @@ is still missing. A slice's size is how many measures in its ring the data feeds
 in the middle is the share of the ring that is collected.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/landing/coverage-core-dark.svg">
-  <img alt="Core data: coloured slices are collected, gray slices are still missing" src="docs/landing/coverage-core-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/main/docs/landing/coverage-core-dark.svg">
+  <img alt="Core data: coloured slices are collected, gray slices are still missing" src="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/main/docs/landing/coverage-core-light.svg">
 </picture>
 
 **Reading the core ring.** The core is the data behind the eight pre-registered indicators that
@@ -127,8 +144,8 @@ Still gray, and why:
 <!-- gaps:core:end -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/landing/coverage-exploratory-dark.svg">
-  <img alt="Exploratory data: coloured slices are collected, gray slices are still missing" src="docs/landing/coverage-exploratory-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/main/docs/landing/coverage-exploratory-dark.svg">
+  <img alt="Exploratory data: coloured slices are collected, gray slices are still missing" src="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/main/docs/landing/coverage-exploratory-light.svg">
 </picture>
 
 **Reading the exploratory ring.** The exploratory work is the companion measures (X1-X31) that
@@ -155,192 +172,24 @@ answered today. Dated copies of the pictures, with what changed between them, ar
 cutover, the pilot run and every quarterly run:
 [what changed](https://github.com/pagagne/internet-security-snapshot/blob/run-reports/landing/CHANGES.md).
 
-**Standard operating procedure:** [`docs/SOP_MANUAL_RUNS.md`](docs/SOP_MANUAL_RUNS.md), how
+**Standard operating procedure:** [`docs/SOP_MANUAL_RUNS.md`](https://github.com/pagagne/internet-security-snapshot/blob/main/docs/SOP_MANUAL_RUNS.md), how
 every workflow is run, checked and recovered. The banner is redrawn daily by the Source status
 workflow; the rings come from `config/coverage.yaml` (`docs/WORKFLOWS.md`, section 15).
 
-## Key documents
+## Latest results
 
-- **How it works (plain-language overview with diagrams):** [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md)
-- **Pre-registration:** [`prereg/PREREGISTRATION.md`](prereg/PREREGISTRATION.md)
-  (v1.0, tag `prereg-v1.0`), registered on OSF on 20 October 2026:
-  [doi.org/10.17605/OSF.IO/3XT82](https://doi.org/10.17605/OSF.IO/3XT82)
-  (project: [osf.io/3smuq](https://osf.io/3smuq))
-- **Deviations log:** [`prereg/DEVIATIONS.md`](prereg/DEVIATIONS.md)
-- **Change policy:** [`docs/CHANGE_POLICY.md`](docs/CHANGE_POLICY.md): a locked core
-  (baseline `core-v1.1`, checksums in `prereg/LOCKED.yaml`) and an exploratory add-on
-  layer (`config/exploratory.yaml`) that never decides a label
-- **Hand checks:** criteria in [`docs/HAND_CHECK.md`](docs/HAND_CHECK.md); the author works
-  through them in the Hand Check app (user guide kept privately)
-- **Cohort rules:** [`config/cohort_rules.yaml`](config/cohort_rules.yaml),
-  [`config/ai_credit_terms.yaml`](config/ai_credit_terms.yaml),
-  [`config/root_cause_map.yaml`](config/root_cause_map.yaml)
+**Latest results: 2026 Q4 dry run** (PRACTICE RUN until the pilot report, 1 Jan 2027). Every question, explained, with the scorecard and charts, on the [results page](results.md).
 
-## Data sources
+## How the study keeps itself honest: its working rules
 
-Status as of 17 Dec 2026. Terms, requests and replies are logged in
-[`docs/PERMISSIONS.md`](docs/PERMISSIONS.md); this table is updated with it. "Core" sources feed
-the pre-registered measures; "exploratory" ones are reported separately and never decide a label
-([`config/exploratory.yaml`](config/exploratory.yaml)).
+Six rules decide how every number on these pages is collected and reported. They were fixed before the first data came in, so that the results cannot be bent to fit a story.
 
-### In use: free and public (ransomware.live with written permission)
-
-| Source | What it gives the study | Role |
-|---|---|---|
-| CVE.org records (CVEProject/cvelistV5) | New flaws (T5), finder credits for AI involvement (T7), cohort dates and bug types | Core |
-| CISA Known Exploited Vulnerabilities (KEV) | First-attack dates for the race (T1a), time to exploitation (T3), age of exploited flaws (T4) | Core |
-| CISA Vulnrichment | CISA's "active exploitation" flag; bug type and severity where the CVE record lacks them | Core |
-| NVD API 2.0 | Severity, bug type and product matching (fallback) | Core |
-| FIRST EPSS | Daily exploitation-likelihood scores | Context |
-| SEC EDGAR | Breach filings, 8-K Item 1.05 (T6b) | Core |
-| Cloudflare Radar | Internet-wide attack and traffic trends | Context |
-| Vendor advisories: about a dozen read automatically (Microsoft, Cisco, Palo Alto, Red Hat, Siemens, Linux kernel, GitHub and OSV, deps.dev); every other vendor's advisory checked by hand | Fix dates for the race | Core |
-| Exploit-DB, Metasploit, Nuclei, GitHub | Dates public exploit code appeared (not yet collected) | Core (cohort), exploratory (X7, planned) |
-| Linux kernel commits | Fix dates for Linux flaws (in use since 29 Oct 2026) | Core (fix-date pre-fill) |
-| Google Project Zero "0day In the Wild" | Independent check of the zero-day share (not yet collected) | Exploratory (X15, planned) |
-| SANS Internet Storm Center web honeypot | Attack activity by category, monthly, aggregates only | Exploratory, context (X14) |
-| deps.dev and OSV | Fix dates for the race (in use since 1 Nov 2026); patch adoption for open-source packages (planned) | Core (fix dates), exploratory (X16) |
-| HTTP Archive and WordPress.org statistics | Patch adoption on websites (planned) | Exploratory (X27) |
-| HHS OCR breach register | Health-sector hacking breaches, quarterly counts | Exploratory (X17) |
-| [ransomware.live](https://www.ransomware.live) (with permission, 27 Oct 2026) | Ransomware leak-site postings, aggregate counts only, credited (T6a) | Core |
-
-### Sources that need permission or access
-
-| Source | What it would give the study | Request | Status |
-|---|---|---|---|
-| Shadowserver | Exposure series (T1b, T2) and honeypot attack statistics (T1, T3, T4) | Asked 20 Oct 2026 | <!-- status:shadowserver -->Granted<!-- /status --> 29 Nov 2026 (download by script for the study, non-commercial; cite Shadowserver); the dashboard refuses GitHub's servers, so a route was asked for on 3 Dec; an API key was issued 14 Dec and its secret follows the author's PGP key; read by hand for the pilot if not working by 22 Dec |
-| VulnCheck KEV (community) | Earlier exploitation dates (T1, T3); agreement checks | Asked 20 Oct 2026 | <!-- status:vulncheck -->Granted<!-- /status --> 11 Nov 2026 (attribution only); derived figures credited "VulnCheck KEV", entries not republished |
-| Censys | Internet exposure counts (T1b, T2) and the annual check | Applied 28 Oct 2026 | Declined 10 Nov 2026; revised request 29 Nov, no reply (may not have arrived); resent on the original ticket 19 Dec 2026, awaiting reply |
-| GreyNoise | Attack activity by CVE (exploratory) | Requested 29 Oct 2026 | Granted 17 Nov 2026 (research access, non-commercial, credited "Data provided by GreyNoise"); weekly and quarterly uses agreed 18 and 19 Nov |
-| CrowdSec | Exploitation timelines by CVE (exploratory) | Requested 29 Oct 2026 | Awaiting reply; follow-ups <!-- date:permission-follow-ups-exploratory -->13 Nov<!-- /date --> and 19 Dec |
-
-Each source above has an on/off switch in [`config/sources.yaml`](config/sources.yaml); nothing derived
-from one is published until its permission is granted.
-
-### Views beyond the US (added 26 Oct 2026; exploratory)
-
-| Source | What it would give the study | Role |
-|---|---|---|
-| CERT-FR, JPCERT/CC, BSI, KrCERT/CC alerts | Other countries' active-exploitation alerts, compared with CISA KEV | Exploratory (X19) |
-| APNIC Labs (written permission 1 Nov 2026; RIPE NCC not used, its terms forbid redistribution) | DNSSEC validation and RPKI route checking by country | Exploratory (X20); collector built 19 Nov 2026, first collection on the 1 Dec dry run |
-| Cloudflare Radar and ransomware.live by region | Attack, bot and ransomware trends by world region | Exploratory (X21) |
-| UK ICO, OAIC, PDPC, ENISA | Data-breach notifications outside the US | Exploratory (X22) |
-| Quarterly web sweep, nine languages | AI-run attack reports outside the usual channels | Exploratory (X3) |
-
-A source without a written yes by the <!-- date:freeze-session -->22 Dec 2026<!-- /date --> decision session runs without it for the
-Q4 2026 pilot; a later yes is switched on at the next quarter's run. Gaps are never filled by
-estimation.
-
-<!-- credits:start -->
-### Credits
-
-The study uses public and permissioned data. Every source whose data it uses is listed here, credited as its terms or its written permission ask; none of them endorses the study or its findings.
-
-**Core data (scored)**
-
-- CVE records: the CVE Program (cve.org), via the CVE List repository. <https://www.cve.org/Legal/TermsOfUse> Copyright © 1999-2026, The MITRE Corporation. CVE and the CVE logo are registered trademarks of The MITRE Corporation. Used under the CVE Program terms of use; CVE records are not altered.
-- Vulnerability details: the National Vulnerability Database (NIST). <https://nvd.nist.gov/> This product uses the NVD API but is not endorsed or certified by the NVD.
-- Known exploited vulnerabilities: CISA's Known Exploited Vulnerabilities Catalog. <https://www.cisa.gov/known-exploited-vulnerabilities-catalog>
-- Exploitation flags and added analysis: CISA Vulnrichment (published in the CVE records). <https://github.com/cisagov/vulnrichment>
-- Second exploited list: VulnCheck KEV (community edition). <https://vulncheck.com/kev> (figures from 2026-12-01)
-- Exploit likelihood scores: FIRST EPSS (Exploit Prediction Scoring System). <https://www.first.org/epss/>
-- Fix dates in part from Red Hat security data, licensed CC BY 4.0. <https://access.redhat.com/security/data>
-- Fix dates and version data in part from OSV.dev and deps.dev (each record under its source database's licence). <https://osv.dev/>
-- Fix dates in part from the GitHub Advisory Database (reviewed advisories, CC BY 4.0). <https://github.com/advisories>
-- Fix dates in part from vendors' own security advisories (Microsoft, Cisco, Palo Alto Networks, Siemens) and Linux kernel fixing commits (git.kernel.org). <https://git.kernel.org/>
-- Company breach filings: US Securities and Exchange Commission, EDGAR. <https://www.sec.gov/edgar/search/>
-- Source: Ransomware.live <https://www.ransomware.live/>
-
-**Exploratory measures**
-
-- Bot, AI and attack traffic: Cloudflare Radar, data under CC BY-NC 4.0. <https://radar.cloudflare.com/>
-- Honeypot activity: SANS Technology Institute, Internet Storm Center, https://isc.sans.edu <https://isc.sans.edu/>
-- Data provided by GreyNoise. <https://www.greynoise.io/>
-- AI tool and model counts: public data from GitHub and Hugging Face, read through their official APIs; individuals' projects are never named. <https://huggingface.co/>
-- AI attack log: every case cites the published report it comes from (security firms, government agencies, platforms); titles and links only.
-- DNSSEC and RPKI measurements: APNIC Labs (stats.labs.apnic.net), used with permission; figures as published. <https://stats.labs.apnic.net/> (figures from 2026-12-01)
-- Alerts: CERT-FR (ANSSI), under Licence Ouverte 2.0. <https://www.cert.ssi.gouv.fr/>
-- Alerts: JPCERT/CC (www.jpcert.or.jp). <https://www.jpcert.or.jp/>
-- Alerts: BSI (Germany) and KrCERT/CC (Korea), each alert cited by title, date and link. <https://www.bsi.bund.de/>
-- Health-sector breaches: US Department of Health and Human Services, Office for Civil Rights breach portal (counts only). <https://ocrportal.hhs.gov/ocr/breach/>
-- Data breach trends: Information Commissioner's Office, under the Open Government Licence v3.0. <https://ico.org.uk/>
-- Office of the Australian Information Commissioner website - www.oaic.gov.au (CC BY 4.0). <https://www.oaic.gov.au/>
-- Breach notification counts: Singapore's Personal Data Protection Commission and ENISA (EU Agency for Cybersecurity) published reports, each cited by title and link. <https://www.enisa.europa.eu/>
-<!-- credits:end -->
-
-## Schedule
-
-<!-- schedule:begin -->
-<!-- Generated from docs/schedule/schedule.yaml (milestones); edit there, then run python -m snapshot.schedule build. -->
-| Date | Milestone |
-|---|---|
-| 20 Oct 2026 | Pre-registration registered on OSF (DOI 10.17605/OSF.IO/3XT82) |
-| 28 Oct 2026 | Censys research-access application sent (written by the author) |
-| 1 Nov 2026 | APNIC Labs permission to publish country figures (X20; docs/PERMISSIONS.md) |
-| 10 Nov 2026 | Censys declined research access; exposure figures from other sources (docs/PERMISSIONS.md) |
-| 11 Nov 2026 | VulnCheck permission for derived statistics from VulnCheck KEV (attribution only) |
-| 17 Nov 2026 | GreyNoise Research Community Access granted (X28; credit "Data provided by GreyNoise") |
-| 17 Nov 2026 | Validation passed, 4 of 5 reference cases (review/VALIDATION_RESULT.md) |
-| 18 Nov 2026 | GreyNoise agrees to a weekly collection and a private six-month history of daily counts |
-| 18 Nov 2026 | Backup sign-in narrowed to its own Drive folder (risk safeguard R27); weekly backup with rebuild test (R26) |
-| 19 Nov 2026 | Attacks on AI infrastructure folded into X5, X11 and X3; new exploratory measures X30 (AI software supply chain) and X31 (AI-generated reports) (author's decisions) |
-| 23 Nov 2026 | Cutover - the repository's schedule runs the study (docs/OPERATIONS.md) |
-| 29 Nov 2026 | Shadowserver permission to download its public dashboard series by script for the study, non-commercial, citing Shadowserver (docs/PERMISSIONS.md) |
-| 1 Dec 2026 | Dry run on Oct-Nov 2026 data (unscored; started by the Schedule workflow) |
-| 4 Dec 2026 | Public landing page (GitHub Pages) and Discussions opened; project links shared from here on |
-| 15 Dec 2026 | Full dry run with all available sources (1 Oct-14 Dec data; unscored) |
-| 22 Dec 2026 | Core-freeze decision session (docs/CORE_FREEZE_DECISIONS.md) |
-| 29 Dec 2026 | Final core freeze: tag core-v1.2, OSF update |
-| 1 Jan / 1 Feb 2027 | Q4 2026 pilot: provisional / final |
-| 1 Mar 2027 | External reviewer confirmed (decision item 17) |
-| 15 Mar 2027, then yearly | Annual review and change window; annual check of free numbers from March 2028 |
-| 1 Apr / 1 May 2027 | Q1 2027, first scored (confirmatory) quarter: provisional / final, with the external review published beside the final |
-| 3-28 Apr 2027 | Independent external review of the Q1 2027 provisional report |
-| 1 Feb 2028 | Q4 2027 final: last quarter of the first year |
-| 1 Apr 2028 | 2027 closing re-run with full follow-up |
-<!-- schedule:end -->
-
-## Workflow schedule
-
-The study runs on GitHub workflows: automatic jobs that collect, check, back up and publish.
-
-<!-- workflows:begin -->
-<!-- Generated from .github/workflows/*.yml by python -m snapshot.workflows build; do not edit here. -->
-| Workflow | Timer | Also runs |
-|---|---|---|
-| Backup to Google Drive | the 3rd of each month at 10:17 UTC; Sundays at 10:17 UTC | Run button |
-| BigQuery check | no timer | started by the Schedule workflow or Claude |
-| Checks | no timer | after changes to main, on pull requests, Run button |
-| Diagrams | no timer | after changes to main, Run button |
-| Feed screen | the 5th of each month at 08:41 UTC | started by the Schedule workflow or Claude |
-| GreyNoise collection | 2nd Jan/Apr/Jul/Oct at 14:23 UTC; Sundays at 14:23 UTC | started by the Schedule workflow or Claude |
-| Honeypot capture | the 2nd of each month at 09:43 UTC | started by the Schedule workflow or Claude |
-| Landing snapshot | no timer | started by the Schedule workflow or Claude, Run button |
-| Manual publish (private) | no timer | after changes to main, started by the Schedule workflow or Claude, Run button |
-| Website | no timer | after changes to main, Run button |
-| Privacy scan | daily at 21:13 UTC; daily at 23:51 UTC | Run button |
-| Publish results | no timer | Run button |
-| Quarterly pull | 1st Jan/Apr/Jul/Oct at 06:00 UTC; 1st Feb/May/Aug/Nov at 06:00 UTC | started by the Schedule workflow or Claude |
-| Rebuild check | the 10th of each month at 07:17 UTC | Run button |
-| Research probe | no timer | started by the Schedule workflow or Claude |
-| Schedule | daily at 15:37 UTC; daily at 20:07 UTC; daily at 21:23 UTC; daily at 22:37 UTC; daily at 23:43 UTC | Run button |
-| Source status | daily at 21:47 UTC | started by the Schedule workflow or Claude |
-| Source watch | Wednesdays at 13:17 UTC | started by the Schedule workflow or Claude |
-
-Details for each workflow: [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md). Dates for scheduled runs without a timer (dry runs, sweeps, landing snapshots) are in the schedule above.
-<!-- workflows:end -->
-
-## Principles
-
-- Free data and free infrastructure only; nothing is estimated to fill a gap.
-- Rates with stated denominators, not raw counts.
-- Raw inputs frozen with checksums; every published number reproducible with one command.
-- All seven tracking questions reported every quarter, whatever the result.
-- No scanning, no exploitation, no host-level data, no victim names.
-- Private by design: data a provider has not yet allowed us to publish, and personal details,
-  never appear in this repository or its public run outputs. They are kept in a private backup
-  (setup notes kept privately); a scan on every change and every day checks this
-  ([`docs/OPERATIONS.md`](docs/OPERATIONS.md), "Private by design").
+- **Free, open data only, and no guessing.** Every source is free to use and every tool runs on free services, so anyone can repeat the work without a budget. When a source is missing or late, the gap is shown as "not available"; nothing is estimated or filled in to make a chart look complete.
+- **Rates, not raw counts.** A count on its own can rise just because more is being watched. Each measure is therefore a share of something stated (for example, flaws exploited out of all flaws published that quarter), so quarters can be compared fairly.
+- **Frozen data, numbers anyone can rebuild.** On collection day an exact copy of each source is saved with a checksum, a digital fingerprint that shows if a file was later changed. One command rebuilds every published number from those copies, so any reader can check the arithmetic.
+- **Every question, every quarter.** The seven tracking questions were registered in advance. All seven are reported each quarter whether the answer is interesting, dull or unwelcome, so good news is not shown while bad news is quietly dropped.
+- **Watch, never touch.** The study does not scan anyone's computers, test or exploit any flaw, collect data about individual machines, or name the victims of attacks. It only reads what others have already published.
+- **Private by design.** Data a provider has not yet allowed us to publish, and personal details, never appear in the public repository or its run outputs. They are kept in a private backup, and an automatic scan on every change and every day checks that nothing slips through ([`docs/OPERATIONS.md`](docs/OPERATIONS.md), "Private by design").
 
 ## Volunteer roles: help keep the study honest
 
@@ -353,15 +202,15 @@ role's name in the subject line and a few lines about yourself.
   they check that the first real collection (1 January) ran as planned and that the rules were
   locked before it, with the mid-December test run as optional practice, and each writes a short
   note by 5 February 2027. Details:
-  [`docs/reviewer/PILOT_WITNESS.md`](docs/reviewer/PILOT_WITNESS.md); their guide is on the
+  [`docs/reviewer/PILOT_WITNESS.md`](https://github.com/pagagne/internet-security-snapshot/blob/main/docs/reviewer/PILOT_WITNESS.md); their guide is on the
   [website](https://pagagne.github.io/internet-security-snapshot/witness/).
 - **Independent reviewer** (applications 4 January to 15 February 2027). The study's outside
   check: in April 2027, recompute three headline figures with guided worksheets and write a two-
   to five-page review, published as written. About 15 to 19 hours over 14 months. Details:
-  [`docs/reviewer/INVITATION.md`](docs/reviewer/INVITATION.md).
+  [`docs/reviewer/INVITATION.md`](https://github.com/pagagne/internet-security-snapshot/blob/main/docs/reviewer/INVITATION.md).
 - **Second checker** (2027, four short rounds). A blind double-check of the hand decisions:
   about 45 minutes a quarter, answering 20 sample questions without seeing the author's answers.
-  Details: [`docs/reviewer/SECOND_CODER.md`](docs/reviewer/SECOND_CODER.md).
+  Details: [`docs/reviewer/SECOND_CODER.md`](https://github.com/pagagne/internet-security-snapshot/blob/main/docs/reviewer/SECOND_CODER.md).
 
 The pilot witnesses and the independent reviewer are always different people, so the reviewer
 starts fresh.
@@ -391,4 +240,6 @@ reviewer for the first confirmatory quarter.
 ## Licence
 
 Code: MIT (see `LICENSE`). Documentation and the study's own derived data: CC BY 4.0.
-Third-party data keeps its own terms; see [`docs/PERMISSIONS.md`](docs/PERMISSIONS.md).
+Third-party data keeps its own terms; see [`docs/PERMISSIONS.md`](https://github.com/pagagne/internet-security-snapshot/blob/main/docs/PERMISSIONS.md).
+
+**Appendix:** the key documents, every data source and the workflow schedule are on the [appendix page](appendix.md).
