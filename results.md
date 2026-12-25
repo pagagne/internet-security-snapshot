@@ -1,5 +1,7 @@
 # Latest results
 
+*Updated 24 Dec 2026*
+
 [Back to the landing page](README.md)
 
 ## How to read this page

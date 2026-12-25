@@ -461,7 +461,12 @@ def compose(root: Path, readme: str, layout: dict, mirror: bool = True,
     would be after the flip. Returns (text, problems)."""
     secs, problems, L = readme_sections(readme), [], []
     if page in PAGE_HEADS:
-        L.append("\n".join(PAGE_HEADS[page]))
+        head = list(PAGE_HEADS[page])
+        if page == "results":                    # the date under the title (author, 24 Dec 2026; snapshot.docdates)
+            import datetime as _dt
+            from .docdates import NY, fmt
+            head[1:1] = ["", f"*Updated {fmt(_dt.datetime.now(NY).date())}*"]
+        L.append("\n".join(head))
     for s in layout["sections"]:
         if s.get("page", "landing") != page:
             continue

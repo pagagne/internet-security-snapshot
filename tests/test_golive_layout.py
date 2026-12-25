@@ -62,3 +62,15 @@ def test_handcheck_progress_line(tmp_path):
     line = "\n".join(G.handcheck_progress(tmp_path, "2026Q4-provisional"))
     assert "12 of 40 items done" in line and "1 Feb 2027" in line
     assert G.handcheck_progress(tmp_path, "2026Q4-final") == []
+
+
+def test_results_page_has_date_under_title():
+    """results.md carries "*Updated <date>*" under its title (author, 24 Dec 2026)."""
+    import re
+    from pathlib import Path
+    from snapshot import golive
+    root = Path(__file__).resolve().parents[1]
+    from snapshot.pages import source_path
+    text, _ = golive.compose(root, source_path(root).read_text(), golive.load_layout(root), mirror=False, page="results")
+    assert re.match(r"# Latest results\n\n\*Updated \d{1,2} [A-Z][a-z]{2} \d{4}\*\n\n\[Back", text)
+    assert re.search(r"^\*Updated \d{1,2} [A-Z][a-z]{2} \d{4}\*$", (root / "results.md").read_text(), re.M)
