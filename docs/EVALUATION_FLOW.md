@@ -1,4 +1,4 @@
-# How the quarterly report is built (updated 4 Dec 2026)
+# How the quarterly report is built (updated 24 Dec 2026)
 
 Every quarter the study collects public data about software flaws and answers a small set
 of questions about them. The work runs on four separate tracks. This page explains each
@@ -36,7 +36,7 @@ flowchart LR
 
 | Track | Question the report answers | Status |
 |---|---|---|
-| A | Once a fix exists, how fast do exposed systems on the internet get updated? | Waiting for internet scan data |
+| A | Once a fix exists, how fast do exposed systems on the internet get updated? | Waiting for outside exposure data (Shadowserver) |
 | B | How soon are flaws attacked, how old are they, and is the fix usually out first? | Reported now (race measure adopted 23 Oct 2026; to be confirmed at the 21 Dec 2026 session) |
 | C | How often are flaws found with the help of AI tools? | Reported now |
 | D | Is the number of flaws found rising, and is visible harm rising or falling? | Reported now |
@@ -108,7 +108,7 @@ flowchart TD
   A4 -- "no: take the next<br/>flaw in the random order" --> A3
   A4 -- "yes" --> A5["Hand check:<br/>when was the fix released?"]
   A5 --> A6["Followed for 90 days"]
-  A6 --> A7["Report: how fast exposed<br/>systems get patched<br/><i>(needs scan data)</i>"]
+  A6 --> A7["Report: how fast exposed<br/>systems get patched<br/><i>(needs outside exposure data)</i>"]
   classDef you fill:#fff4d6,stroke:#b8860b,color:#222
   classDef out fill:#e3effc,stroke:#2a6bb5,color:#123
   class A4,A5 you

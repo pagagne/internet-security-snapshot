@@ -1,4 +1,4 @@
-# Research window, 23 Oct - 15 Nov 2026: improving the project under two plans (updated 18 Dec 2026)
+# Research window, 23 Oct - 15 Nov 2026: improving the project under two plans (updated 24 Dec 2026)
 
 Review with the author: Thu 12 Nov, 10:00 (calendar). Next fixed date: 16 Nov validation.
 Permission follow-ups: GreyNoise and CrowdSec <!-- date:permission-follow-ups-exploratory -->13 Nov<!-- /date -->, Shadowserver (second follow-up sent 28 Nov 2026; Shadowserver said yes on 29 Nov 2026, so Plan 1 applies to it). Without a reply by then, Plan 2 is the default for the
@@ -37,7 +37,7 @@ Permission follow-ups: GreyNoise and CrowdSec <!-- date:permission-follow-ups-ex
 ## Plan 2: no reply or refused
 - Attack dates from free sources: CISA KEV + CISA active-exploitation flag; public exploit code
   (Exploit-DB, Metasploit, Nuclei) as an earlier "attack possible" date (exploratory X7).
-- Patch speed without exposure scans: for open-source flaws, share of downloads/dependents on
+- Patch speed without outside exposure data: for open-source flaws, share of downloads/dependents on
   the fixed version over time (npm, PyPI, deps.dev). Feasibility research.
 - Other exposure options: see the 25 Oct brainstorm (below). Censys application on
   28 Oct 2026, written by the author (decided 25 Oct), declined 10 Nov 2026; Shodan's academic tier needs a university email.

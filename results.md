@@ -7,7 +7,7 @@
 Each quarter the study answers seven questions, numbered T1 to T7, that were registered in advance. Each question is measured by one or two numbers; the table has one row per number.
 
 - **T1 The race.** Are defenders closing exposed flaws faster than attackers exploit them? Median days from the fix to the first attack, for every flaw first added to CISA's exploited list in the quarter. Larger is better for defenders.
-- **T2 Exposure half-life.** How fast do vulnerable systems disappear after a patch? Median days until half the exposed systems are gone. Needs Shadowserver's scan data.
+- **T2 Exposure half-life.** How fast do vulnerable systems disappear after a patch? Median days until half the exposed systems are gone. Needs Shadowserver's exposure data (from Shadowserver's own internet scans; the study does not scan).
 - **T3 Speed of attack.** How fast are newly disclosed flaws exploited? Median days from publication to the first attack, and the share attacked on or before publication.
 - **T4 Old flaws.** Do attackers keep using flaws over a year old? Share of attacks seen by honeypots that target flaws over 12 months old. Needs Shadowserver's honeypot data.
 - **T5 Discovery pressure.** Is the number of published flaws rising? Published CVE records in the quarter against the same quarter in earlier years (rejected records excluded).
@@ -99,7 +99,7 @@ Publicly reported cases where a real attacker used AI against real systems, or a
 
 The author finds cases four ways:
 
-- An automated scan of about sixty news feeds (shown below), with each match reviewed by hand
+- An automated sweep of about sixty news feeds (shown below), with each match reviewed by hand
 - Web searches in nine languages
 - Research done by Claude, then checked against the original report
 - Reports the author finds himself

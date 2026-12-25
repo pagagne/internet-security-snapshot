@@ -60,11 +60,11 @@ The study tracks ten core datasets. Eight are collected now:
 
 Two are not collected automatically yet (why is listed under the rings below):
 
-9. **Exposure scans:** how many internet systems are still exposed to a flaw, from Shadowserver.
+9. **Exposure data:** how many internet systems are still exposed to a flaw, from Shadowserver's own internet scans (the study itself does not scan).
 10. **Honeypot hits:** real-world attack observations, from Shadowserver's honeypots.
 <!-- datasets:end -->
 
-**Yearly cross-check:** internet scan data for the exposure reference. Censys declined research access on 10 Nov 2026; the author decides at the 15 March 2027 review whether to reapply, license it, or drop it.
+**Yearly cross-check:** exposure counts from an outside internet-scanning service (Censys) for the exposure reference; the study does not scan. Censys declined research access on 10 Nov 2026; the author decides at the 15 March 2027 review whether to reapply, license it, or drop it.
 
 **International views (exploratory):** national alerts on actively exploited flaws from France
 (CERT-FR), Japan (JPCERT/CC), Germany (BSI) and Korea (KrCERT/CC); routing security by country

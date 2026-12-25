@@ -375,7 +375,7 @@ def draft_section(root: Path, name: str) -> list[str]:
               "**Where the cases come from.** Every case comes from a public report — from AI companies, "
               "security firms, or government agencies.", "",
               "The author finds cases four ways:", "",
-              "- An automated scan of about sixty news feeds (shown below), with each match reviewed by hand",
+              "- An automated sweep of about sixty news feeds (shown below), with each match reviewed by hand",
               "- Web searches in nine languages",
               "- Research done by Claude, then checked against the original report",
               "- Reports the author finds himself", "",

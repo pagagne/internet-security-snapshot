@@ -1,4 +1,4 @@
-# Core freeze: decisions before scoring starts (updated 22 Dec 2026)
+# Core freeze: decisions before scoring starts (updated 24 Dec 2026)
 
 The core (rules that decide the Improving/Worsening labels) must be final before the
 Q4 2026 pilot is scored on 1-2 January 2027. After the freeze it changes only at a March
@@ -116,7 +116,7 @@ and the test runs.
 | 6 | X9 Bug types exploited | Exploratory | Depends on item 1 | — |
 | 7 | X10 Zero-day share | Exploratory · **decided 23 Oct 2026:** stays exploratory | Promotion candidate at the 15 March 2027 review, once a year of data shows it is steady (one quarter moves about 7 points either way) | Share of unknown fix dates |
 | 8 | X3 AI-run campaign log (with its quarterly web sweep, 26 Oct), X5 AI software, X11, X12, X14-X22 | Exploratory | Stay exploratory (curated or context). X19-X22, the views beyond the US, were adopted at the 12 Nov review, which also agreed the sweep's changes (`docs/decisions/2026-11-12-research-review.md`); the sweep's queries, languages and pages are fixed before the freeze. **Decided 30 Nov 2026 (author):** X3 entries are coded for their way in (CVE or not) as exploratory from the pilot; X25 counts the MCP Registry only (BUILD_OUT item 59) | — |
-| 9 | AI credit term list | Core (v1.2) | Promote any watchlist candidates seen in credits by December? | Watchlist scan from the dry run |
+| 9 | AI credit term list | Core (v1.2) | Promote any watchlist candidates seen in credits by December? | Watchlist sweep from the dry run |
 | 10 | Slot (a) keyword "gateway" | Core | Too broad: the Q3 preview put Jupyter Enterprise Gateway (a data-science server) in the edge-device slot. Match "gateway" only with VPN/remote-access/SSL/security words? | Edge-slot picks from the baseline preview |
 | 11 | Internet-facing rule for slot (d) | Core | Does the internet-facing requirement apply to AI-credited picks too? The preview offered Firefox and FreeBSD. | Slot d candidates in the baseline |
 | 12 | Automatic yes for AI credits | Core (adopted 2026-10-22; v1.3 on 23 Oct, author's decision: any mention of an AI tool or frontier AI lab counts as the headline; the registered tool-named count is kept alongside as the low end; re-evaluated on pilot data 2–12 Feb 2027 for the 15 March review) | Confirm, adjust patterns, or revert, in light of the spot checks so far | Spot-check answers; list of auto-accepted texts |

@@ -1,4 +1,4 @@
-# Operations: how the study runs without depending on one Claude chat (updated 14 Dec 2026)
+# Operations: how the study runs without depending on one Claude chat (updated 24 Dec 2026)
 
 From the **cutover on Mon <!-- date:cutover -->23 Nov 2026<!-- /date -->**, everything the annual study needs lives in this
 repository. A Claude chat is a convenience, not a dependency: any new Claude session, or a
@@ -162,7 +162,7 @@ fingerprinted and archived (Research task `x3_sources`). New feeds go into `conf
 with their official domain (checked against the organisation's own website), HTTPS and a trust
 level; a test refuses anything else.
 The same routine applies to the wider channels added 29 Oct (author): the monthly Feed screen
-issue (`found_via: feed_screen`) and the twice-yearly conference scan (`found_via: conference`).
+issue (`found_via: feed_screen`) and the twice-yearly conference sweep (`found_via: conference`).
 Tighter filter (author, 6 Nov 2026, to cut the Claude sorting work while staying monthly): items
 already screened in an earlier month are not sorted again; the Russian term for AI counts only in
 a title; titles that use AI brands as bait or are about political content are set aside. Rules in
