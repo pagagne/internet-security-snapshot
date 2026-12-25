@@ -79,13 +79,18 @@ with itself and nothing depends on anyone's memory or a chat reminder.
    blocks on the landing page.
 3. Commit. The Checks workflow fails if step 2 was forgotten.
 
-**Dates quoted in documents follow automatically.** A date that names a schedule item is
-written with an invisible mark, for example `<!-- date:freeze -->29 Dec 2026<!-- /date -->`; a source's
-permission status is marked the same way (`<!-- status:vulncheck -->Granted<!-- /status -->`,
-from `config/sources.yaml`). The build rewrites every marked copy, and `python -m snapshot.refs check`
-(part of Checks) fails when a copy differs or names an item that does not exist. Records of
-what happened (`docs/INQUIRIES.md`, `docs/decisions/`, session logs) keep their original dates
-and are not marked.
+**Why a date never has to be corrected by hand.** Many documents mention the same dates, such
+as the freeze or the pilot run. If a date moves, every one of those mentions has to change, and
+missing one would leave a document saying something false. So each mention of a schedule date
+carries a hidden tag naming the schedule item it comes from. When the schedule is rebuilt, every
+tagged date is updated to match, and a check stops any change from going in while a document
+still shows an old date. Data-source permissions ("Granted", "Pending") work the same way, from
+`config/sources.yaml`. Records of what happened (the inquiry log, decision sheets, session logs)
+are not tagged: they keep the dates they had at the time.
+
+*For editors:* a tagged date is written `<!-- date:freeze -->29 Dec 2026<!-- /date -->` (the tag is invisible on GitHub),
+a permission `<!-- status:vulncheck -->Granted<!-- /status -->`; the check is
+`python -m snapshot.refs check`, part of Checks.
 
 **What runs each day.** The Schedule workflow (`.github/workflows/schedule.yml`) runs five times
 a day, between 10:37 and 18:43 ET, because GitHub often starts scheduled runs hours late. Each
