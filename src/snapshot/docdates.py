@@ -27,7 +27,7 @@ STAMP = re.compile(r"\s*\(updated \d{1,2} [A-Z][a-z]{2} \d{4}\)\s*$")
 # Published pages whose date sits on its own line under the title instead (author, 24 Dec 2026:
 # "The results.md needs a date stamp at the top under the title"). Publish results writes the line
 # when it rebuilds the page; this keeps it right when anything else changes the page.
-LINE_PAGES = ("results.md",)
+LINE_PAGES = ("results.md", "appendix.md", "prereg/DEVIATIONS.md")   # appendix and deviations log added 24 Dec 2026 ("every link on the landing page")
 UNDER = re.compile(r"^\*Updated \d{1,2} [A-Z][a-z]{2} \d{4}\*$")
 NY = dt.timezone(dt.timedelta(hours=-5))   # date only; a few evening hours of summer time do not matter
 

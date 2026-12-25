@@ -1,5 +1,7 @@
 # Deviations from the pre-registration
 
+*Updated 24 Dec 2026*
+
 **Locked after the pilot (author, 7 Nov 2026).** This log is where the study's methods were
 settled before it starts counting. It stays open through the pilot quarter (Q4 2026, reported
 on 1 January and 1 February 2027). Once the pilot is over and the procedures are locked in

@@ -462,7 +462,7 @@ def compose(root: Path, readme: str, layout: dict, mirror: bool = True,
     secs, problems, L = readme_sections(readme), [], []
     if page in PAGE_HEADS:
         head = list(PAGE_HEADS[page])
-        if page == "results":                    # the date under the title (author, 24 Dec 2026; snapshot.docdates)
+        if page in ("results", "appendix"):     # the date under the title (author, 24 Dec 2026; snapshot.docdates)
             import datetime as _dt
             from .docdates import NY, fmt
             head[1:1] = ["", f"*Updated {fmt(_dt.datetime.now(NY).date())}*"]

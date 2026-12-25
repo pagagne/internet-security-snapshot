@@ -1,5 +1,7 @@
 # Appendix: documents, data sources and workflows
 
+*Updated 24 Dec 2026*
+
 [Back to the landing page](README.md) · [Results page](results.md)
 
 ## Key documents

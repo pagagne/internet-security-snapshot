@@ -163,12 +163,19 @@ def landing_body(readme: Path | None = None) -> str:
     return text
 
 
+def _updated() -> str:
+    """The date the landing page (and so this page) last changed, from git (author, 24 Dec 2026)."""
+    from .docdates import fmt, last_change
+    return fmt(last_change(ROOT, "README.md"))
+
+
 def home_html() -> str:
     from .credits import block_md
     credits = re.sub(r"^## .*\n", "", block_md())
     body = f"""
 <h1>Internet Security Snapshot</h1>
-<p class="muted">A pre-registered, self-funded, non-commercial study, quarterly through 2027.</p>
+<p class="muted">A pre-registered, self-funded, non-commercial study, quarterly through 2027.
+<em>Updated {_updated()}</em></p>
 <nav><a href="health/">Run health</a><a href="reviewer/">Reviewer's Desk</a><a href="witness/">Pilot witness guide</a>
 <a href="{REPO}/blob/main/results.md">Latest results</a>
 <a href="{REPO}/blob/main/prereg/PREREGISTRATION.md">The plan</a>
