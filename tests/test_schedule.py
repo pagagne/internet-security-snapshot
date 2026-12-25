@@ -141,7 +141,7 @@ def test_primary_chat_label():
     def gh(a):
         calls.append(a)
         return "[]" if a[:2] == ["issue", "list"] else ""
-    S.act(dt.date(2027, 1, 14), gh=gh)   # the Publish results build (the earlier example) was done 2 Dec 2026
+    S.act(dt.date(2027, 1, 2), gh=gh)   # the conference sweep, moved to the 2nd (author, 24 Dec 2026)
     made = [c for c in calls if c[:2] == ["issue", "create"]]
     race = [c for c in made if "conference talk lists" in " ".join(c)]
     assert race and "primary-chat" in race[0]

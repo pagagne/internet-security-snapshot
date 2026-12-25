@@ -37,12 +37,12 @@ Every workflow that GitHub starts on its own timer, read from `.github/workflows
 | Author | Annual review and change window | day 15, Mar, 2027-03 to 2030-03, 11:00 ET |
 | External reviewer | Second coder - 20 blinded items | day 29, Jan, Apr, Jul, Oct, 2027-04 to 2028-01 (14 days) |
 | Claude | Draft the provisional evaluation; load the hand-check lists | day 1, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
+| Claude | Sweep conference talk lists for AI-attack cases (twice a year) | day 2, Jan, Jul, 2027-01 to 2028-01 |
 | Claude | Quarterly web sweep for AI-run attack reports (X3) | day 2, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
 | Claude | Copy the Drive backup's inventory and small private data into the Claude project | day 4, every month, 2026-11 to 2027-12 |
 | Claude | Quarterly X26 reading (AI coding agents' pull requests, Radar user action, OpenRouter tasks) | day 4, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
 | Claude | Quarterly readings for exploit code, zero-days and national alerts (X7, X15, X19) | day 5, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
 | Claude | Choose this quarter's watch cases by the rule | day 6, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
-| Claude | Sweep conference talk lists for AI-attack cases (twice a year) | day 15, Jan, Jul, 2027-01 to 2028-01 |
 | Claude | Send the second coder this quarter's blinded sample | day 29, Jan, Apr, Jul, Oct, 2027-04 to 2028-01 |
 | Claude | Summarize provisional-to-final changes; prepare the release | day 1, Feb, May, Aug, Nov, 2027-02 to 2028-02 |
 | Claude | Quarterly document refresh after the final run | day 2, Feb, May, Aug, Nov, 2027-02 to 2028-02 |
@@ -222,6 +222,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Fri 01 Jan 2027, 06:00 UTC | GitHub | Quarterly pull, provisional run |
 | Fri 01 Jan 2027, 12:41 UTC | GitHub | Landing-page snapshot (Q4 2026 pilot run) |
 | Sat 02 Jan 2027 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
+| Sat 02 Jan 2027 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) |
 | Sat 02 Jan 2027, 10:00 ET | Paul | Approve the provisional draft |
 | Sun 03 Jan 2027, 10:00 ET | Paul | Approve the minimum hand check (R16) |
 | Mon 04 Jan 2027 to 28 Jan | Paul | Quarterly hand-check window |
@@ -240,7 +241,6 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sun 10 Jan 2027, 07:17 UTC | GitHub | Rebuild check of the latest frozen bundle |
 | Mon 11 Jan 2027 | Claude | Sync review (three passes; findings to the author) |
 | Tue 12 Jan 2027, 10:00 ET | Paul | Line up the external reviewer and second coder |
-| Fri 15 Jan 2027 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) |
 | Fri 15 Jan 2027 | Claude | Read Google's Workspace AI Tools Addendum and the API usage dashboard before 1 Feb |
 | Mon 18 Jan 2027 | Claude | Sync review (three passes; findings to the author) |
 | Wed 20 Jan 2027 | Claude | Build the figure worksheets for the reviewer's spot check |
@@ -330,6 +330,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Thu 01 Jul 2027, 06:00 UTC | GitHub | Quarterly pull, provisional run |
 | Thu 01 Jul 2027, 12:41 UTC | GitHub | Landing-page snapshot (Q2 2027 run) |
 | Fri 02 Jul 2027 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
+| Fri 02 Jul 2027 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) |
 | Fri 02 Jul 2027, 10:00 ET | Paul | Approve the provisional draft |
 | Sun 04 Jul 2027 to 28 Jul | Paul | Quarterly hand-check window |
 | Sun 04 Jul 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
@@ -341,7 +342,6 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Fri 09 Jul 2027 | Paul | Confirm the new entries in the AI attack-tool register (X25) |
 | Sat 10 Jul 2027, 07:17 UTC | GitHub | Rebuild check of the latest frozen bundle |
 | Mon 12 Jul 2027 | Claude | Repeat the AI-written fixes probe on a 2027 H1 sample (context beside X26) |
-| Thu 15 Jul 2027 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) |
 | Thu 22 Jul 2027 | Claude | Prepare the two-monthly risk review (watch list readings, safeguard status) |
 | Thu 22 Jul 2027, 10:00 ET | Paul | Two-monthly risk review (what could go wrong) |
 | Sun 25 Jul 2027, 10:00 ET | Paul | Hand-check answers due by the 28th |
@@ -400,6 +400,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sat 01 Jan 2028, 06:00 UTC | GitHub | Quarterly pull, provisional run |
 | Sat 01 Jan 2028, 12:41 UTC | GitHub | Landing-page snapshot (Q4 2027 run) |
 | Sun 02 Jan 2028 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
+| Sun 02 Jan 2028 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) |
 | Sun 02 Jan 2028, 10:00 ET | Paul | Approve the provisional draft |
 | Tue 04 Jan 2028 to 28 Jan | Paul | Quarterly hand-check window |
 | Tue 04 Jan 2028 | Claude | Write up the annual landing-page roll-up |
@@ -407,7 +408,6 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Wed 05 Jan 2028 | Claude | Quarterly readings for exploit code, zero-days and national alerts (X7, X15, X19) |
 | Thu 06 Jan 2028 | Claude | Choose this quarter's watch cases by the rule |
 | Mon 10 Jan 2028, 07:17 UTC | GitHub | Rebuild check of the latest frozen bundle |
-| Sat 15 Jan 2028 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) |
 | Thu 20 Jan 2028 | Claude | Prepare the two-monthly risk review (watch list readings, safeguard status) |
 | Thu 20 Jan 2028, 10:00 ET | Paul | Two-monthly risk review (what could go wrong) |
 | Tue 25 Jan 2028, 10:00 ET | Paul | Hand-check answers due by the 28th |

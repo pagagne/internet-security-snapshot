@@ -176,8 +176,10 @@ items:
 - id: conference-scan
   owner: claude
   title: Sweep conference talk lists for AI-attack cases (twice a year)
-  repeat: {months: [1, 7], day: 15, from: 2027-01, until: 2028-01}
+  repeat: {months: [1, 7], day: 2, from: 2027-01, until: 2028-01}
   details: >
+    Moved from the 15th to the 2nd (author, 24 Dec 2026), the same day as the quarterly web sweep,
+    so its candidates reach the hand-check window that follows.
     Talk lists of the conferences in the X3 sweep list (Black Hat, DEF CON, CODE BLUE, HITCON,
     Kaspersky SAS, Virus Bulletin, RSA) held in the previous six months: talks presenting real
     attacker use of AI become X3 candidates (found_via: conference), with the published paper

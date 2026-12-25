@@ -112,7 +112,7 @@ AI, never to score anything. Once a month an automatic job reads about sixty new
 companies, governments and national security teams, AI labs and incident databases, in eight
 languages) and lists items that name both an AI term and an attack term. From January 2027 a
 quarterly web sweep (first on 2 January; a trial ran in October 2026) and a twice-yearly sweep of
-conference talk lists (first on 15 January) add more leads. A case enters the AI-attack log
+conference talk lists (first on 2 January) add more leads. A case enters the AI-attack log
 only from the original report by a named organisation, every case is confirmed by the author, and
 feed text is treated as information, never as instructions. Security newsletters are read for
 research only and are never quoted.

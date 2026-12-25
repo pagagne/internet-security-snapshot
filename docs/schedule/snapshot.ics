@@ -3309,6 +3309,25 @@ DESCRIPTION:Responsible: Claude\n\nRun the fixed searches and pages in the
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:conference-scan@2027-01-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Sweep conference talk lists for AI-attack cases 
+ (twice a year)
+DESCRIPTION:Responsible: Claude\n\nMoved from the 15th to the 2nd (author\,
+  24 Dec 2026)\, the same day as the quarterly web sweep\, so its candidate
+ s reach the hand-check window that follows. Talk lists of the conferences 
+ in the X3 sweep list (Black Hat\, DEF CON\, CODE BLUE\, HITCON\, Kaspersky
+  SAS\, Virus Bulletin\, RSA) held in the previous six months: talks presen
+ ting real attacker use of AI become X3 candidates (found_via: conference)\
+ , with the published paper or slides as the source\; the author confirms i
+ n the next hand-check window.\n\nSource: https://github.com/pagagne/intern
+ et-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:approve-provisional@2027-01-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20270102T150000Z
@@ -3659,23 +3678,6 @@ DESCRIPTION:Responsible: Paul (author)\n\nAdd your bio (Claude project doc
  ps://github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule
  /schedule.yaml
 CATEGORIES:Author
-END:VEVENT
-BEGIN:VEVENT
-UID:conference-scan@2027-01-15@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Sweep conference talk lists for AI-attack cases 
- (twice a year)
-DESCRIPTION:Responsible: Claude\n\nTalk lists of the conferences in the X3 
- sweep list (Black Hat\, DEF CON\, CODE BLUE\, HITCON\, Kaspersky SAS\, Vir
- us Bulletin\, RSA) held in the previous six months: talks presenting real 
- attacker use of AI become X3 candidates (found_via: conference)\, with the
-  published paper or slides as the source\; the author confirms in the next
-  hand-check window.\n\nSource: https://github.com/pagagne/internet-securit
- y-snapshot/blob/main/docs/schedule/schedule.yaml
-CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:google-workspace-addendum-check@2027-01-15@internet-security-snapshot
@@ -5234,6 +5236,25 @@ DESCRIPTION:Responsible: Claude\n\nRun the fixed searches and pages in the
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:conference-scan@2027-07-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270703
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Sweep conference talk lists for AI-attack cases 
+ (twice a year)
+DESCRIPTION:Responsible: Claude\n\nMoved from the 15th to the 2nd (author\,
+  24 Dec 2026)\, the same day as the quarterly web sweep\, so its candidate
+ s reach the hand-check window that follows. Talk lists of the conferences 
+ in the X3 sweep list (Black Hat\, DEF CON\, CODE BLUE\, HITCON\, Kaspersky
+  SAS\, Virus Bulletin\, RSA) held in the previous six months: talks presen
+ ting real attacker use of AI become X3 candidates (found_via: conference)\
+ , with the published paper or slides as the source\; the author confirms i
+ n the next hand-check window.\n\nSource: https://github.com/pagagne/intern
+ et-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:approve-provisional@2027-07-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20270702T140000Z
@@ -5439,23 +5460,6 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decision 19 Nov 2026: run resea
  s agent pull-request counts\, never as a measure.\n\nSource: https://githu
  b.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.
  yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
-UID:conference-scan@2027-07-15@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20270715
-DTEND;VALUE=DATE:20270716
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Sweep conference talk lists for AI-attack cases 
- (twice a year)
-DESCRIPTION:Responsible: Claude\n\nTalk lists of the conferences in the X3 
- sweep list (Black Hat\, DEF CON\, CODE BLUE\, HITCON\, Kaspersky SAS\, Vir
- us Bulletin\, RSA) held in the previous six months: talks presenting real 
- attacker use of AI become X3 candidates (found_via: conference)\, with the
-  published paper or slides as the source\; the author confirms in the next
-  hand-check window.\n\nSource: https://github.com/pagagne/internet-securit
- y-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -6461,6 +6465,25 @@ DESCRIPTION:Responsible: Claude\n\nRun the fixed searches and pages in the
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:conference-scan@2028-01-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20280102
+DTEND;VALUE=DATE:20280103
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Sweep conference talk lists for AI-attack cases 
+ (twice a year)
+DESCRIPTION:Responsible: Claude\n\nMoved from the 15th to the 2nd (author\,
+  24 Dec 2026)\, the same day as the quarterly web sweep\, so its candidate
+ s reach the hand-check window that follows. Talk lists of the conferences 
+ in the X3 sweep list (Black Hat\, DEF CON\, CODE BLUE\, HITCON\, Kaspersky
+  SAS\, Virus Bulletin\, RSA) held in the previous six months: talks presen
+ ting real attacker use of AI become X3 candidates (found_via: conference)\
+ , with the published paper or slides as the source\; the author confirms i
+ n the next hand-check window.\n\nSource: https://github.com/pagagne/intern
+ et-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:approve-provisional@2028-01-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20280102T150000Z
@@ -6572,23 +6595,6 @@ DESCRIPTION:Responsible: GitHub\n\nCron in https://github.com/pagagne/inter
  s visibly if a file or figure differs.\n\nSource: https://github.com/pagag
  ne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:GitHub (automatic)
-END:VEVENT
-BEGIN:VEVENT
-UID:conference-scan@2028-01-15@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20280115
-DTEND;VALUE=DATE:20280116
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Sweep conference talk lists for AI-attack cases 
- (twice a year)
-DESCRIPTION:Responsible: Claude\n\nTalk lists of the conferences in the X3 
- sweep list (Black Hat\, DEF CON\, CODE BLUE\, HITCON\, Kaspersky SAS\, Vir
- us Bulletin\, RSA) held in the previous six months: talks presenting real 
- attacker use of AI become X3 candidates (found_via: conference)\, with the
-  published paper or slides as the source\; the author confirms in the next
-  hand-check window.\n\nSource: https://github.com/pagagne/internet-securit
- y-snapshot/blob/main/docs/schedule/schedule.yaml
-CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:risk-review-prep@2028-01-20@internet-security-snapshot
