@@ -27,9 +27,6 @@ Every date is drawn from the study's schedule and moves with it; solid marks are
 
 ## Mission
 
-> **The mission is to measure the internet's vulnerability lifecycle and plot the cybersecurity
-> shift quarter by quarter, using free, public reporting services from the US and around the world.**
-
 Artificial intelligence has officially entered the cybersecurity fight. No one can say exactly
 when it started, but 2026 unleashed an [unprecedented wave](https://www.webull.com/news/15712183178626048)
 of [global data breaches](https://www.helpnetsecurity.com/2026/07/30/ibm-cost-of-a-data-breach-2026/)
@@ -37,6 +34,8 @@ and [AI-driven attacks](https://www.techrepublic.com/article/news-verizon-dbir-v
 and [experts warn](https://www.ncsc.gov.uk/pdfs/report/impact-ai-cyber-threat-now-2027.pdf) that 2027
 will escalate even faster and at a much greater scale.
 
+The mission is to measure the internet's vulnerability lifecycle and plot the cybersecurity
+shift quarter by quarter, using free, public reporting services from the US and around the world.
 The Internet Security Snapshot tracks the health of internet security through 2027. Every
 quarter it answers one critical question: are defenders closing internet-exposed flaws faster
 than attackers can exploit them, and how is AI changing the race?
