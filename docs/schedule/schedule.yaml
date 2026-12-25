@@ -175,7 +175,7 @@ items:
 
 - id: conference-scan
   owner: claude
-  title: Scan conference talk lists for AI-attack cases (twice a year)
+  title: Sweep conference talk lists for AI-attack cases (twice a year)
   repeat: {months: [1, 7], day: 15, from: 2027-01, until: 2028-01}
   details: >
     Talk lists of the conferences in the X3 sweep list (Black Hat, DEF CON, CODE BLUE, HITCON,

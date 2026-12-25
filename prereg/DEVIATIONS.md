@@ -69,6 +69,7 @@ One line per change; the number links to the full entry. Status in one word (the
 - [**40.**](#d40) 22 Dec 2026 · 3 (T1(a)), exploratory lines: For open-source flaws a "fix first public" date (earliest public fix… *(Adopted)*
 - [**41.**](#d41) 22 Dec 2026 · Exploratory measures (X3, AI-attack log): Prompt injection is a way in (way_in prompt_injection) *(Adopted)*
 - [**42.**](#d42) 23 Dec 2026 · X3 quarterly questions (exploratory): (1) The reporting-lag question (q6) and the race question (q1) now… *(Confirmed)*
+- [**43.**](#d43) 24 Dec 2026 · Exploratory measures (X3, AI-attack log), wording: The conference source is called a sweep, not a scan; nothing about what is… *(Adopted)*
 
 ## Entries (oldest first)
 
@@ -450,3 +451,11 @@ One line per change; the number links to the full entry. Status in one word (the
 - **Why:** The attack-date back-fill of 23 Dec found that many reports give the attack date only to the month; the lag question had silently left those out. The two counts were planned for 30 Dec so growth from wider looking is not read as more attacks.
 - **Results affected:** X3 Part 2 tables from Q4 2026; exploratory only, no label
 
+<a id="d43"></a>
+### 43. 24 Dec 2026 · Exploratory measures (X3, AI-attack log), wording
+
+**Status:** Adopted 24 Dec 2026 (author: "Yes and process a deviation to update all of them")
+
+- **What changed:** The conference source is called a sweep, not a scan; nothing about what is collected changes. In the locked X3 sweep settings (config/exploratory.yaml), "Conference talk lists, scanned twice a year" now reads "swept twice a year"; the same word is changed in the method description, the schedule task ("Sweep conference talk lists for AI-attack cases") and the attack-log catalogue label. The lock checksum for the X3 sweep block is renewed.
+- **Why:** The study reads public talk lists; it never scans anyone's systems, and "scan" suggested otherwise (author, 24 Dec).
+- **Results affected:** None (wording only; same conferences, same timing, same rules)

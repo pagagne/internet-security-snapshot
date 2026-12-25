@@ -34,9 +34,9 @@ files:
 # block's parsed content (JSON, sorted keys), so comments and layout may change; content may not.
 blocks:
   config/exploratory.yaml#X3.sweep:
-    sha256: 30957c73d461ccd7f86f8fdd03e22fd6522b22c9f12ecc9ee53058bac7c7d174
-    deviation: null
-    note: "X3 sweep: queries, languages, pages, rules (author, 20 Dec 2026; locked 22 Dec)"
+    sha256: 6bc345178a508cb44af853fdf6043f5b97443b35e6197bb0fb6c816d48fb7d97
+    deviation: "2026-12-24 (entry 43: conference talk lists 'swept', not 'scanned'; wording only)"
+    note: "X3 sweep: queries, languages, pages, rules (author, 20 Dec 2026; locked 22 Dec; reworded 24 Dec before the freeze)"
   config/exploratory.yaml#X3.quarterly_questions:
     sha256: 73ec2e789e5d8df0fe0d7d810ca0a46df5c68116d6197d18a2d2fe4315989d40
     deviation: "2026-12-23 (X3 lag uses month-only dates; R7 two counts)"
