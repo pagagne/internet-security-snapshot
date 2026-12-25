@@ -1,6 +1,6 @@
 # Deviations from the pre-registration
 
-*Updated 24 Dec 2026*
+*Updated 25 Dec 2026*
 
 **Locked after the pilot (author, 7 Nov 2026).** This log is where the study's methods were
 settled before it starts counting. It stays open through the pilot quarter (Q4 2026, reported
@@ -72,6 +72,7 @@ One line per change; the number links to the full entry. Status in one word (the
 - [**41.**](#d41) 22 Dec 2026 · Exploratory measures (X3, AI-attack log): Prompt injection is a way in (way_in prompt_injection) *(Adopted)*
 - [**42.**](#d42) 23 Dec 2026 · X3 quarterly questions (exploratory): (1) The reporting-lag question (q6) and the race question (q1) now… *(Confirmed)*
 - [**43.**](#d43) 24 Dec 2026 · Exploratory measures (X3, AI-attack log), wording: The conference source is called a sweep, not a scan; nothing about what is… *(Adopted)*
+- [**44.**](#d44) 25 Dec 2026 · Exploratory measures (X3, AI-attack log), sweep date: The quarterly web sweep moves from the 2nd to the 3rd of January, April, July and October… *(Adopted)*
 
 ## Entries (oldest first)
 
@@ -461,3 +462,12 @@ One line per change; the number links to the full entry. Status in one word (the
 - **What changed:** The conference source is called a sweep, not a scan; nothing about what is collected changes. In the locked X3 sweep settings (config/exploratory.yaml), "Conference talk lists, scanned twice a year" now reads "swept twice a year"; the same word is changed in the method description, the schedule task ("Sweep conference talk lists for AI-attack cases") and the attack-log catalogue label. The lock checksum for the X3 sweep block is renewed.
 - **Why:** The study reads public talk lists; it never scans anyone's systems, and "scan" suggested otherwise (author, 24 Dec).
 - **Results affected:** None (wording only; same conferences, same timing, same rules)
+
+<a id="d44"></a>
+### 44. 25 Dec 2026 · Exploratory measures (X3, AI-attack log), sweep date
+
+**Status:** Adopted 25 Dec 2026 (author: "With all that you have to do on 2 January, the conference sweep and the quarterly web sweep can be done on a lighter day. I just want the data to be available for the pilot run reports.")
+
+- **What changed:** The quarterly web sweep moves from the 2nd to the 3rd of January, April, July and October, in the locked X3 sweep settings (config/exploratory.yaml) and the schedule; the conference sweep (not locked) moves with it to the 3rd of January and July. The lock checksum for the X3 sweep block is renewed.
+- **Why:** The 2nd is the provisional publish day. The 3rd is free of other Claude work and still comes before the hand-check window opens on the 4th, so the sweep's candidates are checked by the author and appear in the pilot reports as planned.
+- **Results affected:** None (one day later; same searches, same quarter covered, same rules)

@@ -1,6 +1,6 @@
 # Annual plan: every action item, by who does it
 
-Built from the schedule as of 24 Dec 2026 (the date of its last change).
+Built from the schedule as of 25 Dec 2026 (the date of its last change).
 
 Generated from `docs/schedule/schedule.yaml` by `python -m snapshot.schedule build`; do not edit by hand.
 The same items are in the calendar feeds `docs/schedule/snapshot.ics` (everything) and
@@ -37,8 +37,8 @@ Every workflow that GitHub starts on its own timer, read from `.github/workflows
 | Author | Annual review and change window | day 15, Mar, 2027-03 to 2030-03, 11:00 ET |
 | External reviewer | Second coder - 20 blinded items | day 29, Jan, Apr, Jul, Oct, 2027-04 to 2028-01 (14 days) |
 | Claude | Draft the provisional evaluation; load the hand-check lists | day 1, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
-| Claude | Sweep conference talk lists for AI-attack cases (twice a year) | day 2, Jan, Jul, 2027-01 to 2028-01 |
-| Claude | Quarterly web sweep for AI-run attack reports (X3) | day 2, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
+| Claude | Sweep conference talk lists for AI-attack cases (twice a year) | day 3, Jan, Jul, 2027-01 to 2028-01 |
+| Claude | Quarterly web sweep for AI-run attack reports (X3) | day 3, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
 | Claude | Copy the Drive backup's inventory and small private data into the Claude project | day 4, every month, 2026-11 to 2027-12 |
 | Claude | Quarterly X26 reading (AI coding agents' pull requests, Radar user action, OpenRouter tasks) | day 4, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
 | Claude | Quarterly readings for exploit code, zero-days and national alerts (X7, X15, X19) | day 5, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
@@ -215,15 +215,15 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Tue 29 Dec 2026, 10:00 ET | Paul | Freeze the core (core-v1.2) and update OSF |
 | Wed 30 Dec 2026 | Paul | Clear the draft landing-page sections for the flip |
 | Wed 30 Dec 2026 | Claude | Draft the minimum hand check for a heavy quarter (R16) |
-| Wed 30 Dec 2026 | Claude | Add the two AI-attack counts to the X3 log (R7) before the 2 Jan sweep |
+| Wed 30 Dec 2026 | Claude | Add the two AI-attack counts to the X3 log (R7) before the 3 Jan sweep |
 | Wed 30 Dec 2026, 10:00 ET | Paul | Renew the GitHub private-repository token (expires 29 Jan 2027) |
 | Fri 01 Jan 2027 | Claude | Draft the provisional evaluation; load the hand-check lists |
 | Fri 01 Jan 2027 | Claude | Tell the pilot witnesses the pilot collection and lock record are ready to check |
 | Fri 01 Jan 2027, 06:00 UTC | GitHub | Quarterly pull, provisional run |
 | Fri 01 Jan 2027, 12:41 UTC | GitHub | Landing-page snapshot (Q4 2026 pilot run) |
-| Sat 02 Jan 2027 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
-| Sat 02 Jan 2027 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) |
 | Sat 02 Jan 2027, 10:00 ET | Paul | Approve the provisional draft |
+| Sun 03 Jan 2027 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
+| Sun 03 Jan 2027 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) |
 | Sun 03 Jan 2027, 10:00 ET | Paul | Approve the minimum hand check (R16) |
 | Mon 04 Jan 2027 to 28 Jan | Paul | Quarterly hand-check window |
 | Mon 04 Jan 2027 | Paul | Post the reviewer ad; email statistics department coordinators |
@@ -293,10 +293,10 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Thu 01 Apr 2027 | Claude | Draft the provisional evaluation; load the hand-check lists |
 | Thu 01 Apr 2027, 06:00 UTC | GitHub | Quarterly pull, provisional run |
 | Thu 01 Apr 2027, 12:41 UTC | GitHub | Landing-page snapshot (Q1 2027 run) |
-| Fri 02 Apr 2027 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
 | Fri 02 Apr 2027 | Claude | Send the reviewer the Q1 2027 review packet |
 | Fri 02 Apr 2027, 10:00 ET | Paul | Approve the provisional draft |
 | Sat 03 Apr 2027 to 28 Apr | Reviewer | Independent review of the Q1 2027 provisional report |
+| Sat 03 Apr 2027 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
 | Sun 04 Apr 2027 to 28 Apr | Paul | Quarterly hand-check window |
 | Sun 04 Apr 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
 | Sun 04 Apr 2027 | Claude | Quarterly X26 reading (AI coding agents' pull requests, Radar user action, OpenRouter tasks) |
@@ -329,9 +329,9 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Thu 01 Jul 2027 | Claude | Draft the provisional evaluation; load the hand-check lists |
 | Thu 01 Jul 2027, 06:00 UTC | GitHub | Quarterly pull, provisional run |
 | Thu 01 Jul 2027, 12:41 UTC | GitHub | Landing-page snapshot (Q2 2027 run) |
-| Fri 02 Jul 2027 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
-| Fri 02 Jul 2027 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) |
 | Fri 02 Jul 2027, 10:00 ET | Paul | Approve the provisional draft |
+| Sat 03 Jul 2027 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
+| Sat 03 Jul 2027 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) |
 | Sun 04 Jul 2027 to 28 Jul | Paul | Quarterly hand-check window |
 | Sun 04 Jul 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
 | Sun 04 Jul 2027 | Claude | Quarterly X26 reading (AI coding agents' pull requests, Radar user action, OpenRouter tasks) |
@@ -367,8 +367,8 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Fri 01 Oct 2027 | Claude | Draft the provisional evaluation; load the hand-check lists |
 | Fri 01 Oct 2027, 06:00 UTC | GitHub | Quarterly pull, provisional run |
 | Fri 01 Oct 2027, 12:41 UTC | GitHub | Landing-page snapshot (Q3 2027 run) |
-| Sat 02 Oct 2027 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
 | Sat 02 Oct 2027, 10:00 ET | Paul | Approve the provisional draft |
+| Sun 03 Oct 2027 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
 | Mon 04 Oct 2027 to 28 Oct | Paul | Quarterly hand-check window |
 | Mon 04 Oct 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
 | Mon 04 Oct 2027 | Claude | Quarterly X26 reading (AI coding agents' pull requests, Radar user action, OpenRouter tasks) |
@@ -399,9 +399,9 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sat 01 Jan 2028 | Claude | Draft the provisional evaluation; load the hand-check lists |
 | Sat 01 Jan 2028, 06:00 UTC | GitHub | Quarterly pull, provisional run |
 | Sat 01 Jan 2028, 12:41 UTC | GitHub | Landing-page snapshot (Q4 2027 run) |
-| Sun 02 Jan 2028 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
-| Sun 02 Jan 2028 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) |
 | Sun 02 Jan 2028, 10:00 ET | Paul | Approve the provisional draft |
+| Mon 03 Jan 2028 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
+| Mon 03 Jan 2028 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) |
 | Tue 04 Jan 2028 to 28 Jan | Paul | Quarterly hand-check window |
 | Tue 04 Jan 2028 | Claude | Write up the annual landing-page roll-up |
 | Tue 04 Jan 2028 | Claude | Quarterly X26 reading (AI coding agents' pull requests, Radar user action, OpenRouter tasks) |
@@ -627,7 +627,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Thu 24 Dec 2026 | Work all the outside leads into the AI-attack log from their primary reports | Author's decisions 19 Nov 2026: all the confirmed or strong leads from the outside incidents ledger (exploratory/ai-trackers-leads-2026-11.csv) worked before the pilot; each entered only from its own primary report, never from the ledger; a report that names several groups gets one entry per named group only when it describes that group's own activity, each linked to the shared report (a new field). Roughly 10-15 hours; newest months first; progress in the session logs. Before the 29 Dec freeze. |
 | Sun 27 Dec 2026 | Documentation deep dive, pass 3 of 3 (final, before the freeze and the pilot) | Added 29 Nov 2026 (author). Every study document, public and private, and every copy of one: each link opened and checked (links check, plus the outside links by hand where a script cannot), each date checked against the schedule and the records, and the wording read for consistency across documents (the same term, figure, rule and name everywhere; one list of terms kept in the private repository). Errors are fixed at once where they are plain; anything that changes meaning goes to the author as one list. Findings and fixes go in the private exploratory/docs/deep-dive-2026-12.md and the session log; every fixed copy is marked with snapshot.copies. Claude proofreads each document in full alongside (author-proofread, Claude's since 4 Dec 2026); the author reviews as he likes. As each page is proofread, dated "author's decision" notes move out of the running text into docs/BUILD_OUT.md, leaving one link to the reasons (BUILD_OUT item 60, part 5); check that every moved decision is in the log. Pass 3 is the final check after the 21 Dec decisions and the author's proofreading: every link, date and wording clean before the 28 Dec sync review, the 29 Dec freeze and the 1 Jan pilot run. Report to the author: what was fixed in all three passes, and anything left. |
 | Wed 30 Dec 2026 | Draft the minimum hand check for a heavy quarter (R16) | Which hand-check items must be done every quarter and which may be deferred, and how a deferral is recorded (watch-list W12). For the author's approval on 3 Jan. |
-| Wed 30 Dec 2026 | Add the two AI-attack counts to the X3 log (R7) before the 2 Jan sweep | Each quarter report the count from the same sources as the previous quarter and the count from all sources (watch-list W14), so a wider search is not read as more attacks. |
+| Wed 30 Dec 2026 | Add the two AI-attack counts to the X3 log (R7) before the 3 Jan sweep | Each quarter report the count from the same sources as the previous quarter and the count from all sources (watch-list W14), so a wider search is not read as more attacks. |
 | Fri 01 Jan 2027 | Tell the pilot witnesses the pilot collection and lock record are ready to check | Narrowed 5 Dec 2026 (author): the witnesses check the 1 Jan pilot collection (five questions) and the lock record (four questions: 21 Dec decisions, deviations log, core-v1.2 release, OSF update) in one sitting before 2 Feb, about 3 to 4 hours each in all. After the 1 Jan run, send both the public run log, the quality report and the run-health link. They no longer follow the 1 Feb final run or review a hand-check sample. |
 | Mon 04 Jan 2027 | Update the landing page's "hand check in progress" line daily (counts only) | Author, 23 Dec 2026 (by card, "Items done of total"): from the start of the hand-check window until the final report, the morning report writes exploratory/handcheck/progress.yaml in the private repository (report key, items done, total, date, when the final is due) from the Hand Check app's counts; never the answers. The landing page shows it under the provisional report after the next Publish results run. |
 | Mon 04 Jan 2027 | Draft short notes sending the first published results to the data sources | Promised to VulnCheck on 11 Nov 2026 (the author's thank-you to their Head of Customer Success Engineering: "I'll send you a link when the first quarterly results are published"). Draft one short note each for VulnCheck and Shadowserver (link promised 29 Nov 2026), and as a courtesy for ransomware.live, APNIC Labs, JPCERT/CC and the SANS Internet Storm Center, with the link to the results page and where their credit appears; the author sends them. Log each in the correspondence index. |

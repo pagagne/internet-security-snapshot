@@ -176,10 +176,11 @@ items:
 - id: conference-scan
   owner: claude
   title: Sweep conference talk lists for AI-attack cases (twice a year)
-  repeat: {months: [1, 7], day: 2, from: 2027-01, until: 2028-01}
+  repeat: {months: [1, 7], day: 3, from: 2027-01, until: 2028-01}
   details: >
-    Moved from the 15th to the 2nd (author, 24 Dec 2026), the same day as the quarterly web sweep,
-    so its candidates reach the hand-check window that follows.
+    Moved from the 15th to the 2nd (author, 24 Dec 2026), then to the 3rd with the quarterly web
+    sweep (author, 25 Dec 2026: a lighter day than the publish day), so its candidates reach the
+    hand-check window that follows and the pilot reports.
     Talk lists of the conferences in the X3 sweep list (Black Hat, DEF CON, CODE BLUE, HITCON,
     Kaspersky SAS, Virus Bulletin, RSA) held in the previous six months: talks presenting real
     attacker use of AI become X3 candidates (found_via: conference), with the published paper
@@ -1726,8 +1727,10 @@ items:
 - id: ai-incident-sweep
   owner: claude
   title: Quarterly web sweep for AI-run attack reports (X3)
-  repeat: {months: [1, 4, 7, 10], day: 2, from: 2027-01, until: 2028-01}
+  repeat: {months: [1, 4, 7, 10], day: 3, from: 2027-01, until: 2028-01}
   details: >
+    Moved from the 2nd to the 3rd (author, 25 Dec 2026: a lighter day than the publish day; the
+    cases still reach the hand-check window and the pilot reports; deviation entry 44).
     Run the fixed searches and pages in the X3 entry of config/exploratory.yaml for reports
     dated in the quarter just ended. Same day (added 19 Nov 2026): run research task x30_x31 for the
     X30 and X31 counts, and check the quarter's leads for the X30 hub-incident and X31
@@ -2906,7 +2909,7 @@ items:
 
 - id: risk-r7-two-counts
   owner: claude
-  title: Add the two AI-attack counts to the X3 log (R7) before the 2 Jan sweep
+  title: Add the two AI-attack counts to the X3 log (R7) before the 3 Jan sweep
   date: 2026-12-30
   done: "23 Dec 2026 (moved up, author): route_starts in config/exploratory.yaml and two_counts in src/snapshot/x3questions.py, shown under the six questions"
   details: >

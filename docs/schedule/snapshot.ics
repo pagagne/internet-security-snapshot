@@ -3174,7 +3174,7 @@ DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 TRANSP:TRANSPARENT
 SUMMARY:✅ DONE [Claude] Snapshot: Add the two AI-attack counts to the X3 
- log (R7) before the 2 Jan sweep
+ log (R7) before the 3 Jan sweep
 DESCRIPTION:Responsible: Claude\n\nEach quarter report the count from the s
  ame sources as the previous quarter and the count from all sources (watch-
  list W14)\, so a wider search is not read as more attacks.\n\nSource: http
@@ -3278,56 +3278,6 @@ DESCRIPTION:Responsible: GitHub\n\n\n\nSource: https://github.com/pagagne/i
 CATEGORIES:GitHub (automatic)
 END:VEVENT
 BEGIN:VEVENT
-UID:ai-incident-sweep@2027-01-02@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Quarterly web sweep for AI-run attack reports (X
- 3)
-DESCRIPTION:Responsible: Claude\n\nRun the fixed searches and pages in the 
- X3 entry of https://github.com/pagagne/internet-security-snapshot/blob/mai
- n/config/exploratory.yaml for reports dated in the quarter just ended. Sam
- e day (added 19 Nov 2026): run research task x30_x31 for the X30 and X31 c
- ounts\, and check the quarter's leads for the X30 hub-incident and X31 int
- ake-channel logs (primary reports only). Log every candidate in https://gi
- thub.com/pagagne/snapshot-manual/blob/main/exploratory/ai_attack_sweeps.cs
- v (kept or excluded\, with the reason) and add the kept ones to https://gi
- thub.com/pagagne/snapshot-manual/blob/main/exploratory/ai_attack_campaigns
- .csv marked for the author's check. Finds incidents reported outside the A
- I-lab and vendor channels\; it cannot find what nobody reports. Also (auth
- or\, 19 Dec 2026\, "Pointers to originals"): take every AI-attack lead fro
- m all the newsletter reviews collected so far (https://github.com/pagagne/
- snapshot-manual/tree/main/exploratory/newsletter_reviews\, ledger https://
- github.com/pagagne/snapshot-manual/blob/main/exploratory/newsletter_review
- ed.csv)\, find each original report\, enter only from the original (found_
- via newsletter)\, otherwise apply the fact-checking routine\; log every le
- ad's outcome. Then start the Research task cve_check: every CVE ID in the 
- campaign and sweep logs must exist (added 29 Oct 2026).\n\nSource: https:/
- /github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sch
- edule.yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
-UID:conference-scan@2027-01-02@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Sweep conference talk lists for AI-attack cases 
- (twice a year)
-DESCRIPTION:Responsible: Claude\n\nMoved from the 15th to the 2nd (author\,
-  24 Dec 2026)\, the same day as the quarterly web sweep\, so its candidate
- s reach the hand-check window that follows. Talk lists of the conferences 
- in the X3 sweep list (Black Hat\, DEF CON\, CODE BLUE\, HITCON\, Kaspersky
-  SAS\, Virus Bulletin\, RSA) held in the previous six months: talks presen
- ting real attacker use of AI become X3 candidates (found_via: conference)\
- , with the published paper or slides as the source\; the author confirms i
- n the next hand-check window.\n\nSource: https://github.com/pagagne/intern
- et-security-snapshot/blob/main/docs/schedule/schedule.yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
 UID:approve-provisional@2027-01-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20270102T150000Z
@@ -3337,6 +3287,59 @@ DESCRIPTION:Responsible: Paul (author)\n\nRead Claude's draft and approve i
  t for publishing (by the 3rd at the latest).\n\nSource: https://github.com
  /pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
+UID:ai-incident-sweep@2027-01-03@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly web sweep for AI-run attack reports (X
+ 3)
+DESCRIPTION:Responsible: Claude\n\nMoved from the 2nd to the 3rd (author\, 
+ 25 Dec 2026: a lighter day than the publish day\; the cases still reach th
+ e hand-check window and the pilot reports\; deviation entry 44). Run the f
+ ixed searches and pages in the X3 entry of https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/config/exploratory.yaml for reports dated
+  in the quarter just ended. Same day (added 19 Nov 2026): run research tas
+ k x30_x31 for the X30 and X31 counts\, and check the quarter's leads for t
+ he X30 hub-incident and X31 intake-channel logs (primary reports only). Lo
+ g every candidate in https://github.com/pagagne/snapshot-manual/blob/main/
+ exploratory/ai_attack_sweeps.csv (kept or excluded\, with the reason) and 
+ add the kept ones to https://github.com/pagagne/snapshot-manual/blob/main/
+ exploratory/ai_attack_campaigns.csv marked for the author's check. Finds i
+ ncidents reported outside the AI-lab and vendor channels\; it cannot find 
+ what nobody reports. Also (author\, 19 Dec 2026\, "Pointers to originals")
+ : take every AI-attack lead from all the newsletter reviews collected so f
+ ar (https://github.com/pagagne/snapshot-manual/tree/main/exploratory/newsl
+ etter_reviews\, ledger https://github.com/pagagne/snapshot-manual/blob/mai
+ n/exploratory/newsletter_reviewed.csv)\, find each original report\, enter
+  only from the original (found_via newsletter)\, otherwise apply the fact-
+ checking routine\; log every lead's outcome. Then start the Research task 
+ cve_check: every CVE ID in the campaign and sweep logs must exist (added 2
+ 9 Oct 2026).\n\nSource: https://github.com/pagagne/internet-security-snaps
+ hot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:conference-scan@2027-01-03@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Sweep conference talk lists for AI-attack cases 
+ (twice a year)
+DESCRIPTION:Responsible: Claude\n\nMoved from the 15th to the 2nd (author\,
+  24 Dec 2026)\, then to the 3rd with the quarterly web sweep (author\, 25 
+ Dec 2026: a lighter day than the publish day)\, so its candidates reach th
+ e hand-check window that follows and the pilot reports. Talk lists of the 
+ conferences in the X3 sweep list (Black Hat\, DEF CON\, CODE BLUE\, HITCON
+ \, Kaspersky SAS\, Virus Bulletin\, RSA) held in the previous six months: 
+ talks presenting real attacker use of AI become X3 candidates (found_via: 
+ conference)\, with the published paper or slides as the source\; the autho
+ r confirms in the next hand-check window.\n\nSource: https://github.com/pa
+ gagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:risk-r16-approve@2027-01-03@internet-security-snapshot
@@ -4591,37 +4594,6 @@ DESCRIPTION:Responsible: GitHub\n\n\n\nSource: https://github.com/pagagne/i
 CATEGORIES:GitHub (automatic)
 END:VEVENT
 BEGIN:VEVENT
-UID:ai-incident-sweep@2027-04-02@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20270402
-DTEND;VALUE=DATE:20270403
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Quarterly web sweep for AI-run attack reports (X
- 3)
-DESCRIPTION:Responsible: Claude\n\nRun the fixed searches and pages in the 
- X3 entry of https://github.com/pagagne/internet-security-snapshot/blob/mai
- n/config/exploratory.yaml for reports dated in the quarter just ended. Sam
- e day (added 19 Nov 2026): run research task x30_x31 for the X30 and X31 c
- ounts\, and check the quarter's leads for the X30 hub-incident and X31 int
- ake-channel logs (primary reports only). Log every candidate in https://gi
- thub.com/pagagne/snapshot-manual/blob/main/exploratory/ai_attack_sweeps.cs
- v (kept or excluded\, with the reason) and add the kept ones to https://gi
- thub.com/pagagne/snapshot-manual/blob/main/exploratory/ai_attack_campaigns
- .csv marked for the author's check. Finds incidents reported outside the A
- I-lab and vendor channels\; it cannot find what nobody reports. Also (auth
- or\, 19 Dec 2026\, "Pointers to originals"): take every AI-attack lead fro
- m all the newsletter reviews collected so far (https://github.com/pagagne/
- snapshot-manual/tree/main/exploratory/newsletter_reviews\, ledger https://
- github.com/pagagne/snapshot-manual/blob/main/exploratory/newsletter_review
- ed.csv)\, find each original report\, enter only from the original (found_
- via newsletter)\, otherwise apply the fact-checking routine\; log every le
- ad's outcome. Then start the Research task cve_check: every CVE ID in the 
- campaign and sweep logs must exist (added 29 Oct 2026).\n\nSource: https:/
- /github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sch
- edule.yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
 UID:reviewer-packet@2027-04-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20270402
@@ -4676,6 +4648,39 @@ DESCRIPTION:Responsible: Reviewer (external reviewer)\n\nAbout 8-12 hours.
  tps://github.com/pagagne/internet-security-snapshot/blob/main/docs/schedul
  e/schedule.yaml
 CATEGORIES:External reviewer
+END:VEVENT
+BEGIN:VEVENT
+UID:ai-incident-sweep@2027-04-03@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly web sweep for AI-run attack reports (X
+ 3)
+DESCRIPTION:Responsible: Claude\n\nMoved from the 2nd to the 3rd (author\, 
+ 25 Dec 2026: a lighter day than the publish day\; the cases still reach th
+ e hand-check window and the pilot reports\; deviation entry 44). Run the f
+ ixed searches and pages in the X3 entry of https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/config/exploratory.yaml for reports dated
+  in the quarter just ended. Same day (added 19 Nov 2026): run research tas
+ k x30_x31 for the X30 and X31 counts\, and check the quarter's leads for t
+ he X30 hub-incident and X31 intake-channel logs (primary reports only). Lo
+ g every candidate in https://github.com/pagagne/snapshot-manual/blob/main/
+ exploratory/ai_attack_sweeps.csv (kept or excluded\, with the reason) and 
+ add the kept ones to https://github.com/pagagne/snapshot-manual/blob/main/
+ exploratory/ai_attack_campaigns.csv marked for the author's check. Finds i
+ ncidents reported outside the AI-lab and vendor channels\; it cannot find 
+ what nobody reports. Also (author\, 19 Dec 2026\, "Pointers to originals")
+ : take every AI-attack lead from all the newsletter reviews collected so f
+ ar (https://github.com/pagagne/snapshot-manual/tree/main/exploratory/newsl
+ etter_reviews\, ledger https://github.com/pagagne/snapshot-manual/blob/mai
+ n/exploratory/newsletter_reviewed.csv)\, find each original report\, enter
+  only from the original (found_via newsletter)\, otherwise apply the fact-
+ checking routine\; log every lead's outcome. Then start the Research task 
+ cve_check: every CVE ID in the campaign and sweep logs must exist (added 2
+ 9 Oct 2026).\n\nSource: https://github.com/pagagne/internet-security-snaps
+ hot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:hand-check-window@2027-04-04@internet-security-snapshot
@@ -5205,56 +5210,6 @@ DESCRIPTION:Responsible: GitHub\n\n\n\nSource: https://github.com/pagagne/i
 CATEGORIES:GitHub (automatic)
 END:VEVENT
 BEGIN:VEVENT
-UID:ai-incident-sweep@2027-07-02@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20270702
-DTEND;VALUE=DATE:20270703
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Quarterly web sweep for AI-run attack reports (X
- 3)
-DESCRIPTION:Responsible: Claude\n\nRun the fixed searches and pages in the 
- X3 entry of https://github.com/pagagne/internet-security-snapshot/blob/mai
- n/config/exploratory.yaml for reports dated in the quarter just ended. Sam
- e day (added 19 Nov 2026): run research task x30_x31 for the X30 and X31 c
- ounts\, and check the quarter's leads for the X30 hub-incident and X31 int
- ake-channel logs (primary reports only). Log every candidate in https://gi
- thub.com/pagagne/snapshot-manual/blob/main/exploratory/ai_attack_sweeps.cs
- v (kept or excluded\, with the reason) and add the kept ones to https://gi
- thub.com/pagagne/snapshot-manual/blob/main/exploratory/ai_attack_campaigns
- .csv marked for the author's check. Finds incidents reported outside the A
- I-lab and vendor channels\; it cannot find what nobody reports. Also (auth
- or\, 19 Dec 2026\, "Pointers to originals"): take every AI-attack lead fro
- m all the newsletter reviews collected so far (https://github.com/pagagne/
- snapshot-manual/tree/main/exploratory/newsletter_reviews\, ledger https://
- github.com/pagagne/snapshot-manual/blob/main/exploratory/newsletter_review
- ed.csv)\, find each original report\, enter only from the original (found_
- via newsletter)\, otherwise apply the fact-checking routine\; log every le
- ad's outcome. Then start the Research task cve_check: every CVE ID in the 
- campaign and sweep logs must exist (added 29 Oct 2026).\n\nSource: https:/
- /github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sch
- edule.yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
-UID:conference-scan@2027-07-02@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20270702
-DTEND;VALUE=DATE:20270703
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Sweep conference talk lists for AI-attack cases 
- (twice a year)
-DESCRIPTION:Responsible: Claude\n\nMoved from the 15th to the 2nd (author\,
-  24 Dec 2026)\, the same day as the quarterly web sweep\, so its candidate
- s reach the hand-check window that follows. Talk lists of the conferences 
- in the X3 sweep list (Black Hat\, DEF CON\, CODE BLUE\, HITCON\, Kaspersky
-  SAS\, Virus Bulletin\, RSA) held in the previous six months: talks presen
- ting real attacker use of AI become X3 candidates (found_via: conference)\
- , with the published paper or slides as the source\; the author confirms i
- n the next hand-check window.\n\nSource: https://github.com/pagagne/intern
- et-security-snapshot/blob/main/docs/schedule/schedule.yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
 UID:approve-provisional@2027-07-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20270702T140000Z
@@ -5264,6 +5219,59 @@ DESCRIPTION:Responsible: Paul (author)\n\nRead Claude's draft and approve i
  t for publishing (by the 3rd at the latest).\n\nSource: https://github.com
  /pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
+UID:ai-incident-sweep@2027-07-03@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270704
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly web sweep for AI-run attack reports (X
+ 3)
+DESCRIPTION:Responsible: Claude\n\nMoved from the 2nd to the 3rd (author\, 
+ 25 Dec 2026: a lighter day than the publish day\; the cases still reach th
+ e hand-check window and the pilot reports\; deviation entry 44). Run the f
+ ixed searches and pages in the X3 entry of https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/config/exploratory.yaml for reports dated
+  in the quarter just ended. Same day (added 19 Nov 2026): run research tas
+ k x30_x31 for the X30 and X31 counts\, and check the quarter's leads for t
+ he X30 hub-incident and X31 intake-channel logs (primary reports only). Lo
+ g every candidate in https://github.com/pagagne/snapshot-manual/blob/main/
+ exploratory/ai_attack_sweeps.csv (kept or excluded\, with the reason) and 
+ add the kept ones to https://github.com/pagagne/snapshot-manual/blob/main/
+ exploratory/ai_attack_campaigns.csv marked for the author's check. Finds i
+ ncidents reported outside the AI-lab and vendor channels\; it cannot find 
+ what nobody reports. Also (author\, 19 Dec 2026\, "Pointers to originals")
+ : take every AI-attack lead from all the newsletter reviews collected so f
+ ar (https://github.com/pagagne/snapshot-manual/tree/main/exploratory/newsl
+ etter_reviews\, ledger https://github.com/pagagne/snapshot-manual/blob/mai
+ n/exploratory/newsletter_reviewed.csv)\, find each original report\, enter
+  only from the original (found_via newsletter)\, otherwise apply the fact-
+ checking routine\; log every lead's outcome. Then start the Research task 
+ cve_check: every CVE ID in the campaign and sweep logs must exist (added 2
+ 9 Oct 2026).\n\nSource: https://github.com/pagagne/internet-security-snaps
+ hot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:conference-scan@2027-07-03@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270704
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Sweep conference talk lists for AI-attack cases 
+ (twice a year)
+DESCRIPTION:Responsible: Claude\n\nMoved from the 15th to the 2nd (author\,
+  24 Dec 2026)\, then to the 3rd with the quarterly web sweep (author\, 25 
+ Dec 2026: a lighter day than the publish day)\, so its candidates reach th
+ e hand-check window that follows and the pilot reports. Talk lists of the 
+ conferences in the X3 sweep list (Black Hat\, DEF CON\, CODE BLUE\, HITCON
+ \, Kaspersky SAS\, Virus Bulletin\, RSA) held in the previous six months: 
+ talks presenting real attacker use of AI become X3 candidates (found_via: 
+ conference)\, with the published paper or slides as the source\; the autho
+ r confirms in the next hand-check window.\n\nSource: https://github.com/pa
+ gagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:hand-check-window@2027-07-04@internet-security-snapshot
@@ -5876,37 +5884,6 @@ DESCRIPTION:Responsible: GitHub\n\n\n\nSource: https://github.com/pagagne/i
 CATEGORIES:GitHub (automatic)
 END:VEVENT
 BEGIN:VEVENT
-UID:ai-incident-sweep@2027-10-02@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20271002
-DTEND;VALUE=DATE:20271003
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Quarterly web sweep for AI-run attack reports (X
- 3)
-DESCRIPTION:Responsible: Claude\n\nRun the fixed searches and pages in the 
- X3 entry of https://github.com/pagagne/internet-security-snapshot/blob/mai
- n/config/exploratory.yaml for reports dated in the quarter just ended. Sam
- e day (added 19 Nov 2026): run research task x30_x31 for the X30 and X31 c
- ounts\, and check the quarter's leads for the X30 hub-incident and X31 int
- ake-channel logs (primary reports only). Log every candidate in https://gi
- thub.com/pagagne/snapshot-manual/blob/main/exploratory/ai_attack_sweeps.cs
- v (kept or excluded\, with the reason) and add the kept ones to https://gi
- thub.com/pagagne/snapshot-manual/blob/main/exploratory/ai_attack_campaigns
- .csv marked for the author's check. Finds incidents reported outside the A
- I-lab and vendor channels\; it cannot find what nobody reports. Also (auth
- or\, 19 Dec 2026\, "Pointers to originals"): take every AI-attack lead fro
- m all the newsletter reviews collected so far (https://github.com/pagagne/
- snapshot-manual/tree/main/exploratory/newsletter_reviews\, ledger https://
- github.com/pagagne/snapshot-manual/blob/main/exploratory/newsletter_review
- ed.csv)\, find each original report\, enter only from the original (found_
- via newsletter)\, otherwise apply the fact-checking routine\; log every le
- ad's outcome. Then start the Research task cve_check: every CVE ID in the 
- campaign and sweep logs must exist (added 29 Oct 2026).\n\nSource: https:/
- /github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sch
- edule.yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
 UID:approve-provisional@2027-10-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20271002T140000Z
@@ -5916,6 +5893,39 @@ DESCRIPTION:Responsible: Paul (author)\n\nRead Claude's draft and approve i
  t for publishing (by the 3rd at the latest).\n\nSource: https://github.com
  /pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
+UID:ai-incident-sweep@2027-10-03@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly web sweep for AI-run attack reports (X
+ 3)
+DESCRIPTION:Responsible: Claude\n\nMoved from the 2nd to the 3rd (author\, 
+ 25 Dec 2026: a lighter day than the publish day\; the cases still reach th
+ e hand-check window and the pilot reports\; deviation entry 44). Run the f
+ ixed searches and pages in the X3 entry of https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/config/exploratory.yaml for reports dated
+  in the quarter just ended. Same day (added 19 Nov 2026): run research tas
+ k x30_x31 for the X30 and X31 counts\, and check the quarter's leads for t
+ he X30 hub-incident and X31 intake-channel logs (primary reports only). Lo
+ g every candidate in https://github.com/pagagne/snapshot-manual/blob/main/
+ exploratory/ai_attack_sweeps.csv (kept or excluded\, with the reason) and 
+ add the kept ones to https://github.com/pagagne/snapshot-manual/blob/main/
+ exploratory/ai_attack_campaigns.csv marked for the author's check. Finds i
+ ncidents reported outside the AI-lab and vendor channels\; it cannot find 
+ what nobody reports. Also (author\, 19 Dec 2026\, "Pointers to originals")
+ : take every AI-attack lead from all the newsletter reviews collected so f
+ ar (https://github.com/pagagne/snapshot-manual/tree/main/exploratory/newsl
+ etter_reviews\, ledger https://github.com/pagagne/snapshot-manual/blob/mai
+ n/exploratory/newsletter_reviewed.csv)\, find each original report\, enter
+  only from the original (found_via newsletter)\, otherwise apply the fact-
+ checking routine\; log every lead's outcome. Then start the Research task 
+ cve_check: every CVE ID in the campaign and sweep logs must exist (added 2
+ 9 Oct 2026).\n\nSource: https://github.com/pagagne/internet-security-snaps
+ hot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:hand-check-window@2027-10-04@internet-security-snapshot
@@ -6434,56 +6444,6 @@ DESCRIPTION:Responsible: GitHub\n\n\n\nSource: https://github.com/pagagne/i
 CATEGORIES:GitHub (automatic)
 END:VEVENT
 BEGIN:VEVENT
-UID:ai-incident-sweep@2028-01-02@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20280102
-DTEND;VALUE=DATE:20280103
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Quarterly web sweep for AI-run attack reports (X
- 3)
-DESCRIPTION:Responsible: Claude\n\nRun the fixed searches and pages in the 
- X3 entry of https://github.com/pagagne/internet-security-snapshot/blob/mai
- n/config/exploratory.yaml for reports dated in the quarter just ended. Sam
- e day (added 19 Nov 2026): run research task x30_x31 for the X30 and X31 c
- ounts\, and check the quarter's leads for the X30 hub-incident and X31 int
- ake-channel logs (primary reports only). Log every candidate in https://gi
- thub.com/pagagne/snapshot-manual/blob/main/exploratory/ai_attack_sweeps.cs
- v (kept or excluded\, with the reason) and add the kept ones to https://gi
- thub.com/pagagne/snapshot-manual/blob/main/exploratory/ai_attack_campaigns
- .csv marked for the author's check. Finds incidents reported outside the A
- I-lab and vendor channels\; it cannot find what nobody reports. Also (auth
- or\, 19 Dec 2026\, "Pointers to originals"): take every AI-attack lead fro
- m all the newsletter reviews collected so far (https://github.com/pagagne/
- snapshot-manual/tree/main/exploratory/newsletter_reviews\, ledger https://
- github.com/pagagne/snapshot-manual/blob/main/exploratory/newsletter_review
- ed.csv)\, find each original report\, enter only from the original (found_
- via newsletter)\, otherwise apply the fact-checking routine\; log every le
- ad's outcome. Then start the Research task cve_check: every CVE ID in the 
- campaign and sweep logs must exist (added 29 Oct 2026).\n\nSource: https:/
- /github.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sch
- edule.yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
-UID:conference-scan@2028-01-02@internet-security-snapshot
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20280102
-DTEND;VALUE=DATE:20280103
-TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Sweep conference talk lists for AI-attack cases 
- (twice a year)
-DESCRIPTION:Responsible: Claude\n\nMoved from the 15th to the 2nd (author\,
-  24 Dec 2026)\, the same day as the quarterly web sweep\, so its candidate
- s reach the hand-check window that follows. Talk lists of the conferences 
- in the X3 sweep list (Black Hat\, DEF CON\, CODE BLUE\, HITCON\, Kaspersky
-  SAS\, Virus Bulletin\, RSA) held in the previous six months: talks presen
- ting real attacker use of AI become X3 candidates (found_via: conference)\
- , with the published paper or slides as the source\; the author confirms i
- n the next hand-check window.\n\nSource: https://github.com/pagagne/intern
- et-security-snapshot/blob/main/docs/schedule/schedule.yaml
-CATEGORIES:Claude
-END:VEVENT
-BEGIN:VEVENT
 UID:approve-provisional@2028-01-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20280102T150000Z
@@ -6493,6 +6453,59 @@ DESCRIPTION:Responsible: Paul (author)\n\nRead Claude's draft and approve i
  t for publishing (by the 3rd at the latest).\n\nSource: https://github.com
  /pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
+UID:ai-incident-sweep@2028-01-03@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20280103
+DTEND;VALUE=DATE:20280104
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly web sweep for AI-run attack reports (X
+ 3)
+DESCRIPTION:Responsible: Claude\n\nMoved from the 2nd to the 3rd (author\, 
+ 25 Dec 2026: a lighter day than the publish day\; the cases still reach th
+ e hand-check window and the pilot reports\; deviation entry 44). Run the f
+ ixed searches and pages in the X3 entry of https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/config/exploratory.yaml for reports dated
+  in the quarter just ended. Same day (added 19 Nov 2026): run research tas
+ k x30_x31 for the X30 and X31 counts\, and check the quarter's leads for t
+ he X30 hub-incident and X31 intake-channel logs (primary reports only). Lo
+ g every candidate in https://github.com/pagagne/snapshot-manual/blob/main/
+ exploratory/ai_attack_sweeps.csv (kept or excluded\, with the reason) and 
+ add the kept ones to https://github.com/pagagne/snapshot-manual/blob/main/
+ exploratory/ai_attack_campaigns.csv marked for the author's check. Finds i
+ ncidents reported outside the AI-lab and vendor channels\; it cannot find 
+ what nobody reports. Also (author\, 19 Dec 2026\, "Pointers to originals")
+ : take every AI-attack lead from all the newsletter reviews collected so f
+ ar (https://github.com/pagagne/snapshot-manual/tree/main/exploratory/newsl
+ etter_reviews\, ledger https://github.com/pagagne/snapshot-manual/blob/mai
+ n/exploratory/newsletter_reviewed.csv)\, find each original report\, enter
+  only from the original (found_via newsletter)\, otherwise apply the fact-
+ checking routine\; log every lead's outcome. Then start the Research task 
+ cve_check: every CVE ID in the campaign and sweep logs must exist (added 2
+ 9 Oct 2026).\n\nSource: https://github.com/pagagne/internet-security-snaps
+ hot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:conference-scan@2028-01-03@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20280103
+DTEND;VALUE=DATE:20280104
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Sweep conference talk lists for AI-attack cases 
+ (twice a year)
+DESCRIPTION:Responsible: Claude\n\nMoved from the 15th to the 2nd (author\,
+  24 Dec 2026)\, then to the 3rd with the quarterly web sweep (author\, 25 
+ Dec 2026: a lighter day than the publish day)\, so its candidates reach th
+ e hand-check window that follows and the pilot reports. Talk lists of the 
+ conferences in the X3 sweep list (Black Hat\, DEF CON\, CODE BLUE\, HITCON
+ \, Kaspersky SAS\, Virus Bulletin\, RSA) held in the previous six months: 
+ talks presenting real attacker use of AI become X3 candidates (found_via: 
+ conference)\, with the published paper or slides as the source\; the autho
+ r confirms in the next hand-check window.\n\nSource: https://github.com/pa
+ gagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:hand-check-window@2028-01-04@internet-security-snapshot

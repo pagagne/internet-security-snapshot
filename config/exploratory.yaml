@@ -97,7 +97,7 @@ measures:
       newsletter: 2026-10-29        # author's decision to read newsletters (pointers to originals from 19 Dec)
       feed_screen: 2026-10-30       # first Feed screen run
       trackers: 2026-11-18          # outside AI-hacking trackers (one-time check 18-19 Nov, then each quarter)
-      conference: 2027-01-02        # conference talk-list sweep, twice a year (author, 24 Dec 2026: with the 2 Jan web sweep)
+      conference: 2027-01-03        # conference talk-list sweep, twice a year (author, 24-25 Dec 2026: with the 3 Jan web sweep)
       trackers_greynoise: 2026-12-04   # GreyNoise AI Threats Tracker (author, 23 Dec 2026); a tracker, so on the trackers side of q5
     report_sources:
       - Threat-intelligence reports on AI misuse from AI labs (Anthropic, OpenAI, Google GTIG); Anthropic is a conflict of interest and is labeled as such
@@ -107,7 +107,7 @@ measures:
       - LLM-agent honeypot research (e.g. Palisade Research's honeypot), as context
       - AI evaluation firms' and labs' incident disclosures (e.g. Irregular; Google), for evaluation_escape
     sweep:   # added 2026-10-26: quarterly web search, so reports outside the usual channels are found
-      when: the 2nd of Jan/Apr/Jul/Oct, for the quarter just ended (schedule item ai-incident-sweep)
+      when: the 3rd of Jan/Apr/Jul/Oct, for the quarter just ended (schedule item ai-incident-sweep)
       by: Claude runs the searches; the author validates each candidate in the hand-check window
       log: exploratory/ai_attack_sweeps.csv   # every candidate found, kept or not, with the reason
       window: reports dated in the quarter; earlier incidents first reported in it count in it

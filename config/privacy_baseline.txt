@@ -95,7 +95,7 @@ dd31dff5b812f553
 # 21 Dec 2026: X3 rules line re-keyed after the Lenz description was added (same public numbers as before; no study figures)
 82f0c6f1b163b010
 # 21 Dec 2026: X3 rules line re-keyed again after the rule to open Lenz-found originals was added (same public numbers; no study figures)
-524692ef8002bcef
+29a006694f3b7a3a
 # 21 Dec 2026: 22 Dec session line in the annual plan re-keyed after item N3 was added (no study figures)
 3dbbecbbfeb74cf7
 # 22 Dec 2026: 22 Dec session line re-keyed after item N4 was added (no study figures)
