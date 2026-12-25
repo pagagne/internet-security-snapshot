@@ -15,3 +15,9 @@ Core 75% to 83%, exploratory 81% to 85%. Now collected: Second exploited list (V
 ## Whole study so far: 2026-10-31-baseline to 2026-12-24-flip
 
 Core 75% to 83%, exploratory 81% to 85%. Now collected: Second exploited list (VulnCheck), Public exploit code, Autonomy handed to AI, Zero-day list, Routing hygiene, Attack sightings (GreyNoise); no longer collected: Breaches outside the US, HHS; new: Autonomy handed to AI, Web patch adoption (HTTP Archive), Attack sightings (GreyNoise); measures changed: Second exploited list (VulnCheck); sources: ransomware.live ok to unchecked, VulnCheck pending to unchecked.
+
+## Today (25 Dec 2026) compared with the last snapshot
+
+Core 83%, exploratory 85% collected (at 2026-12-24-flip: core 83%, exploratory 85%). No change since then.
+
+Next scheduled snapshot: pilot, 01 Jan 2027. This section is rewritten every day.
