@@ -1,4 +1,4 @@
-# The project website (updated 23 Dec 2026)
+# The project website (updated 24 Dec 2026)
 
 Built on 19 Nov 2026 (schedule item `pages-build`), published by the Website workflow
 (`.github/workflows/pages.yml`) from the `site/` folder, and switched on by the author on 4 Dec
@@ -18,7 +18,7 @@ site change and every run (workflow 17 in `docs/WORKFLOWS.md`).
 
 | Section | Where it comes from | Who changes it |
 |---|---|---|
-| Home page: Mission | The README's Mission section, word for word | The author approves README wording; the page follows |
+| Home page: every landing-page section | The landing page (README.md), section for section, word for word, so the website and GitHub show the same text (author, 24 Dec 2026) | The author approves the landing-page wording; the website follows, and Publish results rebuilds it whenever it rewrites the landing page |
 | Home page: links | `snapshot.site` (run health, Reviewer's Desk, the plan, OSF, code and documents) | Claude, shown to the author |
 | Home page: Reports | A short line until the pilot report; Publish results adds the reports from 2 Jan 2027 | Publish results, after the author's approval |
 | Home page: credits | `config/credits.yaml`, the same block as every report | Claude, checked automatically |
@@ -49,9 +49,9 @@ Settings > Pages choose **Unpublish site** to take it down.
 
 ## Step by step: approving the sections still in draft
 
-1. **Mission wording.** The home page shows the README's Mission section as it stands. Read it
-   on the site; any change is made in the README with your approval, and the site follows on the
-   next push.
+1. **Landing-page wording.** The home page shows the whole landing page as it stands (since
+   24 Dec 2026; the Mission section alone before). Any change is made on the landing page with
+   your approval, and the site follows on the next push.
 2. **The pilot, start to finish** (run health). The layout is a draft until you approve the
    mock-up (schedule item `pilot-timeline-mockup`, 23 Nov 2026). Claude shows it to you; your
    changes go into `snapshot.site` and the draft note comes off.

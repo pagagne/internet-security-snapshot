@@ -1,6 +1,6 @@
 # Internet Security Snapshot
 
-**Website:** [pagagne.github.io/internet-security-snapshot](https://pagagne.github.io/internet-security-snapshot/): the study in plain words, run health, the pilot witness guide and the Reviewer's Desk. This repository holds the code, the plan and the evidence.
+**Website:** [pagagne.github.io/internet-security-snapshot](https://pagagne.github.io/internet-security-snapshot/): this same page as a website, easy to read on a phone, plus run health, the pilot witness guide and the Reviewer's Desk. This repository holds the code, the plan and the evidence.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/landing/banner-dark.svg">

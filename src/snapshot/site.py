@@ -3,9 +3,11 @@ GitHub Pages).
 
 Three parts, published from the site/ folder by .github/workflows/pages.yml:
 
-  site/index.html          home page: the README's Mission section (approved wording), links to
-                           the plan, the reports, the Reviewer's Desk and run health, and the
-                           credits block (config/credits.yaml). Built here, committed, checked.
+  site/index.html          home page: the whole landing page (README.md), section for section,
+                           with links to run health, the Reviewer's Desk, the witness guide and the
+                           plan, and the credits block (config/credits.yaml). The two front doors
+                           show the same text (author, 24 Dec 2026). Built here, committed, checked;
+                           Publish results rebuilds it whenever it rewrites the README.
   site/reviewer/           the Reviewer's Desk (already in the repository).
   site/witness/            the pilot witness guide (BUILD_OUT item 56; static, notes kept in the witness's browser).
   site/health/index.html   run health, built at publish time from the public run-reports branch:
@@ -63,6 +65,18 @@ def page(title: str, body: str, note: str = "") -> str:
             f"{body}\n<p class=\"muted\">{note}</p>\n</main></body></html>\n")
 
 
+def _slug(title: str) -> str:
+    """GitHub's heading anchors, so the landing page's own #links work on the website too."""
+    return re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-")
+
+
+def _href(target: str) -> str:
+    """A link written for the repository's front page, made to work from the website."""
+    if re.match(r"^(https?:|mailto:|#)", target):
+        return target
+    return f"{REPO}/blob/main/{target}"
+
+
 def _md(text: str) -> str:
     """The README's small Markdown subset (paragraphs, links, bold, lists)."""
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)   # block markers (e.g. datasets, 24 Dec 2026)
@@ -71,9 +85,11 @@ def _md(text: str) -> str:
 
     def inline(s):
         s = html.escape(s, quote=False)
-        s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
+        s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<a href="{_href(m.group(2))}">{m.group(1)}</a>', s)
         s = re.sub(r"&lt;(https?://[^\s&]+)&gt;", r'<a href="\1">\1</a>', s)
+        s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
         s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+        s = re.sub(r"(?<![\w*])\*([^*\s][^*]*?)\*(?![\w*])", r"<em>\1</em>", s)
         return s
 
     def flush():
@@ -88,8 +104,22 @@ def _md(text: str) -> str:
                 out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>")
             items.clear()
     quote: list[str] = []
+    raw = False
     for line in text.splitlines():
         s = line.strip()
+        if raw or (s.startswith("<") and not s.startswith("<!--")):   # pictures, the author photo
+            if not raw:
+                flush()
+            out.append(line)
+            opened = s.startswith("<picture") and "</picture>" not in s
+            raw = (raw or opened) and "</picture>" not in s
+            continue
+        if s.startswith("#"):
+            flush()
+            level = len(s) - len(s.lstrip("#"))
+            title = s.lstrip("#").strip()
+            out.append(f'<h{level} id="{_slug(title)}">{inline(title)}</h{level}>')
+            continue
         if s.startswith(">"):                          # a highlighted quote, e.g. the mission (24 Dec 2026)
             flush()
             quote.append(s.lstrip("> ").strip())
@@ -125,39 +155,31 @@ def readme_section(name: str, readme: Path | None = None) -> str:
     return m.group(1).strip() if m else ""
 
 
+def landing_body(readme: Path | None = None) -> str:
+    """The landing page as GitHub shows it, without its title and its line pointing to this website."""
+    text = (readme or ROOT / "README.md").read_text()
+    text = re.sub(r"\A# .*\n", "", text)
+    text = re.sub(r"^\*\*Website:\*\*.*\n", "", text, count=1, flags=re.M)
+    return text
+
+
 def home_html() -> str:
     from .credits import block_md
-    mission = readme_section("Mission")
-    uses = readme_section("What the study uses: data and method")   # split from Mission, 24 Dec 2026
     credits = re.sub(r"^## .*\n", "", block_md())
     body = f"""
 <h1>Internet Security Snapshot</h1>
 <p class="muted">A pre-registered, self-funded, non-commercial study, quarterly through 2027.</p>
 <nav><a href="health/">Run health</a><a href="reviewer/">Reviewer's Desk</a><a href="witness/">Pilot witness guide</a>
+<a href="{REPO}/blob/main/results.md">Latest results</a>
 <a href="{REPO}/blob/main/prereg/PREREGISTRATION.md">The plan</a>
 <a href="https://doi.org/10.17605/OSF.IO/3XT82">OSF registration</a>
-<a href="{REPO}/blob/main/results.md">Latest results</a><a href="{REPO}">Code and documents</a></nav>
-<picture><source media="(prefers-color-scheme: dark)" srcset="{RAW}landing/countdown-dark.svg">
-<img alt="Days until the next study run" src="{RAW}landing/countdown-light.svg"></picture>
-<h2>Where the study stands</h2>
-<picture><source media="(prefers-color-scheme: dark)" srcset="{RAW}landing/timeline-dark.png">
-<img alt="Study timeline: ticks are done, the dashed line is today" src="{RAW}landing/timeline.png" style="width:100%"></picture>
-<p class="muted">Drawn daily from the study calendar: ticks are done, the dashed line is today.</p>
-<h2>Mission</h2>
-{_md(mission)}
-<h2>What the study uses: data and method</h2>
-{_md(uses)}
-<h2 id="reports">Latest results</h2>
-<p>The <a href="{REPO}/blob/main/results.md">results page</a> explains every question, with the
-scorecard and charts. Until the pilot report arrives in early January 2027 it shows the study's
-practice run, clearly labelled PRACTICE RUN, not a result. Each quarter then has a provisional
-report on the 1st of January, April, July and October and a final report one month later. The
-study's working rules are on the <a href="{REPO}#how-the-study-keeps-itself-honest-its-working-rules">landing page</a>.</p>
-<h2>Data sources and credits</h2>
+<a href="{REPO}">Code and documents</a></nav>
+{_md(landing_body())}
+<h2 id="data-sources-and-credits">Data sources and credits</h2>
 {_md(credits)}
 """
     return page("Internet Security Snapshot", body,
-                "Built from the repository by snapshot.site; the wording above is the README's.")
+                "The same text as the study's landing page on GitHub, rebuilt from it automatically.")
 
 
 # --- run health --------------------------------------------------------------------------------

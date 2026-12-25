@@ -51,7 +51,7 @@ jobs:
         # docs/EXPLORATORY_MEASURES.md is built from config/exploratory.yaml (author, 19 Nov 2026).
         run: python -m snapshot.explodoc check
       - name: Website home page current?
-        # site/index.html is built from the README's Mission section and the credits (19 Nov 2026).
+        # site/index.html is the whole landing page (README.md) plus the credits (author, 24 Dec 2026).
         run: python -m snapshot.site check
       - name: Cross-references land?
         # Every link between study documents must reach an existing file and section (author,

@@ -8,8 +8,21 @@ from snapshot import site
 def test_home_page_current_and_carries_mission_and_credits():
     t = site.home_html()
     assert (site.SITE / "index.html").read_text() == t
-    assert "<h2>Mission</h2>" in t and "Data sources and credits" in t and "Ransomware.live" in t
+    assert '<h2 id="mission">Mission</h2>' in t and "Data sources and credits" in t and "Ransomware.live" in t
     assert 'href="reviewer/"' in t and 'href="health/"' in t
+
+
+def test_home_page_mirrors_every_landing_section():
+    """The website and the landing page show the same sections, in the same order (author, 24 Dec 2026)."""
+    import re
+    readme = (site.ROOT / "README.md").read_text()
+    want = [site._slug(h) for h in re.findall(r"^## (.+)$", readme, re.M)]
+    got = re.findall(r'<h2 id="([^"]+)"', site.home_html())
+    assert got[:len(want)] == want
+    t = site.home_html()
+    assert "**" not in re.sub(r"<[^>]+>", "", t)                     # no Markdown left over
+    assert 'href="results.md"' not in t and f'href="{site.REPO}/blob/main/results.md"' in t   # links work off GitHub
+    assert "**Website:**" not in t                                   # no link to itself
 
 
 def test_health_page_from_run_reports(tmp_path):
