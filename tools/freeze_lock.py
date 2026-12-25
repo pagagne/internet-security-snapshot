@@ -69,7 +69,7 @@ def main(argv=None) -> int:
             changes.append(f"add {p} ({why})")
             files[p] = {"sha256": h, "deviation": None, "note": f"{why}; locked at {BASELINE}"}
         elif files[p]["sha256"] != h:
-            changes.append(f"CHANGED since its lock: {p} (needs a deviation row first)")
+            changes.append(f"CHANGED since its lock: {p} (needs a deviation entry first)")
     print("\n".join(changes) or "nothing to change")
     if a.check or any(c.startswith("CHANGED") for c in changes):
         return 1 if any(c.startswith("CHANGED") for c in changes) else 0

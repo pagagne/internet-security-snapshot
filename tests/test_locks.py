@@ -33,7 +33,10 @@ def test_preregistration_never_logged_as_changed():
 def test_each_change_has_a_deviation_entry():
     for path, spec in LOCKED["files"].items():
         if spec["deviation"]:
-            assert f"| {spec['deviation']} |" in DEVIATIONS, f"{path}: no deviation row dated {spec['deviation']}"
+            # entries since 24 Dec 2026: "### N. 21 Oct 2026 · section" (the log was a table before)
+            import datetime as _dt
+            d = _dt.date.fromisoformat(str(spec["deviation"]))
+            assert f". {d.day} {d:%b %Y} · " in DEVIATIONS, f"{path}: no deviation entry dated {spec['deviation']}"
 
 
 def test_exploratory_measures_never_feed_labels():

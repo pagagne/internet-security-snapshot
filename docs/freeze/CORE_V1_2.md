@@ -1,4 +1,4 @@
-# Core freeze core-v1.2 (29 December 2026): summary and OSF update text (updated 22 Dec 2026)
+# Core freeze core-v1.2 (29 December 2026): summary and OSF update text (updated 24 Dec 2026)
 
 Draft prepared 22 December 2026 for the author's freeze on 29 December (schedule item `freeze`).
 Nothing here is final until the author approves it; the OSF update is posted by the author.
@@ -7,7 +7,7 @@ Nothing here is final until the author approves it; the OSF update is posted by 
 
 On 29 December the files that collect and score the data are recorded with their checksums in
 `prereg/LOCKED.yaml` (baseline core-v1.2), by `python tools/freeze_lock.py`. After that, a change to
-any of them needs a dated row in `prereg/DEVIATIONS.md` first; `tests/test_locks.py` fails otherwise.
+any of them needs a dated entry in `prereg/DEVIATIONS.md` first; `tests/test_locks.py` fails otherwise.
 Locked: the data workflows (quarterly pull, rebuild check, honeypot and GreyNoise collection), the
 container (`Dockerfile`, `requirements.lock`), every collector, the quarterly pull, the scoring code
 (race, events, evaluation, labels, T7, automatic acceptance, agreement, seasonal series,
@@ -18,7 +18,7 @@ under a dated change log (`docs/WORKFLOWS.md`, "Lock list", adopted 22 December)
 
 ## What changed since the registration (20 October 2026)
 
-Every change is a dated row in `prereg/DEVIATIONS.md` (37 rows by 22 December), each stating its
+Every change is a dated entry in `prereg/DEVIATIONS.md` (42 entries by 23 December), each stating its
 reason and which results it affects. The main ones:
 
 - **The race (T1):** scored on every newly attacked flaw rather than the random sample, which

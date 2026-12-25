@@ -1,4 +1,4 @@
-# Handover: session 1 to the continuing session (24 Oct 2026) (updated 18 Dec 2026)
+# Handover: session 1 to the continuing session (24 Oct 2026) (updated 24 Dec 2026)
 
 > **NEW CHAT? This is not the starting point.** A new Claude chat taking over the study starts
 > with **START HERE: NEW CHAT**, the file `START_HERE_NEW_CHAT.md` (private repository
@@ -24,7 +24,7 @@ new session needed on 24 Oct. (Then: read this first, then `exploratory/docs/BUI
   `python -m snapshot.diagrams stamp <name>` (`docs/diagrams/sources.json`). The architecture
   diagram is drawn by `tools/architecture_svg.py`, not Mermaid.
 - Locked core: `prereg/LOCKED.yaml` (includes `config/ai_credit_auto_accept.yaml` since 23 Oct).
-  Any change needs a dated row in `prereg/DEVIATIONS.md` and a new checksum.
+  Any change needs a dated entry in `prereg/DEVIATIONS.md` and a new checksum.
 - Test data used in session 1 (CVE, KEV, EPSS extracts) lived in that session's scratch space and
   is gone; re-pull through the workflows when needed.
 

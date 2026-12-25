@@ -1,4 +1,4 @@
-# Change policy: locked core and add-on layer (updated 19 Dec 2026)
+# Change policy: locked core and add-on layer (updated 24 Dec 2026)
 
 The study keeps a stable baseline while still learning new things by keeping two layers apart.
 
@@ -67,7 +67,7 @@ A core change is made only when it fixes an error or a measure has stopped worki
    (the length of the comparison window), as is already done for the AI-credit term list.
 2. **Switch at the annual review.** Changes to the core, and promotion of an exploratory
    measure into the core, happen only at the March annual review.
-3. **Log it.** Add a dated row to `prereg/DEVIATIONS.md`, update `prereg/LOCKED.yaml`,
+3. **Log it.** Add a dated entry to `prereg/DEVIATIONS.md`, update `prereg/LOCKED.yaml`,
    file an update on the OSF registration, and tag the new baseline (`core-v1.2`, …).
 
 Bug fixes that change no rule (for example a parsing error) can be made at any time, but

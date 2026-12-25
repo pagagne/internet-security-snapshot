@@ -1,7 +1,7 @@
 # Locked core of the study (baseline core-v1.1).
 # tests/test_locks.py fails if any file below changes without this manifest being
 # updated. Changing a locked file therefore takes three visible steps: edit the file,
-# add a dated row to prereg/DEVIATIONS.md, and record the new checksum and that date
+# add a dated entry to prereg/DEVIATIONS.md, and record the new checksum and that date
 # here. See docs/CHANGE_POLICY.md for when a core change is allowed.
 baseline: core-v1.1
 files:
