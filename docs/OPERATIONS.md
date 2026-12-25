@@ -8,9 +8,9 @@ the machinery, not the method; the method is in the registered plan (`prereg/PRE
 
 **The project manual.** Every study document, in full and numbered, is gathered in the study
 manual, *The Snapshot*:
-[open its contents page](https://github.com/pagagne/snapshot-manual/blob/main/docs/manual/README.md)
-(private until the report is published, so it opens only for the author's GitHub account; how it is
-built is under [The manual](#the-manual)).
+[Project manual](https://github.com/pagagne/snapshot-manual/blob/main/docs/manual/README.md)
+(private: it opens only for the author's GitHub account; how it is built is under
+[The manual](#the-manual)).
 
 **The principle.** Since the cutover on <!-- date:cutover -->23 Nov 2026<!-- /date -->, everything the study needs lives in
 its repositories, its schedule file and its GitHub issues. A Claude chat is a convenience, not a
@@ -112,8 +112,7 @@ The fields each one takes are listed at the top of its workflow file.
 ## The manual
 
 **What it is.** *The Snapshot* gathers every study document in full, in one numbered book
-(author's request, 29 Oct 2026). It is part of the report and stays private until the report is
-published (author, 30 Oct 2026). [Open the contents page](https://github.com/pagagne/snapshot-manual/blob/main/docs/manual/README.md).
+(author's request, 29 Oct 2026). [Project manual](https://github.com/pagagne/snapshot-manual/blob/main/docs/manual/README.md).
 
 **Where it lives.** In the author's private repository `pagagne/snapshot-manual`, read on GitHub
 through a contents page with drop-down sections, one file per part. It is never committed to the
