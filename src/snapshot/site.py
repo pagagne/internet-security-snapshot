@@ -37,6 +37,7 @@ REPO = "https://github.com/pagagne/internet-security-snapshot"
 RAW = "https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/"
 
 STYLE = """
+blockquote.mission{margin:1em 0;padding:.9em 1.1em;border-left:4px solid var(--accent);background:var(--card);font-size:1.15em;line-height:1.45}
 :root{--paper:#f4f6f7;--card:#fff;--ink:#172028;--muted:#59646e;--line:#d6dce1;--accent:#0e5a61;
 --ok:#2c6a37;--ok-soft:#e3f1e5;--due:#9a520a;--due-soft:#f8ecdc;--bad:#a12b2b;--bad-soft:#f8e4e4;
 --f-body:"Public Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -86,8 +87,16 @@ def _md(text: str) -> str:
             else:
                 out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>")
             items.clear()
+    quote: list[str] = []
     for line in text.splitlines():
         s = line.strip()
+        if s.startswith(">"):                          # a highlighted quote, e.g. the mission (24 Dec 2026)
+            flush()
+            quote.append(s.lstrip("> ").strip())
+            continue
+        if quote:
+            out.append('<blockquote class="mission">' + inline(" ".join(quote)) + "</blockquote>")
+            quote.clear()
         if not s:
             flush()
         elif s.startswith("- ") or num.match(s):
@@ -104,6 +113,8 @@ def _md(text: str) -> str:
                 flush()
             para.append(s)
     flush()
+    if quote:
+        out.append('<blockquote class="mission">' + inline(" ".join(quote)) + "</blockquote>")
     return "\n".join(out)
 
 
@@ -117,6 +128,7 @@ def readme_section(name: str, readme: Path | None = None) -> str:
 def home_html() -> str:
     from .credits import block_md
     mission = readme_section("Mission")
+    uses = readme_section("What the study uses: data and method")   # split from Mission, 24 Dec 2026
     credits = re.sub(r"^## .*\n", "", block_md())
     body = f"""
 <h1>Internet Security Snapshot</h1>
@@ -128,10 +140,13 @@ def home_html() -> str:
 <picture><source media="(prefers-color-scheme: dark)" srcset="{RAW}landing/countdown-dark.svg">
 <img alt="Days until the next study run" src="{RAW}landing/countdown-light.svg"></picture>
 <h2>Where the study stands</h2>
-<img alt="Study timeline: ticks are done, the dashed line is today" src="{RAW}landing/timeline.png" style="width:100%">
+<picture><source media="(prefers-color-scheme: dark)" srcset="{RAW}landing/timeline-dark.png">
+<img alt="Study timeline: ticks are done, the dashed line is today" src="{RAW}landing/timeline.png" style="width:100%"></picture>
 <p class="muted">Drawn daily from the study calendar: ticks are done, the dashed line is today.</p>
 <h2>Mission</h2>
 {_md(mission)}
+<h2>What the study uses: data and method</h2>
+{_md(uses)}
 <h2 id="reports">Latest results</h2>
 <p>The <a href="{REPO}/blob/main/results.md">results page</a> explains every question, with the
 scorecard and charts. Until the pilot report arrives in early January 2027 it shows the study's
