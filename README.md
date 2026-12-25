@@ -192,6 +192,8 @@ Six rules decide how every number on these pages is collected and reported. They
 - **Watch, never touch.** The study does not scan anyone's computers, test or exploit any flaw, collect data about individual machines, or name the victims of attacks. It only reads what others have already published.
 - **Private by design.** Data a provider has not yet allowed us to publish, and personal details, never appear in the public repository or its run outputs. They are kept in a private backup, and an automatic scan on every change and every day checks that nothing slips through ([`docs/OPERATIONS.md`](docs/OPERATIONS.md), "Private by design").
 
+Every change to the registered plan since 20 October 2026 is dated and explained in the [deviations log](prereg/DEVIATIONS.md).
+
 ## Volunteer roles: help keep the study honest
 
 Two unpaid, fully remote roles check that the work is sound. None needs programming. Apply by

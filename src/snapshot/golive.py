@@ -276,7 +276,10 @@ PRINCIPLES_DRAFT = [
     "- **Private by design.** Data a provider has not yet allowed us to publish, and personal details, "
     "never appear in the public repository or its run outputs. They are kept in a private backup, and an "
     "automatic scan on every change and every day checks that nothing slips through "
-    "([`docs/OPERATIONS.md`](docs/OPERATIONS.md), \"Private by design\").", ""]
+    "([`docs/OPERATIONS.md`](docs/OPERATIONS.md), \"Private by design\").", "",
+    # a direct way to the deviations log from the landing page (author, 24 Dec 2026)
+    "Every change to the registered plan since 20 October 2026 is dated and explained in the "
+    "[deviations log](prereg/DEVIATIONS.md).", ""]
 
 APPENDIX_LINE = ("**Appendix:** the key documents, every data source and the workflow schedule are on the "
                  "[appendix page](appendix.md).")
