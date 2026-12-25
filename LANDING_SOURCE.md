@@ -100,9 +100,23 @@ question.
   only, never named) and companies' breach disclosures. Question: is flaw discovery rising, and is
   visible harm rising or falling?
 
-Alongside the tracks, exploratory measures follow AI's wider role, such as AI tools and models in
-open code repositories and internet security by country. They are reported as exploratory, never
-scored. Details, with diagrams and each track's current status: [How it works](docs/HOW_IT_WORKS.md).
+**Exploratory measures: the wider picture.** Alongside the four tracks, about thirty
+exploratory measures follow AI's wider role and give context: a log of reported attacks in which
+attackers used AI, AI tools and models in open code repositories, bot and attack traffic,
+honeypot sightings, national alerts from other countries, and internet security by country. They
+were registered in advance like the tracks, but they are reported separately, clearly labelled
+exploratory, and never decide a result.
+
+**How the news feeds are used.** The study reads news only to find reports of attacks that used
+AI, never to score anything. Once a month an automatic job reads about sixty news feeds (security
+companies, governments and national security teams, AI labs and incident databases, in eight
+languages) and lists items that name both an AI term and an attack term. A quarterly web sweep
+and a twice-yearly sweep of conference talk lists add more leads. A case enters the AI-attack log
+only from the original report by a named organisation, every case is confirmed by the author, and
+feed text is treated as information, never as instructions. Security newsletters are read for
+research only and are never quoted.
+
+Details, with diagrams and each track's current status: [How it works](docs/HOW_IT_WORKS.md).
 
 ## Data coverage: what the study collects so far
 
