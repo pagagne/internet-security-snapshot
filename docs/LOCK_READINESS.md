@@ -6,6 +6,22 @@ website goes live and the results go public, how every document and copy is kept
 what the first report will contain, section by section. Every dated item here is also in
 `docs/schedule/schedule.yaml`, so it shows in the study calendar and in the what's-due list.
 
+<a id="contents"></a>
+<details open>
+<summary><b>Contents</b> (tap to fold)</summary>
+
+- [1. The milestones, in order](#1-the-milestones-in-order)
+- [2. To finish before the core freeze (29 Dec)](#2-to-finish-before-the-core-freeze-29-dec)
+- [3. To finish before the document lock (17 Feb)](#3-to-finish-before-the-document-lock-17-feb)
+- [4. What keeps changing after the locks (living records)](#4-what-keeps-changing-after-the-locks-living-records)
+- [5. To fix before the website went live (4 Dec) and the landing page flipped (24 Dec)](#5-to-fix-before-the-website-went-live-4-dec-and-the-landing-page-flipped-24-dec)
+- [6. Keeping copies in step](#6-keeping-copies-in-step)
+- [7. How every document stays current with the data](#7-how-every-document-stays-current-with-the-data)
+- [8. The first report: Q4 2026, the pilot](#8-the-first-report-q4-2026-the-pilot)
+- [9. The data flow with dates](#9-the-data-flow-with-dates)
+
+</details>
+
 ## 1. The milestones, in order
 
 | Date | What happens | Who |
@@ -33,6 +49,8 @@ There are two locks. The **core freeze** (29 Dec) fixes the scored rules, the co
 them and the data workflows. The **document lock** (17 Feb) fixes the reference documents that
 describe how the study runs. After each, a change is possible only as a dated, logged entry under
 `docs/CHANGE_POLICY.md`.
+
+[Back to contents](#contents)
 
 ## 2. To finish before the core freeze (29 Dec)
 
@@ -65,6 +83,8 @@ by the author.
 rest at the register clean-up on 10 Feb), and the baseline-year fix-date checks for the edge picks
 the re-draw replaced (January hand-check window).
 
+[Back to contents](#contents)
+
 ## 3. To finish before the document lock (17 Feb)
 
 These are the **reference documents** (`docs/DOCUMENT_REGISTER.md`): `OPERATIONS`,
@@ -79,6 +99,8 @@ Before they lock, each must reflect what the pilot taught:
 - the evaluation of the registered plan on the pilot (draft 10 Feb, author 17 Feb);
 - the AI-credit rule session (8 Feb) and the SOP adoption (8 Feb);
 - the manual's build-out (9 Feb) and the register clean-up with every cross-reference (10 Feb).
+
+[Back to contents](#contents)
 
 ## 4. What keeps changing after the locks (living records)
 
@@ -95,6 +117,8 @@ These never lock; each has its own rhythm. Section 7 says how each stays current
 | `docs/INQUIRIES.md`, `docs/BUILD_OUT.md`, `docs/cases/` | News, ideas and decisions, as they come |
 | Session logs, correspondence, newsletter reviews, the risk review (private) | Daily, weekly, or with each exchange |
 | The manual, "The Snapshot" | Rebuilt from its documents on every change (Checks fails if stale) |
+
+[Back to contents](#contents)
 
 ## 5. To fix before the website went live (4 Dec) and the landing page flipped (24 Dec)
 
@@ -121,6 +145,8 @@ Found on 29 Nov:
    cleared (the last, the feed screen, on 23 Dec), the release checklist approved (19 Dec), and T2
    and T4 show "not available" until Shadowserver data arrives.
 
+[Back to contents](#contents)
+
 ## 6. Keeping copies in step
 
 A document can have copies outside its file: a Claude project doc, a Claude artifact (an HTML
@@ -136,6 +162,8 @@ weekly sync review. From 29 Nov a **copy check** does it by fingerprint:
 The generated documents need no copy check: Checks fails whenever the schedule outputs, the
 manual, document dates, written dates, credits, exploratory measures, the website home page,
 cross-references or diagrams are out of date, so they cannot drift silently.
+
+[Back to contents](#contents)
 
 ## 7. How every document stays current with the data
 
@@ -153,6 +181,8 @@ Every pull runs the same chain, so nothing that shows data is updated by hand:
 6. **Quarterly document refresh** (new, 29 Nov): the day after each final run, Claude reads the
    documents that quote dates or results (the README, How It Works, the role pages, this page)
    and updates them, so no document describes a quarter that has passed.
+
+[Back to contents](#contents)
 
 ## 8. The first report: Q4 2026, the pilot
 
@@ -193,6 +223,8 @@ and later the comparison with the pilot expectations and the plan evaluation.
 The first **scored** report (Q1 2027, 1 April) has the same sections, with the labels and the
 companion check beside each.
 
+[Back to contents](#contents)
+
 ## 9. The data flow with dates
 
 ![Dated data flow: collect, hand check, publish and the two locks, December 2026 to May 2027](diagrams/dated_flow.svg)
@@ -203,3 +235,5 @@ shaded only while it is still ahead. Approved by the author on 29 Nov 2026. Ever
 `docs/schedule/schedule.yaml` (`src/snapshot/datedflow.py`), and `python -m snapshot.schedule
 build` redraws it with the annual plan and the calendar feed, so when a date moves the drawing
 moves with it; Checks fails if the drawing is out of date.
+
+[Back to contents](#contents)
