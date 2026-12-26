@@ -275,7 +275,7 @@ decision. Tests that read the private data skip in a public checkout (`tests/con
 outside websites. **What it does:** makes one light request to each core data source in
 `config/coverage.yaml`, reading only the first bytes (Shadowserver is not contacted until its collector
 is built, permission granted 29 Nov 2026; VulnCheck needs its token, so its square is checked at each pull, not daily), and draws the README's status banner: green answered, red
-error, gray checked at each quarterly pull (not daily), outlined awaiting access, with the check time. It saves the banner
+error, a dot for a result at the last quarterly pull (ransomware.live and VulnCheck are not contacted daily), outlined awaiting access, with the check time. It saves the banner
 and `status.json` on the run-reports branch (`landing/`), so main gets no daily commits. The
 README's second picture, the coverage ring, is drawn from the same file by
 `python -m snapshot.landing build` and kept current by a test: one slice per kind of data the

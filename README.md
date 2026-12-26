@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/landing/banner-dark.svg">
-  <img alt="Core data sources: green answered today's check, red error, gray checked at each quarterly pull, outlined awaiting access" src="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/landing/banner-light.svg">
+  <img alt="Core data sources: green answered today's check, red error, a dot marks a result at the last quarterly pull (sources not contacted daily), outlined awaiting access" src="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/landing/banner-light.svg">
 </picture>
 
 <picture>

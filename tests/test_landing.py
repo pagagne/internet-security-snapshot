@@ -21,7 +21,8 @@ def test_pending_sources_are_never_contacted(tmp_path, monkeypatch):
     res = L.status(tmp_path, pause=0)
     pending = {s["name"] for s in L.load()["sources"] if s.get("pending")}
     assert pending and not pending & set(called)
-    assert "ransomware.live" not in called and res["ransomware.live"]["state"] == "unchecked"
+    assert "ransomware.live" not in called                      # never contacted daily
+    assert res["ransomware.live"]["state"] in {"ok", "error", "unchecked"}   # its last-pull result, if readable
     svg = (tmp_path / "banner-light.svg").read_text()
     assert 'fill="none"' in svg and L.THEMES["light"]["error"] in svg and "checked " in svg
     assert res["NVD"]["state"] == "error" and (tmp_path / "status.json").exists()
@@ -92,3 +93,14 @@ def test_changes_has_a_daily_today_section(tmp_path):
     assert "## Today (24 Dec 2026) compared with the last snapshot" in text and "Next scheduled snapshot" in text
     late = L.rollup_text(store, (cfg, {"results": {}}, dt.date(2027, 1, 3)))
     assert "**Overdue snapshot:** pilot" in late
+
+
+def test_banner_marks_last_pull_results():
+    """Sources not contacted daily show their result at the last pull, marked with a dot (author, 26 Dec 2026)."""
+    from snapshot import landing
+    srcs = [{"name": "NVD", "url": "x"}, {"name": "VulnCheck", "url": "x", "ping": False, "pull_key": "vulncheck_kev"},
+            {"name": "Shadowserver", "pending": True}]
+    res = {"NVD": {"state": "ok"}, "VulnCheck": {"state": "ok", "at_pull": "2026-12-15"}}
+    s = landing.banner_svg(srcs, res, "now", "light")
+    assert "result at the last pull, 15 Dec" in s and "<circle" in s and "awaiting access" in s
+    assert "checked at each pull" not in s

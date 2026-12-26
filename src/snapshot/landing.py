@@ -1,8 +1,9 @@
 """The landing page's two pictures (author's request and decisions, 31 Oct 2026).
 
 1. Status banner: one small square per core data source. Green: it answered the daily check;
-   red: it answered with an error or not at all; gray: checked at each quarterly pull, not daily
-   (sources whose terms or keys rule out a daily check); outlined: awaiting access (permission
+   red: it answered with an error or not at all; sources whose terms or keys rule out a daily
+   check (ransomware.live, VulnCheck) show their result at the last quarterly pull, marked with a
+   dot, read from that pull's manifest (gray only if none can be read; author, 26 Dec 2026); outlined: awaiting access (permission
    granted, but the study cannot collect it yet; author, 26 Dec 2026). Drawn by the Source status workflow once a day and
    saved on the run-reports branch (landing/), so main gets no daily commits. Each check is one
    light request that reads only the first bytes. The picture carries its check time, because a
@@ -27,6 +28,7 @@ import datetime as dt
 import json
 import math
 import os
+import re
 import sys
 import time
 from html import escape
@@ -42,10 +44,10 @@ FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,
 THEMES = {
     "light": {"text": "#1f2328", "muted": "#59636e", "core": "#1D9E75", "companion": "#7F77DD",
               "missing": "#d0d7de", "gap": "#ffffff", "ok": "#1a7f37", "error": "#cf222e",
-              "unchecked": "#d0d7de", "outline": "#8c959f"},
+              "unchecked": "#d0d7de", "outline": "#8c959f", "bg_dot": "#ffffff"},
     "dark": {"text": "#e6edf3", "muted": "#9198a1", "core": "#1D9E75", "companion": "#7F77DD",
              "missing": "#3d444d", "gap": "#0d1117", "ok": "#3fb950", "error": "#f85149",
-             "unchecked": "#3d444d", "outline": "#9198a1"},
+             "unchecked": "#3d444d", "outline": "#9198a1", "bg_dot": "#0d1117"},
 }
 
 
@@ -248,33 +250,74 @@ def banner_svg(sources: list[dict], results: dict, checked: str, theme: str) -> 
             sq = f'<rect x="{x + 0.75}" y="{y - 11.25}" width="11.5" height="11.5" rx="2" fill="none" stroke="{c["outline"]}" stroke-width="1.5"/>'
             ink = c["muted"]
         else:
-            state = results.get(s["name"], {}).get("state", "unchecked")
+            r = results.get(s["name"], {})
+            state = r.get("state", "unchecked")
             sq = f'<rect x="{x}" y="{y - 12}" width="13" height="13" rx="2" fill="{c[state]}"/>'
+            if r.get("at_pull"):            # result at the last pull, not today's check (26 Dec 2026)
+                sq += f'<circle cx="{x + 6.5}" cy="{y - 5.5}" r="2.4" fill="{c["bg_dot"]}"/>'
             ink = c["text"] if state != "unchecked" else c["muted"]
         out.append(sq + f'<text x="{x + 20}" y="{y}" font-size="12" fill="{ink}">{escape(s["name"])}</text>')
     ly = 44 + math.ceil(len(sources) / per_row) * 26 + 4
-    for k, (lab, key) in enumerate([("answered", "ok"), ("error", "error"), ("checked at each pull", "unchecked")]):
-        x = k * 120
+    pulled = sorted({r["at_pull"] for r in results.values() if r.get("at_pull")})
+    legend = [("answered today", "ok", False), ("error", "error", False)]
+    if pulled:
+        d = dt.date.fromisoformat(pulled[-1])
+        legend.append((f"result at the last pull, {d.day} {d:%b}", "ok", True))
+    if any(r.get("state") == "unchecked" for r in results.values()):
+        legend.append(("checked at each pull", "unchecked", False))
+    x = 0
+    for lab, key, dot in legend:
         out.append(f'<rect x="{x}" y="{ly - 9}" width="10" height="10" rx="2" fill="{c[key]}"/>'
-                   f'<text x="{x + 15}" y="{ly}" font-size="11" fill="{c["muted"]}">{lab}</text>')
-    out.append(f'<rect x="{400.75}" y="{ly - 8.25}" width="8.5" height="8.5" rx="2" fill="none" stroke="{c["outline"]}" stroke-width="1.5"/>'
-               f'<text x="415" y="{ly}" font-size="11" fill="{c["muted"]}">awaiting access</text>')
+                   + (f'<circle cx="{x + 5}" cy="{ly - 4}" r="1.9" fill="{c["bg_dot"]}"/>' if dot else "")
+                   + f'<text x="{x + 15}" y="{ly}" font-size="11" fill="{c["muted"]}">{lab}</text>')
+        x += 30 + int(len(lab) * 6.2)
+    out.append(f'<rect x="{x + 0.75}" y="{ly - 8.25}" width="8.5" height="8.5" rx="2" fill="none" stroke="{c["outline"]}" stroke-width="1.5"/>'
+               f'<text x="{x + 15}" y="{ly}" font-size="11" fill="{c["muted"]}">awaiting access</text>')
     h = ly + 8
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="780" height="{h}" viewBox="-10 0 780 {h}" '
             f'font-family="{FONT}" role="img" aria-label="Core data source status, checked {escape(checked)}">'
             + "".join(out) + "</svg>\n")
 
 
+def last_pull(root: Path | None = None) -> dict:
+    """Each source's result at the most recent quarterly pull (dry runs included), read from the
+    pull's manifest on the run-reports branch: {source key: "ok" | "error"} plus "_date".
+    For sources that are not contacted daily (author, 26 Dec 2026: ransomware.live and VulnCheck
+    looked missing in gray although they collected fine). Empty if the branch cannot be read."""
+    import subprocess
+    root = root or _repo_root()
+    git = lambda *a: subprocess.run(["git", *a], cwd=root, capture_output=True, text=True, check=True).stdout
+    try:
+        subprocess.run(["git", "fetch", "-q", "origin", "+run-reports:refs/remotes/origin/run-reports"], cwd=root, capture_output=True, check=False)
+        names = git("ls-tree", "-r", "--name-only", "origin/run-reports", "reports/").split("\n")
+        manifests = sorted(n for n in names if re.search(r"^reports/\d{4}-\d\d-\d\dT\d{4}Z-run\d+/manifest-[^/]+\.json$", n))
+        if not manifests:
+            return {}
+        man = json.loads(git("show", f"origin/run-reports:{manifests[-1]}"))
+    except (subprocess.CalledProcessError, ValueError, OSError):
+        return {}
+    res = {"_date": manifests[-1].split("/")[1][:10]}
+    for f in man.get("files", []):
+        if f.get("status") == "ok":
+            res[f["source"]] = "ok"
+        else:
+            res.setdefault(f["source"], "error")
+    return res
+
+
 def status(out: Path, now: dt.datetime | None = None, pause: float = 2.0) -> dict:
     sources = load()["sources"]
     now = now or dt.datetime.now(dt.timezone.utc)
     results = {}
+    pull = last_pull() if any(s.get("ping") is False for s in sources) else {}
     for s in sources:
         if s.get("pending"):
             results[s["name"]] = {"state": "pending"}
             continue
         if s.get("ping") is False:
-            results[s["name"]] = {"state": "unchecked", "detail": "checked at each quarterly pull, not daily"}
+            got = pull.get(s.get("pull_key", ""))
+            results[s["name"]] = ({"state": got, "at_pull": pull["_date"]} if got else
+                                  {"state": "unchecked", "detail": "checked at each quarterly pull, not daily"})
             continue
         results[s["name"]] = ping(s)
         time.sleep(pause)
