@@ -124,6 +124,66 @@ def _bring_figures(root: Path, text: str, stage: Path) -> str:
     return PRIVATE_LINK.sub(one, text)
 
 
+def reports_index(reports: Path) -> str:
+    """An index of every published report page, grouped (author, 26 Dec 2026: "I don't want to lose
+    them but I don't want them to be prominent on the landing page; perhaps an index of pilot run and
+    quarterly runs"). Built from the files present, so a publish never drops an older report."""
+    import re
+    mains, news = {}, {}
+    for f in sorted(reports.glob("*.md")):
+        if f.name == "README.md":
+            continue
+        m = re.match(r"^(\d{4}Q\d)-(.+?)-news-(\d{4}-\d{2})\.md$", f.name)
+        if m:
+            news.setdefault(f"{m.group(1)}-{m.group(2)}", []).append(m.group(3))
+            continue
+        m = re.match(r"^(\d{4}Q\d)-(.+)\.md$", f.name)
+        if m:
+            first = f.read_text().split("\n", 1)[0]
+            mains[f.stem] = (m.group(1), m.group(2), "PRACTICE RUN" in first or "dry-run" in m.group(2))
+    groups = {"quarterly": [], "pilot": [], "practice": []}
+    for key, (q, kind, practice) in mains.items():
+        g = "practice" if practice else ("pilot" if q == "2026Q4" else "quarterly")
+        groups[g].append(key)
+    label = lambda k: k.replace("-", " ").replace("dry run", "dry run").replace("provisional", "provisional").strip()
+    L = ["# Report index", "", "[Back to the latest results](../results.md) · [Back to the landing page](../README.md)", "",
+         "Every report the study has published, newest first. Each report page has a PDF archive copy "
+         "beside it, and its monthly news-feed pages (exploratory, never scored) are listed under it. "
+         "Nothing is removed when a newer report is published.", ""]
+    heads = [("quarterly", "Quarterly reports",
+              "The scored reports, from the first confirmatory quarter (Q1 2027)."),
+             ("pilot", "Pilot run (Q4 2026)",
+              "The pilot quarter: a full rehearsal of the scored method on real data, published but not part of the confirmatory results."),
+             ("practice", "Practice runs",
+              "Built end to end from test collections before the study's first real report, to prove the process. Each page is labelled PRACTICE RUN; none is a result.")]
+    for g, head, what in heads:
+        L += [f"## {head}", "", what, ""]
+        keys = sorted(groups[g], reverse=True)
+        if not keys:
+            L += ["None yet.", ""]
+            continue
+        for k in keys:
+            pdf = f" ([PDF]({k}.pdf))" if (reports / f"{k}.pdf").exists() else ""
+            months = sorted(news.get(k, []))
+            feeds = ("; news-feed pages: " + ", ".join(f"[{mth}]({k}-news-{mth}.md)" for mth in months)) if months else ""
+            L.append(f"- [{label(k)}]({k}.md){pdf}{feeds}")
+        L.append("")
+    return "\n".join(L)
+
+
+def write_index(to: Path) -> bool:
+    """Write reports/README.md in a checkout; True if it changed."""
+    reports = to / "reports"
+    if not reports.exists():
+        return False
+    want = reports_index(reports)
+    path = reports / "README.md"
+    if path.exists() and path.read_text() == want:
+        return False
+    path.write_text(want)
+    return True
+
+
 def apply(stage: Path, to: Path) -> list[str]:
     """Copy the staged pages into the public checkout; returns the paths written."""
     written = []
@@ -138,6 +198,7 @@ def apply(stage: Path, to: Path) -> list[str]:
         else:
             shutil.copy2(src, dst)
         written.append(name)
+    write_index(to)                    # the report index covers old and new pages alike (26 Dec 2026)
     return written
 
 
@@ -149,10 +210,20 @@ def main(argv=None) -> int:
     r.add_argument("--stage", required=True, type=Path)
     r.add_argument("--rehearsal", action="store_true", help="simulated results; never publishes")
     r.add_argument("--open-holds", type=int, default=0, help="open release-hold issues (the workflow counts them)")
+    ix = sub.add_parser("index", help="write or check reports/README.md, the report index")
+    ix.add_argument("--check", action="store_true")
     p = sub.add_parser("apply", help="copy staged pages into the public checkout")
     p.add_argument("--stage", required=True, type=Path)
     p.add_argument("--to", required=True, type=Path)
     a = ap.parse_args(argv)
+    if a.cmd == "index":
+        root = Path(__file__).resolve().parents[2]
+        if a.check:
+            ok = (root / "reports" / "README.md").exists() and (root / "reports" / "README.md").read_text() == reports_index(root / "reports")
+            print("report index current" if ok else "reports/README.md is stale: run python -m snapshot.publish index")
+            return 0 if ok else 1
+        print("written" if write_index(root) else "unchanged")
+        return 0
     if a.cmd == "apply":
         print("written: " + ", ".join(apply(a.stage, a.to)))
         return 0

@@ -333,7 +333,8 @@ def results_page(root: Path, simulate: bool = True) -> str:
     for n, (title, qids, why) in enumerate(RP.GROUPS, 1):
         L += [f"### {title} ({', '.join(qids)})", "", why, "",
               f"![{title}](reports/charts/{key}-theme-{n}.png)", ""]
-    L += [f"Full report, with every chart and the method: [{key}](reports/{key}.md) (PDF beside it).", ""]
+    L += [f"Full report, with every chart and the method: [{key}](reports/{key}.md) (PDF beside it). "
+          "Earlier reports, the pilot run and the practice runs: [report index](reports/README.md).", ""]
     return "\n".join(L)
 
 

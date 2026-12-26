@@ -1,6 +1,6 @@
 # Latest results
 
-*Updated 25 Dec 2026*
+*Updated 26 Dec 2026*
 
 [Back to the landing page](README.md)
 
@@ -69,7 +69,7 @@ How often the people credited with finding a flaw mention an AI tool or AI lab: 
 
 ![AI's role](reports/charts/2026Q4-dry-run-theme-4.png)
 
-Full report, with every chart and the method: [2026Q4-dry-run](reports/2026Q4-dry-run.md) (PDF beside it).
+Full report, with every chart and the method: [2026Q4-dry-run](reports/2026Q4-dry-run.md) (PDF beside it). Earlier reports, the pilot run and the practice runs: [report index](reports/README.md).
 
 ## AI security tools on GitHub (X25), sweep of 2026-11-25
 

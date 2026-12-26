@@ -86,3 +86,26 @@ def test_publish_step_waits_for_the_required_checks_before_main():
     assert 'test=completed/success' in wf and 'container=completed/success' in wf
     assert 'git push origin "${sha}:refs/heads/main"' in wf
     assert "\n          git push\n" not in wf
+
+
+def test_report_index_keeps_every_report(tmp_path):
+    """The report index lists old and new pages, grouped (author, 26 Dec 2026)."""
+    from snapshot import publish
+    r = tmp_path / "reports"
+    r.mkdir()
+    (r / "2026Q4-dry-run.md").write_text("# x — PRACTICE RUN\n")
+    (r / "2026Q4-dry-run-news-2026-12.md").write_text("# n\n")
+    (r / "2026Q4-provisional.md").write_text("# Internet Security Snapshot: 2026Q4 report (provisional)\n")
+    (r / "2027Q1-final.md").write_text("# Internet Security Snapshot: 2027Q1 report (final)\n")
+    publish.write_index(tmp_path)
+    t = (r / "README.md").read_text()
+    q, p, pr = t.index("## Quarterly reports"), t.index("## Pilot run"), t.index("## Practice runs")
+    assert q < t.index("2027Q1-final.md") < p < t.index("2026Q4-provisional.md") < pr < t.index("2026Q4-dry-run.md")
+    assert "2026Q4-dry-run-news-2026-12.md" in t
+
+
+def test_report_index_current():
+    from pathlib import Path
+    from snapshot import publish
+    root = Path(__file__).resolve().parents[1]
+    assert (root / "reports" / "README.md").read_text() == publish.reports_index(root / "reports")

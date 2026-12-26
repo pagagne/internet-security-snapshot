@@ -53,6 +53,9 @@ jobs:
       - name: Feed list current?
         # docs/FEEDS.md is built from config/feeds.yaml (author, 25 Dec 2026).
         run: python -m snapshot.feedlist check
+      - name: Report index current?
+        # reports/README.md lists every published report (author, 26 Dec 2026).
+        run: python -m snapshot.publish index --check
       - name: Website home page current?
         # site/index.html is the whole landing page (README.md) plus the credits (author, 24 Dec 2026).
         run: python -m snapshot.site check
