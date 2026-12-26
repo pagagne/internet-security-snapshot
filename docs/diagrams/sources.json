@@ -21,11 +21,11 @@
     "prereg/PREREGISTRATION.md"
    ],
    "fingerprints": {
-    "config/cohort_rules.yaml": "049063c7ee6dd5dd",
+    "config/cohort_rules.yaml": "9b63a76f52e08557",
     "prereg/PREREGISTRATION.md": "53131e11644b13c4",
     "docs/diagrams/track_a.mmd": "a4d3a96a3fe2f7ba"
    },
-   "reviewed_on": "2026-10-24"
+   "reviewed_on": "2026-12-26"
   },
   "track_b": {
    "doc": "docs/EVALUATION_FLOW.md",
@@ -51,11 +51,11 @@
    ],
    "fingerprints": {
     "config/ai_credit_auto_accept.yaml": "d29c0b4d7cb5609c",
-    "config/ai_credit_terms.yaml": "2fc836bf6fcf7a2e",
-    "docs/HAND_CHECK.md": "14d31a2b680034ec",
+    "config/ai_credit_terms.yaml": "319e84b1a0f55b15",
+    "docs/HAND_CHECK.md": "19213d37565fd89f",
     "docs/diagrams/track_c.mmd": "bb99230c6a2086e8"
    },
-   "reviewed_on": "2026-12-04"
+   "reviewed_on": "2026-12-26"
   },
   "track_d": {
    "doc": "docs/EVALUATION_FLOW.md",

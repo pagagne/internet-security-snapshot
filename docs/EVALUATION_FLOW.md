@@ -123,7 +123,8 @@ fixed random draw that anyone can repeat, so nobody chooses which flaws are stud
 gives up to 12 flaws a quarter.
 
 **What is checked by hand.** Whether the pick really qualifies (for the "other" group: can it
-be reached from the internet? for the AI group: did an AI tool really take part?). If not, the
+be reached from the internet? for the AI group: did an AI tool really take part? It need not be reachable from the internet,
+author, 22 Dec 2026). If not, the
 next flaw in the random order is used. Then the date the fix was released is confirmed from
 the software maker's own announcement.
 
