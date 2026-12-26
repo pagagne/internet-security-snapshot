@@ -23,8 +23,12 @@ HOMES = {
     "jpcert_ja": "https://www.jpcert.or.jp/",
     "jpcert_en": "https://www.jpcert.or.jp/english/",
     "apnic_labs": "https://labs.apnic.net/",
+    # X22 (26 Dec 2026): the UK ICO's incident-trends page refused this chat's reader; read its
+    # dataset links and reuse terms from GitHub instead (one page, 1 s apart, nothing collected)
+    "ico_trends": "https://ico.org.uk/action-weve-taken/complaints-and-concerns-data-sets/data-security-incident-trends/",
 }
-WORDS = re.compile(r"policy|terms|copyright|legal|reuse|license|licence|ポリシー|規約|著作権|利用|サイトについて|免責", re.I)
+ONLY = {"ico": ["ico_trends"]}   # --only ico: read just these (the earlier sources are done)
+WORDS = re.compile(r"policy|terms|copyright|legal|reuse|license|licence|open government|\.csv|\.xlsx|download|dataset|ポリシー|規約|著作権|利用|サイトについて|免責", re.I)
 LINK = re.compile(r"<a\s[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", re.I | re.S)
 
 
@@ -39,16 +43,20 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--start"); ap.add_argument("--end")   # unused; kept for the workflow
     ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--only", default=__import__("os").environ.get("TERMS_ONLY", ""))
     a = ap.parse_args(argv)
+    homes = {k: HOMES[k] for k in ONLY[a.only]} if a.only else HOMES
     a.out.mkdir(parents=True, exist_ok=True)
     summary: dict = {}
-    for name, home in HOMES.items():
+    for name, home in homes.items():
         time.sleep(1.0)
         try:
             r = get(home)
         except Exception as e:  # noqa: BLE001
             summary[name] = {"home": home, "error": repr(e)[:200]}
             continue
+        home_text = re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", r.text, flags=re.S | re.I))
+        (a.out / f"{name}_home.txt").write_text(scrub(home_text[:12000]))
         links = []
         for href, text in LINK.findall(r.text):
             label = re.sub(r"<[^>]+>|\s+", " ", text).strip()

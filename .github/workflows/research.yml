@@ -106,6 +106,7 @@ jobs:
           SHADOWSERVER_API_KEY: ${{ github.event.client_payload.task == 'shadowserver_probe' && secrets.SHADOWSERVER_API_KEY || '' }}
           SHADOWSERVER_API_SECRET: ${{ github.event.client_payload.task == 'shadowserver_probe' && secrets.SHADOWSERVER_API_SECRET || '' }}
           VULNCHECK_TOKEN: ${{ github.event.client_payload.task == 'validation_rerun' && secrets.VULNCHECK_TOKEN || '' }}
+          TERMS_ONLY: ${{ github.event.client_payload.only || '' }}   # terms_scout: e.g. ico (26 Dec 2026)
           TASK: ${{ (github.event.client_payload.task || 'fixdate_probe') }}
           START: ${{ github.event.client_payload.start || '2026-04-01' }}
           END: ${{ github.event.client_payload.end || '2026-09-30' }}
