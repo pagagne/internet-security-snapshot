@@ -9,7 +9,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/landing/countdown-dark.svg">
-  <img alt="Days until the next study run (dry runs, the pilot run and the quarterly pulls), redrawn daily from the study calendar" src="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/landing/countdown-light.svg">
+  <img alt="The next study run: days to go, start time and how long it lasts; while a run is under way, its progress from collection to the final report. Redrawn daily from the study calendar" src="https://raw.githubusercontent.com/pagagne/internet-security-snapshot/run-reports/landing/countdown-light.svg">
 </picture>
 
 ## Where the study stands

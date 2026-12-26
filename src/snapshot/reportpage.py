@@ -436,25 +436,108 @@ def next_run(today: dt.date) -> tuple[dt.date, str] | None:
     return (runs[0][0], _run_label(runs[0][1], runs[0][0])) if runs else None
 
 
-def countdown_svg(today: dt.date, theme: str) -> str:
+COLLECTION_TIME = "about an hour and a half"   # the full dry run of 15 Dec 2026 took 12:01-13:32 UTC
+
+
+def _et(d: dt.date, hhmm: str) -> str:
+    """'1:00 am ET' for a UTC time on a date."""
+    from zoneinfo import ZoneInfo
+    h, m = (int(x) for x in hhmm.split(":"))
+    t = dt.datetime(d.year, d.month, d.day, h, m, tzinfo=dt.timezone.utc).astimezone(ZoneInfo("America/New_York"))
+    return f"{t:%I:%M}".lstrip("0") + (" am" if t.hour < 12 else " pm") + " ET"
+
+
+def run_cycle(today: dt.date) -> dict | None:
+    """The quarter's run in progress on `today`, from the provisional pull to the final report
+    (author, 26 Dec 2026: show the span of a run and its progress). None between runs."""
+    from . import schedule as S
+    occ = [o for o in S.expand(S.load()) if o.get("date")]
+    pulls = sorted(o["date"] for o in occ if o["id"] == "pull-provisional")
+    start = max((d for d in pulls if d <= today), default=None)
+    if start is None:
+        return None
+    after = lambda ident: min((o for o in occ if o["id"] == ident and o["date"] > start), key=lambda o: o["date"], default=None)
+    prov, hc, fin_pull, fin = after("approve-provisional"), after("hand-check-window"), after("pull-final"), after("approve-final")
+    if not (prov and hc and fin_pull and fin) or today > fin["date"]:
+        return None
+    hc_end = hc["date"] + dt.timedelta(days=int(hc.get("days", 1)) - 1)
+    label = _run_label("pull-provisional", start)
+    steps = [("Collection", start, start), ("Provisional report", prov["date"], prov["date"]),
+             ("Hand check", hc["date"], hc_end), ("Final pull", fin_pull["date"], fin_pull["date"]),
+             ("Final report", fin["date"], fin["date"])]
+    total = (fin["date"] - start).days
+    return {"label": label.replace(" quarterly pull", ""), "start": start, "end": fin["date"], "steps": steps,
+            "day": (today - start).days + 1, "days": total + 1,
+            "pct": round(100 * (today - start).days / total) if total else 100,
+            "current": max(k for k, st in enumerate(steps) if st[1] <= today)}
+
+
+def progress_svg(today: dt.date, theme: str, cyc: dict) -> str:
+    """A run in progress: five steps from collection to the final report, the current one marked,
+    and how far through the run today is (drawn once a day)."""
     from xml.sax.saxutils import escape
     c = NEWS_THEMES[theme]
+    line = "#d0d7de" if theme == "light" else "#3d444d"
+    n, x0, w = len(cyc["steps"]), 8, 744
+    gap = w / (n - 1)
+    head = f'{cyc["label"]} in progress · day {cyc["day"]} of {cyc["days"]} · {cyc["pct"]}% of the way to the final report'
+    cur = cyc["current"]
+    if cur == 0:
+        head += " · collecting today"
+    out = [f'<text x="0" y="16" font-size="14" fill="{c["text"]}"><tspan font-weight="600" fill="{c["accent"]}">{escape(head)}</tspan></text>',
+           f'<rect x="{x0}" y="31" width="{w}" height="4" rx="2" fill="{line}"/>',
+           f'<rect x="{x0}" y="31" width="{gap * cur + (gap * 0.5 if cur < n - 1 else 0):.1f}" height="4" rx="2" fill="{c["accent"]}"/>']
+    for k, (name, a, b) in enumerate(cyc["steps"]):
+        x = x0 + gap * k
+        done = k < cur or (k == cur and today > b)
+        fill = c["accent"] if k <= cur else line
+        r = 7 if k == cur else 5
+        out.append(f'<circle cx="{x:.1f}" cy="33" r="{r}" fill="{fill}"/>')
+        if k == cur and not done:
+            out.append(f'<circle cx="{x:.1f}" cy="33" r="10" fill="none" stroke="{c["accent"]}" stroke-width="1.5"/>')
+        when = f"{a.day} {a:%b}" if a == b else f"{a.day}-{b.day} {b:%b}" if a.month == b.month else f"{a.day} {a:%b}-{b.day} {b:%b}"
+        anchor = "start" if k == 0 else "end" if k == n - 1 else "middle"
+        wt = ' font-weight="600"' if k == cur else ""
+        ink = c["text"] if k <= cur else c["muted"]
+        out.append(f'<text x="{x:.1f}" y="58" font-size="12" text-anchor="{anchor}" fill="{ink}"{wt}>{escape(name)}</text>'
+                   f'<text x="{x:.1f}" y="74" font-size="11" text-anchor="{anchor}" fill="{c["muted"]}">{escape(when)}</text>')
+    aria = head + ". Steps: " + "; ".join(f"{nm} {a:%d %b}" for nm, a, _ in cyc["steps"])
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="780" height="82" viewBox="-10 0 780 82" '
+            f'font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="{escape(aria)}">'
+            + "".join(out) + "</svg>\n")
+
+
+def countdown_svg(today: dt.date, theme: str) -> str:
+    """Before a run: how long until it starts, when it starts, how long collection takes and how long
+    the whole run lasts. During a run (provisional pull to final report): the progress picture."""
+    from xml.sax.saxutils import escape
+    cyc = run_cycle(today)
+    if cyc:
+        return progress_svg(today, theme, cyc)
+    c = NEWS_THEMES[theme]
     nr = next_run(today)
+    sub = ""
     if not nr:
         head, when = "The study's scheduled runs are complete", ""
     else:
         d, label = nr
         n = (d - today).days
         head = "today" if n == 0 else "tomorrow" if n == 1 else f"in {n} days"
-        when = f"{label} · {d:%a} {d.day} {d:%b %Y}"
-    aria = f"Next study run {head}: {when}" if when else head
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="780" height="34" viewBox="0 0 780 34" '
+        when = f"{label} · {d:%a} {d.day} {d:%b %Y}, starts 06:00 UTC ({_et(d, '06:00')})"
+        nxt = run_cycle(d)
+        sub = (f"Collection takes {COLLECTION_TIME}; the run continues through the hand check to the final report on "
+               f"{nxt['end']:%a} {nxt['end'].day} {nxt['end']:%b %Y}." if nxt and nxt["start"] == d
+               else f"Collection takes {COLLECTION_TIME}.")
+    aria = f"Next study run {head}: {when}. {sub}" if when else head
+    h = 52 if sub else 34
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="780" height="{h}" viewBox="0 0 780 {h}" '
             f'font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" '
             f'aria-label="{escape(aria)}">'
             f'<text x="0" y="22" font-size="14" fill="{c["text"]}">'
             f'<tspan font-weight="600" fill="{c["accent"]}">Next study run {escape(head)}</tspan>'
             f'<tspan fill="{c["muted"]}">{" · " + escape(when) if when else ""}</tspan></text>'
-            "</svg>\n")
+            + (f'<text x="0" y="42" font-size="12" fill="{c["muted"]}">{escape(sub)}</text>' if sub else "")
+            + "</svg>\n")
 
 
 def daily(out: Path, today: dt.date | None = None) -> None:
