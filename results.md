@@ -1,6 +1,6 @@
 # Latest results
 
-*Updated 24 Dec 2026*
+*Updated 25 Dec 2026*
 
 [Back to the landing page](README.md)
 
@@ -132,6 +132,6 @@ Each month about sixty security research, government and news feeds are read for
 
 *2026-10: 65 items from 31 sites; new case 9, second source 9, already logged 5, author's judgement 6, excluded 36.*
 
-**About the feed list.** The screen reads 63 sources: 30 security-company research blogs, 7 government agencies and national response teams, 4 frontier AI labs (2 of them through threat-report pages checked by hand, as they publish no feed), 1 AI-incident database, and 21 news sites used only as leads to the original report. Some are in other languages, including Russian and Japanese. The full list, with how each source was checked, is in [the feed settings](https://github.com/pagagne/internet-security-snapshot/blob/main/config/feeds.yaml). The feeds are one of several routes into the attack log, alongside a fixed web search in nine languages, outside trackers and newsletters. Suggestions for new sources are welcome, through a GitHub issue or the project email; they are judged once a year, at the March review. Any source added is dated, and each route's start date is shown with the counts, so that growth from looking wider is not mistaken for more attacks. <!-- public-figure -->
+**About the feed list.** The screen reads 63 sources: 30 security-company research blogs, 7 government agencies and national response teams, 4 frontier AI labs (2 of them through threat-report pages checked by hand, as they publish no feed), 1 AI-incident database, and 21 news sites used only as leads to the original report. Some are in other languages, including Russian and Japanese. The full list, with how each source was checked, is in [the feed list](https://github.com/pagagne/internet-security-snapshot/blob/main/docs/FEEDS.md). The feeds are one of several routes into the attack log, alongside a fixed web search in nine languages, outside trackers and newsletters. Suggestions for new sources are welcome, through a GitHub issue or the project email; they are judged once a year, at the March review. Any source added is dated, and each route's start date is shown with the counts, so that growth from looking wider is not mistaken for more attacks. <!-- public-figure -->
 
 **Appendix:** the key documents, every data source and the workflow schedule are on the [appendix page](appendix.md).

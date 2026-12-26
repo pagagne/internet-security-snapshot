@@ -33,7 +33,7 @@ parts:
            exploratory/docs/reviewer/HANDSHAKE_POSTING.md, exploratory/docs/reviewer/ccri-outreach.md,
            exploratory/docs/reviewer/sans-outreach.md]
   - name: "Appendix A. Records: inquiries, cases, reviews and session logs"
-    docs: [docs/INQUIRIES.md, docs/BUILD_OUT.md, docs/EXPLORATORY_MEASURES.md, "docs/cases/*.md", docs/RECONCILIATION_2026-10.md,
+    docs: [docs/INQUIRIES.md, docs/BUILD_OUT.md, docs/EXPLORATORY_MEASURES.md, docs/FEEDS.md, "docs/cases/*.md", docs/RECONCILIATION_2026-10.md,
            docs/STATISTICAL_REVIEW_2026-10-24.md, exploratory/docs/WORKFLOW_REVIEW_2026-10-27.md,
            docs/INDICATOR_REVIEW_2026-10-29.md, exploratory/docs/AFTER_ACTION_GITEE_2026-10-31.md,
            exploratory/sessions/README.md, "exploratory/sessions/*/*.md"]   # private since 1 Nov 2026
@@ -49,6 +49,7 @@ undated:   # titles not given a last-updated date (python -m snapshot.docdates; 
   README.md: the landing page; its wording is approved section by section
   prereg/*.md: the registered plan and its deviations log keep their registered titles
   docs/ANNUAL_PLAN.md: generated from the schedule on every build
+  docs/FEEDS.md: generated from config/feeds.yaml (python -m snapshot.feedlist; author, 25 Dec 2026)
   docs/decisions/2026-11-12-research-review.md: a dated decision sheet
   exploratory/ai_tool_landscape.md: generated
   exploratory/ai_attack_catalogue.md: generated

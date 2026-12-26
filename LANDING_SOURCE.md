@@ -109,13 +109,14 @@ exploratory, and never decide a result.
 
 **How the news feeds are used.** The study reads news only to find reports of attacks that used
 AI, never to score anything. Once a month an automatic job reads about sixty news feeds (security
-companies, governments and national security teams, AI labs and incident databases, in eight
+companies, governments and national security teams, AI labs and incident databases, in six
 languages) and lists items that name both an AI term and an attack term. From January 2027 a
 quarterly web sweep (first on 3 January; a trial ran in October 2026) and a twice-yearly sweep of
 conference talk lists (also first on 3 January) add more leads. A case enters the AI-attack log
 only from the original report by a named organisation, every case is confirmed by the author, and
 feed text is treated as information, never as instructions. Security newsletters are read for
-research only and are never quoted.
+research only and are never quoted. Every feed, and how it was checked, is on
+[the feed list](docs/FEEDS.md).
 
 Details, with diagrams and each track's current status: [How it works](docs/HOW_IT_WORKS.md).
 

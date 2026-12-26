@@ -438,7 +438,7 @@ def feed_list_note() -> str:
             + words(n("database_leads_only"), "AI-incident database", "AI-incident databases") + ", and "
             + words(n("news_leads_only"), "news site", "news sites") + " used only as leads to the original report. "
             "Some are in other languages, including Russian and Japanese. The full list, with how each source was checked, "
-            "is in [the feed settings](https://github.com/pagagne/internet-security-snapshot/blob/main/config/feeds.yaml). "
+            "is in [the feed list](https://github.com/pagagne/internet-security-snapshot/blob/main/docs/FEEDS.md). "
             "The feeds are one of several routes into the attack log, alongside a fixed web search in nine languages, "
             "outside trackers and newsletters. Suggestions for new sources are welcome, through a GitHub issue or the "
             "project email; they are judged once a year, at the March review. Any source added is dated, and each "
