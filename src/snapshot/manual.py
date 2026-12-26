@@ -160,9 +160,16 @@ def _contents_entry(root: Path, d: str, num: str, href_doc: str, href_ch) -> lis
     return L
 
 
+# Files that cannot carry a title of their own (the project instructions are pasted into the
+# Claude project settings word for word): the manual names them here (26 Dec 2026).
+NAMED = {"PROJECT_INSTRUCTIONS.md": "Project instructions (pasted into the Claude project settings; first-line rule of 26 Dec 2026)"}
+
+
 def _title(text: str, path: str) -> str:
     m = re.search(r"^# (.+)$", text, re.M)
-    return m.group(1).strip() if m else path
+    if m:
+        return m.group(1).strip()
+    return NAMED.get(Path(path).name, path)
 
 
 def build_text(root: Path | None = None) -> str:
