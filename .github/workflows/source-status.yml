@@ -5,8 +5,8 @@ name: Source status
 # sources awaiting permission are never contacted; VulnCheck only through the twice-monthly token
 # keep-alive at the end, author 17 Nov 2026), then draws the banner in light and dark
 # (src/snapshot/landing.py) and saves it with status.json on the run-reports branch under
-# landing/, which the README shows. Green answered, red error, gray not checked, outlined
-# awaiting permission; the picture carries its check time. Nothing is written to main.
+# landing/, which the README shows. Green answered, red error, gray checked at each pull (not
+# daily), outlined awaiting access; the picture carries its check time. Nothing is written to main.
 on:
   schedule:
     - cron: "47 21 * * *"   # daily, 21:47 UTC (moved from 11:23 on 5 Nov 2026: shorter GitHub delays in the evening)
