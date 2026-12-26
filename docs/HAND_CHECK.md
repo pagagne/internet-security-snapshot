@@ -101,10 +101,14 @@ quarterly counts: no organisation names, no addresses, nothing about a single ho
    Reports**. Leave the right box (42 CFR Part 2, substance-use treatment records) alone: X17
    counts HIPAA breaches only. The reports page opens on "Cases Currently Under Investigation"
    (breaches of 500 or more people reported in the last 24 months).
-2. Above the table, click the CSV icon (the small export icons sit at the top right of the
-   table). Save the file as `hhs-open-YYYY-MM-DD.csv`, using today's date.
-3. Click "Archive" at the top of the page (resolved cases), wait for the table to load, and
-   click the CSV icon again. Save it as `hhs-archive-YYYY-MM-DD.csv`.
+2. The reports page has three tabs at the top left: **Under Investigation** (open), **Archive**
+   and Help for Consumers (checked by the author, 26 Dec 2026). On Under Investigation, look at
+   the grey bar "Breach Report Results" above the table: at its right end are four tiny icons
+   (a green one, a red PDF one and two grey ones). Hover over them to see their names and click
+   the CSV one; if there is no CSV, the green spreadsheet (Excel) one is fine. Save the file as
+   `hhs-open-YYYY-MM-DD`, using today's date and keeping its extension.
+3. Click the **Archive** tab, wait for the table to load, and download it the same way from the
+   icons on its "Breach Report Results" bar. Save it as `hhs-archive-YYYY-MM-DD`.
 4. Attach both files to the primary chat with the words "HHS list for Q_ YYYY".
 5. Claude counts, for the quarter, breaches of type "Hacking/IT Incident" and the people
    affected, and deletes the entity names before anything is saved.
