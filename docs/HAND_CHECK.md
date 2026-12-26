@@ -165,6 +165,11 @@ It is kept so that a new AI category is noticed the quarter it appears.
    AI-related (Jupyter, Ray, ComfyUI, vLLM, MCP). Also type ai in **Tags**: on 26 Dec 2026 it
    offered only attack tags (ai-attack-framework, ai-pentestcode-attack), which need a
    honeypot source and are not exposure data; note any new AI tag.
+   **AI attack tags, one screenshot every quarter (author, 26 Dec 2026).** Click Reset; in
+   Sources type honeypot and choose it; in Tags type ai and pick each AI tag from the list (do
+   not type the full name); Date range 1 year; Group by Tag; Update. Press "Download as PNG"
+   and send the picture. On 26 Dec 2026 the chart showed a single day in mid-September 2026
+   (about 22 addresses); the screenshot shows whether these tags start filling up.
 3. **If nothing matches:** tell Claude "No AI category on Shadowserver this quarter". Claude
    records it; the slice stays half collected.
 4. **If a category matches:** set the date to the last day of the quarter, the region to
