@@ -176,10 +176,10 @@
    ],
    "fingerprints": {
     "docs/SYNC_REVIEW.md": "e1bd68ada138a25c",
-    "docs/OPERATIONS.md": "92795572e30cb479",
+    "docs/OPERATIONS.md": "7cc4183a721292aa",
     "docs/diagrams/sync_flow_now.dot": "04a23ebfcfaab5b4"
    },
-   "reviewed_on": "2026-12-17"
+   "reviewed_on": "2026-12-26"
   },
   "sync_flow_locked": {
    "doc": "docs/SOP_MANUAL_RUNS.md",
