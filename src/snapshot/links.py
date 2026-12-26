@@ -100,10 +100,55 @@ def check(root: Path) -> list[str]:
     return problems
 
 
+OUTSIDE_PAGES = ("README.md",)   # the landing page's links to outside sites (author, 26 Dec 2026)
+
+
+def outside_links(root: Path) -> list[tuple[str, str]]:
+    """(page, url) for every link to an outside site on the pages above, GitHub's own excluded."""
+    out = []
+    for page in OUTSIDE_PAGES:
+        for url in re.findall(r"\]\((https?://[^)\s]+)\)", (root / page).read_text()):
+            if not re.match(r"https://(github\.com|raw\.githubusercontent\.com|pagagne\.github\.io)/", url) and (page, url) not in out:
+                out.append((page, url))
+    return out
+
+
+def external(root: Path, get=None) -> tuple[list[str], list[str]]:
+    """Open each outside link once. Broken (gone or unreachable) fails the run; a site that refuses
+    automated readers (401, 403, 429, 5xx) is only noted, never worked around."""
+    import requests
+    from .collect.http import UA
+    get = get or (lambda u: requests.get(u, headers={"User-Agent": UA}, timeout=30, allow_redirects=True, stream=True))
+    broken, refused = [], []
+    for page, url in outside_links(root):
+        try:
+            with get(url) as r:
+                code = r.status_code
+        except Exception as e:  # noqa: BLE001
+            broken.append(f"{page}: {url} ({type(e).__name__})")
+            continue
+        if code in (404, 410):
+            broken.append(f"{page}: {url} (HTTP {code})")
+        elif code >= 400:
+            refused.append(f"{page}: {url} (HTTP {code}; refuses automated readers or is down; not worked around)")
+    return broken, refused
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["check"])
-    ap.parse_args(argv)
+    ap.add_argument("cmd", choices=["check", "external"])
+    a = ap.parse_args(argv)
+    if a.cmd == "external":
+        broken, refused = external(_repo_root())
+        for r in refused:
+            print("note: " + r)
+        for b in broken:
+            print("BROKEN: " + b)
+        if broken:
+            print(f"{len(broken)} outside link(s) on the landing page are broken: replace them", file=sys.stderr)
+            return 1
+        print(f"Outside links on the landing page answer ({len(outside_links(_repo_root()))} checked)")
+        return 0
     res = check(_repo_root())
     for r in res:
         print(r)

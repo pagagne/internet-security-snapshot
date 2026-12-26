@@ -45,10 +45,9 @@ Every date is drawn from the study's schedule and moves with it; solid marks are
 ## Mission
 
 Artificial intelligence has officially entered the cybersecurity fight. No one can say exactly
-when it started, but 2026 unleashed an [unprecedented wave](https://www.webull.com/news/15712183178626048)
-of [global data breaches](https://www.helpnetsecurity.com/2026/07/30/ibm-cost-of-a-data-breach-2026/)
-and [AI-driven attacks](https://www.techrepublic.com/article/news-verizon-dbir-vulnerability-exploitation-2026/),
-and [experts warn](https://www.ncsc.gov.uk/pdfs/report/impact-ai-cyber-threat-now-2027.pdf) that 2027
+when it started, but 2026 unleashed an [unprecedented wave of global data breaches](https://www.verizon.com/about/news/breach-industry-wide-dbir-finds)
+and [AI-driven attacks](https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average),
+and [experts warn](https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027) that 2027
 will escalate even faster and at a much greater scale.
 
 The mission is to measure the internet's vulnerability lifecycle and plot the cybersecurity

@@ -53,6 +53,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && { git diff --cached --quiet && exit $rc; git commit -qm "Source status $(date -u +%Y-%m-%dT%H%MZ)"; }
           for i in 1 2 3 4 5; do git push -q origin HEAD:run-reports && exit $rc; sleep $((i * 4)); git pull -q --rebase origin run-reports; done; exit 1
+      - name: Check the landing page's outside links (1st of each month)
+        # Author, 26 Dec 2026: the mission paragraph cites outside reports; a link that is gone turns
+        # this run red (the morning report sees it) so it is replaced. Sites that refuse automated
+        # readers are only noted, never worked around. One request per link, nothing kept.
+        if: always()
+        shell: bash
+        run: |
+          if [ "$(date -u +%d)" = "01" ]; then python -m snapshot.links external | tee -a "$GITHUB_STEP_SUMMARY"; else echo "not the 1st: skipped"; fi
       - name: Keep the VulnCheck token alive (1st-2nd and 15th-16th of each month)
         # Author's decision, 17 Nov 2026: VulnCheck expires a token unused for 30 days, and the study
         # uses it only at the quarterly pull. One listing request on those days, nothing kept; on

@@ -104,3 +104,18 @@ def test_banner_marks_last_pull_results():
     s = landing.banner_svg(srcs, res, "now", "light")
     assert "result at the last pull, 15 Dec" in s and "<circle" in s and "awaiting access" in s
     assert "checked at each pull" not in s
+
+
+def test_outside_link_check_flags_only_gone_pages(tmp_path):
+    """Monthly check of the landing page's outside links (author, 26 Dec 2026)."""
+    from snapshot import links
+    (tmp_path / "README.md").write_text("[a](https://gone.example/x) [b](https://shy.example/y) [c](https://ok.example/z) "
+                                        "[d](https://github.com/pagagne/x)")
+    class R:
+        def __init__(self, c): self.status_code = c
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    codes = {"https://gone.example/x": 404, "https://shy.example/y": 403, "https://ok.example/z": 200}
+    broken, refused = links.external(tmp_path, get=lambda u: R(codes[u]))
+    assert len(broken) == 1 and "gone.example" in broken[0] and len(refused) == 1
+    assert len(links.outside_links(tmp_path)) == 3          # GitHub's own links are not outside links
