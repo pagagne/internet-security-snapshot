@@ -3354,6 +3354,25 @@ DESCRIPTION:Responsible: Paul (author)\n\nRead Claude's draft before the 4
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
+UID:censys-follow-up@2027-01-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+TRANSP:TRANSPARENT
+SUMMARY:[Paul] Snapshot: Follow up with Censys on ticket RS-536 if no reply
+  has come
+DESCRIPTION:Responsible: Paul (author)\n\nAdded 26 Dec 2026 (author\, by ca
+ rd). The request was resent on ticket RS-536 on 19 Dec 2026\; no reply by 
+ 26 Dec. If still none\, a short follow-up in the author's own words on the
+  same ticket (the Censys application is written by the author). Claude rem
+ inds him that day\, checks the study mail first and records any exchange t
+ he same day. Censys would fill the exposure half of the X11 slice (exposed
+  AI servers)\, which Shadowserver does not offer (checked by hand 26 Dec 2
+ 026).\n\nSource: https://github.com/pagagne/internet-security-snapshot/blo
+ b/main/docs/schedule/schedule.yaml
+CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
 UID:hand-check-window@2027-01-04@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20270104

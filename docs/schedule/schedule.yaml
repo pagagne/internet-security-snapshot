@@ -1443,6 +1443,19 @@ items:
     send both the public run log, the quality report and the run-health link. They no longer
     follow the 1 Feb final run or review a hand-check sample.
 
+- id: censys-follow-up
+  owner: author
+  title: Follow up with Censys on ticket RS-536 if no reply has come
+  date: 2027-01-04
+  minutes: 10
+  details: >
+    Added 26 Dec 2026 (author, by card). The request was resent on ticket RS-536 on 19 Dec 2026;
+    no reply by 26 Dec. If still none, a short follow-up in the author's own words on the same
+    ticket (the Censys application is written by the author). Claude reminds him that day, checks
+    the study mail first and records any exchange the same day. Censys would fill the exposure
+    half of the X11 slice (exposed AI servers), which Shadowserver does not offer (checked by hand
+    26 Dec 2026).
+
 - id: witness-note
   owner: author
   title: Pilot witness note due; read it before the procedures are locked (SOP adoption 8 Feb)
