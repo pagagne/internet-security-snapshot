@@ -39,7 +39,7 @@ jobs:
           MANUAL_REPO_TOKEN: ${{ secrets.MANUAL_REPO_TOKEN }}
           TASK: ${{ (github.event.client_payload.task || 'fixdate_probe') }}
         run: |
-          if [[ "$TASK" =~ ^(ai_lists|ai_tools|cve_check|honeypot_capture|x3_sources|github_tools|repo_scout|hf_tools|x3_read|feed_verify|gitee_probe|practice_eval|fixdate_sources|cve_surge|cve_deep|x12_evidence|openrouter_probe|fixdate_wide|fixdate_wayback|registry_probe|greynoise_probe|ai_trackers|x26_probe|baseline_list|x30_x31|ai_fix_probe|apnic_probe|revisions|quality_rerun|shadowserver_probe|validation_rerun|core_refine|mcp_registry|x26_reading|ransomware_backfill|sec_cyber_count|widenet|x7_exploit_code|x15_zero_days|x19_national_alerts)$ ]]; then
+          if [[ "$TASK" =~ ^(depsdev_adoption|ai_lists|ai_tools|cve_check|honeypot_capture|x3_sources|github_tools|repo_scout|hf_tools|x3_read|feed_verify|gitee_probe|practice_eval|fixdate_sources|cve_surge|cve_deep|x12_evidence|openrouter_probe|fixdate_wide|fixdate_wayback|registry_probe|greynoise_probe|ai_trackers|x26_probe|baseline_list|x30_x31|ai_fix_probe|apnic_probe|revisions|quality_rerun|shadowserver_probe|validation_rerun|core_refine|mcp_registry|x26_reading|ransomware_backfill|sec_cyber_count|widenet|x7_exploit_code|x15_zero_days|x19_national_alerts)$ ]]; then
             [ -n "$MANUAL_REPO_TOKEN" ] || { echo "::error::MANUAL_REPO_TOKEN missing: exploratory results must go to the private repository"; exit 1; }
             tools/private.sh checkout /tmp/private
             echo "private=yes" >> "$GITHUB_OUTPUT"
@@ -148,6 +148,9 @@ jobs:
             fi
             if [ "$TASK" = hf_tools ] && [ -f research-out/compact.csv ]; then
               mkdir -p exploratory/hf_sweeps && cp research-out/compact.csv "exploratory/hf_sweeps/$day.csv"
+            fi
+            if [ "$TASK" = depsdev_adoption ] && [ -f research-out/depsdev_adoption.csv ]; then   # X16 quarterly reading (26 Dec 2026)
+              mkdir -p exploratory/depsdev && cp research-out/depsdev_adoption.csv "exploratory/depsdev/$day.csv"
             fi
             if [ "$TASK" = mcp_registry ] && [ -f research-out/compact.csv ]; then   # X25 addition (author, 30 Nov 2026)
               mkdir -p exploratory/mcp_registry_sweeps && cp research-out/compact.csv "exploratory/mcp_registry_sweeps/$day.csv"

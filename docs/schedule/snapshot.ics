@@ -3499,6 +3499,27 @@ DESCRIPTION:Responsible: Claude\n\nhttps://github.com/pagagne/internet-secu
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:x16-reading@2027-01-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly X16 reading (open-source patch adoptio
+ n\, deps.dev)
+DESCRIPTION:Responsible: Claude\n\nAdded 26 Dec 2026 (author's choice to fi
+ ll the exploratory ring). Start the Research workflow with task depsdev_ad
+ option and the previous quarter's dates: for each KEV flaw that OSV maps t
+ o an open-source package\, the share of dependent packages still on an aff
+ ected version today (deps.dev free API\, the method's interim snapshot). P
+ rivate output in https://github.com/pagagne/snapshot-manual/tree/main/expl
+ oratory/depsdev\; few flaws a quarter\, so every report says how many. Aft
+ er the first run that succeeds\, mark X16 collected in https://github.com/
+ pagagne/internet-security-snapshot/blob/main/config/coverage.yaml. Never o
+ n a pull day.\n\nSource: https://github.com/pagagne/internet-security-snap
+ shot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:x26-reading@2027-01-04@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20270104
@@ -3513,6 +3534,27 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026. Start th
  are CC BY-NC\, OpenRouter CC BY\; Economic Index only beside the others\, 
  conflict of interest). Never on a pull day.\n\nSource: https://github.com/
  pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:x27-reading@2027-01-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly X27 reading (web patch adoption\, HTTP
+  Archive)
+DESCRIPTION:Responsible: Claude\n\nAdded 26 Dec 2026 (author's choice to fi
+ ll the exploratory ring). Start the BigQuery check workflow with task http
+ archive_quarterly: PHP version counts from every monthly crawl since Oct 2
+ 026 and the share of sites on a release fixing the watch case (PHP2Shell f
+ irst\; about 30 days after the fix in the Nov crawl\, about 90 in the Jan 
+ crawl). Private output in https://github.com/pagagne/snapshot-manual/tree/
+ main/exploratory/httparchive\; exploratory\, never scored. After the first
+  run that succeeds\, mark X27 collected in https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/config/coverage.yaml. Never on a pull day
+ .\n\nSource: https://github.com/pagagne/internet-security-snapshot/blob/ma
+ in/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -4740,6 +4782,27 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's request of 27 Oct: what is kept
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:x16-reading@2027-04-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly X16 reading (open-source patch adoptio
+ n\, deps.dev)
+DESCRIPTION:Responsible: Claude\n\nAdded 26 Dec 2026 (author's choice to fi
+ ll the exploratory ring). Start the Research workflow with task depsdev_ad
+ option and the previous quarter's dates: for each KEV flaw that OSV maps t
+ o an open-source package\, the share of dependent packages still on an aff
+ ected version today (deps.dev free API\, the method's interim snapshot). P
+ rivate output in https://github.com/pagagne/snapshot-manual/tree/main/expl
+ oratory/depsdev\; few flaws a quarter\, so every report says how many. Aft
+ er the first run that succeeds\, mark X16 collected in https://github.com/
+ pagagne/internet-security-snapshot/blob/main/config/coverage.yaml. Never o
+ n a pull day.\n\nSource: https://github.com/pagagne/internet-security-snap
+ shot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:x26-reading@2027-04-04@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20270404
@@ -4754,6 +4817,27 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026. Start th
  are CC BY-NC\, OpenRouter CC BY\; Economic Index only beside the others\, 
  conflict of interest). Never on a pull day.\n\nSource: https://github.com/
  pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:x27-reading@2027-04-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly X27 reading (web patch adoption\, HTTP
+  Archive)
+DESCRIPTION:Responsible: Claude\n\nAdded 26 Dec 2026 (author's choice to fi
+ ll the exploratory ring). Start the BigQuery check workflow with task http
+ archive_quarterly: PHP version counts from every monthly crawl since Oct 2
+ 026 and the share of sites on a release fixing the watch case (PHP2Shell f
+ irst\; about 30 days after the fix in the Nov crawl\, about 90 in the Jan 
+ crawl). Private output in https://github.com/pagagne/snapshot-manual/tree/
+ main/exploratory/httparchive\; exploratory\, never scored. After the first
+  run that succeeds\, mark X27 collected in https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/config/coverage.yaml. Never on a pull day
+ .\n\nSource: https://github.com/pagagne/internet-security-snapshot/blob/ma
+ in/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -5331,6 +5415,27 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's request of 27 Oct: what is kept
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:x16-reading@2027-07-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly X16 reading (open-source patch adoptio
+ n\, deps.dev)
+DESCRIPTION:Responsible: Claude\n\nAdded 26 Dec 2026 (author's choice to fi
+ ll the exploratory ring). Start the Research workflow with task depsdev_ad
+ option and the previous quarter's dates: for each KEV flaw that OSV maps t
+ o an open-source package\, the share of dependent packages still on an aff
+ ected version today (deps.dev free API\, the method's interim snapshot). P
+ rivate output in https://github.com/pagagne/snapshot-manual/tree/main/expl
+ oratory/depsdev\; few flaws a quarter\, so every report says how many. Aft
+ er the first run that succeeds\, mark X16 collected in https://github.com/
+ pagagne/internet-security-snapshot/blob/main/config/coverage.yaml. Never o
+ n a pull day.\n\nSource: https://github.com/pagagne/internet-security-snap
+ shot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:x26-reading@2027-07-04@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20270704
@@ -5345,6 +5450,27 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026. Start th
  are CC BY-NC\, OpenRouter CC BY\; Economic Index only beside the others\, 
  conflict of interest). Never on a pull day.\n\nSource: https://github.com/
  pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:x27-reading@2027-07-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly X27 reading (web patch adoption\, HTTP
+  Archive)
+DESCRIPTION:Responsible: Claude\n\nAdded 26 Dec 2026 (author's choice to fi
+ ll the exploratory ring). Start the BigQuery check workflow with task http
+ archive_quarterly: PHP version counts from every monthly crawl since Oct 2
+ 026 and the share of sites on a release fixing the watch case (PHP2Shell f
+ irst\; about 30 days after the fix in the Nov crawl\, about 90 in the Jan 
+ crawl). Private output in https://github.com/pagagne/snapshot-manual/tree/
+ main/exploratory/httparchive\; exploratory\, never scored. After the first
+  run that succeeds\, mark X27 collected in https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/config/coverage.yaml. Never on a pull day
+ .\n\nSource: https://github.com/pagagne/internet-security-snapshot/blob/ma
+ in/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -5985,6 +6111,27 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's request of 27 Oct: what is kept
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:x16-reading@2027-10-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly X16 reading (open-source patch adoptio
+ n\, deps.dev)
+DESCRIPTION:Responsible: Claude\n\nAdded 26 Dec 2026 (author's choice to fi
+ ll the exploratory ring). Start the Research workflow with task depsdev_ad
+ option and the previous quarter's dates: for each KEV flaw that OSV maps t
+ o an open-source package\, the share of dependent packages still on an aff
+ ected version today (deps.dev free API\, the method's interim snapshot). P
+ rivate output in https://github.com/pagagne/snapshot-manual/tree/main/expl
+ oratory/depsdev\; few flaws a quarter\, so every report says how many. Aft
+ er the first run that succeeds\, mark X16 collected in https://github.com/
+ pagagne/internet-security-snapshot/blob/main/config/coverage.yaml. Never o
+ n a pull day.\n\nSource: https://github.com/pagagne/internet-security-snap
+ shot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:x26-reading@2027-10-04@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20271004
@@ -5999,6 +6146,27 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026. Start th
  are CC BY-NC\, OpenRouter CC BY\; Economic Index only beside the others\, 
  conflict of interest). Never on a pull day.\n\nSource: https://github.com/
  pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:x27-reading@2027-10-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly X27 reading (web patch adoption\, HTTP
+  Archive)
+DESCRIPTION:Responsible: Claude\n\nAdded 26 Dec 2026 (author's choice to fi
+ ll the exploratory ring). Start the BigQuery check workflow with task http
+ archive_quarterly: PHP version counts from every monthly crawl since Oct 2
+ 026 and the share of sites on a release fixing the watch case (PHP2Shell f
+ irst\; about 30 days after the fix in the Nov crawl\, about 90 in the Jan 
+ crawl). Private output in https://github.com/pagagne/snapshot-manual/tree/
+ main/exploratory/httparchive\; exploratory\, never scored. After the first
+  run that succeeds\, mark X27 collected in https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/config/coverage.yaml. Never on a pull day
+ .\n\nSource: https://github.com/pagagne/internet-security-snapshot/blob/ma
+ in/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
@@ -6561,6 +6729,27 @@ DESCRIPTION:Responsible: Claude\n\nRead run-reports landing/CHANGES.md (the
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:x16-reading@2028-01-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20280104
+DTEND;VALUE=DATE:20280105
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly X16 reading (open-source patch adoptio
+ n\, deps.dev)
+DESCRIPTION:Responsible: Claude\n\nAdded 26 Dec 2026 (author's choice to fi
+ ll the exploratory ring). Start the Research workflow with task depsdev_ad
+ option and the previous quarter's dates: for each KEV flaw that OSV maps t
+ o an open-source package\, the share of dependent packages still on an aff
+ ected version today (deps.dev free API\, the method's interim snapshot). P
+ rivate output in https://github.com/pagagne/snapshot-manual/tree/main/expl
+ oratory/depsdev\; few flaws a quarter\, so every report says how many. Aft
+ er the first run that succeeds\, mark X16 collected in https://github.com/
+ pagagne/internet-security-snapshot/blob/main/config/coverage.yaml. Never o
+ n a pull day.\n\nSource: https://github.com/pagagne/internet-security-snap
+ shot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:x26-reading@2028-01-04@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20280104
@@ -6575,6 +6764,27 @@ DESCRIPTION:Responsible: Claude\n\nAuthor's decisions 19 Nov 2026. Start th
  are CC BY-NC\, OpenRouter CC BY\; Economic Index only beside the others\, 
  conflict of interest). Never on a pull day.\n\nSource: https://github.com/
  pagagne/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:x27-reading@2028-01-04@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20280104
+DTEND;VALUE=DATE:20280105
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Quarterly X27 reading (web patch adoption\, HTTP
+  Archive)
+DESCRIPTION:Responsible: Claude\n\nAdded 26 Dec 2026 (author's choice to fi
+ ll the exploratory ring). Start the BigQuery check workflow with task http
+ archive_quarterly: PHP version counts from every monthly crawl since Oct 2
+ 026 and the share of sites on a release fixing the watch case (PHP2Shell f
+ irst\; about 30 days after the fix in the Nov crawl\, about 90 in the Jan 
+ crawl). Private output in https://github.com/pagagne/snapshot-manual/tree/
+ main/exploratory/httparchive\; exploratory\, never scored. After the first
+  run that succeeds\, mark X27 collected in https://github.com/pagagne/inte
+ rnet-security-snapshot/blob/main/config/coverage.yaml. Never on a pull day
+ .\n\nSource: https://github.com/pagagne/internet-security-snapshot/blob/ma
+ in/docs/schedule/schedule.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT

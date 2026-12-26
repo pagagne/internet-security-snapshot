@@ -155,9 +155,9 @@ such as flaw records, appears in both.
 <!-- gaps:exploratory:start -->
 Still gray, and why:
 
-- **Web patch adoption (HTTP Archive)**: HTTP Archive records the needed software versions (tested in October) and the study's BigQuery access works (set up 29 October); the quarterly reading is being built, first with the 4 January readings.
+- **Web patch adoption (HTTP Archive)**: HTTP Archive records the needed software versions (tested in October) and the study's BigQuery access works (set up 29 October); the quarterly reading is built (26 December) and runs first on 4 January; the slice turns blue after that first run.
 - **Breaches outside the US, HHS**: The US health-breach list offers no file a script can download, so it is saved by hand at each final run; the breach lists of other countries have no collector yet.
-- **Patch adoption (deps.dev)**: Two trial runs worked, but they cover only the few exploited flaws in open-source packages, too few for a quarterly series so far.
+- **Patch adoption (deps.dev)**: Two trial runs worked; a quarterly reading now starts on 4 January (built 26 December). It covers only the few exploited flaws in open-source packages, so each report gives the count; the slice turns blue after the first run.
 - **AI servers: attacks and exposure**: Half collected: attack traffic against AI products comes in every week from GreyNoise (111 AI-product tags tracked, since 18 Nov 2026). Still missing: how many AI servers are exposed on the internet, which needs exposure data the study cannot collect yet (Shadowserver by hand only; Censys has not granted access).
 <!-- gaps:exploratory:end -->
 

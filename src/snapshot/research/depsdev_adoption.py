@@ -105,8 +105,10 @@ def main(argv=None) -> int:
     a.out.mkdir(parents=True, exist_ok=True)
     st: dict = {}
     d = probe(a.start, a.end, stages=st)
+    if len(d):   # one advisory can list a package several times (seen 2 Dec 2026); count it once
+        d = d.drop_duplicates(subset=["cve_id", "ecosystem", "package"]).reset_index(drop=True)
     d.to_csv(a.out / "depsdev_adoption.csv", index=False)
-    s = ["# Patch adoption snapshot (deps.dev), the one retry", "", f"KEV window {a.start} to {a.end}.",
+    s = ["# Patch adoption snapshot (deps.dev), X16 quarterly reading (exploratory; small numbers)", "", f"KEV window {a.start} to {a.end}.",
          "Stages: " + ", ".join(f"{k} {v}" for k, v in st.items()), "",
          f"Package entries: {len(d)} from {d['cve_id'].nunique() if len(d) else 0} KEV flaws", ""]
     if len(d):

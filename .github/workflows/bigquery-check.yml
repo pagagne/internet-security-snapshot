@@ -14,7 +14,10 @@ on:
   # Payload field (optional): task = check (default; sign-in and a tiny capped query) or
   # httparchive_versions (29 Oct 2026: are software versions recorded in HTTP Archive?
   # schema, a dry-run cost estimate for one month, and a capped query on the 10,000-page
-  # sample; results saved to run-reports under research/).
+  # sample; results saved to run-reports under research/), or httparchive_quarterly (X27, added
+  # 26 Dec 2026: PHP version counts for every monthly crawl since Oct 2026 and the share on a
+  # release fixing the watch case; exploratory, so saved only in the private repository under
+  # exploratory/httparchive/, and this public log shows only row counts).
 
 permissions:
   contents: write   # httparchive_versions saves its results on the run-reports branch only
@@ -83,6 +86,30 @@ jobs:
              WHERE t.technology IN ('PHP', 'WordPress', 'jQuery', 'Nginx', 'Apache HTTP Server', 'Drupal', 'Joomla')
              GROUP BY 1 ORDER BY 3 DESC" > "$out/sample_version_share.csv" 2>&1 || true
           cat "$out/sample_version_share.csv"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
+        if: ${{ github.event.client_payload.task == 'httparchive_quarterly' }}
+        with:
+          python-version: "3.12.15"   # pinned; upgrades are deliberate and logged
+      - name: X27 quarterly reading (task httparchive_quarterly; private)
+        if: ${{ github.event.client_payload.task == 'httparchive_quarterly' }}
+        env:
+          PROJECT: ${{ vars.GCP_PROJECT }}
+          MANUAL_REPO_TOKEN: ${{ secrets.MANUAL_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          pip install --require-hashes -r requirements.lock -q && pip install --no-deps -e . -q
+          tools/private.sh checkout /tmp/private > /dev/null
+          day=$(date -u +%Y-%m-%d); out="/tmp/private/exploratory/httparchive/$day"; mkdir -p "$out"
+          # about 4.3 GB a crawl month; capped at 40 GB (the free sandbox allows 1 TB a month)
+          bq --quiet --project_id="$PROJECT" query --use_legacy_sql=false --format=csv --max_rows=50000 \
+            --maximum_bytes_billed=40000000000 \
+            "SELECT CAST(date AS STRING) AS crawl, v AS version, COUNT(*) AS pages
+             FROM \`httparchive.crawl.pages\`, UNNEST(technologies) AS t, UNNEST(t.info) AS v
+             WHERE date >= '2026-10-01' AND client = 'mobile' AND is_root_page AND t.technology = 'PHP'
+             GROUP BY 1, 2" > "$out/php_versions.csv" 2> bq.err || { echo "::error::query failed"; tail -3 bq.err; exit 1; }
+          python -m snapshot.research.httparchive_patch "$out/php_versions.csv" --out "$out"
+          echo "$(($(wc -l < "$out/php_versions.csv") - 1)) version rows (saved privately)"
+          tools/private.sh save /tmp/private "X27 HTTP Archive reading $day"
       - name: Publish (task httparchive_versions)
         if: ${{ always() && github.event.client_payload.task == 'httparchive_versions' }}
         run: |
