@@ -1,4 +1,4 @@
-# Core freeze core-v1.2 (29 December 2026): summary and OSF update text (updated 24 Dec 2026)
+# Core freeze core-v1.2 (29 December 2026): summary and OSF update text (updated 26 Dec 2026)
 
 Draft prepared 22 December 2026 for the author's freeze on 29 December (schedule item `freeze`).
 Nothing here is final until the author approves it; the OSF update is posted by the author.
@@ -18,7 +18,7 @@ under a dated change log (`docs/WORKFLOWS.md`, "Lock list", adopted 22 December)
 
 ## What changed since the registration (20 October 2026)
 
-Every change is a dated entry in `prereg/DEVIATIONS.md` (42 entries by 23 December), each stating its
+Every change is a dated entry in `prereg/DEVIATIONS.md` (45 entries by 26 December), each stating its
 reason and which results it affects. The main ones:
 
 - **The race (T1):** scored on every newly attacked flaw rather than the random sample, which
@@ -48,7 +48,7 @@ reason and which results it affects. The main ones:
 > and scoring code and configuration are frozen at commit [commit] of
 > github.com/pagagne/internet-security-snapshot, tag core-v1.2. All changes since the registration
 > of 20 October 2026 are listed with dates, reasons and affected results in prereg/DEVIATIONS.md
-> ([n] rows); the decisions behind them are in docs/CORE_FREEZE_DECISIONS.md. Checksums of the locked
+> ([n] entries; those decided after test or practice data had been seen say so in their own text); the decisions behind them are in docs/CORE_FREEZE_DECISIONS.md. Checksums of the locked
 > files are in prereg/LOCKED.yaml; any later change requires a dated deviation entry. The
 > registered February 2027 lock after the pilot still applies.
 
