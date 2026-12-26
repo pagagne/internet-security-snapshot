@@ -49,3 +49,10 @@ def test_pilot_step_states():
     assert site._state(None, "2027-01-01", dt.date(2027, 1, 1)) == "running"
     assert site._state(None, "2027-01-01", dt.date(2027, 1, 2)) == "late"
     assert site._state({"done": "x"}, "2027-01-01", dt.date(2027, 1, 2)) == "done"
+
+
+def test_witness_guide_shows_its_date():
+    """The witness guide carries an Updated date under its heading, kept by docdates (author, 26 Dec 2026)."""
+    from snapshot import docdates
+    t = (site.SITE / "witness" / "index.html").read_text()
+    assert docdates.HTML_DATE.search(t)

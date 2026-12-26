@@ -28,6 +28,10 @@ STAMP = re.compile(r"\s*\(updated \d{1,2} [A-Z][a-z]{2} \d{4}\)\s*$")
 # "The results.md needs a date stamp at the top under the title"). Publish results writes the line
 # when it rebuilds the page; this keeps it right when anything else changes the page.
 LINE_PAGES = ("results.md", "appendix.md", "prereg/DEVIATIONS.md")   # appendix and deviations log added 24 Dec 2026 ("every link on the landing page")
+# Hand-written website pages carry the date in a marked span under their heading (author, 26 Dec 2026:
+# the pilot witness guide was the one page linked from the landing page with no date).
+HTML_PAGES = ("site/witness/index.html",)
+HTML_DATE = re.compile(r'<span class="updated">Updated (\d{1,2} [A-Z][a-z]{2} \d{4})</span>')
 UNDER = re.compile(r"^\*Updated \d{1,2} [A-Z][a-z]{2} \d{4}\*$")
 NY = dt.timezone(dt.timedelta(hours=-5))   # date only; a few evening hours of summer time do not matter
 
@@ -38,6 +42,7 @@ def _git(root: Path, *args: str) -> str:
 
 def _strip_title(text: str) -> str:
     """The file without its title's date, for comparing versions."""
+    text = re.sub(r'<p class="muted">' + HTML_DATE.pattern + r'</p>\n', "", text)   # the date line itself is not a change
     lines = text.split("\n")
     i = next((k for k, ln in enumerate(lines) if ln.strip()), None)
     if i is not None and lines[i].startswith("# "):
@@ -124,6 +129,17 @@ def run(root: Path, write: bool, config_root: Path | None = None) -> list[str]:
                 path.write_text("\n".join(lines))
             problems.append(f"{rel}: {'dated' if write else 'needs'} {fmt(d)}")
     tracked = set(_git(root, "ls-files").split("\n"))
+    for rel in HTML_PAGES:
+        if rel not in tracked or not (root / rel).exists():
+            continue
+        text = (root / rel).read_text()
+        m = HTML_DATE.search(text)
+        want = fmt(last_change(root, rel))
+        if m is None or m.group(1) == want:
+            continue
+        if write:
+            (root / rel).write_text(text[:m.start(1)] + want + text[m.end(1):])
+        problems.append(f"{rel}: {'dated' if write else 'needs'} {want}")
     for rel in LINE_PAGES:
         if rel not in tracked or not (root / rel).exists():
             continue
