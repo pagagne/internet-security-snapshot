@@ -301,7 +301,7 @@ flowchart TD
   A2 -- no --> C["(c) Much larger cohort<br/>~2,000 picks · not practical"]
   A2 -- yes --> A["(a) All flaws first exploited in the quarter<br/>75–100 flaws · zero-day share 16–23% (lower bound)<br/>median at least 8–15 days · flagged fix dates hand-checked"]
   A --> A3{"Also follow attacked flaws end to end<br/>with exposure data (T1b)?"}
-  A3 -- "no" --> AFIN["<b>Adopted 23 Oct:</b> (a) for days from fix<br/>to first attack · zero-day share stays<br/>exploratory (X10), review March 2027<br/>cohort unchanged"]
+  A3 -- "no" --> AFIN["<b>Adopted 23 Oct, confirmed 22 Dec:</b> (a) for days from fix<br/>to first attack · zero-day share stays<br/>exploratory (X10), review March 2027<br/>cohort unchanged"]
   A3 -- "yes, worth breaking the<br/>'no EPSS in selection' rule" --> AD["Adopt (a+d)<br/>EPSS-weighted draw in slots a–c<br/>2–3 attacked flaws a quarter as described cases<br/>other cohort figures re-weighted"]
   AD --> W["Only pays off once<br/>Shadowserver data arrives"]
   AFIN --> LOG["Log as deviation · run alongside the<br/>registered version for four quarters"]
