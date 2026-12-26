@@ -1280,6 +1280,18 @@ items:
     future focus"): a short private trend review for the author, so the 23 Dec build locks the
     questions the data points to.
 
+- id: compare-quarters
+  owner: claude
+  title: Build the "Compare quarters" table on the report index (pilot and quarterly reports side by side)
+  date: 2027-02-08
+  details: >
+    Author, 26 Dec 2026 ("yes"). One row per scored core measure, one column per published quarter
+    (the pilot first, marked "pilot, not part of the confirmatory results"; provisional figures marked
+    until the final replaces them), built automatically from the approved evaluations by Publish results,
+    on the report index (reports/README.md) with one link from the results page. Core measures only, no
+    exploratory figures. Tested on the practice runs; after the pilot's final report (about 2 Feb) and
+    before the 17 Feb document lock, so it is ready for the first quarterly report on 1 April.
+
 - id: x3-analyses
   owner: claude
   title: Build the AI-attack log's locked quarterly questions

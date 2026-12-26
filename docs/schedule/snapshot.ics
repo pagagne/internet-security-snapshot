@@ -4116,6 +4116,26 @@ DESCRIPTION:Responsible: Claude\n\nThe weekly Backup run of Sun 7 Feb 2027
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:compare-quarters@2027-02-08@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+TRANSP:TRANSPARENT
+SUMMARY:[Claude] Snapshot: Build the "Compare quarters" table on the report
+  index (pilot and quarterly reports side by side)
+DESCRIPTION:Responsible: Claude\n\nAuthor\, 26 Dec 2026 ("yes"). One row pe
+ r scored core measure\, one column per published quarter (the pilot first\
+ , marked "pilot\, not part of the confirmatory results"\; provisional figu
+ res marked until the final replaces them)\, built automatically from the a
+ pproved evaluations by Publish results\, on the report index (reports/READ
+ ME.md) with one link from the results page. Core measures only\, no explor
+ atory figures. Tested on the practice runs\; after the pilot's final repor
+ t (about 2 Feb) and before the 17 Feb document lock\, so it is ready for t
+ he first quarterly report on 1 April.\n\nSource: https://github.com/pagagn
+ e/internet-security-snapshot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:sync-review@2027-02-08@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20270208
