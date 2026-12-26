@@ -122,7 +122,8 @@ HHS count was not read that quarter. In a heavy quarter this step may wait until
 
 1. Open https://ico.org.uk/action-weve-taken/complaints-and-concerns-data-sets/data-security-incident-trends/
    in your browser (it may show a short browser check first; that is normal for a person).
-2. **Check the licence (first time, then glance each quarter).** Look on the page, or on its
+2. **Check the licence (a glance each quarter).** The terms were read on 29 Oct 2026 (Open
+   Government Licence v3.0, `docs/PERMISSIONS.md`); this check only catches a change. Look on the page, or on its
    linked "copyright" or "reuse" page, for the words "Open Government Licence". If it says so,
    carry on. If it names other terms, stop and tell Claude; nothing is downloaded until the
    terms are clear.
