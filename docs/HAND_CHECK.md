@@ -1,4 +1,4 @@
-# Hand-check procedure (updated 23 Dec 2026)
+# Hand-check procedure (updated 26 Dec 2026)
 
 Some items are flagged by code but need a person to confirm them before they count.
 Nothing unverified is ever estimated or filled in: an item that is not confirmed is left
@@ -82,9 +82,75 @@ out and reported as pending.
    If none settles it, mark the date "unknown" with a note (rule 3 above). Add any vendor that
    keeps coming up to this list.
 4. **Ground-truth reference dates** for the validation cases (done once, before the run).
-5. **HHS breach list download** (X17, since 29 Oct 2026): once a quarter, download the public
-   CSV from the HHS OCR breach portal (ocrportal.hhs.gov/ocr/breach) and give it to Claude,
-   who keeps only the quarterly counts.
+5. **Three quarterly downloads for the exploratory measures** (HHS list since 29 Oct 2026; UK
+   list and the AI-server check added 26 Dec 2026). Step by step in "Quarterly hand downloads"
+   below. Each is exploratory: never scored, kept private until reported.
+
+## Quarterly hand downloads
+
+Done once a quarter in the hand-check window (the 4th to the 28th), about 15 minutes for all
+three. These sites refuse automated readers, so a person opens them in an ordinary browser, as
+each site allows; nothing is worked around. Attach each file to the primary chat and say which quarter it is for. Claude keeps only
+quarterly counts: no organisation names, no addresses, nothing about a single host.
+
+### A. US health breaches, HHS list (X17), about 5 minutes
+
+1. Open https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf in your browser. The page
+   opens on "Cases Currently Under Investigation" (breaches of 500 or more people reported in
+   the last 24 months).
+2. Above the table, click the CSV icon (the small export icons sit at the top right of the
+   table). Save the file as `hhs-open-YYYY-MM-DD.csv`, using today's date.
+3. Click "Archive" at the top of the page (resolved cases), wait for the table to load, and
+   click the CSV icon again. Save it as `hhs-archive-YYYY-MM-DD.csv`.
+4. Attach both files to the primary chat with the words "HHS list for Q_ YYYY".
+5. Claude counts, for the quarter, breaches of type "Hacking/IT Incident" and the people
+   affected, and deletes the entity names before anything is saved.
+
+If the icons are missing or the download fails, note it in the chat; the report then says the
+HHS count was not read that quarter. In a heavy quarter this step may wait until the final run.
+
+### B. UK breach figures, ICO incident trends (X22), about 5 minutes
+
+1. Open https://ico.org.uk/action-weve-taken/complaints-and-concerns-data-sets/data-security-incident-trends/
+   in your browser (it may show a short browser check first; that is normal for a person).
+2. **Check the licence (first time, then glance each quarter).** Look on the page, or on its
+   linked "copyright" or "reuse" page, for the words "Open Government Licence". If it says so,
+   carry on. If it names other terms, stop and tell Claude; nothing is downloaded until the
+   terms are clear.
+3. Note the "Latest updates" line at the top (for example "Data updated to Q3 2026").
+4. Find the link to download the data set (a CSV or Excel file) and save it as
+   `ico-trends-YYYY-MM-DD` with its own extension.
+5. Attach it to the primary chat with the words "ICO data for Q_ YYYY", and copy the "Latest
+   updates" line into the message.
+6. Claude keeps only the quarterly counts of reported incidents (cyber and non-cyber, by
+   sector). The data set has no organisation names; the credit line is "Information
+   Commissioner's Office, Data security incident trends, Open Government Licence v3.0".
+
+The ICO publishes about a month after a quarter ends, so the January window usually reads the
+data up to the previous quarter but one; the report says which quarter the data reaches.
+
+### C. Exposed AI servers, Shadowserver dashboard (X11 exposure half), about 5 minutes
+
+Shadowserver allows the study to read its public dashboard by hand and cite it (29 Nov 2026);
+its dashboard refuses GitHub's servers. **As of 26 Dec 2026 Shadowserver's list of report types
+shows no report for AI services (Ollama, vLLM and the like), so this step may find nothing.**
+It is kept so that a new AI category is noticed the quarter it appears.
+
+1. Open https://dashboard.shadowserver.org in your browser and choose "Statistics", then the
+   scan (exposed services) view.
+2. Open the list of report or tag names and search it for: AI, LLM, Ollama, vLLM, MCP, model,
+   Jupyter, Ray, ComfyUI.
+3. **If nothing matches:** tell Claude "No AI category on Shadowserver this quarter". Claude
+   records it; the slice stays half collected.
+4. **If a category matches:** set the date to the last day of the quarter, the region to
+   "World", and read the total of unique addresses. Write down the category name exactly, the
+   date, and the number, and take a screenshot. Do not open per-country or per-network views
+   below that level, and never download host lists.
+5. Send the name, date, number and screenshot to the primary chat. Claude records the count
+   with the citation "The Shadowserver Foundation, dashboard, read by hand on (date)" and asks
+   you before the slice is marked collected (the first reading becomes the baseline).
+
+The other route to this half is Censys (the author's application, not yet granted).
 
 ## How a review works each quarter
 
@@ -118,8 +184,8 @@ they are not finished, the report waits.
 **May wait in a heavy quarter:** (5) the sample of the other flagged race dates, moved to the
 final-run check on the 2nd of the following month (if still not done then, the report says the
 sample was not checked); (6) the 20 re-shown items for consistency, which may be skipped (the report
-says consistency was not measured that quarter); (7) the HHS breach-list download (X17,
-exploratory), moved to the final run; (8) confirming new attack-log candidates (X3, exploratory),
+says consistency was not measured that quarter); (7) the three quarterly hand downloads (HHS,
+ICO and the Shadowserver AI check, exploratory), moved to the final run; (8) confirming new attack-log candidates (X3, exploratory),
 moved to the next quarter's window, with unconfirmed cases left out of the counts.
 
 **How a deferral is recorded:** a dated line in `review/<quarter>-deferrals.yaml` for each deferred
@@ -284,7 +350,7 @@ From the practice round (about 30-60 seconds per item) and the rules as of 24 Oc
 | Cohort: fix dates and slot c checks | about 12 picks + 3-6 candidates | 15-20 min |
 | Race: flagged fix dates of newly attacked flaws | about 60 (or a sample of about 15-20) | about 60 min (or 15-20 min) |
 | Re-shown items (consistency) | 20 | about 8 min |
-| HHS breach list download (X17) | 1 file | about 5 min |
+| Quarterly hand downloads: HHS, ICO, Shadowserver AI check (X17, X22, X11) | 3 files or notes | about 15 min |
 | **Hand-check window total** | | **about 1½ hours** (every flagged race date checked) |
 | Final-run check (2nd of the following month) | new rows only | 15-30 min |
 
