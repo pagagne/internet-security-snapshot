@@ -34,7 +34,7 @@ pieces:
   - {name: "AI attack campaigns",              tier: companion, collected: true,  measures: [X3]}
   - {name: "AI tool supply",                   tier: companion, collected: true,  measures: [X25]}
   - {name: "Autonomy handed to AI",            tier: companion, collected: true , measures: [X26]}   # research task x26_reading, first full run 23 Dec 2026 (author, 23 Dec 2026: fill the gray slices)
-  - {name: "Web patch adoption (HTTP Archive)", tier: companion, collected: false, measures: [X27], why: "HTTP Archive records the needed software versions (tested in October) and the study's BigQuery access works (set up 29 October); the quarterly reading is built (26 December) and runs first on 4 January; the slice turns blue after that first run."}   # planned 12 Nov 2026 (research review, decision 10)
+  - {name: "Web patch adoption (HTTP Archive)", tier: companion, collected: true,  measures: [X27]}   # BigQuery task httparchive_quarterly, first run 26 Dec 2026 (author asked to run it at once); quarterly from 4 Jan
   - {name: "Bot and AI traffic",               tier: companion, collected: true,  measures: [X4, X21]}
   - {name: "National alerts",                  tier: companion, collected: true , measures: [X19]}   # research task x19_national_alerts (CERT-FR, JPCERT/CC), first run 23 Dec 2026 (author, 23 Dec 2026: fill the gray slices)
   - {name: "Breaches outside the US, HHS",     tier: companion, collected: false, measures: [X17, X22], why: "Both lists refuse automated readers, so they are saved by hand once a quarter from January 2027 (US health breaches from HHS, UK figures from the ICO; steps in the hand-check guide); the slice turns blue after the first quarter's files arrive."}   # no collector yet (checked 31 Oct 2026)
