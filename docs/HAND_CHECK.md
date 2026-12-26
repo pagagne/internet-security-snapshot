@@ -141,6 +141,13 @@ HHS count was not read that quarter. In a heavy quarter this step may wait until
    characteristics, so Claude counts reports, not rows. The data set has no organisation names; the credit line is "Information
    Commissioner's Office, Data security incident trends, Open Government Licence v3.0".
 
+The ICO's own "Limitations in this release" (read 26 Dec 2026, shared by the author) matter for
+how X22 is reported: the data starts in Q1 2019; categories, incident types and sectors are the
+ICO's best fit; its cyber or non-cyber split is under review, so that split is reported with
+caution; some cases, which may include larger and more serious breaches, sit in a separate
+system and are missing; the figures reflect the first report only and count only breaches that
+were found and reported. The report repeats these points beside any ICO figure.
+
 The ICO publishes about a month after a quarter ends, so the January window usually reads the
 data up to the previous quarter but one; the report says which quarter the data reaches.
 
