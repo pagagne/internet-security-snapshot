@@ -1,4 +1,4 @@
-# How the quarterly report is built (updated 24 Dec 2026)
+# How the quarterly report is built (updated 26 Dec 2026)
 
 Every quarter the study collects public data about software flaws and answers a small set
 of questions about them. The work runs on four separate tracks. This page explains each
@@ -37,7 +37,7 @@ flowchart LR
 | Track | Question the report answers | Status |
 |---|---|---|
 | A | Once a fix exists, how fast do exposed systems on the internet get updated? | Waiting for outside exposure data (Shadowserver) |
-| B | How soon are flaws attacked, how old are they, and is the fix usually out first? | Reported now (race measure adopted 23 Oct 2026; to be confirmed at the 21 Dec 2026 session) |
+| B | How soon are flaws attacked, how old are they, and is the fix usually out first? | Reported now (race measure adopted 23 Oct 2026, confirmed at the 22 Dec 2026 session) |
 | C | How often are flaws found with the help of AI tools? | Reported now |
 | D | Is the number of flaws found rising, and is visible harm rising or falling? | Reported now |
 
@@ -56,9 +56,10 @@ own scheduled runs rather than the quarterly pull, and stay private until report
 
 **Every core source has now answered.** Shadowserver, asked on 20 October 2026 and followed up on
 10 and 28 November, said yes on 29 November 2026 (download by script for the study,
-non-commercial, citing Shadowserver). Its dashboard does not yet accept connections from GitHub's
-servers, so the study asked on 3 December for a working route; until one exists, the figures are
-read by hand, as Shadowserver also allowed, and cited. A source that says no is dropped and the change is logged publicly; until a
+non-commercial, citing Shadowserver). Its dashboard does not accept connections from GitHub's
+servers and will not be opened to them (14 December), so its exposure figures are read by hand, as
+Shadowserver allowed, and cited; its honeypot data comes through an API key issued on 14 December,
+whose secret is still on its way. A source that says no is dropped and the change is logged publicly; until a
 source says yes, nothing derived from it is published.
 
 
@@ -127,9 +128,10 @@ next flaw in the random order is used. Then the date the fix was released is con
 the software maker's own announcement.
 
 **What the report will say.** For each flaw, how quickly the number of vulnerable systems
-visible on the internet fell after the fix. This needs internet exposure data. Shadowserver gave
-permission on 29 Nov 2026, but its dashboard does not yet accept the study's scripts; until a
-working route exists, the report lists the sample and its fix dates only.
+visible on the internet fell after the fix. This needs internet exposure data over time.
+Shadowserver gave permission on 29 Nov 2026, but its dashboard will not accept the study's scripts,
+and a reading by hand gives a one-day snapshot rather than the series this measure needs; until a
+series route exists, the report lists the sample and its fix dates only.
 
 ## Track B: every flaw attackers started using this quarter
 
@@ -142,8 +144,7 @@ flowchart TD
   B3 --> B6["Report: the race:<br/>attacked before or after the fix?<br/><i>(days from fix to attack, scored)</i>"]
   classDef out fill:#e3effc,stroke:#2a6bb5,color:#123
   classDef open fill:#f3f3f3,stroke:#888,stroke-dasharray:5 4,color:#444
-  class B4,B5 out
-  class B6 open
+  class B4,B5,B6 out
 ```
 
 **What happens.** No sampling here: every flaw added for the first time to CISA's list of
@@ -157,8 +158,9 @@ was recorded (the earlier of CISA's list and VulnCheck's, since VulnCheck's perm
   share attacked on or before the day the flaw was made public.
 - **How old are the flaws being attacked?** The share of attacks on flaws more than a year old.
 - **The race (scored):** how many days the fix was out before the first attack, across every
-  newly attacked flaw (adopted 23 Oct 2026 and to be confirmed at the 21 Dec 2026 session;
-  reported next to the registered version for four quarters).
+  newly attacked flaw (adopted 23 Oct 2026 and confirmed at the 22 Dec 2026 session; reported next
+  to the registered version for four quarters). Fix dates come from the first release users can
+  install, where a code change or advisory came first (22 Dec 2026).
 - **Attacked before any fix existed (exploratory):** the zero-day share, reported every
   quarter but not yet scored, because one quarter's figure moves by about 7 points either way.
   It can be promoted at a March review once a year of data shows it is steady. Because CISA
@@ -189,8 +191,9 @@ is itself the thing with the flaw, are decided by hand.
 
 **What the report will say.** The share of the quarter's new flaws whose credits involve AI,
 as two numbers: the headline (any mention of an AI tool or AI lab) and the low end (an AI
-tool named in a clear role, as registered). Q3 2026 test data: 0.81% and 0.43%. Proposed for
-the 21 Dec 2026 session (decision item 14): a trend is called only when both move the same way.
+tool named in a clear role, as registered). Q3 2026 test data: 0.81% and 0.43%. Adopted (decision
+item 14, 15 to 22 Dec 2026): a trend is called only when both move the same way, and the monthly
+shares are seasonally adjusted (19 Dec 2026; deviation entries 29 and 45).
 
 ## Track D: background trends
 
@@ -202,10 +205,12 @@ flowchart LR
   class D3,D4 out
 ```
 
-**What happens.** Two simple counts, compared with the same months a year earlier: the number
-of new flaws published, and two signs of real-world harm: posts on ransomware groups' leak
-sites (counts only, no victim names; ransomware.live gave permission on 27 Oct 2026) and the breach reports US public companies must file with
-the SEC.
+**What happens.** Monthly counts, seasonally adjusted and compared with earlier quarters as the
+registered plan sets out (settings fixed 19 Dec 2026): the number of new flaws published, and two
+signs of real-world harm: posts on ransomware groups' leak sites (counts only, no victim names;
+ransomware.live gave permission on 27 Oct 2026) and the cyber-incident filings US public companies
+make with the SEC (Items 1.05, 8.01 and 7.01, read from the filing text; Item 1.05 also shown alone,
+as registered; adopted 22 Dec 2026).
 
 **What the report will say.** Whether flaw discovery is rising, and whether visible harm is
 rising or falling.
@@ -284,7 +289,7 @@ Data is pulled at 06:00 UTC (1 or 2 a.m. US Eastern) on the dates shown; reports
 built from that pull. Each report is a draft until the author has reviewed it (within two days for a provisional report). A provisional report uses the automatic figures; the hand-checked
 figures (cohort fix dates, unclear AI credits) appear in the final report a month later.
 
-## For the author: decision on the race measure (adopted 23 Oct 2026; to be confirmed 21 Dec 2026)
+## For the author: decision on the race measure (adopted 23 Oct 2026; confirmed 22 Dec 2026)
 
 ```mermaid
 flowchart TD
