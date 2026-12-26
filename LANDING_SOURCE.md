@@ -155,7 +155,6 @@ such as flaw records, appears in both.
 <!-- gaps:exploratory:start -->
 Still gray, and why:
 
-- **Patch adoption (deps.dev)**: Two trial runs worked; a quarterly reading now starts on 4 January (built 26 December). It covers only the few exploited flaws in open-source packages, so each report gives the count; the slice turns blue after the first run.
 - **AI servers: attacks and exposure**: Half collected: attack traffic against AI products comes in every week from GreyNoise (111 AI-product tags tracked, since 18 Nov 2026). Still missing: how many AI servers are exposed on the internet, which needs exposure data the study cannot collect yet (Shadowserver, read by hand each quarter, lists no AI-server category so far; Censys has not granted access).
 <!-- gaps:exploratory:end -->
 

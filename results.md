@@ -4,6 +4,10 @@
 
 [Back to the landing page](README.md)
 
+> [!TIP]
+> **Full report, with every chart and the method:** [2026Q4-dry-run](reports/2026Q4-dry-run.md) (PDF beside it).  
+> **Earlier reports, the pilot run and the practice runs:** [report index](reports/README.md).
+
 ## How to read this page
 
 Each quarter the study answers seven questions, numbered T1 to T7, that were registered in advance. Each question is measured by one or two numbers; the table has one row per number.
@@ -68,8 +72,6 @@ The pressure on defenders: how many new flaws are published compared with the sa
 How often the people credited with finding a flaw mention an AI tool or AI lab: a floor (the tool is named in a clear role), a headline and a ceiling, since credits rarely say how a flaw was found.
 
 ![AI's role](reports/charts/2026Q4-dry-run-theme-4.png)
-
-Full report, with every chart and the method: [2026Q4-dry-run](reports/2026Q4-dry-run.md) (PDF beside it). Earlier reports, the pilot run and the practice runs: [report index](reports/README.md).
 
 ## AI security tools on GitHub (X25), sweep of 2026-11-25
 

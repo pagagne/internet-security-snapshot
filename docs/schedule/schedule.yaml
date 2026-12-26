@@ -418,8 +418,8 @@ items:
     workflow with task depsdev_adoption and the previous quarter's dates: for each KEV flaw that
     OSV maps to an open-source package, the share of dependent packages still on an affected
     version today (deps.dev free API, the method's interim snapshot). Private output in
-    exploratory/depsdev/; few flaws a quarter, so every report says how many. After the first
-    run that succeeds, mark X16 collected in config/coverage.yaml. Never on a pull day.
+    exploratory/depsdev/; few flaws a quarter, so every report says how many. First reading 26 Dec
+    2026 (author, by card; X16 marked collected). Never on a pull day.
 - id: gap-collectors-reading
   owner: claude
   title: Quarterly readings for exploit code, zero-days and national alerts (X7, X15, X19)

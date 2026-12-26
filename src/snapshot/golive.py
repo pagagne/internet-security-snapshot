@@ -310,6 +310,10 @@ def results_page(root: Path, simulate: bool = True) -> str:
     L = ["# Latest results", ""]
     if not key:
         return "\n".join(L + ["The first results appear with the Q4 2026 pilot report on 1 January 2027.", ""])
+    # The full report and the index first, highlighted (author, 26 Dec 2026: it was buried at the bottom)
+    L += ["> [!TIP]",
+          f"> **Full report, with every chart and the method:** [{key}](reports/{key}.md) (PDF beside it).  ",
+          "> **Earlier reports, the pilot run and the practice runs:** [report index](reports/README.md).", ""]
     L += ([SIM_NOTE.format(q=R["quarter"], src=R.get("_source", key)), ""] if simulate else []) + [
           "## How to read this page", "",
           "Each quarter the study answers seven questions, numbered T1 to T7, that were registered in "
@@ -349,8 +353,6 @@ def results_page(root: Path, simulate: bool = True) -> str:
     for n, (title, qids, why) in enumerate(RP.GROUPS, 1):
         L += [f"### {title} ({', '.join(qids)})", "", why, "",
               f"![{title}](reports/charts/{key}-theme-{n}.png)", ""]
-    L += [f"Full report, with every chart and the method: [{key}](reports/{key}.md) (PDF beside it). "
-          "Earlier reports, the pilot run and the practice runs: [report index](reports/README.md).", ""]
     return "\n".join(L)
 
 
