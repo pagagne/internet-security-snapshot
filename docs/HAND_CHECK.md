@@ -127,13 +127,18 @@ HHS count was not read that quarter. In a heavy quarter this step may wait until
    linked "copyright" or "reuse" page, for the words "Open Government Licence". If it says so,
    carry on. If it names other terms, stop and tell Claude; nothing is downloaded until the
    terms are clear.
-3. Note the "Latest updates" line at the top (for example "Data updated to Q3 2026").
-4. Find the link to download the data set (a CSV or Excel file) and save it as
-   `ico-trends-YYYY-MM-DD` with its own extension.
+3. Note the quarter the data reaches: the page says "The figures reported here are based on
+   the number of reports ... received by the ICO up to Q3 2026" (as seen 26 Dec 2026); the
+   "Latest updates" line at the top can be opened for the dates.
+4. Scroll past the dashboard (it cannot be printed) to "A downloadable version of the data".
+   Click the file link named like **Data Security Incidents Trends Q1 2019 To Q3 2026** (a file
+   of about 36 MB) and save it as `ico-trends-YYYY-MM-DD`, keeping its extension. The glossary
+   link below it is not needed.
 5. Attach it to the primary chat with the words "ICO data for Q_ YYYY", and copy the "Latest
    updates" line into the message.
 6. Claude keeps only the quarterly counts of reported incidents (cyber and non-cyber, by
-   sector). The data set has no organisation names; the credit line is "Information
+   sector). The ICO warns that one report can appear on several rows when it has several
+   characteristics, so Claude counts reports, not rows. The data set has no organisation names; the credit line is "Information
    Commissioner's Office, Data security incident trends, Open Government Licence v3.0".
 
 The ICO publishes about a month after a quarter ends, so the January window usually reads the
