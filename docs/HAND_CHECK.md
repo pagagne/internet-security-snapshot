@@ -158,10 +158,13 @@ its dashboard refuses GitHub's servers. **As of 26 Dec 2026 Shadowserver's list 
 shows no report for AI services (Ollama, vLLM and the like), so this step may find nothing.**
 It is kept so that a new AI category is noticed the quarter it appears.
 
-1. Open https://dashboard.shadowserver.org in your browser and choose "Statistics", then the
-   scan (exposed services) view.
-2. Open the list of report or tag names and search it for: AI, LLM, Ollama, vLLM, MCP, model,
-   Jupyter, Ray, ComfyUI.
+1. Open https://dashboard.shadowserver.org in your browser, then choose **General statistics**,
+   **Time series** (walked through with the author, 26 Dec 2026).
+2. Remove the preset sources (click the × on "sinkhole" and "sinkhole6"), click into
+   **Sources** and type: ollama, llm, ai, model; then type scan and read the list for anything
+   AI-related (Jupyter, Ray, ComfyUI, vLLM, MCP). Also type ai in **Tags**: on 26 Dec 2026 it
+   offered only attack tags (ai-attack-framework, ai-pentestcode-attack), which need a
+   honeypot source and are not exposure data; note any new AI tag.
 3. **If nothing matches:** tell Claude "No AI category on Shadowserver this quarter". Claude
    records it; the slice stays half collected.
 4. **If a category matches:** set the date to the last day of the quarter, the region to
