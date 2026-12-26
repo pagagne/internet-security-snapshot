@@ -8,8 +8,8 @@ in 8.5.12, 8.4.27, 8.3.36 and 8.2.35; the older branches' backport numbers were 
 in a form the study can check, so they are left out and counted separately.
 
 Small print the report repeats: HTTP Archive sees only sites that announce their PHP version
-(roughly half of PHP sites do), a monthly crawl runs over several weeks, and the crawl of the
-1st is the first reading after a fix released late in the previous month.
+(under a third of PHP home pages do), each monthly crawl starts on the 1st and takes a few
+days, and the crawl of the 1st is the first reading after a fix released late in the previous month.
 
     python -m snapshot.research.httparchive_patch versions.csv --out DIR
 """
