@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import collections
 import csv
+import json
 import re
 import sys
 from pathlib import Path
@@ -116,6 +117,21 @@ def attack_log_chart(root: Path) -> tuple[str, int, collections.Counter]:
     while f"{y}-{m:02d}" <= seen[-1]:                       # every month, so quiet months show as gaps
         ms.append(f"{y}-{m:02d}"); y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     roles = [k for k in ROLE_NAMES if any(r["ai_role"] == k for r in rows)]
+    ev = collections.Counter(r["ai_evidence"] for r in rows)
+    # Redraw only when the plotted data changed (26 Dec 2026: the handover test found that running the
+    # checks rewrote this private chart, leaving a changed file to commit by accident). The data's
+    # fingerprint is kept inside the PNG.
+    import hashlib
+    key = hashlib.sha256(json.dumps([ms, roles, [(r["ai_role"], r["date_reported"][:7]) for r in rows]],
+                                    sort_keys=True).encode()).hexdigest()[:16]
+    target = root / FEED_CHARTS / "attack-log.png"
+    if target.exists():
+        try:
+            from PIL import Image
+            if Image.open(target).info.get("Description") == f"data {key}":
+                return "attack-log.png", len(rows), ev
+        except Exception:  # noqa: BLE001
+            pass
     fig, ax = plt.subplots(figsize=(10, 4.6), dpi=130)
     bottom = [0] * len(ms)
     for k in roles:
@@ -131,8 +147,8 @@ def attack_log_chart(root: Path) -> tuple[str, int, collections.Counter]:
     fig.tight_layout()
     out = root / FEED_CHARTS
     out.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out / "attack-log.png"); plt.close(fig)
-    return "attack-log.png", len(rows), collections.Counter(r["ai_evidence"] for r in rows)
+    fig.savefig(out / "attack-log.png", metadata={"Description": f"data {key}"}); plt.close(fig)
+    return "attack-log.png", len(rows), ev
 
 
 def x25_figures(root: Path) -> tuple[str, list[str]]:
