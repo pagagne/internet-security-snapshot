@@ -55,4 +55,4 @@ sources:
   - {name: Palo Alto fix dates, url: "https://security.paloaltonetworks.com/json/CVE-2024-3400"}
   - {name: ransomware.live,   url: "https://www.ransomware.live/", ping: false}   # access only through api-pro (condition 1): checked at each pull, not daily (author, 11 Nov 2026)
   - {name: VulnCheck,         url: "https://vulncheck.com/kev", ping: false}   # API needs the token: checked at each pull (permission 11 Nov 2026)
-  - {name: Shadowserver,      pending: true}   # permission 29 Nov 2026; stays pending until its collector runs
+  - {name: Shadowserver,      pending: true}   # permission 29 Nov 2026; outlined "awaiting access" until its collector runs (the API secret is on its way)

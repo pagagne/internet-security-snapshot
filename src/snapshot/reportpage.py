@@ -45,7 +45,7 @@ GROUPS = [   # "At a glance" themes (author, 1 Nov 2026): plain heading, why it 
      "to attack means less time to patch."),
     ("How long flaws stay exposed", ["T2", "T4"],
      "How fast vulnerable systems disappear from the internet after a fix, and how much attack traffic still "
-     "targets flaws over a year old. Both need Shadowserver's data, which is awaiting permission."),
+     "targets flaws over a year old. Both need Shadowserver's data (permission granted; read by hand until its access key arrives)."),
     ("How many flaws and breaches", ["T5", "T6"],
      "The pressure on defenders: how many new flaws are published compared with the same quarter in earlier "
      "years, and how many ransomware postings and company breach filings appear."),

@@ -1,4 +1,4 @@
-# The study's workflows (updated 24 Dec 2026)
+# The study's workflows (updated 26 Dec 2026)
 
 Written 27 Oct 2026 at the author's request, from the explanation given that day; every workflow
 was tested the same evening (`exploratory/docs/WORKFLOW_REVIEW_2026-10-27.md`). The <!-- date:workflows-doc -->17 Dec<!-- /date --> workflow review
@@ -275,7 +275,7 @@ decision. Tests that read the private data skip in a public checkout (`tests/con
 outside websites. **What it does:** makes one light request to each core data source in
 `config/coverage.yaml`, reading only the first bytes (Shadowserver is not contacted until its collector
 is built, permission granted 29 Nov 2026; VulnCheck needs its token, so its square is checked at each pull, not daily), and draws the README's status banner: green answered, red
-error, gray not checked, outlined awaiting permission, with the check time. It saves the banner
+error, gray checked at each quarterly pull (not daily), outlined awaiting access, with the check time. It saves the banner
 and `status.json` on the run-reports branch (`landing/`), so main gets no daily commits. The
 README's second picture, the coverage ring, is drawn from the same file by
 `python -m snapshot.landing build` and kept current by a test: one slice per kind of data the

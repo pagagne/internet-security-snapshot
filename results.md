@@ -53,7 +53,7 @@ Whether defenders get fixes out before attackers strike, and how quickly newly p
 
 ### How long flaws stay exposed (T2, T4)
 
-How fast vulnerable systems disappear from the internet after a fix, and how much attack traffic still targets flaws over a year old. Both need Shadowserver's data, which is awaiting permission.
+How fast vulnerable systems disappear from the internet after a fix, and how much attack traffic still targets flaws over a year old. Both need Shadowserver's data (permission granted; read by hand until its access key arrives).
 
 ![How long flaws stay exposed](reports/charts/2026Q4-dry-run-theme-2.png)
 

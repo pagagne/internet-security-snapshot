@@ -1,8 +1,9 @@
 """The landing page's two pictures (author's request and decisions, 31 Oct 2026).
 
 1. Status banner: one small square per core data source. Green: it answered the daily check;
-   red: it answered with an error or not at all; gray: not checked in this run; outlined:
-   awaiting permission, never contacted. Drawn by the Source status workflow once a day and
+   red: it answered with an error or not at all; gray: checked at each quarterly pull, not daily
+   (sources whose terms or keys rule out a daily check); outlined: awaiting access (permission
+   granted, but the study cannot collect it yet; author, 26 Dec 2026). Drawn by the Source status workflow once a day and
    saved on the run-reports branch (landing/), so main gets no daily commits. Each check is one
    light request that reads only the first bytes. The picture carries its check time, because a
    stopped workflow would otherwise leave old colours looking fresh.
@@ -252,12 +253,12 @@ def banner_svg(sources: list[dict], results: dict, checked: str, theme: str) -> 
             ink = c["text"] if state != "unchecked" else c["muted"]
         out.append(sq + f'<text x="{x + 20}" y="{y}" font-size="12" fill="{ink}">{escape(s["name"])}</text>')
     ly = 44 + math.ceil(len(sources) / per_row) * 26 + 4
-    for k, (lab, key) in enumerate([("answered", "ok"), ("error", "error"), ("not checked", "unchecked")]):
+    for k, (lab, key) in enumerate([("answered", "ok"), ("error", "error"), ("checked at each pull", "unchecked")]):
         x = k * 120
         out.append(f'<rect x="{x}" y="{ly - 9}" width="10" height="10" rx="2" fill="{c[key]}"/>'
                    f'<text x="{x + 15}" y="{ly}" font-size="11" fill="{c["muted"]}">{lab}</text>')
-    out.append(f'<rect x="{360.75}" y="{ly - 8.25}" width="8.5" height="8.5" rx="2" fill="none" stroke="{c["outline"]}" stroke-width="1.5"/>'
-               f'<text x="375" y="{ly}" font-size="11" fill="{c["muted"]}">awaiting permission</text>')
+    out.append(f'<rect x="{400.75}" y="{ly - 8.25}" width="8.5" height="8.5" rx="2" fill="none" stroke="{c["outline"]}" stroke-width="1.5"/>'
+               f'<text x="415" y="{ly}" font-size="11" fill="{c["muted"]}">awaiting access</text>')
     h = ly + 8
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="780" height="{h}" viewBox="-10 0 780 {h}" '
             f'font-family="{FONT}" role="img" aria-label="Core data source status, checked {escape(checked)}">'
