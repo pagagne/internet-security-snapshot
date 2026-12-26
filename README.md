@@ -172,7 +172,6 @@ such as flaw records, appears in both.
 <!-- gaps:exploratory:start -->
 Still gray, and why:
 
-- **Breaches outside the US, HHS**: Half collected: the US health-breach list (HHS) is saved by hand each quarter, and the first download worked on 26 December 2026. Still missing: the UK figures (ICO), also saved by hand, first in the January 2027 hand-check window; steps in the hand-check guide.
 - **Patch adoption (deps.dev)**: Two trial runs worked; a quarterly reading now starts on 4 January (built 26 December). It covers only the few exploited flaws in open-source packages, so each report gives the count; the slice turns blue after the first run.
 - **AI servers: attacks and exposure**: Half collected: attack traffic against AI products comes in every week from GreyNoise (111 AI-product tags tracked, since 18 Nov 2026). Still missing: how many AI servers are exposed on the internet, which needs exposure data the study cannot collect yet (Shadowserver, read by hand each quarter, lists no AI-server category so far; Censys has not granted access).
 <!-- gaps:exploratory:end -->
