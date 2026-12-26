@@ -34,7 +34,7 @@ BOXES = [
     ("site", "pub", 508, 44, "box", [("site-1", "Website + run health", 1), ("site-2", "from 4 Dec 2026", 0)]),
 ]
 NOTES = [("await", 16, 302, "Permission granted"),
-         ("key", 16, 578, "Every core source has given permission (Shadowserver read by hand until a script route works). Highlighted: the author's hand checks.")]
+         ("key", 16, 578, "Every core source has given permission (Shadowserver: exposure read by hand; honeypot data waits for its API secret). Highlighted: the author's hand checks.")]
 
 
 def geom(col, y, h):
