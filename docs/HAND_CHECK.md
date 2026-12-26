@@ -95,9 +95,12 @@ quarterly counts: no organisation names, no addresses, nothing about a single ho
 
 ### A. US health breaches, HHS list (X17), about 5 minutes
 
-1. Open https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf in your browser. The page
-   opens on "Cases Currently Under Investigation" (breaches of 500 or more people reported in
-   the last 24 months).
+1. Open https://ocrportal.hhs.gov/ocr/breach in your browser. The page opens on "What You
+   Should Know Before Filing", with two boxes (checked by the author, 26 Dec 2026). In the
+   left box, "Breach of Unsecured Protected Health Information", click **View HIPAA Breach
+   Reports**. Leave the right box (42 CFR Part 2, substance-use treatment records) alone: X17
+   counts HIPAA breaches only. The reports page opens on "Cases Currently Under Investigation"
+   (breaches of 500 or more people reported in the last 24 months).
 2. Above the table, click the CSV icon (the small export icons sit at the top right of the
    table). Save the file as `hhs-open-YYYY-MM-DD.csv`, using today's date.
 3. Click "Archive" at the top of the page (resolved cases), wait for the table to load, and
