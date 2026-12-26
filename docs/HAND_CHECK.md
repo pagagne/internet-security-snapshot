@@ -107,6 +107,8 @@ quarterly counts: no organisation names, no addresses, nothing about a single ho
    (a green one, a red PDF one and two grey ones). Hover over them to see their names and click
    the CSV one; if there is no CSV, the green spreadsheet (Excel) one is fine. Save the file as
    `hhs-open-YYYY-MM-DD`, using today's date and keeping its extension.
+   Leave "Show Advanced Options" alone (no dates, types or states filled in): the whole list
+   is wanted, and Claude picks out the quarter and the hacking cases.
 3. Click the **Archive** tab, wait for the table to load, and download it the same way from the
    icons on its "Breach Report Results" bar. Save it as `hhs-archive-YYYY-MM-DD`.
 4. Attach both files to the primary chat with the words "HHS list for Q_ YYYY".
