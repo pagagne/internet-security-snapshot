@@ -75,10 +75,16 @@ def ring_pieces(pieces: list[dict], ring: str) -> list[dict]:
     return [p for p in pieces if weight(p, ring)]
 
 
+def share(p: dict) -> float:
+    """How much of a slice is in hand: collected true = 1, "partial" = 0.5 (one of its two halves
+    collected; author, 26 Dec 2026), otherwise 0."""
+    return 0.5 if p.get("collected") == "partial" else 1.0 if p.get("collected") is True else 0.0
+
+
 def collected_share(pieces: list[dict], ring: str | None = None) -> int:
     ps = ring_pieces(pieces, ring) if ring else pieces
     tot = sum(weight(p, ring) for p in ps)
-    return round(100 * sum(weight(p, ring) for p in ps if p["collected"]) / tot)
+    return round(100 * sum(weight(p, ring) * share(p) for p in ps) / tot)
 
 
 def ring_svg(all_pieces: list[dict], theme: str, ring: str = "core") -> str:
@@ -96,9 +102,13 @@ def ring_svg(all_pieces: list[dict], theme: str, ring: str = "core") -> str:
         large = 1 if b - a > math.pi else 0
         (x0, y0), (x1, y1), (x2, y2), (x3, y3) = pt(a, r), pt(b, r), pt(b, ri), pt(a, ri)
         fill = c[spec["fill"]] if p["collected"] else c["missing"]
-        out.append(f'<path d="M{x0:.2f} {y0:.2f}A{r} {r} 0 {large} 1 {x1:.2f} {y1:.2f}L{x2:.2f} {y2:.2f}'
-                   f'A{ri} {ri} 0 {large} 0 {x3:.2f} {y3:.2f}Z" fill="{fill}" stroke="{c["gap"]}" stroke-width="2">'
-                   f'<title>{i}. {escape(p["name"])}</title></path>')
+        op = ' fill-opacity="0.45"' if share(p) == 0.5 else ""
+        d = (f'M{x0:.2f} {y0:.2f}A{r} {r} 0 {large} 1 {x1:.2f} {y1:.2f}L{x2:.2f} {y2:.2f}'
+             f'A{ri} {ri} 0 {large} 0 {x3:.2f} {y3:.2f}Z')
+        if op:                                   # partly collected: half-strength colour over the gray
+            out.append(f'<path d="{d}" fill="{c["missing"]}"/>')
+        out.append(f'<path d="{d}" fill="{fill}"{op} stroke="{c["gap"]}" stroke-width="2">'
+                   f'<title>{i}. {escape(p["name"])}{" (partly collected)" if op else ""}</title></path>')
         if b - a > 0.16:
             tx, ty = pt((a + b) / 2, (r + ri) / 2)
             ink = "#ffffff" if p["collected"] else c["muted"]
@@ -115,12 +125,18 @@ def ring_svg(all_pieces: list[dict], theme: str, ring: str = "core") -> str:
         x, y = 315 + col * 245, 52 + row * 20
         fill = c[spec["fill"]] if p["collected"] else c["missing"]
         ink = c["text"] if p["collected"] else c["muted"]
-        out.append(f'<rect x="{x}" y="{y - 10}" width="11" height="11" rx="2" fill="{fill}"/>'
+        op = ' fill-opacity="0.45"' if share(p) == 0.5 else ""
+        under = f'<rect x="{x}" y="{y - 10}" width="11" height="11" rx="2" fill="{c["missing"]}"/>' if op else ""
+        out.append(under + f'<rect x="{x}" y="{y - 10}" width="11" height="11" rx="2" fill="{fill}"{op}/>'
                    f'<text x="{x + 17}" y="{y}" font-size="12" fill="{ink}">{i + 1}. {escape(p["name"])}</text>')
     ly = max(52 + rows * 20 + 10, 52 + 200)
-    for k, (lab, key) in enumerate([("collected", spec["fill"]), ("missing", "missing")]):
+    keys = [("collected", spec["fill"], ""), ("missing", "missing", "")]
+    if any(share(p) == 0.5 for p in pieces):
+        keys.insert(1, ("partly collected", spec["fill"], ' fill-opacity="0.45"'))
+    for k, (lab, key, op) in enumerate(keys):
         x = 315 + k * 140
-        out.append(f'<rect x="{x}" y="{ly - 9}" width="10" height="10" rx="2" fill="{c[key]}"/>'
+        under = f'<rect x="{x}" y="{ly - 9}" width="10" height="10" rx="2" fill="{c["missing"]}"/>' if op else ""
+        out.append(under + f'<rect x="{x}" y="{ly - 9}" width="10" height="10" rx="2" fill="{c[key]}"{op}/>'
                    f'<text x="{x + 15}" y="{ly}" font-size="11" fill="{c["muted"]}">{lab}</text>')
     out.append(f'<text x="315" y="{ly + 18}" font-size="11" fill="{c["muted"]}">{spec["size"]}</text>')
     h = max(320, ly + 30)
@@ -133,7 +149,7 @@ def gaps_text(pieces: list[dict], ring: str) -> str:
     """What is still gray in one ring and why (author, 23 Dec 2026: "under each ring on the landing
     page there should be a short description of the missing fields and why the data is not being
     filled yet"). Built from the `why` of each uncollected slice in config/coverage.yaml."""
-    missing = [p for p in ring_pieces(pieces, ring) if not p.get("collected")]
+    missing = [p for p in ring_pieces(pieces, ring) if share(p) < 1]
     if not missing:
         return "Every slice of this ring is collected."
     L = ["Still gray, and why:", ""]
@@ -366,7 +382,7 @@ def capture(label: str, banner_dir: Path | None, day: str, store: Path, root: Pa
     if (d / "banner-light.svg").exists():
         L += ["![Source status banner](banner-light.svg)", ""]
     L += ["| # | Data | Collected | Core indicators fed | Exploratory measures fed |", "|---|---|---|---|---|"]
-    L += [f"| {i} | {p['name']} | {'yes' if p['collected'] else 'no'} | {weight(p, 'core')} | {weight(p, 'exploratory')} |"
+    L += [f"| {i} | {p['name']} | {'partly' if share(p) == 0.5 else 'yes' if p['collected'] else 'no'} | {weight(p, 'core')} | {weight(p, 'exploratory')} |"
           for i, p in enumerate(pieces, 1)]
     (d / "summary.md").write_text("\n".join(L) + "\n")
     return d

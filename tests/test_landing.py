@@ -10,7 +10,7 @@ def test_two_rings_kept_apart():
     p = {"measures": ["I2", "I3", "X1"]}
     assert L.weight(p, "core") == 2 and L.weight(p, "exploratory") == 1 and L.weight(p) == 7
     pieces = L.load()["pieces"]
-    assert all(p["tier"] in {"core", "companion"} and isinstance(p["collected"], bool) for p in pieces)
+    assert all(p["tier"] in {"core", "companion"} and (isinstance(p["collected"], bool) or p["collected"] == "partial") for p in pieces)
     assert all(0 < L.collected_share(pieces, r) < 100 for r in L.RINGS)
     assert not any(L.weight(p, "core") == 0 for p in L.ring_pieces(pieces, "core"))   # rings kept apart
 
@@ -119,3 +119,14 @@ def test_outside_link_check_flags_only_gone_pages(tmp_path):
     broken, refused = links.external(tmp_path, get=lambda u: R(codes[u]))
     assert len(broken) == 1 and "gone.example" in broken[0] and len(refused) == 1
     assert len(links.outside_links(tmp_path)) == 3          # GitHub's own links are not outside links
+
+
+def test_partly_collected_slice_counts_half():
+    """A slice with one of its two halves collected counts half and is drawn half-strength (26 Dec 2026)."""
+    pieces = [{"name": "a", "tier": "companion", "collected": True, "measures": ["X1"]},
+              {"name": "b", "tier": "companion", "collected": "partial", "measures": ["X2"], "why": "half"},
+              {"name": "c", "tier": "companion", "collected": False, "measures": ["X3"], "why": "none"}]
+    assert L.collected_share(pieces, "exploratory") == 50
+    svg = L.ring_svg(pieces, "light", "exploratory")
+    assert "partly collected" in svg and 'fill-opacity="0.45"' in svg
+    assert "**b**" in L.gaps_text(pieces, "exploratory")

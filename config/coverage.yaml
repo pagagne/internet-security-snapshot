@@ -34,14 +34,14 @@ pieces:
   - {name: "AI attack campaigns",              tier: companion, collected: true,  measures: [X3]}
   - {name: "AI tool supply",                   tier: companion, collected: true,  measures: [X25]}
   - {name: "Autonomy handed to AI",            tier: companion, collected: true , measures: [X26]}   # research task x26_reading, first full run 23 Dec 2026 (author, 23 Dec 2026: fill the gray slices)
-  - {name: "Web patch adoption (HTTP Archive)", tier: companion, collected: false, measures: [X27], why: "HTTP Archive records the needed software versions (tested in October), but reading it needs a Google BigQuery setup the study does not have yet."}   # planned 12 Nov 2026 (research review, decision 10)
+  - {name: "Web patch adoption (HTTP Archive)", tier: companion, collected: false, measures: [X27], why: "HTTP Archive records the needed software versions (tested in October) and the study's BigQuery access works (set up 29 October); the quarterly reading is being built, first with the 4 January readings."}   # planned 12 Nov 2026 (research review, decision 10)
   - {name: "Bot and AI traffic",               tier: companion, collected: true,  measures: [X4, X21]}
   - {name: "National alerts",                  tier: companion, collected: true , measures: [X19]}   # research task x19_national_alerts (CERT-FR, JPCERT/CC), first run 23 Dec 2026 (author, 23 Dec 2026: fill the gray slices)
   - {name: "Breaches outside the US, HHS",     tier: companion, collected: false, measures: [X17, X22], why: "The US health-breach list offers no file a script can download, so it is saved by hand at each final run; the breach lists of other countries have no collector yet."}   # no collector yet (checked 31 Oct 2026)
   - {name: "Honeypot activity (SANS)",         tier: companion, collected: true,  measures: [X14, X23]}
   - {name: "Patch adoption (deps.dev)",        tier: companion, collected: false, measures: [X16], why: "Two trial runs worked, but they cover only the few exploited flaws in open-source packages, too few for a quarterly series so far."}
   - {name: "Zero-day list",                    tier: companion, collected: true , measures: [X15]}   # research task x15_zero_days (Project Zero sheet), first run 23 Dec 2026 (author, 23 Dec 2026: fill the gray slices)
-  - {name: "Exposed AI servers",               tier: companion, collected: false, measures: [X11], why: "Depends on exposure data the study cannot collect yet (Shadowserver by hand only; Censys has not granted access)."}
+  - {name: "AI servers: attacks and exposure",  tier: companion, collected: partial, measures: [X11], why: "Half collected: attack traffic against AI products comes in every week from GreyNoise (111 AI-product tags tracked, since 18 Nov 2026). Still missing: how many AI servers are exposed on the internet, which needs exposure data the study cannot collect yet (Shadowserver by hand only; Censys has not granted access)."}
   - {name: "Routing hygiene",                  tier: companion, collected: true,  measures: [X20]}   # APNIC Labs collector on since 19 Nov 2026 (sources.yaml collect: true); fixed 23 Dec 2026
   - {name: "Attack sightings (GreyNoise)",     tier: companion, collected: true,  measures: [X28]}   # access granted 17 Nov 2026; weekly and quarterly collection running (last 20 Dec 2026); fixed 23 Dec 2026
 
