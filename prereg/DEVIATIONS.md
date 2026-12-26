@@ -1,6 +1,6 @@
 # Deviations from the pre-registration
 
-*Updated 25 Dec 2026*
+*Updated 26 Dec 2026*
 
 **Locked after the pilot (author, 7 Nov 2026).** This log is where the study's methods were
 settled before it starts counting. It stays open through the pilot quarter (Q4 2026, reported
@@ -23,6 +23,8 @@ Layout (author, 24 Dec 2026): until 24 Dec 2026 this log was one table; it is no
 numbered, dated entries so it reads on a phone. The wording of every entry is exactly as it was in the
 table ("row" in older entries means an entry). Five entries of 19 Dec 2026 (26 to 30) were written
 without their "Results affected" cell; they say so rather than have one added after the fact.
+The missing cells were supplied on 26 Dec 2026 as a separate dated entry (entry 45), leaving
+those five entries as they were.
 New entries are added at the end in the same form.
 
 ## Index
@@ -73,6 +75,7 @@ One line per change; the number links to the full entry. Status in one word (the
 - [**42.**](#d42) 23 Dec 2026 · X3 quarterly questions (exploratory): (1) The reporting-lag question (q6) and the race question (q1) now… *(Confirmed)*
 - [**43.**](#d43) 24 Dec 2026 · Exploratory measures (X3, AI-attack log), wording: The conference source is called a sweep, not a scan; nothing about what is… *(Adopted)*
 - [**44.**](#d44) 25 Dec 2026 · Exploratory measures (X3, AI-attack log), sweep date: The quarterly web sweep moves from the 2nd to the 3rd of January, April, July and October… *(Adopted)*
+- [**45.**](#d45) 26 Dec 2026 · Correction to entries 26 to 30 (results affected): The "Results affected" cells missing from the five entries of 19 Dec 2026 are supplied here… *(Correction)*
 
 ## Entries (oldest first)
 
@@ -471,3 +474,17 @@ One line per change; the number links to the full entry. Status in one word (the
 - **What changed:** The quarterly web sweep moves from the 2nd to the 3rd of January, April, July and October, in the locked X3 sweep settings (config/exploratory.yaml) and the schedule; the conference sweep (not locked) moves with it to the 3rd of January and July. The lock checksum for the X3 sweep block is renewed.
 - **Why:** The 2nd is the provisional publish day. The 3rd is free of other Claude work and still comes before the hand-check window opens on the 4th, so the sweep's candidates are checked by the author and appear in the pilot reports as planned.
 - **Results affected:** None (one day later; same searches, same quarter covered, same rules)
+
+<a id="d45"></a>
+### 45. 26 Dec 2026 · Correction to entries 26 to 30 (results affected)
+
+**Status:** Correction, 26 Dec 2026 (author: "yes", after reviewing the five entries). Written a week after the decisions; it changes none of them
+
+- **What changed:** The "Results affected" cells missing from the five entries of 19 Dec 2026 are supplied here, so each states its effect; the entries themselves are left as written.
+  - [Entry 26](#d26), I5 / T5 baseline after the 2026 break: **none**; withdrawn the same day, never applied.
+  - [Entry 27](#d27), I5 / T5 form: the discovery-pressure figure is reported as the seasonally adjusted level of monthly published CVE records, with the year-over-year growth rate printed beside it; the registered four-quarter baseline and the label rule are unchanged.
+  - [Entry 28](#d28), Section 9 settings: the seasonally adjusted values and the month a break is flagged, for the T5 series and, as each is built, the T6 and T7 monthly series (the 2026 break flagged at March 2026).
+  - [Entry 29](#d29), T7 adjustment: the quarterly AI-credited share (floor and headline) is the mean of three adjusted months; during 2027 it stays close to the raw share, as the seasonal pattern is nearly flat until history builds.
+  - [Entry 30](#d30), T6 (a) history: the ransomware series' history (the published background totals from January 2023 plus the study's own collection, July to September 2026 backfilled); each quarter's own counts are unchanged.
+- **Why:** Every entry should state which results it affects; these five were written before that cell was part of the form. Supplied before the 29 Dec freeze, which points to this log.
+- **Results affected:** None (a record correction only)
