@@ -55,7 +55,7 @@ button.quiet { background: transparent; color: var(--accent); }
 
 <header class="card">
 <h1>Pilot witness guide</h1>
-<p class="muted"><span class="updated">Updated 5 Dec 2026</span></p>
+<p class="muted"><span class="updated">Updated 27 Dec 2026</span></p>
 <p>You are checking, from the public record, that the Internet Security Snapshot's pilot happened as
 the registered plan says. The pilot has a team of two witnesses, each keeping an independent
 record. This page is optional: use it only if it helps. Everything you see here is public.</p>
@@ -64,7 +64,7 @@ sitting any time between 1 January and 2 February 2027, and then a short note by
 three to four hours in all.</p>
 <ol>
 <li><strong>The pilot collection</strong> on 1 January 2027: did it run as planned? Five yes-or-no questions.</li>
-<li><strong>The lock check</strong>: were the rules decided and locked (21 and 29 December) before that
+<li><strong>The lock check</strong>: were the rules decided and locked (22 and 29 December) before that
 collection? Four yes-or-no questions, about ten minutes.</li>
 </ol>
 <p>The 15-16 December test run is optional practice: a chance to try the questions and the data check
@@ -188,7 +188,7 @@ const STEPS = [
    plan: "Runs: an automated pull at 06:00 UTC on 1 January ... covering the previous quarter (provisional) ... Pilot quarter: Q4 2026 ...",
    look: [["The list of collection runs", "https://github.com/pagagne/internet-security-snapshot/actions/workflows/quarterly-pull.yml", ": open the run dated 1 January."], ["Its report", "#rep-h", " (four steps, above)."], ["The data check", "#sum-h", " (seven steps, above) on the same run."], ["The run-health page", "https://pagagne.github.io/internet-security-snapshot/health/", ": the pilot collection line."]],
    checks: ["Did the run dated 1 January start and finish with a green tick? (Starting a few hours late is normal and allowed.)", "Does its quality report mark every source as collected or missing?", "For every source missing, and anything held back, does the report give a reason?", "Does the data check say every file matches its fingerprint?", "Does the run-health page show the pilot collection as done, with a link to its evidence?"]},
-  {id: "lock", title: "The lock check", when: "Decisions 21 December, lock 29 December 2026 · required, about ten minutes",
+  {id: "lock", title: "The lock check", when: "Decisions 22 December, lock 29 December 2026 · required, about ten minutes",
    plan: "Pilot quarter: Q4 2026 (this plan is frozen after Q4 began). Its results are published and labeled pilot.",
    look: [["The decision record", "https://github.com/pagagne/internet-security-snapshot/blob/main/docs/CORE_FREEZE_DECISIONS.md", ": the table \"The decisions at a glance\", last column."], ["The deviations log", "https://github.com/pagagne/internet-security-snapshot/blob/main/prereg/DEVIATIONS.md", ": one dated row per change to the plan."], ["The study's releases", "https://github.com/pagagne/internet-security-snapshot/releases", ": the core-v1.2 release and its date."], ["The OSF registration", "https://doi.org/10.17605/OSF.IO/3XT82", ": its update and date."]],
    checks: ["Does every row of the decision table show a decision, the date and a short reason (or say when it will be settled)?", "Does every decision that changes the plan have its own dated row in the deviations log?", "Is the core-v1.2 release dated 29 December 2026 or earlier, so before the 1 January collection?", "Does the OSF registration show an update, dated before 1 January, that lists the deviations?"]},

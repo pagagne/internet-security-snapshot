@@ -1,4 +1,4 @@
-# Change policy: locked core and add-on layer (updated 24 Dec 2026)
+# Change policy: locked core and add-on layer (updated 27 Dec 2026)
 
 The study keeps a stable baseline while still learning new things by keeping two layers apart.
 
@@ -18,7 +18,7 @@ all made before any result or cohort existed. Git tag `core-v1.1` marks it.
 **Until the core freeze (29 December 2026)** the core can still change, because no quarter
 has been scored yet: each change is logged in `prereg/DEVIATIONS.md` on the day it is made
 (for example the automatic yes for clear-cut AI credits and the T7 range, 22 October), and
-the open questions are settled at the 21 December decision session
+the open questions were settled at the decision session, held on 22 December
 (`docs/CORE_FREEZE_DECISIONS.md`). The freeze tags `core-v1.2` and files an update on OSF.
 From then on the rules in section 4 apply.
 

@@ -1,4 +1,4 @@
-# Pilot witness: role summary (updated 24 Dec 2026)
+# Pilot witness: role summary (updated 27 Dec 2026)
 
 **Internet Security Snapshot** - an independent, self-funded, non-commercial study that asks
 every quarter through 2027 whether defenders are fixing exploitable software flaws faster than
@@ -36,7 +36,7 @@ with set yes-or-no questions in the witness guide, then a note with fixed headin
 3. **1 January - 2 February 2027, two checks in one sitting (1 to 2 hours).**
    - *The pilot collection (1 January):* five questions on whether it ran, whether its report
      accounts for every source, and whether its data matches its fingerprints.
-   - *The lock check:* four questions on whether the 21 December decisions and the 29 December
+   - *The lock check:* four questions on whether the 22 December decisions and the 29 December
      lock were recorded, dated and published before the 1 January collection.
 4. **By 5 February, write a short note (about 1 hour).** Each witness writes their own, without
    seeing the other's first, under five headings: about you and your check; the pilot

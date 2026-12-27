@@ -1,4 +1,4 @@
-# Hand-check procedure (updated 26 Dec 2026)
+# Hand-check procedure (updated 27 Dec 2026)
 
 Some items are flagged by code but need a person to confirm them before they count.
 Nothing unverified is ever estimated or filled in: an item that is not confirmed is left
@@ -343,7 +343,7 @@ Q3 2026 (test data, rules of 23 Oct): low end 0.43%, headline 0.81% of 36,732 CV
 A direction is called only when the low end and the headline move the same way (two quarters
 running against the median of the previous four); otherwise T7's direction is "unclear".
 Borderline calls can move the hand-checked figure within the range but cannot create a
-trend on their own. (Direction rule to be confirmed at the 21 December session.)
+trend on their own. (Direction rule adopted at the decision session on 22 December 2026.)
 
 ## Consistency of hand decisions
 

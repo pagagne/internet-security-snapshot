@@ -1,4 +1,4 @@
-# How the quarterly report is built (updated 26 Dec 2026)
+# How the quarterly report is built (updated 27 Dec 2026)
 
 Every quarter the study collects public data about software flaws and answers a small set
 of questions about them. The work runs on four separate tracks. This page explains each
@@ -239,19 +239,19 @@ gantt
   axisFormat %b
   tickInterval 1month
   section Q4 2026 (pilot)
-    Provisional draft, author review :milestone, 2027-01-01, 0d
+    Pull, then provisional report approved :milestone, 2027-01-02, 0d
     Hand-check window            :2027-01-04, 2027-01-28
     Final report                :milestone, 2027-02-01, 0d
   section Q1 2027 (first scored)
-    Provisional draft, author review :milestone, 2027-04-01, 0d
+    Pull, then provisional report approved :milestone, 2027-04-02, 0d
     Hand-check window            :2027-04-04, 2027-04-28
     Final report                :milestone, 2027-05-01, 0d
   section Q2 2027
-    Provisional draft, author review :milestone, 2027-07-01, 0d
+    Pull, then provisional report approved :milestone, 2027-07-02, 0d
     Hand-check window            :2027-07-04, 2027-07-28
     Final report                :milestone, 2027-08-01, 0d
   section Q3 2027
-    Provisional draft, author review :milestone, 2027-10-01, 0d
+    Pull, then provisional report approved :milestone, 2027-10-02, 0d
     Hand-check window            :2027-10-04, 2027-10-28
     Final report                :milestone, 2027-11-01, 0d
   section Project milestones

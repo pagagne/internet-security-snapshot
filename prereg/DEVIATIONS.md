@@ -1,6 +1,6 @@
 # Deviations from the pre-registration
 
-*Updated 26 Dec 2026*
+*Updated 27 Dec 2026*
 
 **Locked after the pilot (author, 7 Nov 2026).** This log is where the study's methods were
 settled before it starts counting. It stays open through the pilot quarter (Q4 2026, reported
@@ -280,7 +280,7 @@ One line per change; the number links to the full entry. Status in one word (the
 <a id="d23"></a>
 ### 23. 6 Dec 2026 · Lock list (`prereg/LOCKED.yaml`)
 
-**Status:** Adopted in principle 6 Dec 2026 (author; decision item 22); file list to be reviewed 20 Dec 2026
+**Status:** Adopted in principle 6 Dec 2026 (author; decision item 22); file list reviewed and adopted 22 Dec 2026 (author, core-freeze session: "Lock list adopted with today's additions"; status updated in the 27 Dec deep dive)
 
 - **What changed:** The lock with the core is widened from the data-collection workflows and the container to include the scoring code (the race, evaluation and events modules); locked items change only at the March review or to fix a breakage, each with a dated row here.
 - **Why:** The 4 Dec 2026 outside review found a scored result could change without touching a locked file.

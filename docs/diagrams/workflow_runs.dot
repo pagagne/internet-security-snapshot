@@ -1,10 +1,10 @@
-// Workflows: internal (Run button) vs external (API only, no button), and the proposed lock at
-// the 29 Dec 2026 freeze (decision item 22: draft lock list 14 Dec, author's review 18 Dec,
-// decided 21 Dec). Source of truth: docs/WORKFLOWS.md and docs/SOP_MANUAL_RUNS.md.
+// Workflows: internal (Run button) vs external (API only, no button), and the lock at the
+// 29 Dec 2026 freeze (decision item 22: draft lock list 14 Dec, author's review 18 Dec,
+// adopted 22 Dec; redrawn in the 27 Dec deep dive). Source of truth: docs/WORKFLOWS.md and docs/SOP_MANUAL_RUNS.md.
 // Render: dot -Tpng -Gdpi=150 docs/diagrams/workflow_runs.dot -o docs/diagrams/workflow_runs.png
 digraph workflows {
   graph [rankdir=LR, fontname="Helvetica", fontsize=13, nodesep=0.25, ranksep=0.7, newrank=true, compound=true, pad=0.3,
-         label="Red, thick border = LOCKED at the 29 Dec freeze (proposed)    Blue / orange = may change, with every change logged\nNumbers match the sections of docs/WORKFLOWS.md, where the links between workflows are described",
+         label="Red, thick border = LOCKED at the 29 Dec freeze (lock list adopted 22 Dec)    Blue / orange = may change, with every change logged\nNumbers match the sections of docs/WORKFLOWS.md, where the links between workflows are described",
          labelloc=b];
   node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", width=2.2];
   edge  [fontname="Helvetica", fontsize=9, color="#555555"];
@@ -17,7 +17,7 @@ digraph workflows {
     node [fillcolor="#e1ecf8", color="#1f4e79"];
     checks  [label="4. Checks\nevery change\n(incl. credits block)"];
     privacy [label="11. Privacy scan\ntwice daily"];
-    sched   [label="3. Schedule\n5x daily (evening)"];
+    sched   [label="3. Schedule\n5x daily, 10:37 to 18:43 ET"];
     rebuild [label="2. Rebuild check\n10th monthly\nLOCKED", fillcolor="#fbe0e0", color="#a11d1d", penwidth=3];
     diag    [label="9. Diagrams\nwhen a diagram changes"];
     backup  [label="5. Backup\n3rd monthly, Sundays\n(logs saved before 90 days)"];
@@ -32,12 +32,12 @@ digraph workflows {
     node [fillcolor="#fbe7d6", color="#b85c1e"];
     pull  [label="1. Quarterly pull\n1st of Jan/Apr/Jul/Oct\nand a month later\n(a short source opens\na release-hold issue)\nLOCKED", fillcolor="#fbe0e0", color="#a11d1d", penwidth=3];
     honey [label="7. Honeypot capture\n2nd monthly, 2 files\nan hour apart\nLOCKED", fillcolor="#fbe0e0", color="#a11d1d", penwidth=3];
-    probe [label="6. Research probe\nwhen asked"];
+    probe [label="6. Research probe\nwhen asked; quarterly\nreadings on the 4th"];
     gn    [label="8. GreyNoise collection\nquarterly (2nd) and\nweekly, Sundays from 22 Nov"];
-    bq    [label="10. BigQuery check\nwhen asked"];
+    bq    [label="10. BigQuery check\nwhen asked; quarterly\nHTTP Archive reading (4th)"];
     feeds [label="12. Feed screen\n5th monthly"];
     watch [label="13. Source watch\nWednesdays"];
-    status [label="15. Source status\ndaily (banner)"];
+    status [label="15. Source status\ndaily (banner);\noutside links, 1st monthly"];
   }
 
   subgraph cluster_out {

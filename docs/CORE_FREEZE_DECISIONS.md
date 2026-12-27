@@ -1,4 +1,4 @@
-# Core freeze: decisions before scoring starts (updated 24 Dec 2026)
+# Core freeze: decisions before scoring starts (updated 27 Dec 2026)
 
 The core (rules that decide the Improving/Worsening labels) must be final before the
 Q4 2026 pilot is scored on 1-2 January 2027. After the freeze it changes only at a March
@@ -84,7 +84,7 @@ gantt
   axisFormat %b %Y
   tickInterval 1month
   section Freeze
-    Decision session                    :milestone, 2026-12-21, 0d
+    Decision session                    :milestone, 2026-12-22, 0d
     Freeze core-v1.2 and OSF update     :milestone, 2026-12-29, 0d
   section Quarterly reports
     Q4 2026 pilot, provisional and final :2027-01-01, 2027-02-01

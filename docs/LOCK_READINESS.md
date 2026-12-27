@@ -1,4 +1,4 @@
-# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 24 Dec 2026)
+# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 27 Dec 2026)
 
 Written 29 Nov 2026 at the author's request, as the pilot approaches: one place that lists what
 must be finished before the study locks, what keeps changing after it, what to fix before the
@@ -200,7 +200,7 @@ start with Q1 2027. Its sections:
      its 90% interval, and one table of them all (the scorecard: each question in plain words, what its number measures and which way is good news, 24 Dec).
    - One section per question, each with its chart: T1 the race (flaws counted, the zero-day
      share, fix dates known only as a range); T2 exposure half-life and T4 old flaws (both need
-     Shadowserver; "not measured" if no data by 21 Dec); T3 speed of attack; T5 discovery
+     Shadowserver; "not measured" in a quarter without its data); T3 speed of attack; T5 discovery
      pressure (with the count check against NVD); T6 breaches (ransomware postings, totals only;
      SEC cyber-incident filings); T7 AI's share (floor and headline).
    - Data and checks: flaws added to CISA's list in the quarter, where fix dates came from, how

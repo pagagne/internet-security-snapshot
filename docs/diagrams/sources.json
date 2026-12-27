@@ -52,10 +52,10 @@
    "fingerprints": {
     "config/ai_credit_auto_accept.yaml": "d29c0b4d7cb5609c",
     "config/ai_credit_terms.yaml": "319e84b1a0f55b15",
-    "docs/HAND_CHECK.md": "19213d37565fd89f",
+    "docs/HAND_CHECK.md": "8941d9412f8c0282",
     "docs/diagrams/track_c.mmd": "bb99230c6a2086e8"
    },
-   "reviewed_on": "2026-12-26"
+   "reviewed_on": "2026-12-27"
   },
   "track_d": {
    "doc": "docs/EVALUATION_FLOW.md",
@@ -77,9 +77,9 @@
    ],
    "fingerprints": {
     "proposals/T1_OPTIONS.md": "edcd012d29217e1d",
-    "docs/diagrams/t1_decision.mmd": "728657785d31ba4c"
+    "docs/diagrams/t1_decision.mmd": "f1d7733644e04e86"
    },
-   "reviewed_on": "2026-10-24"
+   "reviewed_on": "2026-12-27"
   },
   "calendar_2027": {
    "doc": "docs/EVALUATION_FLOW.md (Calendar for 2027)",
@@ -90,12 +90,12 @@
     ".github/workflows/quarterly-pull.yml"
    ],
    "fingerprints": {
-    "README.md": "002ef946e49b1be8",
+    "README.md": "8346c0be0274ddbe",
     "prereg/PREREGISTRATION.md": "53131e11644b13c4",
-    ".github/workflows/quarterly-pull.yml": "1e1adb822e8dfb3b",
-    "docs/diagrams/calendar_2027.mmd": "61779866380a9e86"
+    ".github/workflows/quarterly-pull.yml": "1603b927cfc2d677",
+    "docs/diagrams/calendar_2027.mmd": "03659336bd6cfb76"
    },
-   "reviewed_on": "2026-12-04"
+   "reviewed_on": "2026-12-27"
   },
   "build_plan": {
    "doc": "exploratory/docs/BUILD_PLAN.md",
@@ -104,10 +104,10 @@
     "docs/RESEARCH_PLAN.md"
    ],
    "fingerprints": {
-    "docs/RESEARCH_PLAN.md": "50d989a9f4cf633c",
+    "docs/RESEARCH_PLAN.md": "ce24f05143f4450c",
     "docs/diagrams/build_plan.mmd": "257ee8133db381cd"
    },
-   "reviewed_on": "2026-11-19"
+   "reviewed_on": "2026-12-27"
   },
   "freeze_year": {
    "doc": "docs/CORE_FREEZE_DECISIONS.md",
@@ -117,11 +117,11 @@
     "README.md"
    ],
    "fingerprints": {
-    "docs/CHANGE_POLICY.md": "6751dbf7026830ce",
-    "README.md": "0d54916bf756d097",
-    "docs/diagrams/freeze_year.mmd": "c87914eeed6fa902"
+    "docs/CHANGE_POLICY.md": "1e7ef9189a3bd57a",
+    "README.md": "8346c0be0274ddbe",
+    "docs/diagrams/freeze_year.mmd": "2fe6c6139e75386b"
    },
-   "reviewed_on": "2026-11-19"
+   "reviewed_on": "2026-12-27"
   },
   "architecture": {
    "doc": "docs/EVALUATION_FLOW.md (How the data flows)",
@@ -132,12 +132,12 @@
     "tools/architecture_svg.py"
    ],
    "fingerprints": {
-    "docs/PERMISSIONS.md": "c87a26fd66f764eb",
-    ".github/workflows/quarterly-pull.yml": "2643be700c4f453c",
-    "tools/architecture_svg.py": "7cc1de4d1a15f470",
-    "docs/diagrams/architecture.svg": "eb56acac6d53fc36"
+    "docs/PERMISSIONS.md": "62b36ce87549d23c",
+    ".github/workflows/quarterly-pull.yml": "1603b927cfc2d677",
+    "tools/architecture_svg.py": "2aaf078104efbeec",
+    "docs/diagrams/architecture.svg": "8de3f3cca7310d86"
    },
-   "reviewed_on": "2026-11-29"
+   "reviewed_on": "2026-12-27"
   },
   "workflow_runs": {
    "doc": "docs/SOP_MANUAL_RUNS.md",
@@ -147,11 +147,11 @@
     ".github/workflows/checks.yml"
    ],
    "fingerprints": {
-    "docs/WORKFLOWS.md": "adbd377bd61acefd",
-    ".github/workflows/checks.yml": "4ad1d78b796c485d",
-    "docs/diagrams/workflow_runs.dot": "1d409a9548fbbb52"
+    "docs/WORKFLOWS.md": "3c72d8e118336641",
+    ".github/workflows/checks.yml": "a832587558d7b347",
+    "docs/diagrams/workflow_runs.dot": "02114a293cf8da5e"
    },
-   "reviewed_on": "2026-12-04"
+   "reviewed_on": "2026-12-27"
   },
   "indicator_sources": {
    "doc": "docs/INDICATOR_REVIEW_2026-10-29.md",
@@ -162,10 +162,10 @@
    ],
    "fingerprints": {
     "prereg/PREREGISTRATION.md": "53131e11644b13c4",
-    "config/sources.yaml": "e5c070c74a08301e",
-    "docs/diagrams/indicator_sources.dot": "1a10fa92ae4dbfaf"
+    "config/sources.yaml": "66f4ba7d1cb5bea5",
+    "docs/diagrams/indicator_sources.dot": "1af8f09f4b5bfc32"
    },
-   "reviewed_on": "2026-11-19"
+   "reviewed_on": "2026-12-27"
   },
   "sync_flow_now": {
    "doc": "docs/SOP_MANUAL_RUNS.md",
@@ -176,10 +176,10 @@
    ],
    "fingerprints": {
     "docs/SYNC_REVIEW.md": "e1bd68ada138a25c",
-    "docs/OPERATIONS.md": "7cc4183a721292aa",
+    "docs/OPERATIONS.md": "4bc30dd7fb0b0a98",
     "docs/diagrams/sync_flow_now.dot": "04a23ebfcfaab5b4"
    },
-   "reviewed_on": "2026-12-26"
+   "reviewed_on": "2026-12-27"
   },
   "sync_flow_locked": {
    "doc": "docs/SOP_MANUAL_RUNS.md",
@@ -190,10 +190,10 @@
    ],
    "fingerprints": {
     "docs/SYNC_REVIEW.md": "e1bd68ada138a25c",
-    "docs/OPERATIONS.md": "7cc4183a721292aa",
+    "docs/OPERATIONS.md": "4bc30dd7fb0b0a98",
     "docs/diagrams/sync_flow_locked.dot": "a7b116f0c80c430c"
    },
-   "reviewed_on": "2026-12-26"
+   "reviewed_on": "2026-12-27"
   }
  }
 }
