@@ -52,7 +52,7 @@
    "fingerprints": {
     "config/ai_credit_auto_accept.yaml": "d29c0b4d7cb5609c",
     "config/ai_credit_terms.yaml": "319e84b1a0f55b15",
-    "docs/HAND_CHECK.md": "8941d9412f8c0282",
+    "docs/HAND_CHECK.md": "d2dbd656686c7e60",
     "docs/diagrams/track_c.mmd": "bb99230c6a2086e8"
    },
    "reviewed_on": "2026-12-27"
@@ -117,7 +117,7 @@
     "README.md"
    ],
    "fingerprints": {
-    "docs/CHANGE_POLICY.md": "1e7ef9189a3bd57a",
+    "docs/CHANGE_POLICY.md": "52739092c75ea89e",
     "README.md": "8346c0be0274ddbe",
     "docs/diagrams/freeze_year.mmd": "2fe6c6139e75386b"
    },
