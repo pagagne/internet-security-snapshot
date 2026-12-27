@@ -1,6 +1,6 @@
 # Appendix: documents, data sources and workflows
 
-*Updated 26 Dec 2026*
+*Updated 27 Dec 2026*
 
 [Back to the landing page](README.md) · [Results page](results.md)
 
@@ -124,7 +124,7 @@ The study runs on GitHub workflows: automatic jobs that collect, check, back up 
 |---|---|---|
 | Backup to Google Drive | the 3rd of each month at 10:17 UTC; Sundays at 10:17 UTC | Run button |
 | BigQuery check | no timer | started by the Schedule workflow or Claude |
-| Checks | no timer | after changes to main, on pull requests, Run button |
+| Checks | daily at 11:17 UTC | after changes to main, on pull requests, Run button |
 | Diagrams | no timer | after changes to main, Run button |
 | Feed screen | the 5th of each month at 08:41 UTC | started by the Schedule workflow or Claude |
 | GreyNoise collection | 2nd Jan/Apr/Jul/Oct at 14:23 UTC; Sundays at 14:23 UTC | started by the Schedule workflow or Claude |

@@ -14,6 +14,7 @@ Every workflow that GitHub starts on its own timer, read from `.github/workflows
 | Workflow | File | Timer |
 |---|---|---|
 | Backup to Google Drive | `backup.yml` | day 3, every month, 10:17 UTC (05:17 ET in winter, 06:17 in summer); Sundays, 10:17 UTC (05:17 ET in winter, 06:17 in summer) |
+| Checks | `checks.yml` | daily, 11:17 UTC (06:17 ET in winter, 07:17 in summer) |
 | Feed screen | `feed-screen.yml` | day 5, every month, 08:41 UTC (03:41 ET in winter, 04:41 in summer) |
 | GreyNoise collection | `greynoise.yml` | day 2, Jan, Apr, Jul, Oct, 14:23 UTC (09:23 ET in winter, 10:23 in summer); Sundays, 14:23 UTC (09:23 ET in winter, 10:23 in summer) |
 | Honeypot capture | `honeypot.yml` | day 2, every month, 09:43 UTC (04:43 ET in winter, 05:43 in summer) |

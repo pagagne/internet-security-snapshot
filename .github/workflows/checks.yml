@@ -1,10 +1,14 @@
 name: Checks
 
 # Runs the tests, including the locked-core guard, on every push and pull request, and by hand
-# ("Run workflow" button, added 29 Oct 2026 at the author's request).
+# ("Run workflow" button, added 29 Oct 2026 at the author's request). Also daily at 11:17 UTC
+# (06:17 ET, before the morning report; author, 27 Dec 2026): the container job repeats the
+# Quarterly pull's own test step, so a test that would stop a locked pull shows up within a day.
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "17 11 * * *"  # 11:17 UTC = 06:17 ET daily
   workflow_dispatch:
     inputs:
       about:
@@ -82,5 +86,13 @@ jobs:
         run: docker build -t snapshot-env:${{ github.sha }} .
       - name: Tests inside the container
         run: docker run --rm snapshot-env:${{ github.sha }}
+      - name: Tests as the Quarterly pull runs them
+        # Early warning (author, 27 Dec 2026): the same command the locked Quarterly pull and
+        # Rebuild check run before collecting, on the same kind of checkout (latest files only, no
+        # history), mounted into the container through tools/in-container.sh. On 27 Dec a website
+        # test failed this way and would have stopped the 1 Jan pilot pull.
+        run: |
+          docker tag snapshot-env:${{ github.sha }} snapshot-env
+          tools/in-container.sh python -m pytest -q -p no:cacheprovider
       - name: Image ID
         run: echo "Image $(docker image inspect --format '{{.Id}}' snapshot-env:${{ github.sha }})" >> "$GITHUB_STEP_SUMMARY"

@@ -147,9 +147,9 @@
     ".github/workflows/checks.yml"
    ],
    "fingerprints": {
-    "docs/WORKFLOWS.md": "3c72d8e118336641",
-    ".github/workflows/checks.yml": "a832587558d7b347",
-    "docs/diagrams/workflow_runs.dot": "02114a293cf8da5e"
+    "docs/WORKFLOWS.md": "c923bffeffe32b79",
+    ".github/workflows/checks.yml": "71a85dc01c4110c2",
+    "docs/diagrams/workflow_runs.dot": "9ca89b6ed6f134d7"
    },
    "reviewed_on": "2026-12-27"
   },

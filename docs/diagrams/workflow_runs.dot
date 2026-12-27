@@ -15,7 +15,7 @@ digraph workflows {
   subgraph cluster_int {
     label="INTERNAL: repository only, Run button"; style="rounded,filled"; fillcolor="#f4f8fd"; color="#1f4e79"; fontcolor="#1f4e79";
     node [fillcolor="#e1ecf8", color="#1f4e79"];
-    checks  [label="4. Checks\nevery change\n(incl. credits block)"];
+    checks  [label="4. Checks\nevery change and daily\n(repeats the pull's tests)"];
     privacy [label="11. Privacy scan\ntwice daily"];
     sched   [label="3. Schedule\n5x daily, 10:37 to 18:43 ET"];
     rebuild [label="2. Rebuild check\n10th monthly\nLOCKED", fillcolor="#fbe0e0", color="#a11d1d", penwidth=3];

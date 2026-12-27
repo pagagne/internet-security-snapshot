@@ -1,4 +1,4 @@
-# The study's workflows (updated 26 Dec 2026)
+# The study's workflows (updated 27 Dec 2026)
 
 Written 27 Oct 2026 at the author's request, from the explanation given that day; every workflow
 was tested the same evening (`exploratory/docs/WORKFLOW_REVIEW_2026-10-27.md`). The <!-- date:workflows-doc -->17 Dec<!-- /date --> workflow review
@@ -27,7 +27,7 @@ be run by hand after the pilot: `docs/SOP_MANUAL_RUNS.md`.
 | 1. Quarterly pull | `quarterly-pull.yml` | 06:00 on 1 Jan/Apr/Jul/Oct (provisional) and 1 Feb/May/Aug/Nov (final); Schedule (dry runs); no button. Collects and scores inside the pinned container (`tools/in-container.sh`), from the 15 Dec 2026 full dry run; after a provisional run it starts the X12 release count (research task x12_evidence; 23 Dec 2026) | repository (tags, run-reports) | NVD, Cloudflare, SEC user agent, ransomware.live, VulnCheck, Shadowserver key and secret (from its issue), Drive | 27 Oct, run 40583009106 |
 | 2. Rebuild check | `rebuild-check.yml` | 07:17 on the 10th of each month; Run button | run-reports | none | 27 Oct, run 40584529355 |
 | 3. Schedule | `schedule.yml` | 15:37, 20:07, 21:23, 22:37 and 23:43 daily (evening trial from 5 Nov); Run button | issues, run-reports, starts other workflows | none | 27 Oct, run 40583012321 |
-| 4. Checks | `checks.yml` | every push and pull request; Run button | nothing (read only) | none | 27 Oct, test push |
+| 4. Checks | `checks.yml` | every push and pull request; daily 06:17 ET; Run button | nothing (read only) | none | 27 Oct, test push |
 | 11. Privacy scan | `privacy.yml` | 21:13 and 23:51 daily; Run button | issues, run-reports | none | 29 Oct |
 | 12. Feed screen | `feed-screen.yml` | 08:41 on the 5th of each month; no button | issues (counts only), the private repository | `MANUAL_REPO_TOKEN` | 29 Oct; private since 31 Oct |
 | 13. Source watch | `source-watch.yml` | Wednesdays 13:17 UTC (not on pull days); no button | issues, run-reports | none | 30 Oct |
@@ -115,12 +115,16 @@ delays were shorter, for a one-week trial reviewed on 12 Nov.
 
 ## 4. Checks: the safety net on every change
 
-**When:** every push to main and every pull request, and by hand (Run button, since 29 Oct).
+**When:** every push to main and every pull request, daily at 06:17 ET (since 27 Dec 2026), and
+by hand (Run button, since 29 Oct).
 
 **What it does:** runs all the tests (220 on 16 Nov 2026). They include the test confirming the locked
 pre-registration core has not been altered, and checks that the schedule outputs are current,
 the diagrams match their sources, and the privacy scan is clean. A second job builds the pinned
-container. Since 27 Oct a ruleset requires both jobs to pass before a change lands on main,
+container, runs the tests inside it, then runs them again exactly as the Quarterly pull and the
+Rebuild check do before collecting (latest files only, no history, mounted into the container).
+That last step was added on 27 Dec 2026 (author) after a website test failed this way and would
+have stopped the 1 Jan pilot pull; run daily, it gives at least a day's warning before any pull. Since 27 Oct a ruleset requires both jobs to pass before a change lands on main,
 with the author (repository admin) able to bypass it.
 
 ## 5. Backup: the private copy in Google Drive
