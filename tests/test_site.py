@@ -7,11 +7,14 @@ import subprocess
 from snapshot import site
 
 
-def _has_git_history() -> bool:
+def _has_full_history() -> bool:
+    """True only in a full clone: the page's date comes from the README's git history, which a
+    shallow checkout (the Quarterly pull and Rebuild check mount one into the container) or the
+    analysis image (no .git at all) cannot give."""
     try:
-        r = subprocess.run(["git", "log", "-1", "--format=%H", "--", "README.md"], cwd=site.ROOT,
+        r = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=site.ROOT,
                            capture_output=True, text=True, timeout=30)
-        return r.returncode == 0 and bool(r.stdout.strip())
+        return r.returncode == 0 and r.stdout.strip() == "false"
     except (OSError, subprocess.SubprocessError):
         return False
 
@@ -19,9 +22,10 @@ def _has_git_history() -> bool:
 def test_home_page_current_and_carries_mission_and_credits():
     t = site.home_html()
     built = (site.SITE / "index.html").read_text()
-    if not _has_git_history():
-        # the analysis container has no git history, so the page's "Updated" date (the README's
-        # last change, from git) cannot be worked out there; compare everything else (27 Dec 2026)
+    if not _has_full_history():
+        # without full history the page's "Updated" date (the README's last change, from git)
+        # cannot be worked out; compare everything else (27 Dec 2026: a shallow checkout would
+        # have failed the Quarterly pull's unit tests on 1 Jan)
         date = re.compile(r"Updated \d{1,2} [A-Z][a-z]{2} \d{4}")
         built, t = date.sub("Updated DATE", built), date.sub("Updated DATE", t)
     assert built == t
