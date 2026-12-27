@@ -21,16 +21,17 @@ dependency: any new session, or a person, can pick up the work from the records.
 
 1. [Who does the work](#who-does-the-work)
 2. [The working rhythm in 2027](#the-working-rhythm-in-2027)
-3. [The schedule: one file holds every date](#the-schedule-one-file-holds-every-date)
-4. [The manual](#the-manual)
-5. [Keeping track: issues, run log and calendars](#keeping-track-issues-run-log-and-calendars)
-6. [Decisions and records](#decisions-and-records)
-7. [The AI-attack log and outside reading](#the-ai-attack-log-and-outside-reading)
-8. [Private by design](#private-by-design)
-9. [Claude's part](#claudes-part)
-10. [The project's email address](#the-projects-email-address)
-11. [Standing rules](#standing-rules)
-12. [Archive: how the set-up came about (2026)](#archive-how-the-set-up-came-about-2026)
+3. [Quality and data-integrity safeguards](#quality-and-data-integrity-safeguards)
+4. [The schedule: one file holds every date](#the-schedule-one-file-holds-every-date)
+5. [The manual](#the-manual)
+6. [Keeping track: issues, run log and calendars](#keeping-track-issues-run-log-and-calendars)
+7. [Decisions and records](#decisions-and-records)
+8. [The AI-attack log and outside reading](#the-ai-attack-log-and-outside-reading)
+9. [Private by design](#private-by-design)
+10. [Claude's part](#claudes-part)
+11. [The project's email address](#the-projects-email-address)
+12. [Standing rules](#standing-rules)
+13. [Archive: how the set-up came about (2026)](#archive-how-the-set-up-came-about-2026)
 
 </details>
 
@@ -50,17 +51,60 @@ The full list of tasks, grouped by owner, is `docs/ANNUAL_PLAN.md` (generated fr
 The study repeats the same cycle every quarter. The exact dates are in `docs/ANNUAL_PLAN.md`;
 this is the pattern.
 
-- **Every day.** GitHub collects the daily data and opens the day's issues. Claude's morning
-  report (07:00 ET) briefs the author on the day before, restarts the daily schedule run if
-  GitHub skipped it, does the due Claude items and refreshes what is due.
+- **Every day.** GitHub collects the daily data and opens the day's issues. At 06:17 ET the
+  Checks workflow runs every test, including the Quarterly pull's own test step. Claude's morning
+  report (07:00 ET) briefs the author on the day before, checks that the daily schedule ran in the
+  past 24 hours (and asks him before any restart), does the due Claude items and refreshes what
+  is due.
 - **Every week.** The newsletter review (Saturdays, research only). The sync review (Mondays
   until the document lock on 17 Feb 2027, then three days before each provisional report).
 - **Every month.** The data pull runs on the 1st (provisional and final pulls); the feed screen is sorted; a full local
   backup is copied to the author's computer on the 4th.
 - **Every quarter.** The quarter's data is pulled and frozen, the AI-attack sweep runs on the
-  2nd of January, April, July and October, the author does the hand check, and the provisional
+  3rd of January, April, July and October, the author does the hand check, and the provisional
   report is published with the author's approval; the final report follows once the late data
-  is in.
+  is in. Before each approval, a fresh helper recounts the headline figures (below).
+
+## Quality and data-integrity safeguards
+
+Added 27 Dec 2026 (author: "this need to be documented in our operations manual"), after a
+review of the whole process before the core freeze. Each safeguard says what it catches.
+
+- **Independent recount before every approval** (author, 27 Dec 2026: "add the helper every
+  quarter without my check"). At 08:00 ET on the 2nd of each report month (January, April, July
+  and October for the provisional reports; February, May, August and November for the finals),
+  Claude starts a separate helper that has not seen the draft being made. From the frozen pull
+  bundle alone it recounts the CVEs published in the quarter, the KEV additions, the cohort size,
+  the race outcomes (won, lost, open), the ransomware postings and SEC filings, and the
+  AI-credited CVEs (low end and headline), and compares each with the draft. A mismatch is
+  resolved and explained to the author before his 10:00 approval. Catches: an error in the
+  pipeline or the draft that the process that made it would not see. Schedule item
+  `independent-recount`.
+- **Release hold.** Publishing waits while a release-hold issue is open. A hold opens when a
+  source returns zero rows or less than half its usual count (since 19 Nov 2026), and since
+  27 Dec 2026 also when a field the study needs comes back missing or entirely empty, the sign of
+  a source changing its format (for example CISA renaming a date field). Catches: a broken or
+  changed source quietly counting zero.
+- **Tests before every pull, and a daily early warning.** The Quarterly pull and the monthly
+  Rebuild check run every test inside the pinned container before collecting. The Checks
+  workflow repeats that exact step on every change and daily at 06:17 ET (since 27 Dec 2026), so a
+  test that would stop a pull shows up at least a day ahead. Catches: a pull stopped on pull day
+  by a broken test (as almost happened with a website test on 27 Dec 2026).
+- **Checks confirmed after every push.** Claude waits for GitHub's result on each change before
+  reporting work done, and fixes a failure first (author, 27 Dec 2026). Catches: failures that
+  would otherwise sit unnoticed until the next morning.
+- **One rule for dates.** Every collected timestamp is read as UTC and a quarter holds the UTC
+  days from its first day to its last, so a flaw published late on 31 December US time belongs to
+  the next quarter; tests hold the rule in place (27 Dec 2026). Catches: records landing in the
+  wrong quarter.
+- **The hand check and the race list.** The author checks fix dates and AI credits by hand each
+  quarter (`docs/HAND_CHECK.md`); a second coder, or from 1 Mar 2027 a labelled AI backup check,
+  re-codes a sample. Catches: rule errors that counting cannot see.
+- **Pilot lessons log.** Anything odd during the pilot is written down the day it happens in a
+  private running page, so the March review starts from a list (since 27 Dec 2026).
+- **Locked core and the monthly rebuild.** The scoring and collection code is checksummed at the
+  freeze, and the Rebuild check rebuilds the container and re-runs the tests every month.
+  Catches: an unlogged change to a locked file, or an environment that no longer builds.
 - **Twice a year.** The conference sweep (January and July).
 - **Once a year.** The annual review and change window in March, then the external reviewer's
   independent review of the Q1 2027 provisional report.
@@ -337,7 +381,8 @@ study if they stop. Their full messages are in START HERE, section 6.
 | Saturdays, 08:00 | Newsletter review (research only) |
 | Mondays, 09:00, 4 Jan to 15 Feb 2027 | Weekly sync review and due Claude issues |
 | The 4th of each month, 18:00 | Monthly local backup: both repositories in full to the author's computer |
-| Sun 27 Dec 2026, 11:13 | Documentation deep dive, pass 3 of 3 (one-off) |
+| Tue 29 Dec 2026, 09:00 | Freeze prep before the author's 10:00 core freeze (one-off) |
+| The 2nd of each report month, 08:00 | Independent recount by a fresh helper before the author's approval (from 2 Jan 2027; each schedules the next) |
 
 ## The project's email address
 
