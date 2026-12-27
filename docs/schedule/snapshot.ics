@@ -1729,8 +1729,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261227
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Proofread every document before the pilot (Claud
- e\, alongside its three deep-dive passes)
+SUMMARY:✅ DONE [Claude] Snapshot: Proofread every document before the pil
+ ot (Claude\, alongside its three deep-dive passes)
 DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (author): because of d
  rift in the documentation\, read each document and note any error\, unclea
  r wording or inconsistency. Handed to Claude on 4 Dec 2026 (author: "I wil
@@ -3052,8 +3052,8 @@ DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 TRANSP:TRANSPARENT
-SUMMARY:[Claude] Snapshot: Documentation deep dive\, pass 3 of 3 (final\, b
- efore the freeze and the pilot)
+SUMMARY:✅ DONE [Claude] Snapshot: Documentation deep dive\, pass 3 of 3 (
+ final\, before the freeze and the pilot)
 DESCRIPTION:Responsible: Claude\n\nAdded 29 Nov 2026 (author). Every study 
  document\, public and private\, and every copy of one: each link opened an
  d checked (links check\, plus the outside links by hand where a script can

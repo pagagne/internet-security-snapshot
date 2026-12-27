@@ -2480,6 +2480,7 @@ items:
 - id: author-proofread
   owner: claude
   primary: true
+  done: "27 Dec 2026 (ended with deep-dive pass 3; record in the private deep-dive file)"
   title: Proofread every document before the pilot (Claude, alongside its three deep-dive passes)
   date: 2026-11-30
   days: 27
@@ -2596,6 +2597,7 @@ items:
 - id: deep-dive-3
   owner: claude
   primary: true   # primary chat only
+  done: "27 Dec 2026, run early at the author's request (\"can you start it now?\"); record in the private deep-dive file"
   title: Documentation deep dive, pass 3 of 3 (final, before the freeze and the pilot)
   date: 2026-12-27
   minutes: 180
