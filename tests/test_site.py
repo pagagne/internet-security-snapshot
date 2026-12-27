@@ -1,13 +1,30 @@
 """The project website (snapshot.site): home page current, run health is health only."""
 import datetime as dt
 import json
+import re
+import subprocess
 
 from snapshot import site
 
 
+def _has_git_history() -> bool:
+    try:
+        r = subprocess.run(["git", "log", "-1", "--format=%H", "--", "README.md"], cwd=site.ROOT,
+                           capture_output=True, text=True, timeout=30)
+        return r.returncode == 0 and bool(r.stdout.strip())
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
 def test_home_page_current_and_carries_mission_and_credits():
     t = site.home_html()
-    assert (site.SITE / "index.html").read_text() == t
+    built = (site.SITE / "index.html").read_text()
+    if not _has_git_history():
+        # the analysis container has no git history, so the page's "Updated" date (the README's
+        # last change, from git) cannot be worked out there; compare everything else (27 Dec 2026)
+        date = re.compile(r"Updated \d{1,2} [A-Z][a-z]{2} \d{4}")
+        built, t = date.sub("Updated DATE", built), date.sub("Updated DATE", t)
+    assert built == t
     assert '<h2 id="mission">Mission</h2>' in t and "Data sources and credits" in t and "Ransomware.live" in t
     assert 'href="reviewer/"' in t and 'href="health/"' in t
 
