@@ -1,4 +1,4 @@
-# Operations: how the study runs (updated 24 Dec 2026)
+# Operations: how the study runs (updated 27 Dec 2026)
 
 **What this page is for.** It explains how the study is run day to day through 2027: who does
 which work, where every date and task comes from, how records and decisions are kept, and how
@@ -333,7 +333,7 @@ study if they stop. Their full messages are in START HERE, section 6.
 
 | When (ET) | Task |
 |---|---|
-| Daily, 07:00 | Morning report: a brief of the day before, the schedule restart check, due Claude items, replies and runs, the what's-due and current-facts pages; it messages the author only when something needs him |
+| Daily, 07:00 | Morning report: a brief of the day before, the schedule health check (no successful run in 24 hours: it asks the author; author, 27 Dec 2026), due Claude items, replies and runs, the what's-due and current-facts pages; it messages the author only when something needs him |
 | Saturdays, 08:00 | Newsletter review (research only) |
 | Mondays, 09:00, 4 Jan to 15 Feb 2027 | Weekly sync review and due Claude issues |
 | The 4th of each month, 18:00 | Monthly local backup: both repositories in full to the author's computer |
