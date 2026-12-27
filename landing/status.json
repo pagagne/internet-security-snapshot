@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26 13:41 UTC",
+ "checked": "2026-12-27 01:02 UTC",
  "results": {
   "CVE List": {
    "state": "ok",
@@ -30,12 +30,12 @@
    "code": 200
   },
   "ransomware.live": {
-   "state": "unchecked",
-   "detail": "checked at each quarterly pull, not daily"
+   "state": "ok",
+   "at_pull": "2026-12-15"
   },
   "VulnCheck": {
-   "state": "unchecked",
-   "detail": "checked at each quarterly pull, not daily"
+   "state": "ok",
+   "at_pull": "2026-12-15"
   },
   "Shadowserver": {
    "state": "pending"
