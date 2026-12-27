@@ -442,6 +442,15 @@ def history_section(metrics: dict, history: list[dict]) -> list[str]:
 HOLD_LABEL = "release-hold"
 
 
+def field_problems(metrics: dict) -> list[str]:
+    """Required fields (EXPECTED_FIELDS) that came back missing or all empty. Before 27 Dec 2026
+    these were only listed in the drift section; a renamed field (say CISA's dateAdded) would then
+    have left rows in place with an empty date and the quarter's count quietly at zero, so since
+    27 Dec 2026 (author, "Yes, today") they hold the release too."""
+    return [f"{rel}: field {c} is {st}" for rel, cols in (metrics.get("fields") or {}).items()
+            for c, st in cols.items() if st != "ok"]
+
+
 def hold_issue(metrics: dict, run_url: str = "") -> tuple[str, str] | None:
     """Title and body of the GitHub issue a hold opens (author, 19 Nov 2026: an issue assigned
     to the author, and publishing waits until it is closed). None when nothing is held."""
@@ -454,13 +463,20 @@ def hold_issue(metrics: dict, run_url: str = "") -> tuple[str, str] | None:
                 f"did not run.\n\nError: {metrics['error']}\n\nPublishing waits while this issue "
                 "is open. Claude fixes the report and reruns it on the frozen bundle; the author "
                 "closes the issue.\n" + (f"\nRun: {run_url}\n" if run_url else ""))
-    if not metrics.get("hold_release"):
+    fields = field_problems(metrics)
+    if not metrics.get("hold_release") and not fields:
         return None
-    title = f"[Author] Release hold: {q} {run} - a source returned too few rows"
+    if metrics.get("hold_release"):
+        title = f"[Author] Release hold: {q} {run} - a source returned too few rows"
+    else:
+        title = f"[Author] Release hold: {q} {run} - a source's format changed"
     body = "\n".join([
-        f"The {q} {run} pull returned fewer rows than its history allows (risk R9, watch-list W1: "
-        "zero rows, or below half the average of the last four quarters).", "",
-        *[f"- {f}" for f in metrics.get("history_flags", [])], "",
+        *([f"The {q} {run} pull returned fewer rows than its history allows (risk R9, watch-list W1: "
+           "zero rows, or below half the average of the last four quarters).", "",
+           *[f"- {f}" for f in metrics.get("history_flags", [])], ""] if metrics.get("hold_release") else []),
+        *(["A field the study needs came back missing or entirely empty, so the source's format "
+           "has probably changed and its counts cannot be trusted (added 27 Dec 2026).", "",
+           *[f"- {f}" for f in fields], ""] if fields else []),
         "Publishing waits while this issue is open. Claude checks each flagged source by hand and "
         "reports here; the author decides a rerun or a gap note, then closes the issue.",
         "", f"Run: {run_url}" if run_url else ""]).strip() + "\n"

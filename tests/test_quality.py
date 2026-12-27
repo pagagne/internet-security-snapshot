@@ -118,3 +118,24 @@ def test_sec_search_diagnostics_do_not_shadow_quarter(tmp_path):
         "per_1000_registrants": 0.13, "search_diagnostics": {"q1": {"total_hits": 3}}}))
     md, m = quality.build(b)
     assert m["window_fraction"] < 1.0 and "Search q1" in md
+
+
+def test_missing_or_empty_required_field_holds_the_release():
+    # 27 Dec 2026: a renamed source field (e.g. CISA's dateAdded) must stop publishing, not count zero
+    from snapshot.quality import hold_issue, field_problems
+    ok = {"quarter": "2026Q4", "run": "provisional", "hold_release": False,
+          "fields": {"kev/kev_entries.parquet": {"cve_id": "ok", "date_added": "ok"}}}
+    assert field_problems(ok) == [] and hold_issue(ok) is None
+    bad = {**ok, "fields": {"kev/kev_entries.parquet": {"cve_id": "ok", "date_added": "empty"}}}
+    title, body = hold_issue(bad)
+    assert "format changed" in title and "date_added is empty" in body
+
+
+def test_renamed_kev_field_is_seen_as_empty(tmp_path):
+    import pandas as pd
+    from snapshot.quality import source_counts
+    (tmp_path / "kev").mkdir()
+    pd.DataFrame({"cve_id": ["CVE-2026-1"], "date_added": [None], "vendor": ["x"], "product": ["y"]}).to_parquet(
+        tmp_path / "kev" / "kev_entries.parquet")
+    _, fields = source_counts(tmp_path)
+    assert fields["kev/kev_entries.parquet"]["date_added"] == "empty"
