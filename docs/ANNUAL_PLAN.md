@@ -38,6 +38,7 @@ Every workflow that GitHub starts on its own timer, read from `.github/workflows
 | Author | Annual review and change window | day 15, Mar, 2027-03 to 2030-03, 11:00 ET |
 | External reviewer | Second coder - 20 blinded items | day 29, Jan, Apr, Jul, Oct, 2027-04 to 2028-01 (14 days) |
 | Claude | Draft the provisional evaluation; load the hand-check lists | day 1, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
+| Claude | Independent recount of the headline figures by a fresh helper (before the author approves) | day 2, Jan, Feb, Apr, May, Jul, Aug, Oct, Nov, 2027-01 to 2028-02, 08:00 ET |
 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) | day 3, Jan, Jul, 2027-01 to 2028-01 |
 | Claude | Quarterly web sweep for AI-run attack reports (X3) | day 3, Jan, Apr, Jul, Oct, 2027-01 to 2028-01 |
 | Claude | Copy the Drive backup's inventory and small private data into the Claude project | day 4, every month, 2026-11 to 2027-12 |
@@ -224,6 +225,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Fri 01 Jan 2027 | Claude | Tell the pilot witnesses the pilot collection and lock record are ready to check |
 | Fri 01 Jan 2027, 06:00 UTC | GitHub | Quarterly pull, provisional run |
 | Fri 01 Jan 2027, 12:41 UTC | GitHub | Landing-page snapshot (Q4 2026 pilot run) |
+| Sat 02 Jan 2027, 08:00 ET | Claude | Independent recount of the headline figures by a fresh helper (before the author approves) |
 | Sat 02 Jan 2027, 10:00 ET | Paul | Approve the provisional draft |
 | Sun 03 Jan 2027 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
 | Sun 03 Jan 2027 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) |
@@ -261,6 +263,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Mon 01 Feb 2027, 06:00 UTC | GitHub | Quarterly pull, final run |
 | Tue 02 Feb 2027 | Claude | Quarterly document refresh after the final run |
 | Tue 02 Feb 2027 | Claude | Extend the published ransomware monthly series with the quarter just pulled |
+| Tue 02 Feb 2027, 08:00 ET | Claude | Independent recount of the headline figures by a fresh helper (before the author approves) |
 | Tue 02 Feb 2027, 10:00 ET | Paul | Final-run check and approve the final results |
 | Wed 03 Feb 2027 | Claude | Prepare the 8 Feb session |
 | Wed 03 Feb 2027 | Claude | Compare the pilot with what we expected (docs/PILOT_EXPECTATIONS.md) |
@@ -301,6 +304,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Thu 01 Apr 2027, 06:00 UTC | GitHub | Quarterly pull, provisional run |
 | Thu 01 Apr 2027, 12:41 UTC | GitHub | Landing-page snapshot (Q1 2027 run) |
 | Fri 02 Apr 2027 | Claude | Send the reviewer the Q1 2027 review packet |
+| Fri 02 Apr 2027, 08:00 ET | Claude | Independent recount of the headline figures by a fresh helper (before the author approves) |
 | Fri 02 Apr 2027, 10:00 ET | Paul | Approve the provisional draft |
 | Sat 03 Apr 2027 to 28 Apr | Reviewer | Independent review of the Q1 2027 provisional report |
 | Sat 03 Apr 2027 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
@@ -324,6 +328,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sat 01 May 2027, 06:00 UTC | GitHub | Quarterly pull, final run |
 | Sun 02 May 2027 | Claude | Quarterly document refresh after the final run |
 | Sun 02 May 2027 | Claude | Extend the published ransomware monthly series with the quarter just pulled |
+| Sun 02 May 2027, 08:00 ET | Claude | Independent recount of the headline figures by a fresh helper (before the author approves) |
 | Sun 02 May 2027, 10:00 ET | Paul | Final-run check and approve the final results |
 | Tue 04 May 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
 | Thu 06 May 2027, 10:00 ET | Paul | Review the go-live draft with Claude |
@@ -338,6 +343,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Thu 01 Jul 2027 | Claude | Draft the provisional evaluation; load the hand-check lists |
 | Thu 01 Jul 2027, 06:00 UTC | GitHub | Quarterly pull, provisional run |
 | Thu 01 Jul 2027, 12:41 UTC | GitHub | Landing-page snapshot (Q2 2027 run) |
+| Fri 02 Jul 2027, 08:00 ET | Claude | Independent recount of the headline figures by a fresh helper (before the author approves) |
 | Fri 02 Jul 2027, 10:00 ET | Paul | Approve the provisional draft |
 | Sat 03 Jul 2027 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
 | Sat 03 Jul 2027 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) |
@@ -362,6 +368,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sun 01 Aug 2027, 06:00 UTC | GitHub | Quarterly pull, final run |
 | Mon 02 Aug 2027 | Claude | Quarterly document refresh after the final run |
 | Mon 02 Aug 2027 | Claude | Extend the published ransomware monthly series with the quarter just pulled |
+| Mon 02 Aug 2027, 08:00 ET | Claude | Independent recount of the headline figures by a fresh helper (before the author approves) |
 | Mon 02 Aug 2027, 10:00 ET | Paul | Final-run check and approve the final results |
 | Wed 04 Aug 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
 | Fri 06 Aug 2027, 10:00 ET | Paul | Review the go-live draft with Claude |
@@ -378,6 +385,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Fri 01 Oct 2027 | Claude | Draft the provisional evaluation; load the hand-check lists |
 | Fri 01 Oct 2027, 06:00 UTC | GitHub | Quarterly pull, provisional run |
 | Fri 01 Oct 2027, 12:41 UTC | GitHub | Landing-page snapshot (Q3 2027 run) |
+| Sat 02 Oct 2027, 08:00 ET | Claude | Independent recount of the headline figures by a fresh helper (before the author approves) |
 | Sat 02 Oct 2027, 10:00 ET | Paul | Approve the provisional draft |
 | Sun 03 Oct 2027 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
 | Mon 04 Oct 2027 to 28 Oct | Paul | Quarterly hand-check window |
@@ -396,6 +404,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Mon 01 Nov 2027, 06:00 UTC | GitHub | Quarterly pull, final run |
 | Tue 02 Nov 2027 | Claude | Quarterly document refresh after the final run |
 | Tue 02 Nov 2027 | Claude | Extend the published ransomware monthly series with the quarter just pulled |
+| Tue 02 Nov 2027, 08:00 ET | Claude | Independent recount of the headline figures by a fresh helper (before the author approves) |
 | Tue 02 Nov 2027, 10:00 ET | Paul | Final-run check and approve the final results |
 | Thu 04 Nov 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
 | Sat 06 Nov 2027, 10:00 ET | Paul | Review the go-live draft with Claude |
@@ -412,6 +421,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sat 01 Jan 2028 | Claude | Draft the provisional evaluation; load the hand-check lists |
 | Sat 01 Jan 2028, 06:00 UTC | GitHub | Quarterly pull, provisional run |
 | Sat 01 Jan 2028, 12:41 UTC | GitHub | Landing-page snapshot (Q4 2027 run) |
+| Sun 02 Jan 2028, 08:00 ET | Claude | Independent recount of the headline figures by a fresh helper (before the author approves) |
 | Sun 02 Jan 2028, 10:00 ET | Paul | Approve the provisional draft |
 | Mon 03 Jan 2028 | Claude | Quarterly web sweep for AI-run attack reports (X3) |
 | Mon 03 Jan 2028 | Claude | Sweep conference talk lists for AI-attack cases (twice a year) |
@@ -433,6 +443,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Tue 01 Feb 2028, 06:00 UTC | GitHub | Quarterly pull, final run |
 | Wed 02 Feb 2028 | Claude | Quarterly document refresh after the final run |
 | Wed 02 Feb 2028 | Claude | Extend the published ransomware monthly series with the quarter just pulled |
+| Wed 02 Feb 2028, 08:00 ET | Claude | Independent recount of the headline figures by a fresh helper (before the author approves) |
 | Wed 02 Feb 2028, 10:00 ET | Paul | Final-run check and approve the final results |
 | Thu 10 Feb 2028, 07:17 UTC | GitHub | Rebuild check of the latest frozen bundle |
 | Sun 13 Feb 2028 | Claude | Score the second coder's answer file; publish agreement |

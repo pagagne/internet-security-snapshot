@@ -3278,6 +3278,29 @@ DESCRIPTION:Responsible: GitHub\n\n\n\nSource: https://github.com/pagagne/i
 CATEGORIES:GitHub (automatic)
 END:VEVENT
 BEGIN:VEVENT
+UID:independent-recount@2027-01-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20270102T130000Z
+DTEND:20270102T133000Z
+SUMMARY:[Claude] Snapshot: Independent recount of the headline figures by a
+  fresh helper (before the author approves)
+DESCRIPTION:Responsible: Claude\n\nAdded 27 Dec 2026 (author: "add the help
+ er every quarter without my check")\, so the study does not grade its own 
+ work. Before the author's 10:00 approval of each provisional (Jan\, Apr\, 
+ Jul\, Oct) and final (Feb\, May\, Aug\, Nov) report\, Claude starts a sepa
+ rate helper that has not seen the draft's making. From the frozen pull bun
+ dle alone it recounts: CVEs published in the quarter (T5)\, KEV additions 
+ in the quarter\, the cohort size\, the race outcomes won\, lost and open (
+ T1)\, ransomware postings and SEC filings (T6)\, and AI-credited CVEs at t
+ he low end and headline (T7)\, then compares each with the draft report. A
+ ny mismatch is resolved and explained to the author before he approves\; t
+ he result (match or mismatch\, never private figures) goes in the session 
+ log and the private pilot-lessons log or run record.\n\nSource: https://gi
+ thub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedu
+ le.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:approve-provisional@2027-01-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20270102T150000Z
@@ -4003,6 +4026,29 @@ DESCRIPTION:Responsible: Claude\n\nAfter each final pull\, append the quart
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:independent-recount@2027-02-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20270202T130000Z
+DTEND:20270202T133000Z
+SUMMARY:[Claude] Snapshot: Independent recount of the headline figures by a
+  fresh helper (before the author approves)
+DESCRIPTION:Responsible: Claude\n\nAdded 27 Dec 2026 (author: "add the help
+ er every quarter without my check")\, so the study does not grade its own 
+ work. Before the author's 10:00 approval of each provisional (Jan\, Apr\, 
+ Jul\, Oct) and final (Feb\, May\, Aug\, Nov) report\, Claude starts a sepa
+ rate helper that has not seen the draft's making. From the frozen pull bun
+ dle alone it recounts: CVEs published in the quarter (T5)\, KEV additions 
+ in the quarter\, the cohort size\, the race outcomes won\, lost and open (
+ T1)\, ransomware postings and SEC filings (T6)\, and AI-credited CVEs at t
+ he low end and headline (T7)\, then compares each with the draft report. A
+ ny mismatch is resolved and explained to the author before he approves\; t
+ he result (match or mismatch\, never private figures) goes in the session 
+ log and the private pilot-lessons log or run record.\n\nSource: https://gi
+ thub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedu
+ le.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:approve-final@2027-02-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20270202T150000Z
@@ -4701,6 +4747,29 @@ DESCRIPTION:Responsible: Claude\n\nOnce the provisional Q1 2027 report is a
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:independent-recount@2027-04-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20270402T120000Z
+DTEND:20270402T123000Z
+SUMMARY:[Claude] Snapshot: Independent recount of the headline figures by a
+  fresh helper (before the author approves)
+DESCRIPTION:Responsible: Claude\n\nAdded 27 Dec 2026 (author: "add the help
+ er every quarter without my check")\, so the study does not grade its own 
+ work. Before the author's 10:00 approval of each provisional (Jan\, Apr\, 
+ Jul\, Oct) and final (Feb\, May\, Aug\, Nov) report\, Claude starts a sepa
+ rate helper that has not seen the draft's making. From the frozen pull bun
+ dle alone it recounts: CVEs published in the quarter (T5)\, KEV additions 
+ in the quarter\, the cohort size\, the race outcomes won\, lost and open (
+ T1)\, ransomware postings and SEC filings (T6)\, and AI-credited CVEs at t
+ he low end and headline (T7)\, then compares each with the draft report. A
+ ny mismatch is resolved and explained to the author before he approves\; t
+ he result (match or mismatch\, never private figures) goes in the session 
+ log and the private pilot-lessons log or run record.\n\nSource: https://gi
+ thub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedu
+ le.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:approve-provisional@2027-04-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20270402T140000Z
@@ -5111,6 +5180,29 @@ DESCRIPTION:Responsible: Claude\n\nAfter each final pull\, append the quart
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:independent-recount@2027-05-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20270502T120000Z
+DTEND:20270502T123000Z
+SUMMARY:[Claude] Snapshot: Independent recount of the headline figures by a
+  fresh helper (before the author approves)
+DESCRIPTION:Responsible: Claude\n\nAdded 27 Dec 2026 (author: "add the help
+ er every quarter without my check")\, so the study does not grade its own 
+ work. Before the author's 10:00 approval of each provisional (Jan\, Apr\, 
+ Jul\, Oct) and final (Feb\, May\, Aug\, Nov) report\, Claude starts a sepa
+ rate helper that has not seen the draft's making. From the frozen pull bun
+ dle alone it recounts: CVEs published in the quarter (T5)\, KEV additions 
+ in the quarter\, the cohort size\, the race outcomes won\, lost and open (
+ T1)\, ransomware postings and SEC filings (T6)\, and AI-credited CVEs at t
+ he low end and headline (T7)\, then compares each with the draft report. A
+ ny mismatch is resolved and explained to the author before he approves\; t
+ he result (match or mismatch\, never private figures) goes in the session 
+ log and the private pilot-lessons log or run record.\n\nSource: https://gi
+ thub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedu
+ le.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:approve-final@2027-05-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20270502T140000Z
@@ -5337,6 +5429,29 @@ SUMMARY:[GitHub] Snapshot: Landing-page snapshot (Q2 2027 run)
 DESCRIPTION:Responsible: GitHub\n\n\n\nSource: https://github.com/pagagne/i
  nternet-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:GitHub (automatic)
+END:VEVENT
+BEGIN:VEVENT
+UID:independent-recount@2027-07-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20270702T120000Z
+DTEND:20270702T123000Z
+SUMMARY:[Claude] Snapshot: Independent recount of the headline figures by a
+  fresh helper (before the author approves)
+DESCRIPTION:Responsible: Claude\n\nAdded 27 Dec 2026 (author: "add the help
+ er every quarter without my check")\, so the study does not grade its own 
+ work. Before the author's 10:00 approval of each provisional (Jan\, Apr\, 
+ Jul\, Oct) and final (Feb\, May\, Aug\, Nov) report\, Claude starts a sepa
+ rate helper that has not seen the draft's making. From the frozen pull bun
+ dle alone it recounts: CVEs published in the quarter (T5)\, KEV additions 
+ in the quarter\, the cohort size\, the race outcomes won\, lost and open (
+ T1)\, ransomware postings and SEC filings (T6)\, and AI-credited CVEs at t
+ he low end and headline (T7)\, then compares each with the draft report. A
+ ny mismatch is resolved and explained to the author before he approves\; t
+ he result (match or mismatch\, never private figures) goes in the session 
+ log and the private pilot-lessons log or run record.\n\nSource: https://gi
+ thub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedu
+ le.yaml
+CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:approve-provisional@2027-07-02@internet-security-snapshot
@@ -5785,6 +5900,29 @@ DESCRIPTION:Responsible: Claude\n\nAfter each final pull\, append the quart
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:independent-recount@2027-08-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20270802T120000Z
+DTEND:20270802T123000Z
+SUMMARY:[Claude] Snapshot: Independent recount of the headline figures by a
+  fresh helper (before the author approves)
+DESCRIPTION:Responsible: Claude\n\nAdded 27 Dec 2026 (author: "add the help
+ er every quarter without my check")\, so the study does not grade its own 
+ work. Before the author's 10:00 approval of each provisional (Jan\, Apr\, 
+ Jul\, Oct) and final (Feb\, May\, Aug\, Nov) report\, Claude starts a sepa
+ rate helper that has not seen the draft's making. From the frozen pull bun
+ dle alone it recounts: CVEs published in the quarter (T5)\, KEV additions 
+ in the quarter\, the cohort size\, the race outcomes won\, lost and open (
+ T1)\, ransomware postings and SEC filings (T6)\, and AI-credited CVEs at t
+ he low end and headline (T7)\, then compares each with the draft report. A
+ ny mismatch is resolved and explained to the author before he approves\; t
+ he result (match or mismatch\, never private figures) goes in the session 
+ log and the private pilot-lessons log or run record.\n\nSource: https://gi
+ thub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedu
+ le.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:approve-final@2027-08-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20270802T140000Z
@@ -6056,6 +6194,29 @@ SUMMARY:[GitHub] Snapshot: Landing-page snapshot (Q3 2027 run)
 DESCRIPTION:Responsible: GitHub\n\n\n\nSource: https://github.com/pagagne/i
  nternet-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:GitHub (automatic)
+END:VEVENT
+BEGIN:VEVENT
+UID:independent-recount@2027-10-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20271002T120000Z
+DTEND:20271002T123000Z
+SUMMARY:[Claude] Snapshot: Independent recount of the headline figures by a
+  fresh helper (before the author approves)
+DESCRIPTION:Responsible: Claude\n\nAdded 27 Dec 2026 (author: "add the help
+ er every quarter without my check")\, so the study does not grade its own 
+ work. Before the author's 10:00 approval of each provisional (Jan\, Apr\, 
+ Jul\, Oct) and final (Feb\, May\, Aug\, Nov) report\, Claude starts a sepa
+ rate helper that has not seen the draft's making. From the frozen pull bun
+ dle alone it recounts: CVEs published in the quarter (T5)\, KEV additions 
+ in the quarter\, the cohort size\, the race outcomes won\, lost and open (
+ T1)\, ransomware postings and SEC filings (T6)\, and AI-credited CVEs at t
+ he low end and headline (T7)\, then compares each with the draft report. A
+ ny mismatch is resolved and explained to the author before he approves\; t
+ he result (match or mismatch\, never private figures) goes in the session 
+ log and the private pilot-lessons log or run record.\n\nSource: https://gi
+ thub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedu
+ le.yaml
+CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:approve-provisional@2027-10-02@internet-security-snapshot
@@ -6385,6 +6546,29 @@ DESCRIPTION:Responsible: Claude\n\nAfter each final pull\, append the quart
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
+UID:independent-recount@2027-11-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20271102T120000Z
+DTEND:20271102T123000Z
+SUMMARY:[Claude] Snapshot: Independent recount of the headline figures by a
+  fresh helper (before the author approves)
+DESCRIPTION:Responsible: Claude\n\nAdded 27 Dec 2026 (author: "add the help
+ er every quarter without my check")\, so the study does not grade its own 
+ work. Before the author's 10:00 approval of each provisional (Jan\, Apr\, 
+ Jul\, Oct) and final (Feb\, May\, Aug\, Nov) report\, Claude starts a sepa
+ rate helper that has not seen the draft's making. From the frozen pull bun
+ dle alone it recounts: CVEs published in the quarter (T5)\, KEV additions 
+ in the quarter\, the cohort size\, the race outcomes won\, lost and open (
+ T1)\, ransomware postings and SEC filings (T6)\, and AI-credited CVEs at t
+ he low end and headline (T7)\, then compares each with the draft report. A
+ ny mismatch is resolved and explained to the author before he approves\; t
+ he result (match or mismatch\, never private figures) goes in the session 
+ log and the private pilot-lessons log or run record.\n\nSource: https://gi
+ thub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedu
+ le.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:approve-final@2027-11-02@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20271102T140000Z
@@ -6661,6 +6845,29 @@ SUMMARY:[GitHub] Snapshot: Landing-page snapshot (Q4 2027 run)
 DESCRIPTION:Responsible: GitHub\n\n\n\nSource: https://github.com/pagagne/i
  nternet-security-snapshot/blob/main/docs/schedule/schedule.yaml
 CATEGORIES:GitHub (automatic)
+END:VEVENT
+BEGIN:VEVENT
+UID:independent-recount@2028-01-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20280102T130000Z
+DTEND:20280102T133000Z
+SUMMARY:[Claude] Snapshot: Independent recount of the headline figures by a
+  fresh helper (before the author approves)
+DESCRIPTION:Responsible: Claude\n\nAdded 27 Dec 2026 (author: "add the help
+ er every quarter without my check")\, so the study does not grade its own 
+ work. Before the author's 10:00 approval of each provisional (Jan\, Apr\, 
+ Jul\, Oct) and final (Feb\, May\, Aug\, Nov) report\, Claude starts a sepa
+ rate helper that has not seen the draft's making. From the frozen pull bun
+ dle alone it recounts: CVEs published in the quarter (T5)\, KEV additions 
+ in the quarter\, the cohort size\, the race outcomes won\, lost and open (
+ T1)\, ransomware postings and SEC filings (T6)\, and AI-credited CVEs at t
+ he low end and headline (T7)\, then compares each with the draft report. A
+ ny mismatch is resolved and explained to the author before he approves\; t
+ he result (match or mismatch\, never private figures) goes in the session 
+ log and the private pilot-lessons log or run record.\n\nSource: https://gi
+ thub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedu
+ le.yaml
+CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT
 UID:approve-provisional@2028-01-02@internet-security-snapshot
@@ -7028,6 +7235,29 @@ DESCRIPTION:Responsible: Claude\n\nAfter each final pull\, append the quart
  ory (author\, 19 Dec 2026\, "Background + backfill").\n\nSource: https://g
  ithub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/sched
  ule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
+UID:independent-recount@2028-02-02@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20280202T130000Z
+DTEND:20280202T133000Z
+SUMMARY:[Claude] Snapshot: Independent recount of the headline figures by a
+  fresh helper (before the author approves)
+DESCRIPTION:Responsible: Claude\n\nAdded 27 Dec 2026 (author: "add the help
+ er every quarter without my check")\, so the study does not grade its own 
+ work. Before the author's 10:00 approval of each provisional (Jan\, Apr\, 
+ Jul\, Oct) and final (Feb\, May\, Aug\, Nov) report\, Claude starts a sepa
+ rate helper that has not seen the draft's making. From the frozen pull bun
+ dle alone it recounts: CVEs published in the quarter (T5)\, KEV additions 
+ in the quarter\, the cohort size\, the race outcomes won\, lost and open (
+ T1)\, ransomware postings and SEC filings (T6)\, and AI-credited CVEs at t
+ he low end and headline (T7)\, then compares each with the draft report. A
+ ny mismatch is resolved and explained to the author before he approves\; t
+ he result (match or mismatch\, never private figures) goes in the session 
+ log and the private pilot-lessons log or run record.\n\nSource: https://gi
+ thub.com/pagagne/internet-security-snapshot/blob/main/docs/schedule/schedu
+ le.yaml
 CATEGORIES:Claude
 END:VEVENT
 BEGIN:VEVENT

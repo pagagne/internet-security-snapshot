@@ -1889,6 +1889,24 @@ items:
     15 Mar annual review (registered core), or declined with a reason; and fix at once any
     privacy finding in a public file, with the author's approval.
 
+- id: independent-recount
+  owner: claude
+  primary: true
+  title: Independent recount of the headline figures by a fresh helper (before the author approves)
+  repeat: {months: [1, 2, 4, 5, 7, 8, 10, 11], day: 2, from: 2027-01, until: 2028-02}
+  time: "08:00"
+  minutes: 30
+  details: >
+    Added 27 Dec 2026 (author: "add the helper every quarter without my check"), so the study
+    does not grade its own work. Before the author's 10:00 approval of each provisional (Jan, Apr,
+    Jul, Oct) and final (Feb, May, Aug, Nov) report, Claude starts a separate helper that has not
+    seen the draft's making. From the frozen pull bundle alone it recounts: CVEs published in the
+    quarter (T5), KEV additions in the quarter, the cohort size, the race outcomes won, lost and
+    open (T1), ransomware postings and SEC filings (T6), and AI-credited CVEs at the low end and
+    headline (T7), then compares each with the draft report. Any mismatch is resolved and
+    explained to the author before he approves; the result (match or mismatch, never private
+    figures) goes in the session log and the private pilot-lessons log or run record.
+
 - id: final-summary
   owner: claude
   title: Summarize provisional-to-final changes; prepare the release
