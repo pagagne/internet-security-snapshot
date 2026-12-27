@@ -1801,10 +1801,11 @@ items:
   details: >
     About 1½ hours in the Hand Check app at any time from the 4th to the 28th: fix dates for
     the cohort and the race list, slot (c) checks, AI-credit spot checks, re-shown items, and the AI-attack candidates from the
-    quarter's web sweep (keep or exclude each); and the three quarterly hand downloads, about
-    15 minutes, step by step in docs/HAND_CHECK.md, "Quarterly hand downloads": the HHS OCR breach
-    list (X17, decided 29 Oct), the UK ICO incident-trends data (X22) and the Shadowserver
-    dashboard check for an AI-server category (X11), both added 26 Dec 2026.
+    quarter's web sweep (keep or exclude each); and the four quarterly hand downloads, about
+    20 minutes, step by step in docs/HAND_CHECK.md, "Quarterly hand downloads": the HHS OCR breach
+    list (X17, decided 29 Oct), the UK ICO incident-trends data (X22), the Shadowserver
+    dashboard check for an AI-server category (X11) and Japan's PPC quarterly breach report
+    (X22), all but the first added 26 Dec 2026.
 
 - id: hand-check-reminder
   owner: author

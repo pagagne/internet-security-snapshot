@@ -88,8 +88,8 @@ out and reported as pending.
 
 ## Quarterly hand downloads
 
-Done once a quarter in the hand-check window (the 4th to the 28th), about 15 minutes for all
-three. These sites refuse automated readers, so a person opens them in an ordinary browser, as
+Done once a quarter in the hand-check window (the 4th to the 28th), about 20 minutes for all
+four. These sites refuse automated readers, so a person opens them in an ordinary browser, as
 each site allows; nothing is worked around. Attach each file to the primary chat and say which quarter it is for. Claude keeps only
 quarterly counts: no organisation names, no addresses, nothing about a single host.
 
@@ -150,6 +150,25 @@ were found and reported. The report repeats these points beside any ICO figure.
 
 The ICO publishes about a month after a quarter ends, so the January window usually reads the
 data up to the previous quarter but one; the report says which quarter the data reaches.
+
+### D. Japan breach reports, PPC quarterly report (X22), about 3 minutes
+
+Added 26 Dec 2026 (author: "I want Japan in that slice"). Japan's Personal Information
+Protection Commission publishes a short PDF each quarter, about two months after the quarter
+ends (for example the July to September 2026 report came out on 25 Nov 2026). Its terms are the
+Public Data License 1.0: free use with the source named.
+
+1. Open https://www.ppc.go.jp/ in your browser and search the site for 漏えい等報告の処理状況
+   (or open the press-release list, 報道発表). The newest item is titled like
+   "令和８年度第２四半期における漏えい等報告の処理状況".
+2. Open its PDF (the file name ends in `quarter-report_roueihoukoku.pdf`) and save it.
+3. Attach it to the primary chat with the words "Japan PPC report".
+4. Claude reads the tables: reports processed each quarter (businesses, national bodies, local
+   governments) and, for businesses, reports where a malicious purpose is suspected (不正の目的;
+   this covers unauthorized access). Only counts are kept; the report has no organisation names.
+
+If the newest report is the same one as last quarter's, say so; Japan's quarters run April to
+June, July to September, October to December and January to March.
 
 ### C. Exposed AI servers, Shadowserver dashboard (X11 exposure half), about 5 minutes
 

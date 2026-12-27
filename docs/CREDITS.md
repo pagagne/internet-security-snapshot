@@ -1,4 +1,4 @@
-# Data sources and credits (updated 4 Dec 2026)
+# Data sources and credits (updated 26 Dec 2026)
 
 Built from `config/credits.yaml` by `python -m snapshot.credits build`; do not edit by hand. The same block is printed on every report page and its PDF, on the landing page and on the website. Terms and permissions behind each line: `docs/TERMS_OF_USE.md`, `docs/PERMISSIONS.md`.
 
@@ -34,6 +34,7 @@ The study uses public and permissioned data. Every source whose data it uses is 
 - Alerts: BSI (Germany) and KrCERT/CC (Korea), each alert cited by title, date and link. <https://www.bsi.bund.de/>
 - Health-sector breaches: US Department of Health and Human Services, Office for Civil Rights breach portal (counts only). <https://ocrportal.hhs.gov/ocr/breach/>
 - Data breach trends: Information Commissioner's Office, under the Open Government Licence v3.0. <https://ico.org.uk/>
+- Breach report counts: Personal Information Protection Commission, Japan (個人情報保護委員会), quarterly reports on breach reports, processed by the study (Public Data License 1.0). <https://www.ppc.go.jp/>
 - Office of the Australian Information Commissioner website - www.oaic.gov.au (CC BY 4.0). <https://www.oaic.gov.au/>
 - Breach notification counts: Singapore's Personal Data Protection Commission and ENISA (EU Agency for Cybersecurity) published reports, each cited by title and link. <https://www.enisa.europa.eu/>
 
@@ -62,5 +63,6 @@ The study uses public and permissioned data. Every source whose data it uses is 
 - **BSI and KrCERT/CC**: Public alerts, cited per alert (titles, CVE IDs and dates only); credited because the study uses them (19 Nov 2026).
 - **HHS OCR breach portal**: US government records; counts only, no entity names.
 - **UK ICO**: Open Government Licence v3.0.
+- **Japan PPC**: Public Data License 1.0 (公共データ利用規約 第1.0版), source named and processing stated (26 Dec 2026).
 - **OAIC**: CC BY 4.0, credit as worded by the OAIC.
 - **Singapore PDPC and ENISA**: Published reports, counts cited per report; credited because the study uses them (19 Nov 2026).

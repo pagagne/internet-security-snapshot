@@ -37,7 +37,7 @@ pieces:
   - {name: "Web patch adoption (HTTP Archive)", tier: companion, collected: true,  measures: [X27]}   # BigQuery task httparchive_quarterly, first run 26 Dec 2026 (author asked to run it at once); quarterly from 4 Jan
   - {name: "Bot and AI traffic",               tier: companion, collected: true,  measures: [X4, X21]}
   - {name: "National alerts",                  tier: companion, collected: true , measures: [X19]}   # research task x19_national_alerts (CERT-FR, JPCERT/CC), first run 23 Dec 2026 (author, 23 Dec 2026: fill the gray slices)
-  - {name: "Breaches outside the US, HHS",     tier: companion, collected: true,  measures: [X17, X22]}   # both lists saved by hand each quarter (docs/HAND_CHECK.md); first downloads worked 26 Dec 2026 (author)
+  - {name: "Breaches: US health, UK and Japan", tier: companion, collected: true,  measures: [X17, X22]}   # HHS, UK ICO and Japan PPC saved by hand each quarter (docs/HAND_CHECK.md A, B, D); HHS and ICO first downloads 26 Dec 2026; Japan added 26 Dec (author)
   - {name: "Honeypot activity (SANS)",         tier: companion, collected: true,  measures: [X14, X23]}
   - {name: "Patch adoption (deps.dev)",        tier: companion, collected: true,  measures: [X16]}   # Research depsdev_adoption, first quarterly reading 26 Dec 2026 (author, by card: run it now); private
   - {name: "Zero-day list",                    tier: companion, collected: true , measures: [X15]}   # research task x15_zero_days (Project Zero sheet), first run 23 Dec 2026 (author, 23 Dec 2026: fill the gray slices)

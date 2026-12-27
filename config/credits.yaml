@@ -155,6 +155,12 @@ sources:
     link: https://ico.org.uk/
     basis: Open Government Licence v3.0
     part: exploratory
+  - key: jp_ppc
+    name: Japan PPC
+    credit: "Breach report counts: Personal Information Protection Commission, Japan (個人情報保護委員会), quarterly reports on breach reports, processed by the study (Public Data License 1.0)."
+    link: https://www.ppc.go.jp/
+    basis: Public Data License 1.0 (公共データ利用規約 第1.0版), source named and processing stated (26 Dec 2026)
+    part: exploratory
   - key: oaic
     name: OAIC
     credit: "Office of the Australian Information Commissioner website - www.oaic.gov.au (CC BY 4.0)."

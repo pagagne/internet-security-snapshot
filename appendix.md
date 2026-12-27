@@ -1,6 +1,6 @@
 # Appendix: documents, data sources and workflows
 
-*Updated 24 Dec 2026*
+*Updated 26 Dec 2026*
 
 [Back to the landing page](README.md) · [Results page](results.md)
 
@@ -109,6 +109,7 @@ The study uses public and permissioned data. Every source whose data it uses is 
 - Alerts: BSI (Germany) and KrCERT/CC (Korea), each alert cited by title, date and link. <https://www.bsi.bund.de/>
 - Health-sector breaches: US Department of Health and Human Services, Office for Civil Rights breach portal (counts only). <https://ocrportal.hhs.gov/ocr/breach/>
 - Data breach trends: Information Commissioner's Office, under the Open Government Licence v3.0. <https://ico.org.uk/>
+- Breach report counts: Personal Information Protection Commission, Japan (個人情報保護委員会), quarterly reports on breach reports, processed by the study (Public Data License 1.0). <https://www.ppc.go.jp/>
 - Office of the Australian Information Commissioner website - www.oaic.gov.au (CC BY 4.0). <https://www.oaic.gov.au/>
 - Breach notification counts: Singapore's Personal Data Protection Commission and ENISA (EU Agency for Cybersecurity) published reports, each cited by title and link. <https://www.enisa.europa.eu/>
 <!-- credits:end -->

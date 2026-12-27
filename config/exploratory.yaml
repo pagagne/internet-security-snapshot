@@ -490,7 +490,7 @@ measures:
   - id: X22
     name: Breach notifications outside the US
     question: Is reported breach harm rising outside the US too?
-    sources: [uk_ico, oaic, enisa, sg_pdpc]
+    sources: [uk_ico, jp_ppc, oaic, enisa, sg_pdpc]
     added: 2026-10-26
     feeds_labels: false
     status: active   # 29 Oct: UK ICO and OAIC; PDPC and ENISA at the March review
@@ -499,6 +499,13 @@ measures:
       year), Singapore's PDPC and ENISA's EU reports, shown next to HHS OCR (X17) and SEC
       Item 1.05. Each regulator's rules on what must be reported differ, so each series is
       read as its own trend, never added together. Lower priority: after X19-X21.
+      Amended 26 Dec 2026 (author: "I want Japan in that slice"): Japan's Personal Information
+      Protection Commission (PPC) added. Its quarterly report on processed breach reports
+      (漏えい等報告の処理状況, published about two months after each Japanese fiscal quarter)
+      gives counts by reporter type and by reportable situation; the series read is reports
+      from businesses where a malicious purpose is suspected (不正の目的によるおそれ, which
+      covers unauthorized access), beside the total. Saved by hand each quarter (docs/HAND_CHECK.md,
+      part D); Public Data License 1.0, credited and marked as processed.
 
   - id: X23
     name: Age of attacked flaws seen by the SANS ISC honeypots (companion to I4)

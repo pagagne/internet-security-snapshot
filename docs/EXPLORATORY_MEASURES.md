@@ -1,4 +1,4 @@
-# Exploratory measures X1 to X31 (updated 25 Dec 2026)
+# Exploratory measures X1 to X31 (updated 26 Dec 2026)
 
 Built from `config/exploratory.yaml` by `python -m snapshot.explodoc build`; do not edit by hand. Exploratory measures are reported beside the registered core and never decide a label (docs/RESEARCH_PLAN.md). Each section gives the question, its status with the dated note beside it, the sources and the method as decided; no figures appear here.
 
@@ -316,9 +316,9 @@ Built from `config/exploratory.yaml` by `python -m snapshot.explodoc build`; do 
 
 *Status.* active: 29 Oct: UK ICO and OAIC; PDPC and ENISA at the March review.
 
-*Added* 2026-10-26. *Sources:* uk_ico, oaic, enisa, sg_pdpc. *Decides a label:* no.
+*Added* 2026-10-26. *Sources:* uk_ico, jp_ppc, oaic, enisa, sg_pdpc. *Decides a label:* no.
 
-*Method.* Published counts of reported data breaches from the UK ICO, Australia's OAIC (twice a year), Singapore's PDPC and ENISA's EU reports, shown next to HHS OCR (X17) and SEC Item 1.05. Each regulator's rules on what must be reported differ, so each series is read as its own trend, never added together. Lower priority: after X19-X21.
+*Method.* Published counts of reported data breaches from the UK ICO, Australia's OAIC (twice a year), Singapore's PDPC and ENISA's EU reports, shown next to HHS OCR (X17) and SEC Item 1.05. Each regulator's rules on what must be reported differ, so each series is read as its own trend, never added together. Lower priority: after X19-X21. Amended 26 Dec 2026 (author: "I want Japan in that slice"): Japan's Personal Information Protection Commission (PPC) added. Its quarterly report on processed breach reports (漏えい等報告の処理状況, published about two months after each Japanese fiscal quarter) gives counts by reporter type and by reportable situation; the series read is reports from businesses where a malicious purpose is suspected (不正の目的によるおそれ, which covers unauthorized access), beside the total. Saved by hand each quarter (docs/HAND_CHECK.md, part D); Public Data License 1.0, credited and marked as processed.
 
 ## X23
 
