@@ -176,10 +176,10 @@
    ],
    "fingerprints": {
     "docs/SYNC_REVIEW.md": "e1bd68ada138a25c",
-    "docs/OPERATIONS.md": "4bc30dd7fb0b0a98",
+    "docs/OPERATIONS.md": "9a877b3842096527",
     "docs/diagrams/sync_flow_now.dot": "04a23ebfcfaab5b4"
    },
-   "reviewed_on": "2026-12-27"
+   "reviewed_on": "2026-12-28"
   },
   "sync_flow_locked": {
    "doc": "docs/SOP_MANUAL_RUNS.md",
@@ -190,10 +190,10 @@
    ],
    "fingerprints": {
     "docs/SYNC_REVIEW.md": "e1bd68ada138a25c",
-    "docs/OPERATIONS.md": "4bc30dd7fb0b0a98",
+    "docs/OPERATIONS.md": "9a877b3842096527",
     "docs/diagrams/sync_flow_locked.dot": "a7b116f0c80c430c"
    },
-   "reviewed_on": "2026-12-27"
+   "reviewed_on": "2026-12-28"
   }
  }
 }
