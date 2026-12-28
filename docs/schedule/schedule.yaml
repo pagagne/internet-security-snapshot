@@ -1907,6 +1907,22 @@ items:
     explained to the author before he approves; the result (match or mismatch, never private
     figures) goes in the session log and the private pilot-lessons log or run record.
 
+
+- id: deep-research-march-background
+  owner: claude
+  primary: true
+  title: Deep research for the March review - how other studies measure the patch-versus-attack race
+  date: 2027-02-22
+  minutes: 60
+  details: >
+    Added 28 Dec 2026 (author: "Yes let's plan on using it then"). After the pilot final, Claude
+    runs the deep-research command once on one background question for the 15 Mar annual review:
+    what other studies have found about whether defenders fix exploited flaws faster than
+    attackers use them, and how they measured it, so the study's method can be compared before
+    the change window. Background only: the report is a pointer to original studies, never quoted
+    or counted, and nothing from it goes into a scored measure, the locked sweep lists or a
+    public file without the author's decision. Kept to one run to keep usage light; the author may
+    add further questions (a hard attack-log case, research groups for the reviewer search).
 - id: final-summary
   owner: claude
   title: Summarize provisional-to-final changes; prepare the release
