@@ -1923,6 +1923,23 @@ items:
     or counted, and nothing from it goes into a scored measure, the locked sweep lists or a
     public file without the author's decision. Kept to one run to keep usage light; the author may
     add further questions (a hard attack-log case, research groups for the reviewer search).
+
+- id: deep-research-reviewer-search
+  owner: claude
+  primary: true
+  title: Deep research - where else to ask for the independent reviewer (before the 4 Jan outreach)
+  date: 2026-12-30
+  time: "11:00"
+  minutes: 60
+  details: >
+    Added 28 Dec 2026 (author: "Yes", to running the deep-research command on the reviewer
+    search). One run: university departments, research centres and programmes that work on
+    security measurement, vulnerability data, or pre-registered and statistical evaluation, and
+    that could pass an unpaid, credited volunteer reviewer role to students or postdocs; for each,
+    the public office or coordinator route to ask through. Research organisations, not
+    individuals: no profiles of named people. Result kept private (exploratory/docs/reviewer/);
+    the author chooses which places join UGA, Georgia State, Georgia Tech and MIT before the
+    4 Jan emails are drafted.
 - id: final-summary
   owner: claude
   title: Summarize provisional-to-final changes; prepare the release

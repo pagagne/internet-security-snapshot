@@ -3224,6 +3224,27 @@ DESCRIPTION:Responsible: Paul (author)\n\nAdded 18 Nov 2026 (author's key c
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT
+UID:deep-research-reviewer-search@2026-12-30@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20261230T160000Z
+DTEND:20261230T170000Z
+SUMMARY:[Claude] Snapshot: Deep research - where else to ask for the indepe
+ ndent reviewer (before the 4 Jan outreach)
+DESCRIPTION:Responsible: Claude\n\nAdded 28 Dec 2026 (author: "Yes"\, to ru
+ nning the deep-research command on the reviewer search). One run: universi
+ ty departments\, research centres and programmes that work on security mea
+ surement\, vulnerability data\, or pre-registered and statistical evaluati
+ on\, and that could pass an unpaid\, credited volunteer reviewer role to s
+ tudents or postdocs\; for each\, the public office or coordinator route to
+  ask through. Research organisations\, not individuals: no profiles of nam
+ ed people. Result kept private (https://github.com/pagagne/snapshot-manual
+ /tree/main/exploratory/docs/reviewer)\; the author chooses which places jo
+ in UGA\, Georgia State\, Georgia Tech and MIT before the 4 Jan emails are 
+ drafted.\n\nSource: https://github.com/pagagne/internet-security-snapshot/
+ blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Claude
+END:VEVENT
+BEGIN:VEVENT
 UID:draft-provisional@2027-01-01@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART;VALUE=DATE:20270101
