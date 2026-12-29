@@ -1,43 +1,176 @@
-# Locked core of the study (baseline core-v1.1).
+# Locked core of the study (baseline core-v1.2).
 # tests/test_locks.py fails if any file below changes without this manifest being
 # updated. Changing a locked file therefore takes three visible steps: edit the file,
 # add a dated entry to prereg/DEVIATIONS.md, and record the new checksum and that date
 # here. See docs/CHANGE_POLICY.md for when a core change is allowed.
-baseline: core-v1.1
+baseline: core-v1.2
 files:
   prereg/PREREGISTRATION.md:
     sha256: 53131e11644b13c48c8db8981643ea4a39e0ee479c4c8ec90b2105d5e2acb2f1
     deviation: null
-    note: "Registered on OSF 2026-10-20 (DOI 10.17605/OSF.IO/3XT82). Never edited."
+    note: Registered on OSF 2026-10-20 (DOI 10.17605/OSF.IO/3XT82). Never edited.
   config/cohort_rules.yaml:
     sha256: 9b63a76f52e0855705d3ac314e1dbc3b0c61b016634866ba218addc1bfe57884
     deviation: 2026-12-22
-    note: "v1.2 (seeded random draw; 'gateway' only with a security qualifier, freeze item 10; slot d exempt from the internet-facing rule, item 11)"
+    note: v1.2 (seeded random draw; 'gateway' only with a security qualifier, freeze item 10; slot d exempt from
+      the internet-facing rule, item 11)
   config/ai_credit_terms.yaml:
     sha256: 319e84b1a0f55b15ed6a91c5f5843c91e85815dd1e7cc71838828ea0e36714e1
     deviation: 2026-12-22
-    note: "v1.3 (watchlist AI tools promoted, freeze item 9); T7 is also reported under the registered v1.0 list"
+    note: v1.3 (watchlist AI tools promoted, freeze item 9); T7 is also reported under the registered v1.0 list
   config/root_cause_map.yaml:
     sha256: 27e16e7eb0845c284fb3c83023b5d6c336e587fcd0d90e14b1b73123ee3b74e1
     deviation: 2026-12-22
-    note: "v1.1 (freeze item 1; descriptive only)"
+    note: v1.1 (freeze item 1; descriptive only)
   config/ai_credit_auto_accept.yaml:
     sha256: d29c0b4d7cb5609cc4d1ce75da4f8873957882a4675c2e70df17a8f9faab8ec8
     deviation: 2026-10-23
-    note: "v1.3 (any mention of an AI tool or frontier AI lab counts; narrow tool-named count kept as the low end)"
+    note: v1.3 (any mention of an AI tool or frontier AI lab counts; narrow tool-named count kept as the low end)
   config/sweep_queries.yaml:
     sha256: 1fa86fcc05425768c3043857be341b2a83afa92075dfe8aa16b64f9fc7966984
     deviation: null
-    note: "X3 sweep queries, languages and pages, locked 22 Dec 2026 (author's decision of 20 Dec; exploratory, locked so the attack-log trends stay comparable)"
-
-# Blocks of files that are otherwise free to change (exploratory layer). The checksum is of the
-# block's parsed content (JSON, sorted keys), so comments and layout may change; content may not.
+    note: X3 sweep queries, languages and pages, locked 22 Dec 2026 (author's decision of 20 Dec; exploratory, locked
+      so the attack-log trends stay comparable)
+  .github/workflows/quarterly-pull.yml:
+    sha256: 1603b927cfc2d677863921b5686b8aee12a553b3dfbf4445337e2055ef302ae6
+    deviation: null
+    note: data workflow; locked at core-v1.2
+  .github/workflows/rebuild-check.yml:
+    sha256: 71de9c750eecc3712c176c4f7753ae6dd987c726f0710ec391f13aaa91101ea8
+    deviation: null
+    note: data workflow; locked at core-v1.2
+  .github/workflows/honeypot.yml:
+    sha256: dbace53d1150aaeebcca87f91431f7264b00e11977f26931d281da2cdeda8ce9
+    deviation: null
+    note: data workflow (feeds a measure); locked at core-v1.2
+  .github/workflows/greynoise.yml:
+    sha256: 06dffae167ebe2aa8af895e5c1eedfaf37a874395fda402ff7715338694cf41a
+    deviation: null
+    note: data workflow (feeds a measure); locked at core-v1.2
+  Dockerfile:
+    sha256: d18f65c5b8ef31bd9e47430cb653bc32a2a63f3f64d3208a7a9893e85148667a
+    deviation: null
+    note: container; locked at core-v1.2
+  requirements.lock:
+    sha256: 0e71de9205abf1674abb255055869c65537ca2fd4c5b700b360e414006f56dd0
+    deviation: null
+    note: container's pinned packages; locked at core-v1.2
+  src/snapshot/collect/kev.py:
+    sha256: 8f3bf083dfeefff669dd2decb2d2f39724b9378bc3d27fb1fbeb08d20faa6544
+    deviation: null
+    note: collector; locked at core-v1.2
+  src/snapshot/collect/cve.py:
+    sha256: a5e9a8e92e94a8c1d1a84fe622d63295bc4aaf987e8d2a527910130a0862556d
+    deviation: null
+    note: collector; locked at core-v1.2
+  src/snapshot/collect/nvd.py:
+    sha256: c10edc300e16076bfb78f7d34174506771c1a7055b5e8aaf905832d1f167d56c
+    deviation: null
+    note: collector; locked at core-v1.2
+  src/snapshot/collect/epss.py:
+    sha256: 430f627883a6a46258e762d2656556a16d922bb5759a8e82b9e5e85e41d6c4f2
+    deviation: null
+    note: collector; locked at core-v1.2
+  src/snapshot/collect/sec.py:
+    sha256: 685f9b2e33e180187fb5621cbf5f8984ee72286128f1b6f58b36d09da8b36b4c
+    deviation: null
+    note: collector; locked at core-v1.2
+  src/snapshot/collect/radar.py:
+    sha256: e85884b24b4d3d72d16736891eab0a7d1597e95a1aebed0ce7989eeb0bcf9995
+    deviation: null
+    note: collector; locked at core-v1.2
+  src/snapshot/collect/ransomware.py:
+    sha256: 24166a9d3fb007a6d3f3a1bd99a43d0a5004559dd42ec2fa77e2f37dc76eca23
+    deviation: null
+    note: collector; locked at core-v1.2
+  src/snapshot/collect/vulncheck.py:
+    sha256: 406d97d36d75f18304d11507177374bbb82b810b8dc935d0682dbdef84f00625
+    deviation: null
+    note: collector; locked at core-v1.2
+  src/snapshot/collect/apnic.py:
+    sha256: e504858f709faf476641fb02a29b293006a3324d6b14f25f63668a6aa2cd1787
+    deviation: null
+    note: collector; locked at core-v1.2
+  src/snapshot/collect/shadowserver.py:
+    sha256: 211b93c6b4c962b9b43b26957a60e60c52842e6f89f263899b8a0db3a2d7b18e
+    deviation: null
+    note: collector; locked at core-v1.2
+  src/snapshot/collect/isc_honeypot.py:
+    sha256: 8bfdfe600b65354c8efcf29fd5e47c3126b5b16e15cb4cd203160c199c14c5b2
+    deviation: null
+    note: collector; locked at core-v1.2
+  src/snapshot/collect/greynoise.py:
+    sha256: 1f041808df96083f06c2900b370a0a3f45f843db20ffe8a1c8eb12401223cdbf
+    deviation: null
+    note: collector; locked at core-v1.2
+  src/snapshot/collect/http.py:
+    sha256: ca666329380009b32841063c079f3bb295e39215cc6bef533681804d08d78072
+    deviation: null
+    note: collector; locked at core-v1.2
+  src/snapshot/pull.py:
+    sha256: 9735c5b3642b93a6800cccc449f1e59ab6da817422cc7c510481b4ece059f4c0
+    deviation: null
+    note: quarterly pull; locked at core-v1.2
+  src/snapshot/race.py:
+    sha256: b3bc0cc23afd6f992553ed701a6f7032c0c6461a42e5a2aee796202536b22e1b
+    deviation: null
+    note: scoring; locked at core-v1.2
+  src/snapshot/events.py:
+    sha256: 586b1d4edf3b915117975ca105bda4ba2a6b5e5b72028bfae2b17637db2d5722
+    deviation: null
+    note: scoring; locked at core-v1.2
+  src/snapshot/evaluate.py:
+    sha256: 43aa2fb904972ebb20200a199d5a28eca8347d51c7f52591b31574df21c0234a
+    deviation: null
+    note: scoring; locked at core-v1.2
+  src/snapshot/labels.py:
+    sha256: 49668831759f5fe84a4c5de9fb034720348c25243398013ad731b209e5b706f3
+    deviation: null
+    note: scoring; locked at core-v1.2
+  src/snapshot/t7.py:
+    sha256: 0f48d0cd1ca4110c5fa80ad6204b29fb7ad30f4e0573d913c51e6d8a27261d1c
+    deviation: null
+    note: scoring; locked at core-v1.2
+  src/snapshot/autoaccept.py:
+    sha256: 7b5563e95f8244e7c5658fff1ae5fea228af31d0474bf863a2e6820e605b1ded
+    deviation: null
+    note: scoring; locked at core-v1.2
+  src/snapshot/agreement.py:
+    sha256: b9b3cf47e27e37d20da8daf2078ca7b1adf8bcd419a94db94bc3cb7f62ec4d91
+    deviation: null
+    note: scoring; locked at core-v1.2
+  src/snapshot/series.py:
+    sha256: df5138009faeb562ac56b821fd8b71e094d2e3464ba58f8604bba14365160b91
+    deviation: null
+    note: scoring; locked at core-v1.2
+  src/snapshot/classify.py:
+    sha256: bf6a33d4c1b357949700b4349b1a3663d8aef063f8c2cb5923281187a837f0a7
+    deviation: null
+    note: scoring; locked at core-v1.2
+  src/snapshot/cohort.py:
+    sha256: 8de78fa1f4922648d5e988bf4149f1764fe000d1b0b7aff2ca6aae6f5d31269f
+    deviation: null
+    note: scoring; locked at core-v1.2
+  src/snapshot/fixdates.py:
+    sha256: 73f76f1d0f93e65abbb959714cd2e1ab2dbbf872d8c7afb7ad13b290685bba67
+    deviation: null
+    note: scoring; locked at core-v1.2
+  src/snapshot/research/practice_eval.py:
+    sha256: 06f733f82f3d80a6d7d8ea2abe10dbe4c66c7ec48edfc04926cfb1b0e4914d82
+    deviation: null
+    note: scoring (the evaluation that evaluate.py runs); locked at core-v1.2
+  src/snapshot/x3questions.py:
+    sha256: 4af568b89b3bce566af2c881cf9ce7d88342eac73c00ccb2c05a714799d63e8c
+    deviation: null
+    note: X3 quarterly questions (exploratory, locked); locked at core-v1.2
 blocks:
   config/exploratory.yaml#X3.sweep:
     sha256: 39148e32ab852c211bd0b40cc6371a4f71dc87442320efd9d06f625c6136395e
-    deviation: "2026-12-25 (entry 44: sweep on the 3rd, not the 2nd); 2026-12-24 (entry 43: conference talk lists 'swept', not 'scanned'; wording only)"
-    note: "X3 sweep: queries, languages, pages, rules (author, 20 Dec 2026; locked 22 Dec; reworded 24 Dec and re-dated 25 Dec before the freeze)"
+    deviation: '2026-12-25 (entry 44: sweep on the 3rd, not the 2nd); 2026-12-24 (entry 43: conference talk lists
+      ''swept'', not ''scanned''; wording only)'
+    note: 'X3 sweep: queries, languages, pages, rules (author, 20 Dec 2026; locked 22 Dec; reworded 24 Dec and re-dated
+      25 Dec before the freeze)'
   config/exploratory.yaml#X3.quarterly_questions:
     sha256: 73ec2e789e5d8df0fe0d7d810ca0a46df5c68116d6197d18a2d2fe4315989d40
-    deviation: "2026-12-23 (X3 lag uses month-only dates; R7 two counts)"
-    note: "X3 six quarterly questions (author, 20 Dec 2026; built and locked 22 Dec; amended 23 Dec before the freeze)"
+    deviation: 2026-12-23 (X3 lag uses month-only dates; R7 two counts)
+    note: X3 six quarterly questions (author, 20 Dec 2026; built and locked 22 Dec; amended 23 Dec before the freeze)
