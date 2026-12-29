@@ -545,13 +545,24 @@ def build_text(root: Path, readme: str, which: str = "landing") -> str:
     layout = load_layout(root)
     page, problems = compose(root, readme, layout, mirror=True, page=which)
     _, flip = flip_check(root, readme, layout)
-    head = [f"# Go-live mirror of the {which} page (private)", "",
-            "> **Private mirror** (author's decisions, 31 Oct and 1 Nov 2026). This is the landing page as it "
-            f"will look after the flip on {layout.get('flip_date')}: the public sections exactly as they are "
-            "today, with the draft sections in place and badged. Tweak it here; the flip makes it the real "
-            "page through a guarded workflow. Order and status: `config/landing_layout.yaml`. Rebuilt by the "
-            "Manual publish workflow; do not edit here.", "",
-            f"**Practice flip today:** {'ready' if not flip else 'not ready, ' + str(len(flip)) + ' reason(s):'}", ""]
+    flipped = layout.get("flipped")
+    if flipped:
+        intro = ("> **Private mirror** (author's decisions, 31 Oct and 1 Nov 2026). The landing page went live "
+                 f"on {flipped} (early flip). This mirror shows the {which} page as built from the current "
+                 "settings: the public sections as they are today, with any draft sections in place and badged. "
+                 "Tweak it here; changes reach the real page through the guarded Publish results workflow. "
+                 "Order and status: `config/landing_layout.yaml`. Rebuilt by the Manual publish workflow; do "
+                 "not edit here.")
+        status = "Publishing check today"
+    else:
+        intro = ("> **Private mirror** (author's decisions, 31 Oct and 1 Nov 2026). This is the landing page as it "
+                 f"will look after the flip on {layout.get('flip_date')}: the public sections exactly as they are "
+                 "today, with the draft sections in place and badged. Tweak it here; the flip makes it the real "
+                 "page through a guarded workflow. Order and status: `config/landing_layout.yaml`. Rebuilt by the "
+                 "Manual publish workflow; do not edit here.")
+        status = "Practice flip today"
+    head = [f"# Go-live mirror of the {which} page (private)", "", intro, "",
+            f"**{status}:** {'ready' if not flip else 'not ready, ' + str(len(flip)) + ' reason(s):'}", ""]
     head += [f"- {p}" for p in flip + problems] + ["", "---", ""]
     return "\n".join(head) + "\n" + page
 
