@@ -1,4 +1,4 @@
-# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 27 Dec 2026)
+# Getting ready to lock: what to finish, what keeps changing, and the first report (updated 29 Dec 2026)
 
 Written 29 Nov 2026 at the author's request, as the pilot approaches: one place that lists what
 must be finished before the study locks, what keeps changing after it, what to fix before the
@@ -35,7 +35,7 @@ what the first report will contain, section by section. Every dated item here is
 | 15 Dec | Full dry run with every available source: **passed** (every switched-on source collected, no gaps); the witnesses may practise on it | GitHub, Claude |
 | 22 Dec | Core-freeze decision session (`docs/CORE_FREEZE_DECISIONS.md`, items 0-29, N1-N4): **done** | Author |
 | 24 Dec | Landing page flipped live, with the labelled practice run (Publish results; moved up from 2 Jan by the author on 23 and 24 Dec): **done** | Author |
-| 29 Dec | **Core freeze**: release core-v1.2 (scored rules and locked workflows) and the OSF update | Author |
+| 29 Dec | **Core freeze**: release core-v1.2 (scored rules and locked workflows) and the OSF update: **done** (commit dacc6ac; Zenodo DOI 10.5281/zenodo.25761278) | Author |
 | 1 Jan 2027 | Pilot pull, Q4 2026 (provisional) | GitHub |
 | 2 Jan | Pilot provisional report published with Publish results (report `2026Q4-provisional`) after the author's approval | Author |
 | 1 Feb | Pilot final run | GitHub |
@@ -71,9 +71,9 @@ GitHub (23 Dec) and the flip itself (24 Dec); November's and December's feed scr
 (23 Dec); the release checklist R23 (19 Dec) and the corrections policy R24 (23 Dec), both approved
 by the author.
 
-**Still to do before 29 Dec:**
+**Done 29 Dec:**
 
-- The freeze itself (author, 29 Dec): `python tools/freeze_lock.py` records the lock list in
+- The freeze itself (author, 29 Dec; done, see `docs/freeze/CORE_V1_2.md`, "Done"): `python tools/freeze_lock.py` records the lock list in
   `prereg/LOCKED.yaml` (baseline core-v1.2), tag core-v1.2, Zenodo archive, and the OSF update from
   `docs/freeze/CORE_V1_2.md`. The Publish results workflow changed on 24 Dec (it saves through the
   required checks with the author's PUBLISH_TOKEN); the lock list takes it as it stands then.

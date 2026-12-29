@@ -1,4 +1,4 @@
-# Core freeze core-v1.2 (29 December 2026): summary and OSF update text (updated 26 Dec 2026)
+# Core freeze core-v1.2 (29 December 2026): summary and OSF update text (updated 29 Dec 2026)
 
 Draft prepared 22 December 2026 for the author's freeze on 29 December (schedule item `freeze`).
 Nothing here is final until the author approves it; the OSF update is posted by the author.
@@ -45,11 +45,28 @@ reason and which results it affects. The main ones:
 
 > Core freeze core-v1.2, 29 December 2026. Before any scored data are collected (the pilot
 > collection starts 1 January 2027 and the first scored quarter is Q1 2027), the study's collection
-> and scoring code and configuration are frozen at commit [commit] of
+> and scoring code and configuration are frozen at commit dacc6ac of
 > github.com/pagagne/internet-security-snapshot, tag core-v1.2. All changes since the registration
 > of 20 October 2026 are listed with dates, reasons and affected results in prereg/DEVIATIONS.md
-> ([n] entries; those decided after test or practice data had been seen say so in their own text); the decisions behind them are in docs/CORE_FREEZE_DECISIONS.md. Checksums of the locked
+> (45 entries; those decided after test or practice data had been seen say so in their own text); the decisions behind them are in docs/CORE_FREEZE_DECISIONS.md. Checksums of the locked
 > files are in prereg/LOCKED.yaml; any later change requires a dated deviation entry. The
 > registered February 2027 lock after the pilot still applies.
 
-The bracketed values are filled in on 29 December.
+The values were filled in on 29 December (commit dacc6ac, 45 entries).
+
+## Done (29 December 2026)
+
+- **Lock file:** `python tools/freeze_lock.py` wrote `prereg/LOCKED.yaml`, baseline core-v1.2, 39 files;
+  freeze commit dacc6ac183322742b269e9efca0d450496ac2d09, pushed 11:00 ET at the author's yes; all
+  checks and tests passed.
+- **Release:** core-v1.2 on that commit, published by the author 11:13 ET.
+- **Zenodo:** archived automatically; DOI of this release
+  [10.5281/zenodo.25761278](https://doi.org/10.5281/zenodo.25761278); DOI of all versions (always the
+  newest release) [10.5281/zenodo.25761277](https://doi.org/10.5281/zenodo.25761277).
+- **OSF registration 3XT82:** update approved 11:53 ET, with the text above as its justification. OSF
+  accepts an update only when an answer changes, so one dated line was added at the end of the
+  Summary answer: "Update, 29 December 2026: core freeze core-v1.2 (release on GitHub; archived on
+  Zenodo, DOI 10.5281/zenodo.25761278). See the justification above." Nothing else, and no file,
+  was changed; OSF keeps the 20 October version in the registration's history.
+- **OSF project 3smuq:** a line pointing to the GitHub repository and the Zenodo record (all-versions
+  DOI) added to its description, 11:58 ET.

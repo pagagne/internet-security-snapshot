@@ -3115,7 +3115,8 @@ UID:freeze@2026-12-29@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261229T150000Z
 DTEND:20261229T154500Z
-SUMMARY:[Paul] Snapshot: Freeze the core (core-v1.2) and update OSF
+SUMMARY:✅ DONE [Paul] Snapshot: Freeze the core (core-v1.2) and update OS
+ F
 DESCRIPTION:Responsible: Paul (author)\n\nPublish release core-v1.2 on GitH
  ub (scored rules and the locked workflows)\; file the OSF update (Claude g
  ives you the text): one update listing every deviation\, saying which were

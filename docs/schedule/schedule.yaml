@@ -1352,6 +1352,7 @@ items:
   date: 2026-12-29
   time: "10:00"
   minutes: 45
+  done: "29 Dec 2026: freeze commit dacc6ac (prereg/LOCKED.yaml, baseline core-v1.2, 39 files) pushed 11:00 ET at the author's yes; release core-v1.2 published 11:13 ET; Zenodo DOI 10.5281/zenodo.25761278 (all versions 10.5281/zenodo.25761277); OSF registration update approved 11:53 ET; project description line added 11:58 ET"
   details: >
     Publish release core-v1.2 on GitHub (scored rules and the locked workflows); file the OSF
     update (Claude gives you the text): one update listing every deviation, saying which were

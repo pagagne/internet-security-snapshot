@@ -52,7 +52,7 @@
 <text x="599.8" y="236" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#E6EDF3">2 Apr Q1 report</text>
 <circle cx="226.8" cy="334" r="6" fill="#FF9A7A" stroke="#FF9A7A" stroke-width="0.5"/>
 <text x="215.8" y="316" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#E6EDF3">22 Dec decisions</text>
-<rect x="243.0" y="328" width="12" height="12" rx="2" fill="#0D1117" stroke="#FF9A7A" stroke-width="0.5"/>
+<rect x="243.0" y="328" width="12" height="12" rx="2" fill="#FF9A7A" stroke="#FF9A7A" stroke-width="0.5"/>
 <text x="270.0" y="356" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#E6EDF3">29 Dec core freeze</text>
 <rect x="401.9" y="328" width="12" height="12" rx="2" fill="#0D1117" stroke="#FF9A7A" stroke-width="0.5"/>
 <text x="407.9" y="316" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#E6EDF3">17 Feb document lock</text>
