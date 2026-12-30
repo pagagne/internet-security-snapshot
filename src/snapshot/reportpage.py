@@ -316,6 +316,117 @@ def scorecard(series: list[tuple[str, dict]], path: Path, simulation: bool,
     plt.close(fig)
 
 
+def _num(v: str) -> float | None:
+    """'2,941' -> 2941.0, '23%' -> 23.0, 'not available' -> None."""
+    try:
+        return float(str(v).replace(",", "").replace("%", "").strip())
+    except ValueError:
+        return None
+
+
+def _change_words(prev: str | None, now: str) -> str:
+    """Neutral words for the change since the previous quarter: never 'better' or 'worse', which
+    only the registered label may say (author, 30 Dec 2026)."""
+    a, b = (_num(prev) if prev is not None else None), _num(now)
+    if b is None:
+        return ""
+    if a is None:
+        return "First quarter with a value"
+    if a == b:
+        return f"Same as last quarter ({prev})"
+    return f"{'Up' if b > a else 'Down'} from {prev} last quarter"
+
+
+def scorecard_cards(series: list[tuple[str, dict]], path: Path, simulation: bool,
+                    labels: dict | None = None, dark: bool = False) -> None:
+    """Every question at a glance, as cards (author, 30 Dec 2026: "can we make that more engaging";
+    option 1, "yes"): one tile per measure, two across so it reads on a phone, with the question as
+    the headline, this quarter's number large, the change since last quarter in neutral words, a
+    small trend line, and the label pill once labels begin (gray PRACTICE in a practice quarter).
+    The full table (scorecard) stays below it on the page."""
+    import textwrap
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import FancyBboxPatch
+    rows = [r[0] for r in summary_rows(series[-1][1])]
+    vals = [{a: b for a, b, _ in summary_rows(R)} for _, R in series]
+    key_now = series[-1][0]
+    bg, card, edge, ink, mute, spark, accent = (
+        ("#0D1117", "#161B22", "#30363D", "#FFFFFF", "#C9D1D9", "#8B949E", "#4ADEAA") if dark else
+        ("white", "#FAF9F5", "#D3D1C7", "#2C2C2A", "#5F5E5A", "#888780", ACCENT))
+    ncol, cw, ch, gap = 2, 3.55, 2.45, 0.18
+    nrow = (len(rows) + 1 + ncol - 1) // ncol          # one more tile: how to read the cards
+    W = ncol * cw + (ncol + 1) * gap
+    H = nrow * ch + (nrow + 1) * gap + 1.05
+    fig = plt.figure(figsize=(W, H), dpi=150)
+    fig.patch.set_facecolor(bg)
+    ax = fig.add_axes([0, 0, 1, 1]); ax.axis("off"); ax.set_facecolor(bg)
+    ax.set_xlim(0, W); ax.set_ylim(0, H)
+    ax.text(gap, H - 0.38, "Every question at a glance", fontsize=13, color=ink, weight="bold", va="center")
+    if simulation:
+        ax.text(W - gap, H - 0.38, "PRACTICE RUN", fontsize=9, color="#E3A33B" if dark else "#BA7517",
+                ha="right", va="center", weight="bold")
+    for i, r in enumerate(rows):
+        cx = gap + (i % ncol) * (cw + gap)
+        cy = H - 0.75 - gap - (i // ncol + 1) * ch - (i // ncol) * gap
+        ax.add_patch(FancyBboxPatch((cx, cy), cw, ch, boxstyle="round,pad=0,rounding_size=0.12",
+                                    facecolor=card, edgecolor=edge, lw=0.8))
+        q, what, way = score_text(r)
+        ax.text(cx + 0.18, cy + ch - 0.2, r[:2], fontsize=8, color=mute, weight="bold", va="top")
+        lab = (labels or {}).get((key_now, r), "simulation" if simulation else "")
+        if lab and lab != "simulation":
+            ax.text(cx + cw - 0.18, cy + ch - 0.2, lab, fontsize=7.5, ha="right", va="top", color="#2C2C2A",
+                    bbox=dict(boxstyle="round,pad=0.25", fc=LABEL_COLOURS.get(lab, "#F1EFE8"), ec="none"))
+        ax.text(cx + 0.18, cy + ch - 0.45, "\n".join(textwrap.wrap(q, 34)), fontsize=10.5, color=ink,
+                weight="bold", va="top", linespacing=1.15)
+        now = vals[-1].get(r, "-")
+        prev = vals[-2].get(r) if len(vals) > 1 else None
+        unit = "days" if what.lower().startswith(("median days", "days")) else ""
+        if _num(now) is None:
+            ax.text(cx + 0.18, cy + 1.12, "Not available yet", fontsize=13, color=mute, weight="bold", va="center")
+        else:
+            t = ax.text(cx + 0.18, cy + 1.12, now, fontsize=24, color=accent, weight="bold", va="center")
+            if unit:
+                fig.canvas.draw()
+                bb = t.get_window_extent().transformed(ax.transData.inverted())
+                ax.text(bb.x1 + 0.08, cy + 1.02, unit, fontsize=10, color=mute, va="center")
+        ax.text(cx + 0.18, cy + 0.72, "\n".join(textwrap.wrap(what, 56)[:2]), fontsize=7, color=mute,
+                va="top", linespacing=1.25)
+        ax.text(cx + 0.18, cy + 0.14, _change_words(prev, now) or way, fontsize=8, color=ink, va="bottom",
+                weight="bold")
+        pts = [_num(v.get(r, "")) for v in vals]
+        xs = [j for j, p in enumerate(pts) if p is not None]
+        if len(xs) >= 2:
+            ys = [pts[j] for j in xs]
+            lo, hi = min(ys), max(ys)
+            sx0, sx1, sy0, sy1 = cx + cw - 1.2, cx + cw - 0.25, cy + 0.9, cy + 1.35
+            px = [sx0 + (sx1 - sx0) * j / (len(pts) - 1) for j in xs]
+            py = [(sy0 + sy1) / 2 if hi == lo else sy0 + (sy1 - sy0) * (y - lo) / (hi - lo) for y in ys]
+            ax.plot(px, py, color=spark, lw=1.6, solid_capstyle="round")
+            ax.plot(px[-1:], py[-1:], "o", ms=4.5, color=accent)
+    i = len(rows)                                   # the last tile explains how to read the others
+    cx = gap + (i % ncol) * (cw + gap)
+    cy = H - 0.75 - gap - (i // ncol + 1) * ch - (i // ncol) * gap
+    ax.add_patch(FancyBboxPatch((cx, cy), cw, ch, boxstyle="round,pad=0,rounding_size=0.12",
+                                facecolor=bg, edgecolor=edge, lw=0.8, ls="--"))
+    ax.text(cx + 0.18, cy + ch - 0.2, "How to read the cards", fontsize=10.5, color=ink, weight="bold", va="top")
+    for k, line in enumerate(["Big number: this quarter's value.",
+                              "Small line: every quarter so far; the dot is this one.",
+                              "Bottom line: the change since last quarter,",
+                              "described in plain words, never judged.",
+                              "A label (Improving, Worsening, Rising, Falling)",
+                              "appears only when the registered rule gives one:",
+                              "two quarters moving the same way."]):
+        ax.text(cx + 0.18, cy + ch - 0.62 - 0.24 * k, line, fontsize=7.8, color=mute, va="top")
+    ax.text(gap, 0.3, ("Practice quarter: no labels, and the change since last quarter is described, never judged."
+                       if simulation else "Labels follow the registered rule (two quarters in the same direction)."),
+            fontsize=7.5, color=mute)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, facecolor=bg)
+    plt.close(fig)
+
+
 def timeline(milestones: list[tuple[dt.date, str]], today: dt.date, path: Path, dark: bool = False) -> None:
     """The study's running timeline with a 'you are here' marker (from docs/schedule/schedule.yaml).
     Drawn narrow with large type so it reads on a phone (author, 24 Dec 2026: "more mobile
@@ -1228,6 +1339,8 @@ def build(results_dir: Path, out: Path, simulation: bool = True, today: dt.date 
     key, R = res[-1]
     series = [(k, r) for k, r in res if k.endswith(R.get("run", "final"))]
     scorecard(series, out / "reports" / "charts" / f"{key}-scorecard.png", simulation)
+    scorecard_cards(series, out / "reports" / "charts" / f"{key}-cards.png", simulation,   # dark cards (author, 30 Dec 2026)
+                    dark=True)
     info["themes"] = theme_panels(key, series, out / "reports" / "charts", simulation)
     info["latest"] = key
     info["latest_R"] = R

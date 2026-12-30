@@ -346,8 +346,11 @@ def results_page(root: Path, simulate: bool = True) -> str:
                             "earlier quarters in grey.")):
         if (root / "reports" / "charts" / f).exists():
             L += ["", f"## {title}", "", text, "", f"![{title}](reports/charts/{f})"]
-    L += ["", "## Every question at a glance", "",
-          "Each question in plain words, what its number measures and which way is good news, with one "
+    L += ["", "## Every question at a glance", ""]
+    if (root / "reports" / "charts" / f"{key}-cards.png").exists():          # cards first (author, 30 Dec 2026)
+        L += [f"![Every question at a glance, as cards](reports/charts/{key}-cards.png)", "",
+              "The same questions with every quarter side by side:", ""]
+    L += ["Each question in plain words, what its number measures and which way is good news, with one "
           "column per quarter; each cell is coloured by its label once labels begin.", "", f"![Scorecard](reports/charts/{key}-scorecard.png)", "",
           "## The questions by theme", ""]
     for n, (title, qids, why) in enumerate(RP.GROUPS, 1):
