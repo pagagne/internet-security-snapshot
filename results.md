@@ -57,6 +57,10 @@ The share of flaws already attacked by each day before or after the CVE was publ
 
 ## Every question at a glance
 
+![Every question at a glance, as cards](reports/charts/2026Q4-dry-run-cards.png)
+
+The same questions with every quarter side by side:
+
 Each question in plain words, what its number measures and which way is good news, with one column per quarter; each cell is coloured by its label once labels begin.
 
 ![Scorecard](reports/charts/2026Q4-dry-run-scorecard.png)
