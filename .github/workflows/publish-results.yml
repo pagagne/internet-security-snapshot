@@ -85,6 +85,7 @@ jobs:
           [ -n "$HAS_PUBLISH_TOKEN" ] || { echo "::error::PUBLISH_TOKEN secret missing: main accepts the pages only through checks started by the author's token (docs/SOP_MANUAL_RUNS.md, Publish results)"; exit 1; }
           python -m snapshot.publish apply --stage /tmp/stage --to .
           python -m snapshot.site home   # the website shows the landing page word for word (author, 24 Dec 2026)
+          python -m snapshot.docdates stamp   # pages whose only change is their date line keep their old date (30 Dec 2026: appendix.md failed the dates check)
           python -m snapshot.privacy
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
