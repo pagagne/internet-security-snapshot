@@ -3188,8 +3188,8 @@ UID:manual-repo-token-renewal@2026-12-30@internet-security-snapshot
 DTSTAMP:20261024T000000Z
 DTSTART:20261230T150000Z
 DTEND:20261230T151000Z
-SUMMARY:[Paul] Snapshot: Renew the GitHub private-repository token (expires
-  29 Jan 2027)
+SUMMARY:✅ DONE [Paul] Snapshot: Renew the GitHub private-repository token
+  (expires 29 Jan 2027)
 DESCRIPTION:Responsible: Paul (author)\n\nAdded 18 Nov 2026 (author's key c
  heck: the fine-grained token "snapshot-manual publish" expires Fri 29 Jan 
  2027)\, 30 days ahead as the key register rule says. If it lapses\, the pr
@@ -6727,6 +6727,25 @@ DESCRIPTION:Responsible: Paul (author)\n\nRead Claude's summary of the priv
   Decide one item at a time\; Claude records each decision and schedules it
  s follow-up.\n\nSource: https://github.com/pagagne/internet-security-snaps
  hot/blob/main/docs/schedule/schedule.yaml
+CATEGORIES:Author
+END:VEVENT
+BEGIN:VEVENT
+UID:manual-repo-token-renewal-2027@2027-11-30@internet-security-snapshot
+DTSTAMP:20261024T000000Z
+DTSTART:20271130T150000Z
+DTEND:20271130T151000Z
+SUMMARY:[Paul] Snapshot: Renew the GitHub private-repository token (expires
+  30 Dec 2027)
+DESCRIPTION:Responsible: Paul (author)\n\nAdded 30 Dec 2026 (author renewed
+  the fine-grained token "snapshot-manual publish" that day\; GitHub allowe
+ d an expiry of Thu 30 Dec 2027 at most)\, 30 days ahead as the key registe
+ r rule says. It must be renewed before the Q4 2027 final (1 Feb 2028) and 
+ the 2027 closing re-run (1 Apr 2028). Same steps as the 30 Dec 2026 renewa
+ l (item manual-repo-token-renewal): regenerate\, pick the latest expiry al
+ lowed\, update the MANUAL_REPO_TOKEN secret in one sitting\, run Manual pu
+ blish and check the green tick\, then tell Claude the new date.\n\nSource:
+  https://github.com/pagagne/internet-security-snapshot/blob/main/docs/sche
+ dule/schedule.yaml
 CATEGORIES:Author
 END:VEVENT
 BEGIN:VEVENT

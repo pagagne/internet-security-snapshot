@@ -1,6 +1,6 @@
 # Annual plan: every action item, by who does it
 
-Built from the schedule as of 29 Dec 2026 (the date of its last change).
+Built from the schedule as of 30 Dec 2026 (the date of its last change).
 
 Generated from `docs/schedule/schedule.yaml` by `python -m snapshot.schedule build`; do not edit by hand.
 The same items are in the calendar feeds `docs/schedule/snapshot.ics` (everything) and
@@ -414,6 +414,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Sat 13 Nov 2027 | Claude | Score the second coder's answer file; publish agreement |
 | Mon 22 Nov 2027 | Claude | Prepare the two-monthly risk review (watch list readings, safeguard status) |
 | Mon 22 Nov 2027, 10:00 ET | Paul | Two-monthly risk review (what could go wrong) |
+| Tue 30 Nov 2027, 10:00 ET | Paul | Renew the GitHub private-repository token (expires 30 Dec 2027) |
 | Sat 04 Dec 2027 | Claude | Copy the Drive backup's inventory and small private data into the Claude project |
 | Mon 06 Dec 2027, 10:00 ET | Paul | Review the go-live draft with Claude |
 | Wed 08 Dec 2027 | Claude | Run the AI tool sweeps (X25, GitHub and Hugging Face) and sort them for the author |
@@ -542,6 +543,7 @@ The same list as the calendar feeds, one row per occurrence (repeating items inc
 | Thu 12 Aug 2027, 10:00 ET | Decide where to publish the 2027 results | Asked 28 Oct 2026 to evaluate in Q3 2027; nothing decided yet (figshare included). Every option from 28 Oct, compared in exploratory/docs/PUBLICATION_OPTIONS.md: (1) Self-published report with a DOI, March 2028, on one or more of OSF Preprints (beside the registration), Zenodo (data and code, already planned), figshare (where the author already has a preprint) or arXiv (needs an endorser for a first-time independent author). (2) WEIS 2028, Workshop on the Economics of Information Security (deadline ~1 Feb 2028, workshop ~June; double-anonymous review), then the Journal of Cybersecurity special issue (open-access fee to confirm); paper written Nov 2027 - Jan 2028. (3) CVE/FIRST VulnCon 2028 talk (proposal ~Dec 2027, event ~April 2028). (4) PAM 2029, Passive and Active Measurement, methods paper (deadline ~Oct 2028, online). (5) IMC 2028, Internet Measurement Conference (deadline ~May 2028), only if findings are striking. (6) SANS Internet Storm Center diary (any time; former employer, disclose the tie). (7) FIRST Conference talk (~June 2028). The chosen deadlines then go into this schedule. |
 | Wed 22 Sep 2027, 10:00 ET | Two-monthly risk review (what could go wrong) | Read Claude's summary of the private exploratory/docs/RISK_REVIEW.md: anything red or amber, safeguards still open, new risks. Decide one item at a time; Claude records each decision and schedules its follow-up. |
 | Mon 22 Nov 2027, 10:00 ET | Two-monthly risk review (what could go wrong) | Read Claude's summary of the private exploratory/docs/RISK_REVIEW.md: anything red or amber, safeguards still open, new risks. Decide one item at a time; Claude records each decision and schedules its follow-up. |
+| Tue 30 Nov 2027, 10:00 ET | Renew the GitHub private-repository token (expires 30 Dec 2027) | Added 30 Dec 2026 (author renewed the fine-grained token "snapshot-manual publish" that day; GitHub allowed an expiry of Thu 30 Dec 2027 at most), 30 days ahead as the key register rule says. It must be renewed before the Q4 2027 final (1 Feb 2028) and the 2027 closing re-run (1 Apr 2028). Same steps as the 30 Dec 2026 renewal (item manual-repo-token-renewal): regenerate, pick the latest expiry allowed, update the MANUAL_REPO_TOKEN secret in one sitting, run Manual publish and check the green tick, then tell Claude the new date. |
 | Fri 10 Dec 2027 | Confirm the new entries in the AI attack-tool register (X25) | Claude's sorted list from the sweep two days earlier is in that day's GitHub issue. Keep or exclude each proposed tool for exploratory/ai_attack_tools.csv. Supply, not use: a tool here is never counted as an attack. |
 | Thu 20 Jan 2028, 10:00 ET | Two-monthly risk review (what could go wrong) | Read Claude's summary of the private exploratory/docs/RISK_REVIEW.md: anything red or amber, safeguards still open, new risks. Decide one item at a time; Claude records each decision and schedules its follow-up. |
 | Mon 03 Apr 2028, 10:00 ET | Approve the 2027 closing re-run addendum | Read Claude's summary of what changed against each 2027 quarter's final report (scored labels do not change; decision item 21) and approve publishing it as an addendum to the annual check, with its Zenodo archive. |
