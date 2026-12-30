@@ -1,12 +1,14 @@
 # Latest results
 
-*Updated 26 Dec 2026*
+*Updated 30 Dec 2026*
 
 [Back to the landing page](README.md)
 
 > [!TIP]
 > **Full report, with every chart and the method:** [2026Q4-dry-run](reports/2026Q4-dry-run.md) (PDF beside it).  
 > **Earlier reports, the pilot run and the practice runs:** [report index](reports/README.md).
+
+> **PRACTICE RUN, not a result.** Built end to end from the study's full practice run of 2026Q4 (2026-12-22T2018Z-practice_eval), a quarter outside the registered study, collected before the quarter ended and with fix dates before the author's hand check. The real results start with the pilot report (Q4 2026, from 1 Jan 2027) and the first scored quarter (Q1 2027, reported 1 Apr 2027).
 
 ## How to read this page
 
@@ -40,6 +42,18 @@ Each quarter the study answers seven questions, numbered T1 to T7, that were reg
 | T6 Ransomware postings in the quarter | 3,244 | - | simulation |
 | T6 SEC cyber-incident filings per 1,000 companies | 0.38 | - | simulation |
 | T7 Share of CVE records crediting AI (headline) | 1.4% | floor 0.6% (AI tool named) | simulation |
+
+## The race over time
+
+By each week before or after the fix: the share of flaws whose CVE was published (the warning) and the share already attacked. The gap is the defenders' head start.
+
+![The race over time](reports/charts/2026Q4-dry-run-T1-race-over-time.png)
+
+## Speed of attack
+
+The share of flaws already attacked by each day before or after the CVE was published; earlier quarters in grey.
+
+![Speed of attack](reports/charts/2026Q4-dry-run-T3-speed-curve.png)
 
 ## Every question at a glance
 
@@ -95,7 +109,7 @@ Security-related AI models and apps published on Hugging Face, and, apart from t
 
 ## Attacks that used AI (X3 log)
 
-Publicly reported cases where a real attacker used AI against real systems, or an AI under test reached real systems, from organisations' own reports. No victim names are recorded. Evidence of AI use: assessed 51, confirmed 67.
+Publicly reported cases where a real attacker used AI against real systems, or an AI under test reached real systems, from organisations' own reports. No victim names are recorded. Evidence of AI use: assessed 52, confirmed 67.
 
 ![Attack log](figures/feed_charts-attack-log.png)
 

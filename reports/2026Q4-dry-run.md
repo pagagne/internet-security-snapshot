@@ -26,7 +26,7 @@ Whether defenders get fixes out before attackers strike, and how quickly newly p
 
 #### How long flaws stay exposed
 
-How fast vulnerable systems disappear from the internet after a fix, and how much attack traffic still targets flaws over a year old. Both need Shadowserver's data, which is awaiting permission.
+How fast vulnerable systems disappear from the internet after a fix, and how much attack traffic still targets flaws over a year old. Both need Shadowserver's data (permission granted; read by hand until its access key arrives).
 
 - **T2 Exposure half-life:** not available
 - **T4 Share of attacks on flaws over a year old:** not available
@@ -79,7 +79,7 @@ Median days from the fix to the first attack, for every flaw first added to CISA
 
 *How fast do vulnerable systems disappear after a patch?*
 
-Median days until half the exposed systems are gone. Needs Shadowserver's scan data.
+Median days until half the exposed systems are gone. Needs Shadowserver's exposure data (from Shadowserver's own internet scans; the study does not scan).
 
 ![T2](charts/2026Q4-dry-run-T2.png)
 
@@ -152,9 +152,9 @@ Seasonally adjusted AI-credited share, headline (percent): 2026Q4 1.386; baselin
 
 #### AI in attacks this quarter (context, never labelled)
 
-- Publicly reported attacks that used AI, reported this quarter (X3): 76; confirmed by technical evidence: 41; got in through a known flaw: 8.
+- Publicly reported attacks that used AI, reported this quarter (X3): 77; confirmed by technical evidence: 41; got in through a known flaw: 8.
 - Listed beside, not counted (no primary report, confirmed by two independent outlets): 4.
-- AI systems attacked or misled (prompt injection, AI as the victim; freeze item N3), marked apart: 3; AI under test that reached real systems (evaluation escapes), logged beside: 0.
+- AI systems attacked or misled (prompt injection, AI as the victim; freeze item N3), marked apart: 5; AI under test that reached real systems (evaluation escapes), logged beside: 0.
 - A lower bound: only attacks someone made public, from organisations' own reports.
 - The supply side: the AI attack-tool sweep (X25) and the curve of capable open-weight models (X12) are in Part 3 and the exploratory measures page.
 
@@ -184,14 +184,14 @@ Seasonally adjusted AI-credited share, headline (percent): 2026Q4 1.386; baselin
 
 ### The attack log's six questions (2026Q4; exploratory, never labelled)
 
-Cases counted: 76.
+Cases counted: 77.
 1. **The race, case by case:** 9 CVEs named; publication dates found for 1 and fix dates for 1, under the 5 needed for a median.
-2. **Known flaws:** 8 of 76 cases got in through a known flaw (10%).
+2. **Known flaws:** 8 of 77 cases got in through a known flaw (10%).
 3. **AI-found versus AI-used:** needs the AI-credited CVE list (computed with the quarterly run).
-4. **Autonomy and models:** AI agents ran the intrusion in 49 cases (64%); a human approval step: yes 9, no 11, not stated 56; models: closed 9, open-weight 5, both 13, not named 48.
-5. **Unreported cases (rough):** outside trackers found 36, the other routes 47, both 7; estimated total about 221 against 76 seen. Rough, because the routes read many of the same reports.
-6. **Reporting lag:** median 56.0 days from attack to report, over 42 of 76 cases with a known attack date (27 known only to the month, counted as the 15th).
-Two counts (risk R7): 76 cases from all routes; the log began this quarter, so there is no earlier set of routes to compare with yet.
+4. **Autonomy and models:** AI agents ran the intrusion in 49 cases (64%); a human approval step: yes 9, no 11, not stated 57; models: closed 9, open-weight 5, both 13, not named 49.
+5. **Unreported cases (rough):** outside trackers found 36, the other routes 48, both 7; estimated total about 226 against 77 seen. Rough, because the routes read many of the same reports.
+6. **Reporting lag:** median 54 days from attack to report, over 43 of 77 cases with a known attack date (27 known only to the month, counted as the 15th).
+Two counts (risk R7): 77 cases from all routes; the log began this quarter, so there is no earlier set of routes to compare with yet.
 
 ![Feed screen 2026-10](charts/2026Q4-dry-run-x3-feeds-2026-10.png)
 
@@ -251,7 +251,7 @@ Hugging Face is where AI models themselves are published, including open-weight 
 
 *Context only.* Cases and tools that touch cryptocurrency, picked out by a tag on the logs above rather than a separate measure (author's decision, 1 Nov 2026): AI-run crypto scams and thefts, AI-found smart-contract flaws, and AI tools and models for smart-contract and wallet security on both sides. It may become a measure of its own at the March 2027 review.
 
-- AI attack log: 17 of 118 cases touch cryptocurrency.
+- AI attack log: 17 of 119 cases touch cryptocurrency.
 - GitHub tools (sweep of 2026-11-25): 143 tagged crypto.
 - Hugging Face models and apps (sweep of 2026-11-25): 327 tagged crypto.
 
@@ -288,6 +288,7 @@ The study uses public and permissioned data. Every source whose data it uses is 
 - Alerts: BSI (Germany) and KrCERT/CC (Korea), each alert cited by title, date and link. <https://www.bsi.bund.de/>
 - Health-sector breaches: US Department of Health and Human Services, Office for Civil Rights breach portal (counts only). <https://ocrportal.hhs.gov/ocr/breach/>
 - Data breach trends: Information Commissioner's Office, under the Open Government Licence v3.0. <https://ico.org.uk/>
+- Breach report counts: Personal Information Protection Commission, Japan (個人情報保護委員会), quarterly reports on breach reports, processed by the study (Public Data License 1.0). <https://www.ppc.go.jp/>
 - Office of the Australian Information Commissioner website - www.oaic.gov.au (CC BY 4.0). <https://www.oaic.gov.au/>
 - Breach notification counts: Singapore's Personal Data Protection Commission and ENISA (EU Agency for Cybersecurity) published reports, each cited by title and link. <https://www.enisa.europa.eu/>
 

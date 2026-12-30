@@ -26,7 +26,7 @@ Whether defenders get fixes out before attackers strike, and how quickly newly p
 
 #### How long flaws stay exposed
 
-How fast vulnerable systems disappear from the internet after a fix, and how much attack traffic still targets flaws over a year old. Both need Shadowserver's data, which is awaiting permission.
+How fast vulnerable systems disappear from the internet after a fix, and how much attack traffic still targets flaws over a year old. Both need Shadowserver's data (permission granted; read by hand until its access key arrives).
 
 - **T2 Exposure half-life:** not available
 - **T4 Share of attacks on flaws over a year old:** not available
@@ -79,7 +79,7 @@ Median days from the fix to the first attack, for every flaw first added to CISA
 
 *How fast do vulnerable systems disappear after a patch?*
 
-Median days until half the exposed systems are gone. Needs Shadowserver's scan data.
+Median days until half the exposed systems are gone. Needs Shadowserver's exposure data (from Shadowserver's own internet scans; the study does not scan).
 
 ![T2](charts/2026Q3-dry-run-T2.png)
 
@@ -237,7 +237,7 @@ Hugging Face is where AI models themselves are published, including open-weight 
 
 *Context only.* Cases and tools that touch cryptocurrency, picked out by a tag on the logs above rather than a separate measure (author's decision, 1 Nov 2026): AI-run crypto scams and thefts, AI-found smart-contract flaws, and AI tools and models for smart-contract and wallet security on both sides. It may become a measure of its own at the March 2027 review.
 
-- AI attack log: 17 of 118 cases touch cryptocurrency.
+- AI attack log: 17 of 119 cases touch cryptocurrency.
 - GitHub tools (sweep of 2026-11-25): 143 tagged crypto.
 - Hugging Face models and apps (sweep of 2026-11-25): 327 tagged crypto.
 
@@ -274,6 +274,7 @@ The study uses public and permissioned data. Every source whose data it uses is 
 - Alerts: BSI (Germany) and KrCERT/CC (Korea), each alert cited by title, date and link. <https://www.bsi.bund.de/>
 - Health-sector breaches: US Department of Health and Human Services, Office for Civil Rights breach portal (counts only). <https://ocrportal.hhs.gov/ocr/breach/>
 - Data breach trends: Information Commissioner's Office, under the Open Government Licence v3.0. <https://ico.org.uk/>
+- Breach report counts: Personal Information Protection Commission, Japan (個人情報保護委員会), quarterly reports on breach reports, processed by the study (Public Data License 1.0). <https://www.ppc.go.jp/>
 - Office of the Australian Information Commissioner website - www.oaic.gov.au (CC BY 4.0). <https://www.oaic.gov.au/>
 - Breach notification counts: Singapore's Personal Data Protection Commission and ENISA (EU Agency for Cybersecurity) published reports, each cited by title and link. <https://www.enisa.europa.eu/>
 
