@@ -346,13 +346,12 @@ def results_page(root: Path, simulate: bool = True) -> str:
                             "earlier quarters in grey.")):
         if (root / "reports" / "charts" / f).exists():
             L += ["", f"## {title}", "", text, "", f"![{title}](reports/charts/{f})"]
-    # cards first (author, 30 Dec 2026); drawn with the scorecard by reportpage.build, so linked like it
-    # (the existence check looked in the repository, not the staging folder, and missed them)
-    L += ["", "## Every question at a glance", "",
-          f"![Every question at a glance, as cards](reports/charts/{key}-cards.png)", "",
-          "The same questions with every quarter side by side:", ""]
-    L += ["Each question in plain words, what its number measures and which way is good news, with one "
-          "column per quarter; each cell is coloured by its label once labels begin.", "", f"![Scorecard](reports/charts/{key}-scorecard.png)", "",
+    # one dark chart, a band per question with a bar for each quarter (author, 30 Dec 2026: the cards
+    # were tried and dropped as redundant, "I like only this one")
+    L += ["", "## Every question, quarter by quarter", "",
+          "Each question in plain words, what its number measures and which way is good news, with a bar "
+          "for each quarter and its value written on it; the bars take their label's colour once labels begin.",
+          "", f"![Every question, quarter by quarter](reports/charts/{key}-scorecard.png)", "",
           "## The questions by theme", ""]
     for n, (title, qids, why) in enumerate(RP.GROUPS, 1):
         L += [f"### {title} ({', '.join(qids)})", "", why, "",

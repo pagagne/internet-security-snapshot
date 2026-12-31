@@ -24,7 +24,7 @@ def test_build_end_to_end(tmp_path, monkeypatch):
     info = RP.build(res, tmp_path / "out", today=dt.date(2026, 11, 1), pdf=False)
     assert info["keys"] == ["2026Q3-provisional", "2026Q3-final"] and info["latest"] == "2026Q3-final" and info["available"]["T2"] is False
     out = tmp_path / "out"
-    assert (out / "timeline.png").exists() and len(list((out / "reports/charts").glob("*.png"))) == 26   # 7 questions + flow + fix-date sources + ransomware months, twice; scorecard, the cards (30 Dec 2026) and 4 theme panels for the latest
+    assert (out / "timeline.png").exists() and len(list((out / "reports/charts").glob("*.png"))) == 25   # 7 questions + flow + fix-date sources + ransomware months, twice; scorecard and 4 theme panels for the latest
     assert (out / "reports/charts/2026Q3-final-scorecard.png").exists() and info["themes"][0] == "2026Q3-final-theme-1.png"
     prov = (out / "reports/2026Q3-provisional.md").read_text()
     assert "PRACTICE RUN" in prov and "[2026Q3-final](2026Q3-final.md)" in prov      # provisional links to its final
@@ -89,14 +89,3 @@ def test_news_line_plain_headlines():
     assert last.startswith("1 May 2027 · First scored results") and nxt == "1 Jul 2027 · Q2 2027 results published (first look)"
     assert "docs/" not in "".join(R.news(dt.date(2026, 11, 6)))
 
-
-def test_cards_change_words_are_neutral():
-    """The cards describe the change since last quarter, never judge it (author, 30 Dec 2026)."""
-    from snapshot.reportpage import _change_words
-    assert _change_words("15", "6") == "Down from 15 last quarter"
-    assert _change_words("2,941", "3,244") == "Up from 2,941 last quarter"
-    assert _change_words("23%", "23%") == "Same as last quarter (23%)"
-    assert _change_words(None, "6") == "First quarter with a value"
-    assert _change_words("15", "not available") == ""
-    for w in ("better", "worse", "improv"):
-        assert w not in _change_words("15", "6").lower()
