@@ -55,15 +55,11 @@ The share of flaws already attacked by each day before or after the CVE was publ
 
 ![Speed of attack](reports/charts/2026Q4-dry-run-T3-speed-curve.png)
 
-## Every question at a glance
+## Every question, quarter by quarter
 
-![Every question at a glance, as cards](reports/charts/2026Q4-dry-run-cards.png)
+Each question in plain words, what its number measures and which way is good news, with a bar for each quarter and its value written on it; the bars take their label's colour once labels begin.
 
-The same questions with every quarter side by side:
-
-Each question in plain words, what its number measures and which way is good news, with one column per quarter; each cell is coloured by its label once labels begin.
-
-![Scorecard](reports/charts/2026Q4-dry-run-scorecard.png)
+![Every question, quarter by quarter](reports/charts/2026Q4-dry-run-scorecard.png)
 
 ## The questions by theme
 
