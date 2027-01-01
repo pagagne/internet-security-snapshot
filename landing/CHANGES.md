@@ -18,3 +18,9 @@ Core 75% to 83%, exploratory 81% to 85%. Now collected: Second exploited list (V
 ## Whole study so far: 2026-10-31-baseline to 2027-01-01-pilot
 
 Core 75% to 83%, exploratory 81% to 99%. Now collected: Second exploited list (VulnCheck), Public exploit code, Autonomy handed to AI, Web patch adoption (HTTP Archive), Breaches: US health, UK and Japan, Patch adoption (deps.dev), Zero-day list, AI servers: attacks and exposure, Routing hygiene, Attack sightings (GreyNoise); new: Autonomy handed to AI, Web patch adoption (HTTP Archive), Breaches: US health, UK and Japan, AI servers: attacks and exposure, Attack sightings (GreyNoise); removed: Breaches outside the US, HHS, Exposed AI servers; measures changed: Second exploited list (VulnCheck); sources: VulnCheck pending to ok.
+
+## Today (01 Jan 2027) compared with the last snapshot
+
+Core 83%, exploratory 99% collected (at 2027-01-01-pilot: core 83%, exploratory 99%). No change since then.
+
+Next scheduled snapshot: pilot, 01 Jan 2027. This section is rewritten every day.
