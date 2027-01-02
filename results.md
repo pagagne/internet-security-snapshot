@@ -1,14 +1,14 @@
 # Latest results
 
-*Updated 30 Dec 2026*
+*Updated 2 Jan 2027*
 
 [Back to the landing page](README.md)
 
 > [!TIP]
-> **Full report, with every chart and the method:** [2026Q4-dry-run](reports/2026Q4-dry-run.md) (PDF beside it).  
+> **Full report, with every chart and the method:** [2026Q4-provisional](reports/2026Q4-provisional.md) (PDF beside it).  
 > **Earlier reports, the pilot run and the practice runs:** [report index](reports/README.md).
 
-> **PRACTICE RUN, not a result.** Built end to end from the study's full practice run of 2026Q4 (2026-12-22T2018Z-practice_eval), a quarter outside the registered study, collected before the quarter ended and with fix dates before the author's hand check. The real results start with the pilot report (Q4 2026, from 1 Jan 2027) and the first scored quarter (Q1 2027, reported 1 Apr 2027).
+> **PILOT, not scored.** Q4 2026 is the study's pilot quarter: collected and reported under the locked rules (core-v1.2) to test the whole process, and published so that anyone can check it. It gets no labels and counts toward no result; the first scored quarter is Q1 2027, reported from 1 April 2027.
 
 ## How to read this page
 
@@ -27,39 +27,27 @@ Each quarter the study answers seven questions, numbered T1 to T7, that were reg
 - **Question:** the question's number and what is measured.
 - **This quarter:** the measured value for the quarter. "Not available" means the data source has not given permission yet (Shadowserver, for T2 and T4).
 - **90% interval or range:** how uncertain the value is. A 90% interval means the true value is likely to lie between the two numbers; for the AI share it is the floor (an AI tool named) beside the headline (any AI tool or AI company named). A dash means none applies.
-- **Label:** the direction, given only when the registered rule calls it: Improving or Worsening for questions where better and worse are clear, Rising or Falling for the rest, otherwise No clear direction. A label needs two quarters moving the same way against the previous four, so the first labels can appear with the Q1 2027 report. A practice quarter gets no label.
+- **Label:** the direction, given only when the registered rule calls it: Improving or Worsening for questions where better and worse are clear, Rising or Falling for the rest, otherwise No clear direction. A label needs two quarters moving the same way against the previous four, so the first labels can appear with the Q1 2027 report. A practice quarter and the Q4 2026 pilot get no label.
 
-**Quarter:** 2026Q4 (dry run) &nbsp;·&nbsp; **Full report:** [2026Q4-dry-run](reports/2026Q4-dry-run.md) &nbsp;·&nbsp; **Label:** none in a practice quarter.
+**Quarter:** 2026Q4 (provisional) &nbsp;·&nbsp; **Full report:** [2026Q4-provisional](reports/2026Q4-provisional.md) &nbsp;·&nbsp; **Label:** none in the pilot quarter.
 
 | Question | This quarter | 90% interval or range | Label |
 |---|---|---|---|
-| T1 The race: median days from fix to first attack | 6 | 5.5 to 11.5 | simulation |
-| T2 Exposure half-life | not available | - | simulation |
-| T3 Median days from publication to first attack | 5.5 | 4 to 8 | simulation |
-| T3 Share attacked on or before publication | 20% | 14% to 26% | simulation |
-| T4 Share of attacks on flaws over a year old | not available | - | simulation |
-| T5 Published CVE records, growth on the same quarter last year | 257.6% | - | simulation |
-| T6 Ransomware postings in the quarter | 3,244 | - | simulation |
-| T6 SEC cyber-incident filings per 1,000 companies | 0.38 | - | simulation |
-| T7 Share of CVE records crediting AI (headline) | 1.4% | floor 0.6% (AI tool named) | simulation |
-
-## The race over time
-
-By each week before or after the fix: the share of flaws whose CVE was published (the warning) and the share already attacked. The gap is the defenders' head start.
-
-![The race over time](reports/charts/2026Q4-dry-run-T1-race-over-time.png)
-
-## Speed of attack
-
-The share of flaws already attacked by each day before or after the CVE was published; earlier quarters in grey.
-
-![Speed of attack](reports/charts/2026Q4-dry-run-T3-speed-curve.png)
+| T1 The race: median days from fix to first attack | 3 | 1 to 6 | pilot: none |
+| T2 Exposure half-life | not available | - | pilot: none |
+| T3 Median days from publication to first attack | 0 | 0 to 1 | pilot: none |
+| T3 Share attacked on or before publication | 50% | 44% to 58% | pilot: none |
+| T4 Share of attacks on flaws over a year old | not available | - | pilot: none |
+| T5 Published CVE records, growth on the same quarter last year | 336.2% | - | pilot: none |
+| T6 Ransomware postings in the quarter | 4,135 | - | pilot: none |
+| T6 SEC cyber-incident filings per 1,000 companies (Items 1.05, 8.01, 7.01, filtered) | 3.09 | Item 1.05 alone: 4 filings | pilot: none |
+| T7 Share of CVE records crediting AI (headline) | 1.8% | floor 0.5% (AI tool named) | pilot: none |
 
 ## Every question, quarter by quarter
 
 Each question in plain words, what its number measures and which way is good news, with a bar for each quarter and its value written on it; the bars take their label's colour once labels begin.
 
-![Every question, quarter by quarter](reports/charts/2026Q4-dry-run-scorecard.png)
+![Every question, quarter by quarter](reports/charts/2026Q4-provisional-scorecard.png)
 
 ## The questions by theme
 
@@ -67,25 +55,25 @@ Each question in plain words, what its number measures and which way is good new
 
 Whether defenders get fixes out before attackers strike, and how quickly newly published flaws are attacked. A longer gap from fix to attack is good news for defenders; a shorter gap from publication to attack means less time to patch.
 
-![The race and the speed of attack](reports/charts/2026Q4-dry-run-theme-1.png)
+![The race and the speed of attack](reports/charts/2026Q4-provisional-theme-1.png)
 
 ### How long flaws stay exposed (T2, T4)
 
 How fast vulnerable systems disappear from the internet after a fix, and how much attack traffic still targets flaws over a year old. Both need Shadowserver's data (permission granted; read by hand until its access key arrives).
 
-![How long flaws stay exposed](reports/charts/2026Q4-dry-run-theme-2.png)
+![How long flaws stay exposed](reports/charts/2026Q4-provisional-theme-2.png)
 
 ### How many flaws and breaches (T5, T6)
 
 The pressure on defenders: how many new flaws are published compared with the same quarter in earlier years, and how many ransomware postings and company breach filings appear.
 
-![How many flaws and breaches](reports/charts/2026Q4-dry-run-theme-3.png)
+![How many flaws and breaches](reports/charts/2026Q4-provisional-theme-3.png)
 
 ### AI's role (T7)
 
 How often the people credited with finding a flaw mention an AI tool or AI lab: a floor (the tool is named in a clear role), a headline and a ceiling, since credits rarely say how a flaw was found.
 
-![AI's role](reports/charts/2026Q4-dry-run-theme-4.png)
+![AI's role](reports/charts/2026Q4-provisional-theme-4.png)
 
 ## AI security tools on GitHub (X25), sweep of 2026-11-25
 

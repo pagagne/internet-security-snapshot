@@ -14,7 +14,7 @@ None yet.
 
 The pilot quarter: a full rehearsal of the scored method on real data, published but not part of the confirmatory results.
 
-None yet.
+- [2026Q4 provisional](2026Q4-provisional.md) ([PDF](2026Q4-provisional.pdf)); news-feed pages: [2026-10](2026Q4-provisional-news-2026-10.md), [2026-11](2026Q4-provisional-news-2026-11.md), [2026-12](2026Q4-provisional-news-2026-12.md)
 
 ## Practice runs
 

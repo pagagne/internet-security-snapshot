@@ -191,7 +191,7 @@ workflow; the rings come from `config/coverage.yaml` (`docs/WORKFLOWS.md`, secti
 
 ## Latest results
 
-**Latest results: 2026 Q4 dry run** (PRACTICE RUN until the pilot report, 1 Jan 2027). Every question, explained, with the scorecard and charts, on the [results page](results.md).
+**Latest results: 2026 Q4 provisional** (pilot quarter: published to test the process, not scored; first scored quarter Q1 2027). Every question, explained, with the scorecard and charts, on the [results page](results.md).
 
 ## How the study keeps itself honest: its working rules
 
