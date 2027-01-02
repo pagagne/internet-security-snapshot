@@ -109,7 +109,13 @@ def build() -> str:
          '<rect width="680" height="410" fill="#FFFFFF"/>']
     # done marks are solid (author, 24 Dec 2026: the drawing "looks stale"): read from the schedule's
     # done field, so the drawing stays deterministic (no "today" line) and moves only with the schedule
-    done = lambda ref: "@" not in ref and "+" not in ref and bool((items.get(ref) or {}).get("done"))
+    # a repeating item's occurrences are done up to its done_through date (author, 2 Jan 2027: the
+    # pilot's collection and report still showed as open rings); one-off items use their done field
+    def done(ref):
+        if "@" not in ref and "+" not in ref:
+            return bool((items.get(ref) or {}).get("done"))
+        thru = (items.get(ref.split("@")[0]) or {}).get("done_through")
+        return bool(thru) and resolve(ref, dates, items) <= (thru if isinstance(thru, dt.date) else dt.date.fromisoformat(str(thru)))
     away_ahead = any(not done(r) and resolve(r, dates, items) <= AWAY[1] for _, r, *_ in EVENTS)
     if away_ahead:
         S.append(f'<rect x="{x(AWAY[0])}" y="50" width="{round(x(AWAY[1]) - x(AWAY[0]), 1)}" height="300" fill="#F1EFE8"/>')
