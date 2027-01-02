@@ -1,6 +1,6 @@
 # Deviations from the pre-registration
 
-*Updated 27 Dec 2026*
+*Updated 2 Jan 2027*
 
 **Locked after the pilot (author, 7 Nov 2026).** This log is where the study's methods were
 settled before it starts counting. It stays open through the pilot quarter (Q4 2026, reported
@@ -488,3 +488,13 @@ One line per change; the number links to the full entry. Status in one word (the
   - [Entry 30](#d30), T6 (a) history: the ransomware series' history (the published background totals from January 2023 plus the study's own collection, July to September 2026 backfilled); each quarter's own counts are unchanged.
 - **Why:** Every entry should state which results it affects; these five were written before that cell was part of the form. Supplied before the 29 Dec freeze, which points to this log.
 - **Results affected:** None (a record correction only)
+
+<a id="d46"></a>
+### 46. 2 Jan 2027 · Container's pinned packages (requirements.lock), security patch
+
+**Status:** Adopted 2 Jan 2027 (author, card: "Update now (Recommended)"), after the core freeze (core-v1.2); the first change to a locked file.
+
+- **What changed:** pyarrow moves from 26.0.0 to the patch release 26.0.1 in requirements.lock (and its copy requirements.txt), with the new release's published hashes. Nothing else changes. The lock checksum for requirements.lock in prereg/LOCKED.yaml is updated to point to this entry.
+- **Why:** A critical flaw in the Brotli decoder bundled with pyarrow (CVE-2026-111497, GitHub advisory GHSA-9v8h-qqgm-4m35) is fixed in 26.0.1. The study barely exposes it (its own data files do not use Brotli compression), but the final run of 1 February and later runs should not use a library with a known critical flaw.
+- **Results affected:** None expected (a patch release; same code paths, same files). Checked by the test suite on 2 Jan 2027 and by the scheduled rebuild check of the latest frozen bundle (10 Jan 2027), which must reproduce the pilot's figures exactly; any difference is reported here.
+

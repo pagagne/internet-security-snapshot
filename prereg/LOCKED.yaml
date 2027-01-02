@@ -52,9 +52,9 @@ files:
     deviation: null
     note: container; locked at core-v1.2
   requirements.lock:
-    sha256: 0e71de9205abf1674abb255055869c65537ca2fd4c5b700b360e414006f56dd0
-    deviation: null
-    note: container's pinned packages; locked at core-v1.2
+    sha256: b5374d9e4ecf070237d7c1655a47bb56cbb2ee3b5fbb62b4e712efe729dcdc4c
+    deviation: 2027-01-02
+    note: container's pinned packages; locked at core-v1.2; pyarrow 26.0.1 security patch, deviation 46
   src/snapshot/collect/kev.py:
     sha256: 8f3bf083dfeefff669dd2decb2d2f39724b9378bc3d27fb1fbeb08d20faa6544
     deviation: null
