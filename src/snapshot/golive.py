@@ -237,6 +237,11 @@ SIM_NOTE = ("> **PRACTICE RUN, not a result.** Built end to end from the study's
             "1 Jan 2027) and the first scored quarter (Q1 2027, reported 1 Apr 2027).")
 
 
+def RP_is_pilot(R: dict) -> bool:
+    from .reportpage import is_pilot
+    return is_pilot(R)
+
+
 def results_section(root: Path, simulate: bool = True) -> list[str]:
     """Latest results on the landing page: one line and the scorecard, linking to the results page
     (author, 5 Nov 2026: the results get their own page; the landing page only points to it)."""
@@ -246,7 +251,9 @@ def results_section(root: Path, simulate: bool = True) -> list[str]:
         return L + ["The first results appear with the Q4 2026 pilot report on 1 January 2027.", ""]
     run = R.get("run", "final").replace("-", " ")
     L += [f"**Latest results: {R['quarter'][:4]} {R['quarter'][4:]} {run}**"
-          + (" (PRACTICE RUN until the pilot report, 1 Jan 2027). " if simulate else ". ") +
+          + (" (PRACTICE RUN until the pilot report, 1 Jan 2027). " if simulate else
+             " (pilot quarter: published to test the process, not scored; first scored quarter Q1 2027). "
+             if RP_is_pilot(R) else ". ") +
           "Every question, explained, with the scorecard and charts, on the [results page](results.md).", ""]
     L += handcheck_progress(root, key)
     return L                      # the scorecard stays on the results page only (author, 6 Nov 2026)
@@ -314,7 +321,9 @@ def results_page(root: Path, simulate: bool = True) -> str:
     L += ["> [!TIP]",
           f"> **Full report, with every chart and the method:** [{key}](reports/{key}.md) (PDF beside it).  ",
           "> **Earlier reports, the pilot run and the practice runs:** [report index](reports/README.md).", ""]
-    L += ([SIM_NOTE.format(q=R["quarter"], src=R.get("_source", key)), ""] if simulate else []) + [
+    pilot = RP.is_pilot(R) and not simulate
+    L += ([SIM_NOTE.format(q=R["quarter"], src=R.get("_source", key)), ""] if simulate else
+          [RP.PILOT_NOTE, ""] if pilot else []) + [
           "## How to read this page", "",
           "Each quarter the study answers seven questions, numbered T1 to T7, that were registered in "
           "advance. Each question is measured by one or two numbers; the table has one row per number.", ""]
@@ -329,13 +338,14 @@ def results_page(root: Path, simulate: bool = True) -> str:
           "- **Label:** the direction, given only when the registered rule calls it: Improving or Worsening "
           "for questions where better and worse are clear, Rising or Falling for the rest, otherwise No clear "
           "direction. A label needs two quarters moving the same way against the previous four, so the first "
-          "labels can appear with the Q1 2027 report. A practice quarter gets no label.", "",
+          "labels can appear with the Q1 2027 report. A practice quarter and the Q4 2026 pilot get no label.", "",
           f"**Quarter:** {R['quarter']} ({R.get('run', 'final').replace('-', ' ')}) &nbsp;·&nbsp; **Full report:** "
           f"[{key}](reports/{key}.md) &nbsp;·&nbsp; **Label:** "
-          + ("none in a practice quarter." if simulate else "as the registered rule gives it, per row below."), "",
+          + ("none in a practice quarter." if simulate else "none in the pilot quarter." if pilot else
+             "as the registered rule gives it, per row below."), "",
           "| Question | This quarter | 90% interval or range | Label |", "|---|---|---|---|"]
     labels = R.get("labels") or {}
-    L += [f"| {a} | {b} | {c} | {'simulation' if simulate else labels.get(a.split()[0], 'No clear direction')} |"
+    L += [f"| {a} | {b} | {c} | {'simulation' if simulate else 'pilot: none' if pilot else labels.get(a.split()[0], 'No clear direction')} |"
           for a, b, c in RP.summary_rows(R)]
     # The two charts that tell the story at a glance, under the table (author, 17 Dec 2026)
     for f, title, text in ((f"{key}-T1-race-over-time.png", "The race over time",

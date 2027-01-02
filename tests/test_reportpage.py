@@ -89,3 +89,9 @@ def test_news_line_plain_headlines():
     assert last.startswith("1 May 2027 · First scored results") and nxt == "1 Jul 2027 · Q2 2027 results published (first look)"
     assert "docs/" not in "".join(R.news(dt.date(2026, 11, 6)))
 
+
+
+def test_pilot_quarter_is_labelled_pilot_and_unlabelled():
+    from snapshot import reportpage as RP
+    assert RP.is_pilot({"quarter": "2026Q4"}) and not RP.is_pilot({"quarter": "2027Q1"})
+    assert "not scored" in RP.PILOT_NOTE and "Q1 2027" in RP.PILOT_NOTE

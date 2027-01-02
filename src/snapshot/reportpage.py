@@ -640,11 +640,26 @@ def summary_rows(R: dict) -> list[tuple[str, str, str]]:
     return rows
 
 
+# The pilot quarter (registered plan: Q4 2026 is a labelled pilot, never scored; labels begin with
+# Q1 2027). Author, 2 Jan 2027: "Fix wording first" before the pilot's provisional was published.
+PILOT_QUARTERS = {"2026Q4"}
+PILOT_NOTE = ("> **PILOT, not scored.** Q4 2026 is the study's pilot quarter: collected and reported under the "
+              "locked rules (core-v1.2) to test the whole process, and published so that anyone can check it. "
+              "It gets no labels and counts toward no result; the first scored quarter is Q1 2027, reported from "
+              "1 April 2027.")
+
+
+def is_pilot(R: dict) -> bool:
+    return str(R.get("quarter", "")).replace(" ", "") in PILOT_QUARTERS
+
+
 def report_md(key: str, R: dict, series: list[tuple[str, dict]], simulation: bool, final_key: str | None,
               extra: list[str] | None = None) -> str:
     q, run = R["quarter"], R.get("run", "final")
-    title = f"# Internet Security Snapshot: {q} report ({run})" + (" — PRACTICE RUN" if simulation else "")
-    L = [title, ""]
+    pilot = is_pilot(R) and not simulation
+    title = (f"# Internet Security Snapshot: {q} report ({run})" + (" — PRACTICE RUN" if simulation else "")
+             + (" — PILOT" if pilot else ""))
+    L = [title, ""] + ([PILOT_NOTE, ""] if pilot else [])
     if simulation:
         L += ["> **PRACTICE RUN, not a result.** Built end to end from the study's full practice run "
               f"({R.get('_source')}) of a quarter outside the registered study, collected before the quarter "
@@ -660,7 +675,7 @@ def report_md(key: str, R: dict, series: list[tuple[str, dict]], simulation: boo
           "## How the three parts fit together", "",
           f"![Three separate streams](charts/{key}-flow.png)", "",
           "The report has three parts that are kept apart and never combined in the scores (author's rule, 31 Oct 2026). "
-          "**Part 1, the core data,** is scored: public records of flaws, attacks, fixes and breaches answer the seven "
+          "**Part 1, the core data,** is scored" + (" from Q1 2027 (this pilot quarter is not scored)" if pilot else "") + ": public records of flaws, attacks, fixes and breaches answer the seven "
           "registered questions (T1-T7) and alone decide the labels. **Part 2, the news feeds,** is exploratory: each "
           "month about sixty feeds are read for reports of attacks that used AI, sorted by hand into the AI attack log "
           "(X3). **Part 3, the tool and model sweeps,** is exploratory: each month GitHub is searched for "
@@ -670,7 +685,8 @@ def report_md(key: str, R: dict, series: list[tuple[str, dict]], simulation: boo
           "## Part 1. Core data: the seven scored questions", "",
           "### At a glance", "",
           "Labels (Improving, Worsening, Rising, Falling or No clear direction) are given from Q1 2027 by the "
-          "registered rule, each with its companion check. " + ("None in a practice quarter." if simulation else ""), ""]
+          "registered rule, each with its companion check. " + ("None in a practice quarter." if simulation else
+                                                         "None in the pilot quarter." if pilot else ""), ""]
     rows = summary_rows(R)
     for head, qids, why in GROUPS:
         L += [f"#### {head}", "", why, ""]
@@ -679,7 +695,7 @@ def report_md(key: str, R: dict, series: list[tuple[str, dict]], simulation: boo
         L.append("")
     L += ["<sub>All figures in one table:</sub>", "", "| <sub>Question</sub> | <sub>This quarter</sub> | "
           "<sub>90% interval or range</sub> | <sub>Label</sub> |", "|---|---|---|---|"]
-    L += [f"| <sub>{a}</sub> | <sub>{b}</sub> | <sub>{c}</sub> | <sub>{'simulation' if simulation else 'see section'}</sub> |"
+    L += [f"| <sub>{a}</sub> | <sub>{b}</sub> | <sub>{c}</sub> | <sub>{'simulation' if simulation else 'pilot: none' if pilot else 'see section'}</sub> |"
           for a, b, c in rows]
     L.append("")
     for qid, name, ask, how in QUESTIONS:
